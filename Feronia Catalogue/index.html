@@ -251,7 +251,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="../index.html"><img src="img/hop-logo.svg" alt="House of Pentool logo" width="32" height="36"><span>House of Pentool</span></a>
+    <a class="logo" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool" style="height:46px;width:auto"></a>
     <nav aria-label="Case study sections">
       <a href="../portfolio.html">All work</a><a href="#feronia">Overview</a><a href="#feronia-spreads">Spreads</a><a href="#feronia-book">Flip book</a>
     </nav>
@@ -318,7 +318,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
 <footer class="foot">
   <div class="wrap">
     <div class="brandrow">
-      <a class="logo" href="#top"><img src="img/hop-logo.svg" alt="House of Pentool logo" width="40" height="44"><span>House of Pentool</span></a>
+      <a class="logo" href="#top"><img src="../logo-full.svg" alt="House of Pentool" style="height:72px;width:auto"></a>
       <a class="btn" href="#top">Back to top ↑</a>
     </div>
     <div class="grid">
@@ -419,7 +419,7 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;i
 document.querySelectorAll('.book').forEach(book=>{
   const cfg=JSON.parse(book.dataset.cfg);
   const P=s=>`<img src="${s}" alt="${cfg.alt}" loading="lazy">`;
-  const END=`<div class="endpaper"><img src="img/hop-logo.svg" alt=""><b>Designed by<br>House of Pentool</b></div>`;
+  const END=`<div class="endpaper"><b>Designed by</b><img src="../logo-full.svg" alt="House of Pentool" style="max-width:72%"></div>`;
   const pages=cfg.pages.map(p=>p==='END'?END:P(p));
   const leaves=[];for(let i=0;i<pages.length;i+=2)leaves.push([pages[i],pages[i+1]||END]);
   book.innerHTML=leaves.map(([f,b],i)=>`<div class="leaf" style="z-index:${leaves.length-i}"><div class="face front">${f}</div><div class="face back">${b}</div></div>`).join('')+'<div class="book-shadow"></div>';
