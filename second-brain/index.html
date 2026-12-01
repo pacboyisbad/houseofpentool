@@ -1,0 +1,175 @@
+<title>Second Brain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: command strip (verdict) → target gauges → tabbed ledgers. Ledger-green money, signal-red gaps. */
+:root{--bg:#f3f5f2;--panel:#fff;--fg:#14201a;--mute:#5d6b63;--line:#d9e0db;--accent:#0b7a4b;--bad:#c2341f;--warn:#b7791f;--good:#0b7a4b;
+--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1411;--panel:#161e1a;--fg:#e6ece8;--mute:#93a29a;--line:#27322c;--accent:#3ccf8a;--bad:#ff6a52;--warn:#e9b04f;--good:#3ccf8a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1411;--panel:#161e1a;--fg:#e6ece8;--mute:#93a29a;--line:#27322c;--accent:#3ccf8a;--bad:#ff6a52;--warn:#e9b04f;--good:#3ccf8a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:-.02em}
+h2{font-family:var(--display);font-size:18px;margin:0}
+.sub{color:var(--mute);margin:4px 0 0}
+.verdict{background:var(--fg);color:var(--bg);border-radius:6px;padding:18px 20px;display:grid;gap:8px}
+.verdict b{font-family:var(--display);font-size:clamp(18px,3vw,24px);line-height:1.25;text-wrap:balance}
+.verdict ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:6px}
+.kpi .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.kpi .v{font-family:var(--mono);font-size:24px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{font:600 14px var(--body);background:none;border:0;color:var(--mute);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--accent)}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+label{display:grid;gap:3px;font-size:12px;color:var(--mute);flex:1 1 140px;min-width:0}
+input,select,textarea{font:14px var(--body);padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
+.btn{font:600 14px var(--body);background:var(--accent);color:var(--bg);border:0;border-radius:4px;padding:9px 14px;cursor:pointer}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.pill{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid currentColor}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.good{color:var(--good)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px}
+.empty{color:var(--mute);padding:14px}
+.pane{display:grid;gap:12px}
+.note{color:var(--mute);font-size:13px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Second Brain</h1>
+    <p class="sub" id="who">Target: ₹10,00,000 a month. Fat loss, strength, sleep.</p>
+  </header>
+
+  <section class="verdict" aria-live="polite">
+    <span class="note" style="color:inherit;opacity:.7">COACH VERDICT</span>
+    <b id="verdict">Loading your numbers…</b>
+    <ul id="orders"></ul>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main id="pane" class="pane"></main>
+  <p class="note" id="status">Connecting to your private store…</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(+n||0).toLocaleString("en-IN");
+const today=()=>new Date().toISOString().slice(0,10);
+const ym=d=>String(d||"").slice(0,7);
+const nowYM=today().slice(0,7);
+
+const S={ // collection schemas
+  income:{t:"Income",f:[["date","date"],["source","text"],["client","text"],["amount","number"]]},
+  expenses:{t:"Expenses",f:[["date","date"],["category","sel:Rent,Food,Team,Software,Travel,Personal,EMI,Tax,Other"],["note","text"],["amount","number"]]},
+  invoices:{t:"Invoices",f:[["number","text"],["client","text"],["issued","date"],["due","date"],["amount","number"],["status","sel:Sent,Paid,Overdue,Draft"]]},
+  clients:{t:"Clients",f:[["name","text"],["service","text"],["monthly","number"],["stage","sel:Lead,Proposal,Active,Paused,Lost"],["contact","text"],["next","text"]]},
+  meetings:{t:"Meetings",f:[["date","date"],["with","text"],["purpose","text"],["outcome","text"],["followup","date"]]},
+  debts:{t:"Debts & EMIs",f:[["lender","text"],["type","sel:Loan,EMI,Credit card,Personal,Other"],["outstanding","number"],["emi","number"],["rate","number"],["dueDay","number"],["endDate","date"]]},
+  health:{t:"Health",f:[["date","date"],["weight","number"],["sleep","number"],["steps","number"],["protein","number"],["workout","sel:None,Strength,Cardio,Both"],["energy","sel:1,2,3,4,5"]]},
+  goals:{t:"Goals & Notes",f:[["title","text"],["area","sel:Money,Health,Clients,Skill,Life"],["target","text"],["deadline","date"],["status","sel:Open,Done,Dropped"]]},
+};
+const D={};Object.keys(S).forEach(k=>D[k]=[]);
+let P={target:1000000,startWeight:"",goalWeight:"",cash:0};
+let db=null,tab="income";
+
+function compute(){
+  const inc=D.income.filter(r=>ym(r.date)===nowYM).reduce((a,r)=>a+(+r.amount||0),0);
+  const exp=D.expenses.filter(r=>ym(r.date)===nowYM).reduce((a,r)=>a+(+r.amount||0),0);
+  const emi=D.debts.reduce((a,r)=>a+(+r.emi||0),0);
+  const debt=D.debts.reduce((a,r)=>a+(+r.outstanding||0),0);
+  const t=new Date(),dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate(),left=dim-t.getDate()+1;
+  const gap=Math.max(0,P.target-inc),perDay=gap/left;
+  const unpaid=D.invoices.filter(r=>r.status!=="Paid"&&r.status!=="Draft");
+  const overdue=unpaid.filter(r=>r.due&&r.due<today());
+  const recv=unpaid.reduce((a,r)=>a+(+r.amount||0),0);
+  const pipe=D.clients.filter(c=>c.stage==="Active").reduce((a,c)=>a+(+c.monthly||0),0);
+  const h=[...D.health].sort((a,b)=>a.date<b.date?1:-1);
+  const last7=h.filter(r=>(t-new Date(r.date))/864e5<7);
+  const avgSleep=last7.length?last7.reduce((a,r)=>a+(+r.sleep||0),0)/last7.length:0;
+  const workouts=last7.filter(r=>r.workout&&r.workout!=="None").length;
+  const w=h.find(r=>r.weight)?.weight;
+  const fu=D.meetings.filter(m=>m.followup&&m.followup<=today());
+  return {inc,exp,emi,debt,left,gap,perDay,overdue,recv,pipe,avgSleep,workouts,w,last7,fu};
+}
+
+function render(){
+  const c=compute();
+  const pct=Math.min(100,c.inc/P.target*100);
+  $("#kpis").innerHTML=[
+    ["Earned this month",inr(c.inc),`${pct.toFixed(1)}% of ${inr(P.target)}`,pct],
+    ["Gap to target",inr(c.gap),`${inr(c.perDay)} needed per day · ${c.left} days left`,null],
+    ["Receivables",inr(c.recv),`${c.overdue.length} overdue invoice(s)`,null],
+    ["Active retainers",inr(c.pipe),`${(c.pipe/P.target*100).toFixed(0)}% of target is recurring`,Math.min(100,c.pipe/P.target*100)],
+    ["Debt / EMIs",inr(c.debt),`${inr(c.emi)} EMI a month`,null],
+    ["Spent this month",inr(c.exp),`Net ${inr(c.inc-c.exp-c.emi)} after EMIs`,null],
+    ["Weight",c.w?c.w+" kg":"—",P.goalWeight?`Goal ${P.goalWeight} kg`:"Set goal in Profile",null],
+    ["Last 7 days",`${c.workouts} workouts`,`Sleep avg ${c.avgSleep.toFixed(1)} h`,null],
+  ].map(([l,v,s,b])=>`<div class="kpi"><span class="l">${l}</span><span class="v">${esc(v)}</span><span class="note">${esc(s)}</span>${b!=null?`<div class="bar"><i style="width:${b}%"></i></div>`:""}</div>`).join("");
+
+  const o=[];
+  if(c.overdue.length)o.push(`Chase ${c.overdue.length} overdue invoice(s) worth ${inr(c.overdue.reduce((a,r)=>a+(+r.amount||0),0))} today. Money owed to you is not money.`);
+  if(c.pipe<P.target)o.push(`Retainers cover ${inr(c.pipe)}. You need ${Math.ceil((P.target-c.pipe)/150000)} more clients at ₹1.5L each. Send 10 proposals this week.`);
+  if(c.fu.length)o.push(`${c.fu.length} meeting follow-up(s) are due. Close them before noon.`);
+  if(c.emi&&c.inc&&c.emi/c.inc>0.3)o.push(`EMIs eat ${(c.emi/c.inc*100).toFixed(0)}% of income. No new loans. Attack the highest-rate debt first.`);
+  if(c.last7.length<5)o.push(`Only ${c.last7.length}/7 health logs this week. Unmeasured means unmanaged. Log today.`);
+  if(c.avgSleep&&c.avgSleep<7)o.push(`Sleep averages ${c.avgSleep.toFixed(1)} h. Under 7 h kills fat loss and focus. Lights out by 11.`);
+  if(c.workouts<4)o.push(`${c.workouts} workouts in 7 days. Minimum is 4 strength sessions. Go today.`);
+  $("#orders").innerHTML=o.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>All checks passed. Raise the bar.</li>";
+  $("#verdict").textContent=c.inc>=P.target?`Target hit: ${inr(c.inc)}. Now make it repeatable.`:
+    `You are ${inr(c.gap)} short of ₹10L with ${c.left} days left. That is ${inr(c.perDay)} every single day.`;
+  renderTab();
+}
+
+function tabs(){
+  const all=[...Object.keys(S),"profile"];
+  $("#tabs").innerHTML=all.map(k=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${k==="profile"?"Profile":S[k].t}</button>`).join("");
+}
+$("#tabs").onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;tabs();renderTab();}};
+
+function field([n,type],v=""){
+  const id=`f-${tab}-${n}`;
+  if(type.startsWith("sel:"))return `<label for="${id}">${n}<select id="${id}" name="${n}">${type.slice(4).split(",").map(o=>`<option${o==v?" selected":""}>${o}</option>`).join("")}</select></label>`;
+  return `<label for="${id}">${n}<input id="${id}" name="${n}" type="${type}" ${type==="number"?'step="any"':""} value="${esc(type==="date"&&!v?today():v)}"></label>`;
+}
+
+function renderTab(){
+  if(tab==="profile"){
+    $("#pane").innerHTML=`<form id="pf">${[["target","number"],["startWeight","number"],["goalWeight","number"],["cash","number"],["why","text"]].map(f=>field(f,P[f[0]]??"")).join("")}<button class="btn">Save profile</button></form>
+    <p class="note">"why" is the reason you are doing this. The coach uses your target and weight goal.</p>`;
+    $("#pf").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k of["target","startWeight","goalWeight","cash"])d[k]=+d[k]||0;if(!d.target)d.target=1000000;P={...P,...d};render();if(db)await db.doc("settings/profile").set(P).catch(err=>status("Save failed: "+err.message));};
+    return;
+  }
+  const s=S[tab],rows=[...D[tab]].sort((a,b)=>String(b[s.f[0][0]]).localeCompare(String(a[s.f[0][0]])));
+  const cell=(r,[n,t])=>{let v=r[n];if(t==="number"&&["amount","monthly","outstanding","emi"].includes(n))return `<td class="n">${esc(inr(v))}</td>`;
+    if(n==="status"||n==="stage"){const cls=/Overdue|Lost/.test(v)||(n==="status"&&v!=="Paid"&&r.due<today())?"bad":/Paid|Active|Done/.test(v)?"good":"warn";return `<td><span class="pill ${cls}">${esc(v)}</span></td>`}
+    return `<td${t==="number"?' class="n"':""}>${esc(v)}</td>`};
+  $("#pane").innerHTML=`<form id="af">${s.f.map(f=>field(f)).join("")}<button class="btn">Add</button></form>
+  <div class="tbl">${rows.length?`<table><thead><tr>${s.f.map(f=>`<th>${f[0]}</th>`).join("")}<th></th></tr></thead><tbody>${rows.map(r=>`<tr>${s.f.map(f=>cell(r,f)).join("")}<td>${tab==="invoices"&&r.status!=="Paid"?`<button class="x" data-paid="${esc(r.id)}" title="Mark paid">✓</button>`:""}<button class="x" data-del="${esc(r.id)}" aria-label="Delete">×</button></td></tr>`).join("")}</tbody></table>`:`<p class="empty">No ${s.t.toLowerCase()} yet. Add the first one above.</p>`}</div>`;
+  $("#af").onsubmit=async e=>{e.preventDefault();if(!db)return status("Sign in to save.");const d=Object.fromEntries(new FormData(e.target));s.f.forEach(([n,t])=>{if(t==="number")d[n]=+d[n]||0});d.created=Date.now();
+    try{await db.collection(tab).add(d);e.target.reset();}catch(err){status("Save failed: "+err.message)}};
+  $("#pane").querySelector(".tbl").onclick=async e=>{const del=e.target.dataset.del,paid=e.target.dataset.paid;if(!db)return;
+    if(del)await db.collection(tab).doc(del).delete().catch(err=>status(err.message));
+    if(paid){const inv=D.invoices.find(r=>r.id===paid);await db.collection("invoices").doc(paid).update({status:"Paid"});
+      await db.collection("income").add({date:today(),source:"Invoice "+(inv.number||""),client:inv.client||"",amount:+inv.amount||0,created:Date.now()});}};
+}
+const status=t=>$("#status").textContent=t;
+
+tabs();render();
+(async()=>{
+  const timer=setTimeout(()=>status("Store did not answer. Open this page signed in to claude.ai."),10000);
+  db=await claude.use("db");
+  if(!db){clearTimeout(timer);return status("Read-only: sign in as the owner to log data.");}
+  db.doc("settings/profile").onSnapshot(s=>{clearTimeout(timer);const d=s.data();if(d)P={...P,...d};render()},err=>status(err.message));
+  Object.keys(S).forEach(k=>db.collection(k).onSnapshot(q=>{clearTimeout(timer);D[k]=q.docs.map(d=>({id:d.id,...d.data()}));status("Synced · "+new Date().toLocaleTimeString());render()},err=>status(err.message)));
+})();
+</script>
