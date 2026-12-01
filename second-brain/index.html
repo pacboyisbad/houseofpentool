@@ -157,7 +157,8 @@ function renderTab(){
   <div class="tbl">${rows.length?`<table><thead><tr>${s.f.map(f=>`<th>${f[0]}</th>`).join("")}<th></th></tr></thead><tbody>${rows.map(r=>`<tr>${s.f.map(f=>cell(r,f)).join("")}<td>${tab==="invoices"&&r.status!=="Paid"?`<button class="x" data-paid="${esc(r.id)}" title="Mark paid">✓</button>`:""}<button class="x" data-del="${esc(r.id)}" aria-label="Delete">×</button></td></tr>`).join("")}</tbody></table>`:`<p class="empty">No ${s.t.toLowerCase()} yet. Add the first one above.</p>`}</div>`;
   $("#af").onsubmit=async e=>{e.preventDefault();if(!db)return status("Sign in to save.");const d=Object.fromEntries(new FormData(e.target));s.f.forEach(([n,t])=>{if(t==="number")d[n]=+d[n]||0});d.created=Date.now();
     try{await db.collection(tab).add(d);e.target.reset();}catch(err){status("Save failed: "+err.message)}};
-  $("#pane").querySelector(".tbl").onclick=async e=>{const del=e.target.dataset.del,paid=e.target.dataset.paid;if(!db)return;
+  $("#pane").querySelector(".tbl").onclick=async e=>{const b=e.target,del=b.dataset.del,paid=b.dataset.paid;if(!db||!(del||paid))return;
+    if(!b.dataset.armed){b.dataset.armed=1;const t=b.textContent;b.textContent=paid?"Mark paid?":"Delete?";b.style.color="var(--bad)";setTimeout(()=>{delete b.dataset.armed;b.textContent=t;b.style.color=""},3000);return;}
     if(del)await db.collection(tab).doc(del).delete().catch(err=>status(err.message));
     if(paid){const inv=D.invoices.find(r=>r.id===paid);await db.collection("invoices").doc(paid).update({status:"Paid"});
       await db.collection("income").add({date:today(),source:"Invoice "+(inv.number||""),client:inv.client||"",amount:+inv.amount||0,created:Date.now()});}};
