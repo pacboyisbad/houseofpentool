@@ -38,6 +38,7 @@
         .thick-shadow { box-shadow: 8px 8px 0px 0px #0d161c; }
         .thick-shadow-sm { box-shadow: 4px 4px 0px 0px #0d161c; }
     </style>
+<link rel="stylesheet" href="screen-fit.css"/>
 <style id="phone-scale">
 /* Phones keep the desktop structure: scale the hard shadows and borders with it */
 @media (max-width: 767px) {
@@ -66,14 +67,15 @@
 <a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
 </div>
 </header>
-<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-10 py-4 md:py-12">
-<section class="mb-4 md:mb-12">
+<main class="fit-work flex-1 w-full max-w-7xl mx-auto px-4 md:px-10 py-4 md:py-12">
+<section class="fit-work-head mb-4 md:mb-12">
   <div class="bg-accent-pink p-3 md:p-8 bold-border thick-shadow mb-2.5 md:mb-6">
-    <h2 class="text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-[#0d161c]">OUR<br/>WORK</h2>
+    <h2 class="text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-[#0d161c]">OUR<br class="md:hidden"/><span class="hidden md:inline"> </span>WORK</h2>
   </div>
   <p class="font-bold text-[13px] md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl">Click any project to view the full case study.</p>
+<div class="fit-work-nav hidden" aria-label="Scroll projects"><button type="button" data-dir="-1" aria-label="Previous projects">&larr;</button><button type="button" data-dir="1" aria-label="Next projects">&rarr;</button></div>
 </section>
-<section class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 md:gap-6 mb-6 md:mb-20">
+<section class="fit-gallery grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 md:gap-6 mb-6 md:mb-20">
 
 <a href="The Oat Project/index.html" class="group cursor-pointer no-underline text-inherit">
   <div class="bg-white dark:bg-slate-800 bold-border thick-shadow-sm group-hover:-translate-y-3 group-hover:rotate-1 transition-all duration-300 h-full flex flex-col">
@@ -305,6 +307,27 @@
 
 </section>
 </main>
+<script>
+/* Work gallery (desktop): arrow buttons, and a mouse wheel scrolls the projects sideways */
+(function () {
+  var g = document.querySelector('.fit-gallery'), nav = document.querySelector('.fit-work-nav');
+  if (!g || !nav) return;
+  var desk = window.matchMedia('(min-width: 768px)');
+  var btns = nav.querySelectorAll('button');
+  function update() { btns[0].disabled = g.scrollLeft < 4; btns[1].disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 4; }
+  btns.forEach(function (b) { b.addEventListener('click', function () { g.scrollBy({ left: +b.dataset.dir * g.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  g.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  g.addEventListener('wheel', function (e) {
+    if (!desk.matches || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var atStart = g.scrollLeft < 2, atEnd = g.scrollLeft + g.clientWidth > g.scrollWidth - 2;
+    if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;  /* let the page scroll on to the footer */
+    e.preventDefault(); g.scrollLeft += e.deltaY;
+  }, { passive: false });
+  update();
+})();
+</script>
+
 
 <div id="project-modal" class="fixed inset-0 z-[100] hidden flex-col bg-white dark:bg-background-dark overflow-hidden">
   <div class="sticky top-0 md:top-0 z-10 bg-white dark:bg-background-dark border-b-4 border-black px-2.5 md:px-6 py-2 md:py-4 flex items-center justify-between gap-2 md:gap-4">

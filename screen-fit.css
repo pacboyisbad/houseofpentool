@@ -1,0 +1,159 @@
+/*
+  Screen fit (desktop and tablet, >= 768px wide)
+  Every tagged section fills the window below the sticky header and its contents scale
+  with the window height, so one section = one screen. Phones are not affected.
+
+  --vu is 1% of the space below the header. Sizes use clamp(min, n * --vu, max), where
+  max is the size the design used before, so tall screens keep the original look.
+*/
+@media (min-width: 768px) {
+  :root {
+    --hdr: 92px;
+    --fit-h: calc(100svh - var(--hdr));
+    --vu: calc(var(--fit-h) / 100);
+  }
+
+  /* section shell */
+  .screen { min-height: var(--fit-h); }
+  .screen-center { display: flex !important; flex-direction: column; justify-content: center; }
+  .screen-fill > * { flex: 1 1 auto; }
+  .fit-cells > * { justify-content: center !important; }
+
+  /* ---------- Home + creative CTA: Same product, different destiny ---------- */
+  .fit-compare { display: flex; flex-direction: column; }
+  .fit-compare > div { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .fit-compare .fit-bar { padding-top: calc(var(--vu) * 3.5) !important; padding-bottom: calc(var(--vu) * 3.5) !important; }
+  .fit-compare .fit-bar h2 { font-size: clamp(1.4rem, calc(var(--vu) * 6.2), 3rem) !important; padding-top: calc(var(--vu) * 1.4) !important; padding-bottom: calc(var(--vu) * 1.4) !important; }
+  .fit-compare .fit-panels { flex: 1 1 auto; }
+  .fit-compare .fit-panels > div { padding: calc(var(--vu) * 5) 3rem !important; gap: calc(var(--vu) * 2.6) !important; }
+  .fit-compare .fit-panels h2 { font-size: clamp(1.4rem, calc(var(--vu) * 6.2), 3.75rem) !important; margin-bottom: 0 !important; line-height: 1 !important; }
+  .fit-compare .fit-media { aspect-ratio: auto !important; height: calc(var(--vu) * 36) !important; }
+  .fit-compare .fit-media img { height: 100% !important; }
+  .fit-compare .fit-note { padding: calc(var(--vu) * 1.8) 1.25rem !important; }
+  .fit-compare .fit-note h4 { font-size: clamp(0.95rem, calc(var(--vu) * 3.4), 1.5rem) !important; line-height: 1.2 !important; }
+  .fit-compare .fit-note p { font-size: clamp(0.8rem, calc(var(--vu) * 2.4), 1.125rem) !important; line-height: 1.4 !important; }
+  .fit-compare .fit-caption { font-size: clamp(0.85rem, calc(var(--vu) * 2.8), 1.25rem) !important; line-height: 1.3 !important; }
+
+  /* ---------- Testimonial ---------- */
+  .fit-quote-sec { padding-top: calc(var(--vu) * 6) !important; padding-bottom: calc(var(--vu) * 6) !important; }
+  .fit-quote-sec .fit-card { padding: calc(var(--vu) * 6.5) calc(var(--vu) * 9) !important; }
+  .fit-quote-sec .fit-tag { font-size: clamp(0.9rem, calc(var(--vu) * 3.4), 1.5rem) !important; margin-bottom: calc(var(--vu) * 4) !important; }
+  .fit-quote-sec blockquote { font-size: clamp(1.4rem, calc(var(--vu) * 7), 3.75rem) !important; margin-bottom: calc(var(--vu) * 4.5) !important; }
+  .fit-quote-sec .fit-avatar { width: calc(var(--vu) * 11) !important; height: calc(var(--vu) * 11) !important; }
+  .fit-quote-sec .fit-name { font-size: clamp(1rem, calc(var(--vu) * 4.2), 1.875rem) !important; line-height: 1.2 !important; }
+  .fit-quote-sec .fit-role { font-size: clamp(0.8rem, calc(var(--vu) * 2.8), 1.25rem) !important; line-height: 1.3 !important; }
+
+  /* ---------- Big closing call to action ---------- */
+  .fit-cta { padding-top: calc(var(--vu) * 6) !important; padding-bottom: calc(var(--vu) * 6) !important; }
+  .fit-cta .fit-cta-title { font-size: clamp(2.5rem, calc(var(--vu) * 15), 8rem) !important; }
+  .fit-cta .fit-cta-sub { font-size: clamp(0.95rem, calc(var(--vu) * 3.6), 1.5rem) !important; margin-top: calc(var(--vu) * 4) !important; line-height: 1.3 !important; }
+  .fit-cta .fit-cta-btn { font-size: clamp(1.05rem, calc(var(--vu) * 4.8), 1.875rem) !important; margin-top: calc(var(--vu) * 5) !important; padding: calc(var(--vu) * 3.2) 3rem !important; line-height: 1.2 !important; }
+}
+
+@media (min-width: 768px) {
+  /* ---------- Services: hero ---------- */
+  .fit-svc-hero { padding-top: calc(var(--vu) * 6) !important; padding-bottom: calc(var(--vu) * 6) !important; }
+  .fit-svc-hero h1 { font-size: clamp(2.25rem, min(calc(var(--vu) * 11.5), 5.2vw), 6.5rem) !important; line-height: 1 !important; }
+  .fit-svc-hero p { font-size: clamp(0.95rem, calc(var(--vu) * 3.3), 1.5rem) !important; line-height: 1.3 !important; }
+  .fit-svc-hero .flex-1.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: calc(var(--vu) * 3.5) !important; }
+  .fit-svc-hero .max-w-lg { max-width: min(32rem, calc(var(--vu) * 72)) !important; }
+
+  /* ---------- Services: the arsenal, three cards in one row ---------- */
+  .fit-arsenal { padding-top: calc(var(--vu) * 5) !important; padding-bottom: calc(var(--vu) * 5) !important; }
+  .fit-arsenal > div > div:first-child { margin-bottom: calc(var(--vu) * 4) !important; }
+  .fit-arsenal h2 { font-size: clamp(2rem, calc(var(--vu) * 10), 4.5rem) !important; }
+  .fit-arsenal > div > div:first-child p { font-size: clamp(0.85rem, calc(var(--vu) * 2.6), 1.125rem) !important; line-height: 1.35 !important; }
+  .fit-arsenal .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: min(2rem, 2.2vw) !important; }
+  .fit-arsenal { padding-left: max(2rem, 5vw) !important; padding-right: max(2rem, 5vw) !important; }
+  .fit-arsenal .grid > div { padding: calc(var(--vu) * 3.5) 1.5rem !important; gap: calc(var(--vu) * 2) !important; }
+  .fit-arsenal .grid .material-symbols-outlined { font-size: clamp(1.75rem, calc(var(--vu) * 6.5), 3.75rem) !important; }
+  .fit-arsenal .grid .font-black.opacity-20, .fit-arsenal .grid .font-black.opacity-40 { font-size: clamp(1.25rem, calc(var(--vu) * 5), 2.25rem) !important; line-height: 1 !important; }
+  .fit-arsenal .grid h3 { font-size: clamp(1rem, min(calc(var(--vu) * 4.2), 2.2vw), 2.25rem) !important; line-height: 1.05 !important; }
+  .fit-arsenal .grid p { font-size: clamp(0.75rem, min(calc(var(--vu) * 2.4), 1.25vw), 1.125rem) !important; line-height: 1.3 !important; }
+  .fit-arsenal .grid .overflow-hidden { height: calc(var(--vu) * 20) !important; }
+  .fit-arsenal .grid li { font-size: clamp(0.6rem, calc(var(--vu) * 1.8), 0.75rem) !important; }
+
+  /* ---------- Services: closing call to action ---------- */
+  .fit-svc-cta { padding-top: calc(var(--vu) * 6) !important; padding-bottom: calc(var(--vu) * 6) !important; }
+  .fit-svc-cta h2 { font-size: clamp(2.5rem, calc(var(--vu) * 13), 6rem) !important; margin-bottom: calc(var(--vu) * 5) !important; }
+  .fit-svc-cta a { font-size: clamp(1rem, calc(var(--vu) * 3.8), 1.5rem) !important; padding: calc(var(--vu) * 2.6) 2.5rem !important; }
+}
+
+@media (min-width: 768px) {
+  /* ---------- Process: hero ---------- */
+  .fit-proc-hero { padding-top: calc(var(--vu) * 6) !important; padding-bottom: calc(var(--vu) * 6) !important; }
+  .fit-proc-hero h1 { font-size: clamp(2.5rem, min(calc(var(--vu) * 17), 10vw), 8rem) !important; margin-bottom: calc(var(--vu) * 5) !important; }
+  .fit-proc-hero p { font-size: clamp(1rem, calc(var(--vu) * 3.8), 1.5rem) !important; }
+  .fit-proc-hero h1 + p, .fit-proc-hero > div > div:first-child { margin-bottom: calc(var(--vu) * 4) !important; }
+
+  /* ---------- Process: five steps as five columns ---------- */
+  .fit-steps { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: center;
+               column-gap: min(1.5rem, 1.6vw); max-width: none !important; padding: calc(var(--vu) * 5) max(2rem, 4vw) !important; }
+  .fit-steps > div { flex-direction: column !important; margin: 0 !important; }
+  .fit-steps > div > div:not(.absolute):first-child, .fit-steps > div > .absolute + div {
+      border-right-width: 0 !important; border-bottom-width: 4px !important; min-width: 0 !important;
+      padding: calc(var(--vu) * 3) 0.5rem !important; }
+  .fit-steps > div > div > span.font-black { font-size: clamp(2rem, calc(var(--vu) * 9), 4.5rem) !important; }
+  .fit-steps > div > div > .material-symbols-outlined { font-size: clamp(1.25rem, calc(var(--vu) * 4.4), 2.25rem) !important; margin-top: calc(var(--vu) * 1) !important; }
+  .fit-steps > div > .flex-1 { padding: calc(var(--vu) * 3.5) min(1.25rem, 1.4vw) !important; }
+  .fit-steps h2 { font-size: clamp(0.95rem, min(calc(var(--vu) * 3.6), 1.6vw), 2.25rem) !important; line-height: 1.1 !important; margin-bottom: calc(var(--vu) * 2) !important; }
+  .fit-steps p { font-size: clamp(0.72rem, min(calc(var(--vu) * 2.4), 1.05vw), 1.125rem) !important; line-height: 1.45 !important; margin-bottom: calc(var(--vu) * 2.5) !important; }
+  .fit-steps .flex-wrap { gap: 0.35rem !important; }
+  .fit-steps .flex-wrap span { font-size: clamp(0.55rem, min(calc(var(--vu) * 1.6), 0.7vw), 0.75rem) !important; padding: 0.15rem 0.4rem !important; letter-spacing: 0.06em !important; }
+  .fit-steps .absolute { font-size: clamp(0.55rem, calc(var(--vu) * 1.5), 0.625rem) !important; padding: 0.3rem 0.5rem !important; }
+
+  /* ---------- Process: closing call to action ---------- */
+  .fit-proc-cta { padding-top: calc(var(--vu) * 6) !important; padding-bottom: calc(var(--vu) * 6) !important; }
+  .fit-proc-cta h2 { font-size: clamp(2.5rem, calc(var(--vu) * 15), 6rem) !important; margin-bottom: calc(var(--vu) * 4) !important; }
+  .fit-proc-cta p { font-size: clamp(0.95rem, calc(var(--vu) * 3.4), 1.25rem) !important; margin-bottom: calc(var(--vu) * 5) !important; }
+  .fit-proc-cta a { font-size: clamp(0.95rem, calc(var(--vu) * 3.6), 1.25rem) !important; padding: calc(var(--vu) * 2.6) 2.5rem !important; }
+}
+
+@media (min-width: 768px) {
+  /* ---------- Work: title + all projects on one screen, two-row gallery scrolling sideways ---------- */
+  .fit-work { height: var(--fit-h) !important; flex: 0 0 auto !important; min-height: 0; display: flex; flex-direction: column;
+              padding-top: calc(var(--vu) * 4) !important; padding-bottom: calc(var(--vu) * 3) !important; }
+  .fit-work > .fit-work-head { display: flex; align-items: flex-end; gap: 1.5rem; margin-bottom: calc(var(--vu) * 3) !important; }
+  .fit-work-head > div:first-child { margin-bottom: 0 !important; padding: calc(var(--vu) * 1.6) 1.5rem !important; }
+  .fit-work-head h2 { font-size: clamp(2rem, calc(var(--vu) * 10), 6rem) !important; }
+  .fit-work-head p { font-size: clamp(0.85rem, calc(var(--vu) * 2.8), 1.125rem) !important; flex: 1; }
+  .fit-work-nav { display: flex !important; gap: 0.75rem; }
+  .fit-work-nav button { width: clamp(2.5rem, calc(var(--vu) * 9), 3.5rem); height: clamp(2.5rem, calc(var(--vu) * 9), 3.5rem);
+      display: flex; align-items: center; justify-content: center; background: #bef264; border: 3px solid #0d161c;
+      box-shadow: 4px 4px 0 0 #0d161c; font-weight: 900; font-size: 1.25rem; transition: transform .2s; }
+  .fit-work-nav button:hover { transform: translate(-1px, -2px); }
+  .fit-work-nav button:disabled { opacity: .35; cursor: default; transform: none; }
+
+  .fit-gallery { flex: 1 1 auto; min-height: 0; margin: 0 !important; display: grid !important;
+      grid-auto-flow: column; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-template-columns: none !important;
+      grid-auto-columns: clamp(9rem, calc(var(--vu) * 34), 17rem); gap: calc(var(--vu) * 3) 1.25rem !important;
+      overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+      padding: 14px 10px 10px 2px; scrollbar-width: thin; }
+  .fit-gallery > a { scroll-snap-align: start; min-height: 0; }
+  .fit-gallery > a > div { height: 100% !important; }
+  .fit-gallery .aspect-square { aspect-ratio: auto !important; flex: 1 1 auto; min-height: 0; }
+  .fit-gallery .p-2 { padding: calc(var(--vu) * 1.6) 0.75rem !important; }
+  .fit-gallery h3 { font-size: clamp(0.7rem, calc(var(--vu) * 2.3), 1rem) !important; line-height: 1.15 !important;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fit-gallery span.inline-block { font-size: clamp(0.5rem, calc(var(--vu) * 1.6), 0.625rem) !important; margin-bottom: calc(var(--vu) * 1) !important; padding: 0.15rem 0.4rem !important; }
+}
+
+@media (min-width: 768px) {
+  /* ---------- Contact: intro panel and form panel each fit one screen (side by side from 1024px) ---------- */
+  .fit-contact > div { min-height: var(--fit-h); padding-top: calc(var(--vu) * 5) !important; padding-bottom: calc(var(--vu) * 5) !important; }
+  .fit-contact h1 { font-size: clamp(2rem, min(calc(var(--vu) * 10), 6vw), 6rem) !important; }
+  .fit-contact .space-y-4 > .flex-col { gap: calc(var(--vu) * 3) !important; padding-top: 0 !important; }
+  .fit-contact .space-y-4 > .flex-col .neo-brutalism-sm { width: clamp(2.5rem, calc(var(--vu) * 9), 3.5rem) !important; height: clamp(2.5rem, calc(var(--vu) * 9), 3.5rem) !important; }
+  .fit-contact .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: calc(var(--vu) * 3.5) !important; }
+  .fit-contact .space-y-4 > p { font-size: clamp(0.95rem, calc(var(--vu) * 3.2), 1.25rem) !important; line-height: 1.5 !important; }
+  .fit-contact .fit-form-head { margin-bottom: calc(var(--vu) * 3) !important; }
+  .fit-contact .fit-form-head h3 { font-size: clamp(1.5rem, calc(var(--vu) * 6), 2.25rem) !important; }
+  .fit-contact > div:last-child { height: var(--fit-h); align-items: stretch !important; }
+  .fit-contact > div:last-child > div { display: flex; flex-direction: column; }
+  .fit-contact > div:last-child .neo-brutalism { flex: 1 1 auto; min-height: 0; }
+  .fit-contact iframe { height: 100% !important; }
+
+  /* ---------- Booking: intro and the calendar each fit one screen ---------- */
+  .fit-book-cal { padding-top: calc(var(--vu) * 4) !important; padding-bottom: calc(var(--vu) * 4) !important; }
+  .fit-book-cal .calendly-inline-widget { height: calc(var(--fit-h) - var(--vu) * 8 - 3.75rem - 16px) !important; min-height: 380px; }
+}

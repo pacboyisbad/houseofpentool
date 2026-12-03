@@ -39,7 +39,8 @@
             box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
             border: 3px solid black;
         }
-    </style><style id="phone-scale">
+    </style><link rel="stylesheet" href="screen-fit.css"/>
+<style id="phone-scale">
 /* Phones keep the desktop structure: scale the hard shadows and borders with it */
 @media (max-width: 767px) {
   .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
@@ -93,20 +94,20 @@
 </div>
 </section>
 <!-- Portfolio Comparison Section -->
-<section class="bg-white border-b-4 border-black">
-<div class="mx-auto max-w-full">
-<div class="grid grid-cols-2 md:grid-cols-2">
+<section class="screen fit-compare bg-white border-b-4 border-black">
+<div class="mx-auto max-w-full w-full">
+<div class="fit-panels grid grid-cols-2 md:grid-cols-2">
 <div class="p-4 md:p-12 md:border-b-0 md:border-r-4 border-black bg-slate-100 flex flex-col justify-start border-r-4">
 <h2 class="text-[1.2rem] md:text-6xl font-black uppercase tracking-wide mb-3 md:mb-8">The "Boring" Way</h2>
 <div class="neo-brutalism overflow-hidden grayscale">
-<img class="w-full h-[150px] md:h-[400px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIU0-X_TwVk1DPT5O1sUnankqJXdxbY81fnfN6FtIEGCdRQihCcHurghE05iiUnMeouJf0W2Y61HiY5A5CH9lJNu64onw75OEBTkJmd7PYEfzciUkw0lN5BuL0yvOJESI5CIvydPQnBxPxRaAbwIPORQH_DJ2JgsTzfvJ83A3BS8ELIO_CuI_Fb8gxoj6gSNu9CJE_-iQ_7sY8-J3GTiV9WjN3xe4S6rt_iNgTWu6vfCQgH0-pRbjdltev79WQK3Ce0OiFdkdtWtqC"/>
+<img class="fit-media w-full h-[150px] md:h-[400px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIU0-X_TwVk1DPT5O1sUnankqJXdxbY81fnfN6FtIEGCdRQihCcHurghE05iiUnMeouJf0W2Y61HiY5A5CH9lJNu64onw75OEBTkJmd7PYEfzciUkw0lN5BuL0yvOJESI5CIvydPQnBxPxRaAbwIPORQH_DJ2JgsTzfvJ83A3BS8ELIO_CuI_Fb8gxoj6gSNu9CJE_-iQ_7sY8-J3GTiV9WjN3xe4S6rt_iNgTWu6vfCQgH0-pRbjdltev79WQK3Ce0OiFdkdtWtqC"/>
 </div>
 </div>
 <div class="p-4 md:p-12 bg-accent-lime flex flex-col justify-start">
 <h2 class="text-[1.2rem] md:text-6xl font-black uppercase tracking-wide mb-3 md:mb-8">The Pentool Way</h2>
 <div class="neo-brutalism overflow-hidden">
-<img class="w-full h-[150px] md:h-[400px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe6MYN6ZgPpSCK4cyhtWJ1fZa33gBn4nu0u25rvjAjHjZ4t5oq6SYKOtEUU3wiKetwy2XWqHdSrk3R-8vtNheLB3V7UbMDvrWIM_xbB51qq9AyoFTSXe69xcq1ZWWniXT4_1JPIqfAJeB-EiUDG0qwFAJTh42B4sVfItfQARtAdcR3kTT6utMV5RgYblzQ4WtFxztMzINosVAtNqVLNwZFmmGjjC9_YW9KtY6s5L3vikmRtk0n2m-zeQMkRHTTvhCWl6enwPDOP36p"/>
-<div class="bg-black p-2.5 md:p-6 text-white border-t-4 border-black">
+<img class="fit-media w-full h-[150px] md:h-[400px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe6MYN6ZgPpSCK4cyhtWJ1fZa33gBn4nu0u25rvjAjHjZ4t5oq6SYKOtEUU3wiKetwy2XWqHdSrk3R-8vtNheLB3V7UbMDvrWIM_xbB51qq9AyoFTSXe69xcq1ZWWniXT4_1JPIqfAJeB-EiUDG0qwFAJTh42B4sVfItfQARtAdcR3kTT6utMV5RgYblzQ4WtFxztMzINosVAtNqVLNwZFmmGjjC9_YW9KtY6s5L3vikmRtk0n2m-zeQMkRHTTvhCWl6enwPDOP36p"/>
+<div class="fit-note bg-black p-2.5 md:p-6 text-white border-t-4 border-black">
 <h4 class="text-base md:text-3xl font-black uppercase">UNMISSABLE IMPACT</h4>
 <p class="text-sm md:text-xl font-bold opacity-80">Custom die-cuts and neon spot UV finishes.</p>
 </div>
@@ -116,8 +117,8 @@
 </div>
 </section>
 <!-- Services Grid with Segmented Color Blocks -->
-<section class="border-b-4 border-black">
-<div class="grid grid-cols-3 md:grid-cols-3">
+<section class="screen screen-center screen-fill border-b-4 border-black">
+<div class="fit-cells grid grid-cols-3 md:grid-cols-3">
 <div class="bg-accent-coral p-2.5 md:p-16 md:border-b-0 md:border-r-4 border-black flex flex-col gap-2 md:gap-10 border-r-4">
 <img src="Logo.svg" alt="House of Pentool Logo" class="h-10 w-auto object-contain">
 <div>
@@ -146,22 +147,22 @@
 </div>
 </section>
 <!-- Testimonial: Bold High-Contrast Block -->
-<section class="bg-primary py-8 md:py-24 px-6 md:px-20 border-b-4 border-black">
+<section class="screen screen-center fit-quote-sec bg-primary py-8 md:py-24 px-6 md:px-20 border-b-4 border-black">
 <div class="mx-auto max-w-6xl">
-<div class="neo-brutalism bg-white p-6 md:p-20 relative overflow-hidden">
+<div class="fit-card neo-brutalism bg-white p-6 md:p-20 relative overflow-hidden">
 <span class="material-symbols-outlined absolute -top-4 md:-top-10 -right-4 md:-right-10 text-[114px] md:text-[300px] text-primary/10 select-none">format_quote</span>
 <div class="relative z-10">
-<h2 class="text-black text-[15px] md:text-2xl font-black uppercase tracking-widest mb-4 md:mb-10 bg-accent-lime inline-block px-2 md:px-4 py-1 md:py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">What They Say</h2>
+<h2 class="fit-tag text-black text-[15px] md:text-2xl font-black uppercase tracking-widest mb-4 md:mb-10 bg-accent-lime inline-block px-2 md:px-4 py-1 md:py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">What They Say</h2>
 <blockquote class="text-black text-[1.6rem] md:text-6xl font-black leading-none tracking-wide mb-4 md:mb-12 uppercase italic">
                     "HOUSE OF PENTOOL DIDN'T JUST CHANGE OUR PACKAGING; THEY CHANGED OUR ENTIRE <span class="bg-primary text-white px-1 md:px-2">BRAND TRAJECTORY</span>. SALES INCREASED BY 340%."
                 </blockquote>
 <div class="flex items-center gap-3 md:gap-8">
-<div class="size-12 md:size-24 neo-brutalism-sm rounded-full overflow-hidden rotate-3">
+<div class="fit-avatar size-12 md:size-24 neo-brutalism-sm rounded-full overflow-hidden rotate-3">
 <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqaVBUMCz6MW2qDnxc62msXY8iCfIEbZG5Cm-IwOibwoQ7jxG0cmfmpfOC77n6nOllI3Xsay6Y2W3BRCUGM5TchepIqIklG0qt_3sngEsKRit1vvmBy5qh8lFQRylH5F4Tiu3fdH3izrPxvdtgzr8wpir7AW9oMxyo2kG--8i5t_vfjJnwthHUzMrNSFKB2D-U4FcjBHlmt9frJBaPlcBQVAgsu3J5zXbhMwpft3njDH9ukuGV7Xw3G84xJb-o7D4aiXgYYX6vg1PR"/>
 </div>
 <div>
-<p class="text-base md:text-3xl font-black uppercase">MARCUS REED</p>
-<p class="text-sm md:text-xl font-bold text-primary uppercase tracking-wide">Founder, Velocity Snacks</p>
+<p class="fit-name text-base md:text-3xl font-black uppercase">MARCUS REED</p>
+<p class="fit-role text-sm md:text-xl font-bold text-primary uppercase tracking-wide">Founder, Velocity Snacks</p>
 </div>
 </div>
 </div>
@@ -169,11 +170,11 @@
 </div>
 </section>
 <!-- Final CTA -->
-<section class="bg-accent-lime py-6 md:py-20 px-2.5 md:px-6 border-b-4 border-black text-center">
+<section class="screen screen-center fit-cta bg-accent-lime py-6 md:py-20 px-2.5 md:px-6 border-b-4 border-black text-center">
 <div class="mx-auto max-w-5xl">
-<h2 class="text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-black">LET'S MAKE A <span style="position: relative; display: inline-block;"><s>BABY</s><span style="position: absolute; top: -0.8em; left: 50%; transform: translateX(-50%); font-size: 0.35em; text-transform: uppercase; font-weight: 900; color: white; background: black; padding: 4px 8px; line-height: 1; border: 2px solid white;">BRAND</span></span> TOGETHER</h2>
-<p class="mt-4 md:mt-12 text-[15px] md:text-2xl font-black text-black uppercase">READY TO STAND OUT FROM THE NOISE?</p>
-<button class="neo-brutalism mt-4 md:mt-12 bg-black px-4 md:px-12 py-3 md:py-8 text-base md:text-3xl font-black uppercase text-white hover:scale-105 transition-transform">
+<h2 class="fit-cta-title text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-black">LET'S MAKE A <span style="position: relative; display: inline-block;"><s>BABY</s><span style="position: absolute; top: -0.8em; left: 50%; transform: translateX(-50%); font-size: 0.35em; text-transform: uppercase; font-weight: 900; color: white; background: black; padding: 4px 8px; line-height: 1; border: 2px solid white;">BRAND</span></span> TOGETHER</h2>
+<p class="fit-cta-sub mt-4 md:mt-12 text-[15px] md:text-2xl font-black text-black uppercase">READY TO STAND OUT FROM THE NOISE?</p>
+<button class="fit-cta-btn neo-brutalism mt-4 md:mt-12 bg-black px-4 md:px-12 py-3 md:py-8 text-base md:text-3xl font-black uppercase text-white hover:scale-105 transition-transform">
             Get a Free Quote
         </button>
 </div>
