@@ -42,7 +42,8 @@
             box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
             border: 3px solid black;
         }
-    </style><style id="phone-scale">
+    </style><link rel="stylesheet" href="screen-fit.css"/>
+<style id="phone-scale">
 /* Phones keep the desktop structure: scale the hard shadows and borders with it */
 @media (max-width: 767px) {
   .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
@@ -91,42 +92,42 @@
 </div>
 </section>
 <!-- Packaging Comparison Section -->
-<section class="bg-white border-b-4 border-black">
-<div class="mx-auto max-w-full">
-  <div class="text-center py-4 md:py-10 border-b-4 border-black">
+<section class="screen fit-compare bg-white border-b-4 border-black">
+<div class="mx-auto max-w-full w-full">
+  <div class="fit-bar text-center py-4 md:py-10 border-b-4 border-black">
     <h2 class="text-[1.35rem] md:text-5xl font-black uppercase tracking-wide inline-block bg-black text-white px-2.5 md:px-6 py-1.5 md:py-3">Same Product. Different Destiny.</h2>
   </div>
-  <div class="grid grid-cols-2 md:grid-cols-2">
+  <div class="fit-panels grid grid-cols-2 md:grid-cols-2">
     <!-- Boring Side -->
     <div class="p-4 md:p-12 md:border-b-0 md:border-r-4 border-black bg-slate-100 flex flex-col justify-start gap-2.5 md:gap-6 border-r-4">
       <h2 class="text-[1.35rem] md:text-5xl font-black uppercase tracking-wide text-slate-400">The Generic Way</h2>
       <div class="neo-brutalism overflow-hidden group cursor-pointer">
-        <div class="w-full bg-white overflow-hidden" style="aspect-ratio:4/3;">
+        <div class="fit-media w-full bg-white overflow-hidden" style="aspect-ratio:4/3;">
           <img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" style="object-position: center 30%;" src="images/jar_ketchup.png" alt="Generic Mr. Truk Ketchup packaging"/>
         </div>
       </div>
-      <p class="font-black uppercase text-sm md:text-xl text-slate-500">Plain. Forgettable. Invisible on shelf.</p>
+      <p class="fit-caption font-black uppercase text-sm md:text-xl text-slate-500">Plain. Forgettable. Invisible on shelf.</p>
     </div>
     <!-- Pentool Side -->
     <div class="p-4 md:p-12 bg-accent-lime flex flex-col justify-start gap-2.5 md:gap-6">
       <h2 class="text-[1.35rem] md:text-5xl font-black uppercase tracking-wide">The Pentool Way</h2>
       <div class="neo-brutalism overflow-hidden group cursor-pointer">
-        <div class="w-full bg-white overflow-hidden" style="aspect-ratio:4/3;">
+        <div class="fit-media w-full bg-white overflow-hidden" style="aspect-ratio:4/3;">
           <img class="w-full h-full object-cover object-center transition-transform duration-500 scale-110 group-hover:scale-125 group-hover:rotate-1" style="object-position: center 30%;" src="images/jar_pentool_new.png" alt="Vibrant bold Pentool FMCG packaging design"/>
         </div>
-        <div class="bg-black p-2 md:p-5 text-white border-t-4 border-black">
+        <div class="fit-note bg-black p-2 md:p-5 text-white border-t-4 border-black">
           <h4 class="text-[15px] md:text-2xl font-black uppercase">UNMISSABLE SHELF IMPACT ↗</h4>
           <p class="text-[13px] md:text-lg font-bold opacity-80 mt-1 md:mt-1">Bold typography · Mascot characters · Color-blocked labels</p>
         </div>
       </div>
-      <p class="font-black uppercase text-sm md:text-xl">Bold. Alive. Sells itself.</p>
+      <p class="fit-caption font-black uppercase text-sm md:text-xl">Bold. Alive. Sells itself.</p>
     </div>
   </div>
 </div>
 </section>
 <!-- Services Grid -->
-<section class="border-b-4 border-black">
-<div class="grid grid-cols-3 md:grid-cols-3">
+<section class="screen screen-center screen-fill border-b-4 border-black">
+<div class="fit-cells grid grid-cols-3 md:grid-cols-3">
   <div class="bg-accent-coral p-2.5 md:p-16 md:border-b-0 md:border-r-4 border-black flex flex-col gap-2 md:gap-10 border-r-4">
     <span class="material-symbols-outlined text-[1.6rem] md:text-6xl">package_2</span>
     <div>
@@ -151,22 +152,22 @@
 </div>
 </section>
 <!-- Testimonial: Bold High-Contrast Block -->
-<section class="bg-primary py-8 md:py-24 px-6 md:px-20 border-b-4 border-black">
+<section class="screen screen-center fit-quote-sec bg-primary py-8 md:py-24 px-6 md:px-20 border-b-4 border-black">
 <div class="mx-auto max-w-6xl">
-<div class="neo-brutalism bg-white p-6 md:p-20 relative overflow-hidden">
+<div class="fit-card neo-brutalism bg-white p-6 md:p-20 relative overflow-hidden">
 <span class="material-symbols-outlined absolute -top-4 md:-top-10 -right-4 md:-right-10 text-[114px] md:text-[300px] text-primary/10 select-none">format_quote</span>
 <div class="relative z-10">
-<h2 class="text-black text-[15px] md:text-2xl font-black uppercase tracking-widest mb-4 md:mb-10 bg-accent-lime inline-block px-2 md:px-4 py-1 md:py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">What They Say</h2>
+<h2 class="fit-tag text-black text-[15px] md:text-2xl font-black uppercase tracking-widest mb-4 md:mb-10 bg-accent-lime inline-block px-2 md:px-4 py-1 md:py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">What They Say</h2>
 <blockquote class="text-black text-[1.6rem] md:text-6xl font-black leading-none tracking-wide mb-4 md:mb-12 uppercase italic">
                     "HOUSE OF PENTOOL DIDN'T JUST CHANGE OUR PACKAGING; THEY CHANGED OUR ENTIRE <span class="bg-primary text-white px-1 md:px-2">BRAND TRAJECTORY</span>. SALES INCREASED BY 340%."
                 </blockquote>
 <div class="flex items-center gap-3 md:gap-8">
-<div class="size-12 md:size-24 neo-brutalism-sm rounded-full overflow-hidden rotate-3 transition-transform duration-300 hover:rotate-12 hover:scale-110 cursor-pointer">
+<div class="fit-avatar size-12 md:size-24 neo-brutalism-sm rounded-full overflow-hidden rotate-3 transition-transform duration-300 hover:rotate-12 hover:scale-110 cursor-pointer">
 <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqaVBUMCz6MW2qDnxc62msXY8iCfIEbZG5Cm-IwOibwoQ7jxG0cmfmpfOC77n6nOllI3Xsay6Y2W3BRCUGM5TchepIqIklG0qt_3sngEsKRit1vvmBy5qh8lFQRylH5F4Tiu3fdH3izrPxvdtgzr8wpir7AW9oMxyo2kG--8i5t_vfjJnwthHUzMrNSFKB2D-U4FcjBHlmt9frJBaPlcBQVAgsu3J5zXbhMwpft3njDH9ukuGV7Xw3G84xJb-o7D4aiXgYYX6vg1PR"/>
 </div>
 <div>
-<p class="text-base md:text-3xl font-black uppercase">MARCUS REED</p>
-<p class="text-sm md:text-xl font-bold text-primary uppercase tracking-wide">Founder, Velocity Snacks</p>
+<p class="fit-name text-base md:text-3xl font-black uppercase">MARCUS REED</p>
+<p class="fit-role text-sm md:text-xl font-bold text-primary uppercase tracking-wide">Founder, Velocity Snacks</p>
 </div>
 </div>
 </div>
@@ -174,11 +175,11 @@
 </div>
 </section>
 <!-- Final CTA -->
-<section class="bg-accent-lime py-6 md:py-20 px-2.5 md:px-6 border-b-4 border-black text-center">
+<section class="screen screen-center fit-cta bg-accent-lime py-6 md:py-20 px-2.5 md:px-6 border-b-4 border-black text-center">
 <div class="mx-auto max-w-5xl">
-<h2 class="text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-black">LET'S MAKE A <span style="position: relative; display: inline-block;"><s>BABY</s><span style="position: absolute; top: -0.8em; left: 50%; transform: translateX(-50%); font-size: 0.35em; text-transform: uppercase; font-weight: 900; color: white; background: black; padding: 4px 8px; line-height: 1; border: 2px solid white;">BRAND</span></span> TOGETHER</h2>
-<p class="mt-4 md:mt-12 text-[15px] md:text-2xl font-black text-black uppercase">READY TO STAND OUT FROM THE NOISE?</p>
-<a class="neo-brutalism mt-4 md:mt-12 bg-black px-4 md:px-12 py-3 md:py-8 text-base md:text-3xl font-black uppercase text-white transition-transform duration-300 hover:scale-105 hover:rotate-2 inline-block" href="contact.html">
+<h2 class="fit-cta-title text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-black">LET'S MAKE A <span style="position: relative; display: inline-block;"><s>BABY</s><span style="position: absolute; top: -0.8em; left: 50%; transform: translateX(-50%); font-size: 0.35em; text-transform: uppercase; font-weight: 900; color: white; background: black; padding: 4px 8px; line-height: 1; border: 2px solid white;">BRAND</span></span> TOGETHER</h2>
+<p class="fit-cta-sub mt-4 md:mt-12 text-[15px] md:text-2xl font-black text-black uppercase">READY TO STAND OUT FROM THE NOISE?</p>
+<a class="fit-cta-btn neo-brutalism mt-4 md:mt-12 bg-black px-4 md:px-12 py-3 md:py-8 text-base md:text-3xl font-black uppercase text-white transition-transform duration-300 hover:scale-105 hover:rotate-2 inline-block" href="contact.html">
             Get a Free Quote
         </a>
 </div>
