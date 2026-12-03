@@ -37,57 +37,68 @@
         box-shadow: 4px 4px 0 0 black !important;
     }
 </style>
+<style id="phone-scale">
+/* Phones keep the desktop structure: scale the hard shadows and borders with it */
+@media (max-width: 767px) {
+  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
+  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
+  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
+  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
+  .bold-border { border-width: 2px !important; }
+  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
+  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
+  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
+}
+</style>
 </head>
 <body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
 <div class="relative flex min-h-screen w-full flex-col">
 
 <!-- Navigation -->
-<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-6 py-4 md:px-20">
-  <div class="mx-auto flex flex-col md:flex-row max-w-7xl items-center justify-between gap-6 md:gap-0 py-2 md:py-0">
-    <a class="flex items-center gap-5 hover:opacity-80 transition-opacity" href="index.html">
-      <img src="logo-full.svg" alt="House of Pentool" class="h-12 md:h-14 w-auto">
-    </a>
-    <nav class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 my-4 md:my-0">
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="portfolio.html">Work</a>
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="services.html">Services</a>
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="process.html">Process</a>
-    </nav>
-    <a class="neo-brutalism-sm bg-accent-lime px-6 py-2 text-sm font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
-  </div>
+<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-3 py-2 md:py-4 md:px-20">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-2">
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="index.html"><img src="logo-full.svg" alt="House of Pentool" class="h-8 md:h-14 w-auto"></a>
+<nav class="flex flex-row items-center gap-3 md:gap-8">
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio.html">Work</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services.html">Services</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process.html">Process</a>
+</nav>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
+</div>
 </header>
 
 <main class="flex-1 flex flex-col lg:flex-row">
 
   <!-- Left Panel -->
-  <div class="w-full lg:w-1/2 bg-black flex flex-col justify-center px-8 lg:px-24 py-20 relative overflow-hidden">
-    <div class="absolute top-0 right-0 opacity-10 pointer-events-none select-none leading-none font-black text-[200px] uppercase text-white">GO</div>
-    <div class="relative z-10 space-y-10">
-      <div class="inline-block bg-accent-lime text-black px-4 py-2 text-xs font-black uppercase tracking-widest border-2 border-accent-lime">
+  <div class="w-full lg:w-1/2 bg-black flex flex-col justify-center px-3 md:px-8 lg:px-24 py-6 md:py-20 relative overflow-hidden">
+    <div class="absolute top-0 md:top-0 right-0 md:right-0 opacity-10 pointer-events-none select-none leading-none font-black text-[76px] md:text-[200px] uppercase text-white">GO</div>
+    <div class="relative z-10 space-y-4 md:space-y-10">
+      <div class="inline-block bg-accent-lime text-black px-2 md:px-4 py-1 md:py-2 text-[10px] md:text-xs font-black uppercase tracking-widest border-2 border-accent-lime">
         ● Accepting New Projects
       </div>
-      <h1 class="text-6xl lg:text-8xl font-black text-white leading-none tracking-wide uppercase">
+      <h1 class="text-[1.6rem] md:text-6xl lg:text-8xl font-black text-white leading-none tracking-wide uppercase md:leading-none">
         LET'S BUILD<br/>SOMETHING<br/><span class="text-accent-lime">BOLD.</span>
       </h1>
-      <p class="text-slate-300 text-xl max-w-md font-bold leading-relaxed">
+      <p class="text-slate-300 text-sm md:text-xl max-w-md font-bold leading-relaxed md:leading-relaxed">
         Ready to elevate your brand? Drop us a line and let's turn your vision into something that commands attention.
       </p>
-      <div class="flex flex-col gap-6 pt-4">
-        <div class="flex items-center gap-2">
-          <div class="w-14 h-14 bg-primary border-3 border-white flex items-center justify-center neo-brutalism-sm">
+      <div class="flex flex-col gap-2.5 md:gap-6 pt-2 md:pt-4">
+        <div class="flex items-center gap-1 md:gap-2">
+          <div class="w-9 md:w-14 h-9 md:h-14 bg-primary border-3 border-white flex items-center justify-center neo-brutalism-sm">
             <span class="material-symbols-outlined text-white">alternate_email</span>
           </div>
           <div>
-            <p class="text-xs font-black uppercase tracking-widest text-slate-400">Email Us</p>
-            <p class="text-lg font-black text-white">hello@pentool.studio</p>
+            <p class="text-[10px] md:text-xs font-black uppercase tracking-widest text-slate-400">Email Us</p>
+            <p class="text-[13px] md:text-lg font-black text-white">hello@pentool.studio</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <div class="w-14 h-14 bg-accent-lime border-3 border-black flex items-center justify-center neo-brutalism-sm">
+        <div class="flex items-center gap-1 md:gap-2">
+          <div class="w-9 md:w-14 h-9 md:h-14 bg-accent-lime border-3 border-black flex items-center justify-center neo-brutalism-sm">
             <span class="material-symbols-outlined text-black">explore</span>
           </div>
           <div>
-            <p class="text-xs font-black uppercase tracking-widest text-slate-400">Located In</p>
-            <p class="text-lg font-black text-white">New Delhi, India</p>
+            <p class="text-[10px] md:text-xs font-black uppercase tracking-widest text-slate-400">Located In</p>
+            <p class="text-[13px] md:text-lg font-black text-white">New Delhi, India</p>
           </div>
         </div>
       </div>
@@ -95,12 +106,12 @@
   </div>
 
   <!-- Right Panel: Form -->
-  <div class="w-full lg:w-1/2 flex items-start justify-center px-8 lg:px-24 py-20 bg-background-light">
+  <div class="w-full lg:w-1/2 flex items-start justify-center px-3 md:px-8 lg:px-24 py-6 md:py-20 bg-background-light">
     <div class="w-full max-w-md">
-      <div class="mb-10">
-        <div class="inline-block bg-primary text-white px-4 py-1 text-xs font-black uppercase tracking-widest mb-4">Get a Quote</div>
-        <h3 class="text-4xl font-black uppercase tracking-wide">Project Details</h3>
-        <p class="font-bold text-slate-500 mt-2">Tell us what you have in mind.</p>
+      <div class="mb-4 md:mb-10">
+        <div class="inline-block bg-primary text-white px-2 md:px-4 py-1 md:py-1 text-[10px] md:text-xs font-black uppercase tracking-widest mb-2 md:mb-4">Get a Quote</div>
+        <h3 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide">Project Details</h3>
+        <p class="font-bold text-slate-500 mt-1 md:mt-2">Tell us what you have in mind.</p>
       </div>
       <div class="neo-brutalism bg-white overflow-hidden">
         <iframe src="https://forms.formbuilder.com/embed/project-inquiry-a1pvdj" width="100%" height="700" frameborder="0" style="display:block; border:none;"></iframe>
@@ -111,17 +122,17 @@
 </main>
 
 <!-- Footer -->
-<footer class="bg-white px-6 py-12 md:px-20 border-t-4 border-black">
-<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 md:flex-row">
-  <a href="index.html" class="flex items-center gap-4 hover:opacity-80 transition-opacity">
-    <img src="logo-full.svg" alt="House of Pentool" class="h-16 md:h-20 w-auto">
+<footer class="bg-white px-6 py-4 md:py-12 md:px-20 border-t-4 border-black">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
+  <a href="index.html" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
+    <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
   </a>
-  <div class="flex gap-6">
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
+  <div class="flex gap-2.5 md:gap-6">
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
   </div>
-  <p class="text-sm font-black uppercase tracking-widest opacity-60">© 2024 House of Pentool. All Rights Unboxed.</p>
+  <p class="text-xs md:text-sm font-black uppercase tracking-widest opacity-60">© 2024 House of Pentool. All Rights Unboxed.</p>
 </div>
 </footer>
 
@@ -146,7 +157,7 @@
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-2" style="
+  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;

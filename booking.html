@@ -27,67 +27,78 @@
     .neo-brutalism { box-shadow: 12px 12px 0px 0px rgba(0,0,0,1); border: 4px solid black; }
     .neo-brutalism-sm { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); border: 3px solid black; }
 </style>
+<style id="phone-scale">
+/* Phones keep the desktop structure: scale the hard shadows and borders with it */
+@media (max-width: 767px) {
+  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
+  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
+  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
+  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
+  .bold-border { border-width: 2px !important; }
+  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
+  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
+  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
+}
+</style>
 </head>
 <body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
 <div class="relative flex min-h-screen w-full flex-col">
 
 <!-- Navigation -->
-<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-6 py-4 md:px-20">
-  <div class="mx-auto flex flex-col md:flex-row max-w-7xl items-center justify-between gap-6 md:gap-0 py-2 md:py-0">
-    <a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="index.html">
-      <img src="logo-full.svg" alt="House of Pentool" class="h-12 md:h-14 w-auto">
-    </a>
-    <nav class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 my-4 md:my-0">
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="portfolio.html">Work</a>
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="services.html">Services</a>
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="process.html">Process</a>
-    </nav>
-    <a class="neo-brutalism-sm bg-accent-lime px-6 py-2 text-sm font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
-  </div>
+<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-3 py-2 md:py-4 md:px-20">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-2">
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="index.html"><img src="logo-full.svg" alt="House of Pentool" class="h-8 md:h-14 w-auto"></a>
+<nav class="flex flex-row items-center gap-3 md:gap-8">
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio.html">Work</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services.html">Services</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process.html">Process</a>
+</nav>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
+</div>
 </header>
 
 <main class="flex-1">
 
   <!-- Hero Banner -->
   <section class="border-b-4 border-black bg-accent-lime px-6 md:px-20 py-14">
-    <div class="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-8">
+    <div class="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-3 md:gap-8">
       <div>
-        <div class="inline-block mb-4 px-4 py-1 bg-black text-white font-black uppercase tracking-widest text-xs -rotate-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]">Free · 30 Minutes</div>
-        <h1 class="text-5xl md:text-7xl font-black uppercase tracking-wide leading-none text-black">
-          Book Your<br/><span class="bg-primary text-white px-2 border-4 border-black inline-block rotate-1 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Discovery</span><br/>Call.
+        <div class="inline-block mb-2 md:mb-4 px-2 md:px-4 py-1 md:py-1 bg-black text-white font-black uppercase tracking-widest text-[10px] md:text-xs -rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]">Free · 30 Minutes</div>
+        <h1 class="text-[1.8rem] md:text-7xl font-black uppercase tracking-wide leading-none text-black">
+          Book Your<br/><span class="bg-primary text-white px-1 md:px-2 border-4 border-black inline-block rotate-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Discovery</span><br/>Call.
         </h1>
-        <p class="mt-6 text-xl font-bold text-black max-w-md">Tell us about your product. We'll talk packaging, timelines, and what it takes to make your brand unmissable on shelf.</p>
+        <p class="mt-2.5 md:mt-6 text-sm md:text-xl font-bold text-black max-w-md">Tell us about your product. We'll talk packaging, timelines, and what it takes to make your brand unmissable on shelf.</p>
       </div>
-      <div class="flex flex-col gap-5">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
+      <div class="flex flex-col gap-2 md:gap-5">
+        <div class="flex items-center gap-2 md:gap-4">
+          <div class="w-8 md:w-12 h-8 md:h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
             <span class="material-symbols-outlined text-accent-lime">schedule</span>
           </div>
-          <p class="font-black uppercase text-sm">30 minute call · No commitment</p>
+          <p class="font-black uppercase text-xs md:text-sm">30 minute call · No commitment</p>
         </div>
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
+        <div class="flex items-center gap-2 md:gap-4">
+          <div class="w-8 md:w-12 h-8 md:h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
             <span class="material-symbols-outlined text-accent-lime">package_2</span>
           </div>
-          <p class="font-black uppercase text-sm">Packaging · Branding · Ecommerce Images</p>
+          <p class="font-black uppercase text-xs md:text-sm">Packaging · Branding · Ecommerce Images</p>
         </div>
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
+        <div class="flex items-center gap-2 md:gap-4">
+          <div class="w-8 md:w-12 h-8 md:h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
             <span class="material-symbols-outlined text-accent-lime">bolt</span>
           </div>
-          <p class="font-black uppercase text-sm">Fast turnaround · Bold results</p>
+          <p class="font-black uppercase text-xs md:text-sm">Fast turnaround · Bold results</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Calendly Embed -->
-  <section class="px-6 md:px-20 py-16 bg-background-light">
+  <section class="px-6 md:px-20 py-5 md:py-16 bg-background-light">
     <div class="mx-auto max-w-5xl">
       <div class="neo-brutalism bg-white overflow-hidden">
-        <div class="bg-black px-8 py-4 border-b-4 border-black flex items-center gap-3">
+        <div class="bg-black px-3 md:px-8 py-2 md:py-4 border-b-4 border-black flex items-center gap-1.5 md:gap-3">
           <span class="material-symbols-outlined text-accent-lime">calendar_month</span>
-          <span class="text-white font-black uppercase tracking-widest text-sm">Pick a Time That Works for You</span>
+          <span class="text-white font-black uppercase tracking-widest text-xs md:text-sm">Pick a Time That Works for You</span>
         </div>
         <!-- Calendly inline widget begin -->
         <div class="calendly-inline-widget" data-url="https://calendly.com/mrpentool/30min" style="min-width:320px;height:700px;"></div>
@@ -100,17 +111,17 @@
 </main>
 
 <!-- Footer -->
-<footer class="bg-white px-6 py-12 md:px-20 border-t-4 border-black">
-<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 md:flex-row">
-  <a href="index.html" class="flex items-center gap-4 hover:opacity-80 transition-opacity">
-    <img src="logo-full.svg" alt="House of Pentool" class="h-16 md:h-20 w-auto">
+<footer class="bg-white px-6 py-4 md:py-12 md:px-20 border-t-4 border-black">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
+  <a href="index.html" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
+    <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
   </a>
-  <div class="flex gap-6">
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
+  <div class="flex gap-2.5 md:gap-6">
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
   </div>
-  <p class="text-sm font-black uppercase tracking-widest opacity-60">© 2024 House of Pentool. All Rights Unboxed.</p>
+  <p class="text-xs md:text-sm font-black uppercase tracking-widest opacity-60">© 2024 House of Pentool. All Rights Unboxed.</p>
 </div>
 </footer>
 
@@ -134,7 +145,7 @@
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-2" style="
+  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;
