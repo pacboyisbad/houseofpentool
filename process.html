@@ -32,127 +32,136 @@
     .neo-brutalism { box-shadow: 12px 12px 0px 0px rgba(0,0,0,1); border: 4px solid black; }
     .neo-brutalism-sm { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); border: 3px solid black; }
 </style>
+<style id="phone-scale">
+/* Phones keep the desktop structure: scale the hard shadows and borders with it */
+@media (max-width: 767px) {
+  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
+  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
+  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
+  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
+  .bold-border { border-width: 2px !important; }
+  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
+  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
+  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
+}
+</style>
 </head>
 <body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
 <div class="relative flex min-h-screen w-full flex-col">
 
 <!-- Navigation -->
-<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-6 py-4 md:px-20">
-<div class="mx-auto flex flex-col md:flex-row max-w-7xl items-center justify-between gap-6 md:gap-0 py-2 md:py-0">
-  <a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="index.html">
-    <img src="logo-full.svg" alt="House of Pentool" class="h-12 md:h-14 w-auto">
-  </a>
-  <nav class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 my-4 md:my-0">
-    <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="portfolio.html">Work</a>
-    <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="services.html">Services</a>
-    <a class="text-sm font-black uppercase tracking-widest text-black underline underline-offset-4" href="process.html">Process</a>
-  </nav>
-  <a class="neo-brutalism-sm bg-accent-lime px-6 py-2 text-sm font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">
-    Get Started
-  </a>
+<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-3 py-2 md:py-4 md:px-20">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-2">
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="index.html"><img src="logo-full.svg" alt="House of Pentool" class="h-8 md:h-14 w-auto"></a>
+<nav class="flex flex-row items-center gap-3 md:gap-8">
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio.html">Work</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services.html">Services</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4 underline" href="process.html">Process</a>
+</nav>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
 </div>
 </header>
 
 <main class="flex-1">
 
   <!-- Hero -->
-  <section class="border-b-4 border-black bg-accent-blue px-6 md:px-20 py-20">
+  <section class="border-b-4 border-black bg-accent-blue px-6 md:px-20 py-6 md:py-20">
     <div class="mx-auto max-w-7xl">
-      <div class="inline-block mb-6 px-4 py-2 bg-white border-4 border-black font-black uppercase tracking-wide -rotate-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">How We Work</div>
-      <h1 class="text-7xl md:text-9xl font-black leading-[0.9] tracking-wide text-black uppercase mb-8">
-        OUR <br/><span class="bg-white px-2 border-4 border-black inline-block rotate-1 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">PROCESS.</span>
+      <div class="inline-block mb-2.5 md:mb-6 px-2 md:px-4 py-1 md:py-2 bg-white border-4 border-black font-black uppercase tracking-wide -rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">How We Work</div>
+      <h1 class="text-[2.5rem] md:text-9xl font-black leading-[0.9] tracking-wide text-black uppercase mb-3 md:mb-8">
+        OUR <br/><span class="bg-white px-1 md:px-2 border-4 border-black inline-block rotate-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">PROCESS.</span>
       </h1>
-      <p class="max-w-2xl text-2xl font-bold text-black leading-tight">
+      <p class="max-w-2xl text-[15px] md:text-2xl font-bold text-black leading-tight md:leading-tight">
         From brief to launch — five battle-tested stages that turn your vision into a brand that commands attention.
       </p>
     </div>
   </section>
 
   <!-- Steps -->
-  <section class="px-6 md:px-20 py-20 max-w-7xl mx-auto flex flex-col gap-0">
+  <section class="px-6 md:px-20 py-6 md:py-20 max-w-7xl mx-auto flex flex-col gap-0 md:gap-0">
 
     <!-- Step 01 -->
-    <div class="border-4 border-black bg-white neo-brutalism mb-10 flex flex-col md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-accent-lime border-b-4 md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-10 py-8 min-w-[160px] flex-shrink-0">
-        <span class="text-7xl font-black text-black leading-none">01</span>
-        <span class="material-symbols-outlined text-4xl text-black mt-2">search_insights</span>
+    <div class="border-4 border-black bg-white neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
+      <div class="bg-accent-lime md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
+        <span class="text-[1.8rem] md:text-7xl font-black text-black leading-none md:leading-none">01</span>
+        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-black mt-1 md:mt-2">search_insights</span>
       </div>
-      <div class="p-8 md:p-12 flex-1">
-        <h2 class="text-4xl font-black uppercase tracking-wide mb-4">Discovery &amp; Strategy</h2>
-        <p class="text-lg font-bold text-slate-700 leading-relaxed mb-6">We dive deep into your brand's core values, target audience, and market position. This phase sets the foundation for every creative decision moving forward.</p>
-        <div class="flex flex-wrap gap-3">
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">User Research</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Market Analysis</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Brand Workshops</span>
+      <div class="p-4 md:p-12 flex-1">
+        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Discovery &amp; Strategy</h2>
+        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">We dive deep into your brand's core values, target audience, and market position. This phase sets the foundation for every creative decision moving forward.</p>
+        <div class="flex flex-wrap gap-1.5 md:gap-3">
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">User Research</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Market Analysis</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Brand Workshops</span>
         </div>
       </div>
     </div>
 
     <!-- Step 02 -->
-    <div class="border-4 border-black bg-white neo-brutalism mb-10 flex flex-col md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-primary border-b-4 md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-10 py-8 min-w-[160px] flex-shrink-0">
-        <span class="text-7xl font-black text-white leading-none">02</span>
-        <span class="material-symbols-outlined text-4xl text-white mt-2">architecture</span>
+    <div class="border-4 border-black bg-white neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
+      <div class="bg-primary md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
+        <span class="text-[1.8rem] md:text-7xl font-black text-white leading-none md:leading-none">02</span>
+        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-white mt-1 md:mt-2">architecture</span>
       </div>
-      <div class="p-8 md:p-12 flex-1">
-        <h2 class="text-4xl font-black uppercase tracking-wide mb-4">Structural Engineering</h2>
-        <p class="text-lg font-bold text-slate-700 leading-relaxed mb-6">Before aesthetics, we build the skeleton. This involves wireframing, information architecture, and defining the user journey with mathematical precision.</p>
-        <div class="flex flex-wrap gap-3">
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Wireframing</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Information Architecture</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Logic Flow</span>
+      <div class="p-4 md:p-12 flex-1">
+        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Structural Engineering</h2>
+        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">Before aesthetics, we build the skeleton. This involves wireframing, information architecture, and defining the user journey with mathematical precision.</p>
+        <div class="flex flex-wrap gap-1.5 md:gap-3">
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Wireframing</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Information Architecture</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Logic Flow</span>
         </div>
       </div>
     </div>
 
     <!-- Step 03 (Active / Highlight) -->
-    <div class="border-4 border-black bg-black neo-brutalism mb-10 flex flex-col md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300 relative">
-      <div class="absolute top-0 right-0 bg-accent-lime text-black text-[10px] font-black px-4 py-2 border-l-4 border-b-4 border-black uppercase tracking-widest">★ Key Stage</div>
-      <div class="bg-accent-coral border-b-4 md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-10 py-8 min-w-[160px] flex-shrink-0">
-        <span class="text-7xl font-black text-white leading-none">03</span>
-        <span class="material-symbols-outlined text-4xl text-white mt-2">palette</span>
+    <div class="border-4 border-black bg-black neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300 relative">
+      <div class="absolute top-0 md:top-0 right-0 md:right-0 bg-accent-lime text-black text-[9px] md:text-[10px] font-black px-2 md:px-4 py-1 md:py-2 border-l-4 border-b-4 border-black uppercase tracking-widest">★ Key Stage</div>
+      <div class="bg-accent-coral md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
+        <span class="text-[1.8rem] md:text-7xl font-black text-white leading-none md:leading-none">03</span>
+        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-white mt-1 md:mt-2">palette</span>
       </div>
-      <div class="p-8 md:p-12 flex-1">
-        <h2 class="text-4xl font-black uppercase tracking-wide mb-4 text-white">Visual Identity</h2>
-        <p class="text-lg font-bold text-slate-300 leading-relaxed mb-6">Where the magic happens. We inject color, typography, and personality. This is the stage where House of Pentool truly leaves its vibrant mark on the world.</p>
-        <div class="flex flex-wrap gap-3">
-          <span class="inline-block bg-accent-lime text-black text-xs font-black px-3 py-1 border-2 border-accent-lime uppercase tracking-widest">Color Systems</span>
-          <span class="inline-block bg-accent-lime text-black text-xs font-black px-3 py-1 border-2 border-accent-lime uppercase tracking-widest">Typography</span>
-          <span class="inline-block bg-accent-lime text-black text-xs font-black px-3 py-1 border-2 border-accent-lime uppercase tracking-widest">Asset Creation</span>
+      <div class="p-4 md:p-12 flex-1">
+        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4 text-white">Visual Identity</h2>
+        <p class="text-[13px] md:text-lg font-bold text-slate-300 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">Where the magic happens. We inject color, typography, and personality. This is the stage where House of Pentool truly leaves its vibrant mark on the world.</p>
+        <div class="flex flex-wrap gap-1.5 md:gap-3">
+          <span class="inline-block bg-accent-lime text-black text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-accent-lime uppercase tracking-widest">Color Systems</span>
+          <span class="inline-block bg-accent-lime text-black text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-accent-lime uppercase tracking-widest">Typography</span>
+          <span class="inline-block bg-accent-lime text-black text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-accent-lime uppercase tracking-widest">Asset Creation</span>
         </div>
       </div>
     </div>
 
     <!-- Step 04 -->
-    <div class="border-4 border-black bg-white neo-brutalism mb-10 flex flex-col md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-accent-blue border-b-4 md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-10 py-8 min-w-[160px] flex-shrink-0">
-        <span class="text-7xl font-black text-black leading-none">04</span>
-        <span class="material-symbols-outlined text-4xl text-black mt-2">view_in_ar</span>
+    <div class="border-4 border-black bg-white neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
+      <div class="bg-accent-blue md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
+        <span class="text-[1.8rem] md:text-7xl font-black text-black leading-none md:leading-none">04</span>
+        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-black mt-1 md:mt-2">view_in_ar</span>
       </div>
-      <div class="p-8 md:p-12 flex-1">
-        <h2 class="text-4xl font-black uppercase tracking-wide mb-4">Prototyping &amp; Testing</h2>
-        <p class="text-lg font-bold text-slate-700 leading-relaxed mb-6">Interactive models that breathe life into the design. We test usability, responsiveness, and tactical feel to ensure a flawless final experience.</p>
-        <div class="flex flex-wrap gap-3">
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Rapid Prototyping</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">User Testing</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Refinement</span>
+      <div class="p-4 md:p-12 flex-1">
+        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Prototyping &amp; Testing</h2>
+        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">Interactive models that breathe life into the design. We test usability, responsiveness, and tactical feel to ensure a flawless final experience.</p>
+        <div class="flex flex-wrap gap-1.5 md:gap-3">
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Rapid Prototyping</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">User Testing</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Refinement</span>
         </div>
       </div>
     </div>
 
     <!-- Step 05 -->
-    <div class="border-4 border-black bg-white neo-brutalism flex flex-col md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-accent-lime border-b-4 md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-10 py-8 min-w-[160px] flex-shrink-0">
-        <span class="text-7xl font-black text-black leading-none">05</span>
-        <span class="material-symbols-outlined text-4xl text-black mt-2">inventory_2</span>
+    <div class="border-4 border-black bg-white neo-brutalism flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
+      <div class="bg-accent-lime md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
+        <span class="text-[1.8rem] md:text-7xl font-black text-black leading-none md:leading-none">05</span>
+        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-black mt-1 md:mt-2">inventory_2</span>
       </div>
-      <div class="p-8 md:p-12 flex-1">
-        <h2 class="text-4xl font-black uppercase tracking-wide mb-4">Final Unboxing</h2>
-        <p class="text-lg font-bold text-slate-700 leading-relaxed mb-6">The grand reveal. We deliver a complete brand toolkit, documentation, and all assets needed to launch your vision into the world — ready to disrupt.</p>
-        <div class="flex flex-wrap gap-3">
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Brand Guidelines</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Asset Handover</span>
-          <span class="inline-block bg-black text-white text-xs font-black px-3 py-1 border-2 border-black uppercase tracking-widest">Launch Support</span>
+      <div class="p-4 md:p-12 flex-1">
+        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Final Unboxing</h2>
+        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">The grand reveal. We deliver a complete brand toolkit, documentation, and all assets needed to launch your vision into the world — ready to disrupt.</p>
+        <div class="flex flex-wrap gap-1.5 md:gap-3">
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Brand Guidelines</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Asset Handover</span>
+          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Launch Support</span>
         </div>
       </div>
     </div>
@@ -160,15 +169,15 @@
   </section>
 
   <!-- CTA -->
-  <section class="border-t-4 border-black bg-black px-6 md:px-20 py-24">
+  <section class="border-t-4 border-black bg-black px-6 md:px-20 py-8 md:py-24">
     <div class="mx-auto max-w-7xl text-center">
-      <h2 class="text-6xl md:text-8xl font-black uppercase tracking-wide text-white mb-8 leading-none">
+      <h2 class="text-[2.1rem] md:text-8xl font-black uppercase tracking-wide text-white mb-3 md:mb-8 leading-none">
         READY TO <span class="text-accent-lime">START?</span>
       </h2>
-      <p class="text-xl font-bold text-slate-400 max-w-xl mx-auto mb-10">Let's build something that stands out. Join the house and kick off your discovery session today.</p>
-      <div class="flex flex-wrap justify-center gap-6">
-        <a href="booking.html" class="neo-brutalism-sm bg-accent-lime px-10 py-5 text-xl font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:scale-105 inline-block">Book Your Discovery Call</a>
-        <a href="portfolio.html" class="neo-brutalism-sm bg-white border-4 border-black px-10 py-5 text-xl font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:scale-105 inline-block">View Portfolio</a>
+      <p class="text-sm md:text-xl font-bold text-slate-400 max-w-xl mx-auto mb-4 md:mb-10">Let's build something that stands out. Join the house and kick off your discovery session today.</p>
+      <div class="flex flex-wrap justify-center gap-2.5 md:gap-6">
+        <a href="booking.html" class="neo-brutalism-sm bg-accent-lime px-4 md:px-10 py-2 md:py-5 text-sm md:text-xl font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:scale-105 inline-block">Book Your Discovery Call</a>
+        <a href="portfolio.html" class="neo-brutalism-sm bg-white border-4 border-black px-4 md:px-10 py-2 md:py-5 text-sm md:text-xl font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:scale-105 inline-block">View Portfolio</a>
       </div>
     </div>
   </section>
@@ -176,17 +185,17 @@
 </main>
 
 <!-- Footer -->
-<footer class="bg-white px-6 py-12 md:px-20 border-t-4 border-black">
-<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 md:flex-row">
-  <a href="index.html" class="flex items-center gap-4 hover:opacity-80 transition-opacity">
-    <img src="logo-full.svg" alt="House of Pentool" class="h-16 md:h-20 w-auto">
+<footer class="bg-white px-6 py-4 md:py-12 md:px-20 border-t-4 border-black">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
+  <a href="index.html" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
+    <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
   </a>
-  <div class="flex gap-6">
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
+  <div class="flex gap-2.5 md:gap-6">
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
   </div>
-  <p class="text-sm font-black uppercase tracking-widest opacity-60">© 2024 HOUSE OF PENTOOL. ALL RIGHTS UNBOXED.</p>
+  <p class="text-xs md:text-sm font-black uppercase tracking-widest opacity-60">© 2024 HOUSE OF PENTOOL. ALL RIGHTS UNBOXED.</p>
 </div>
 </footer>
 
@@ -211,7 +220,7 @@
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-2" style="
+  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;

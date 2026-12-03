@@ -29,37 +29,48 @@
     .neo-brutalism { box-shadow: 12px 12px 0px 0px rgba(0,0,0,1); border: 4px solid black; }
     .neo-brutalism-sm { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); border: 3px solid black; }
 </style>
+<style id="phone-scale">
+/* Phones keep the desktop structure: scale the hard shadows and borders with it */
+@media (max-width: 767px) {
+  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
+  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
+  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
+  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
+  .bold-border { border-width: 2px !important; }
+  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
+  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
+  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
+}
+</style>
 </head>
 <body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
 <div class="relative flex min-h-screen w-full flex-col">
 
 <!-- Navigation -->
-<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-6 py-4 md:px-20">
-  <div class="mx-auto flex flex-col md:flex-row max-w-7xl items-center justify-between gap-6 md:gap-0 py-2 md:py-0">
-    <a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="index.html">
-      <img src="logo-full.svg" alt="House of Pentool" class="h-12 md:h-14 w-auto">
-    </a>
-    <nav class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 my-4 md:my-0">
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="portfolio.html">Work</a>
-      <a class="text-sm font-black uppercase tracking-widest text-black underline underline-offset-4" href="services.html">Services</a>
-      <a class="text-sm font-black uppercase tracking-widest text-black hover:underline underline-offset-4" href="process.html">Process</a>
-    </nav>
-    <a class="neo-brutalism-sm bg-accent-lime px-6 py-2 text-sm font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
-  </div>
+<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-3 py-2 md:py-4 md:px-20">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-2">
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="index.html"><img src="logo-full.svg" alt="House of Pentool" class="h-8 md:h-14 w-auto"></a>
+<nav class="flex flex-row items-center gap-3 md:gap-8">
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio.html">Work</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4 underline" href="services.html">Services</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process.html">Process</a>
+</nav>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
+</div>
 </header>
 
 <main class="flex-1">
 
   <!-- Hero -->
-  <section class="border-b-4 border-black bg-accent-yellow px-6 md:px-20 py-20">
-    <div class="mx-auto max-w-7xl flex flex-col md:flex-row gap-12 items-center">
-      <div class="flex-1 space-y-8">
-        <div class="inline-block bg-black text-white px-4 py-1 text-sm font-black uppercase tracking-widest">Our Expertise</div>
-        <h1 class="text-7xl md:text-9xl font-black leading-[0.9] uppercase tracking-wide">
-          WE STOP THE <span class="bg-white px-2 border-4 border-black inline-block -rotate-1 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">SCROLL.</span><br/>
-          WE WIN THE <span class="bg-primary text-white px-2">SHELF.</span>
+  <section class="border-b-4 border-black bg-accent-yellow px-6 md:px-20 py-6 md:py-20">
+    <div class="mx-auto max-w-7xl flex flex-row md:flex-row gap-4 md:gap-12 items-center">
+      <div class="flex-1 space-y-3 md:space-y-8">
+        <div class="inline-block bg-black text-white px-2 md:px-4 py-1 md:py-1 text-xs md:text-sm font-black uppercase tracking-widest">Our Expertise</div>
+        <h1 class="text-[2.1rem] md:text-9xl font-black leading-[1.08] uppercase tracking-wide">
+          WE STOP THE <span class="bg-white px-1 md:px-2 border-4 border-black inline-block -rotate-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">SCROLL.</span><br/>
+          WE WIN THE <span class="bg-primary text-white px-1 md:px-2">SHELF.</span>
         </h1>
-        <p class="text-xl md:text-2xl font-bold max-w-xl border-l-8 border-black pl-6 py-2">
+        <p class="text-[15px] md:text-2xl font-bold max-w-xl border-l-4 md:border-l-8 border-black pl-2.5 md:pl-6 py-1 md:py-2">
           High-energy visual systems, fearless structural design, and packaging that speaks louder than the competition.
         </p>
       </div>
@@ -72,65 +83,65 @@
   </section>
 
   <!-- Services Grid -->
-  <section class="px-6 md:px-20 py-20 bg-background-light">
+  <section class="px-6 md:px-20 py-6 md:py-20 bg-background-light">
     <div class="max-w-7xl mx-auto">
-      <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <h2 class="text-5xl md:text-7xl font-black uppercase tracking-wide leading-none">The Arsenal</h2>
-        <p class="max-w-sm font-bold text-lg">Three core pillars of design built to disrupt, dominate, and deliver.</p>
+      <div class="mb-5 md:mb-16 flex flex-row md:flex-row md:items-end justify-between gap-2.5 md:gap-6">
+        <h2 class="text-[1.8rem] md:text-7xl font-black uppercase tracking-wide leading-none">The Arsenal</h2>
+        <p class="max-w-sm font-bold text-[13px] md:text-lg">Three core pillars of design built to disrupt, dominate, and deliver.</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="grid grid-cols-2 md:grid-cols-2 gap-4 md:gap-10">
 
         <!-- Packaging Design -->
-        <div class="neo-brutalism bg-white p-8 flex flex-col gap-6 hover:-translate-y-2 hover:-translate-x-1 transition-transform duration-300">
+        <div class="neo-brutalism bg-white p-3 md:p-8 flex flex-col gap-2.5 md:gap-6 hover:-translate-y-2 hover:-translate-x-1 transition-transform duration-300">
           <div class="flex justify-between items-start">
-            <span class="material-symbols-outlined text-6xl text-primary">package_2</span>
-            <span class="font-black text-4xl opacity-20">01</span>
+            <span class="material-symbols-outlined text-[1.6rem] md:text-6xl text-primary">package_2</span>
+            <span class="font-black text-[1.1rem] md:text-4xl opacity-20">01</span>
           </div>
-          <h3 class="text-4xl font-black uppercase tracking-wide">Packaging Design</h3>
-          <p class="text-lg font-bold leading-tight">High-energy visual systems that pop on screen and off the shelf. We don't do 'quiet' or 'minimal' — we do impact.</p>
-          <div class="border-4 border-black h-64 overflow-hidden">
+          <h3 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide">Packaging Design</h3>
+          <p class="text-[13px] md:text-lg font-bold leading-tight md:leading-tight">High-energy visual systems that pop on screen and off the shelf. We don't do 'quiet' or 'minimal' — we do impact.</p>
+          <div class="border-4 border-black h-28 md:h-64 overflow-hidden">
             <img alt="Modern beverage can design" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_c8_T3U1cAW_IgSXP57cLF7y7dvNVCatob0TnEGOwGCXM56WRqKvEXMpRvX2TEydRforc2WboOQnWqWcXtC3-9Mu-IWJ6HRsrIp-WendpJIR_sz-e4RqzC1PF0CQqeRQngeyIv4iIvLLI4C3jnCYiDV09-agWdeE9iBoTN0TtnEUqkuHDtch5oKvaFgldqxoBsihgIEycFnOBzysVNHVqORwmcsdjt5Huvcs8ahRAYjZF8tBp1vHIir4Q13fECz6vDEASfyvGv3s5"/>
           </div>
-          <ul class="flex flex-wrap gap-2">
-            <li class="bg-black text-white px-3 py-1 font-bold text-xs uppercase">Consumer Goods</li>
-            <li class="bg-black text-white px-3 py-1 font-bold text-xs uppercase">Beverage</li>
-            <li class="bg-black text-white px-3 py-1 font-bold text-xs uppercase">Limited Editions</li>
+          <ul class="flex flex-wrap gap-1 md:gap-2">
+            <li class="bg-black text-white px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Consumer Goods</li>
+            <li class="bg-black text-white px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Beverage</li>
+            <li class="bg-black text-white px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Limited Editions</li>
           </ul>
         </div>
 
         <!-- Brand Identity -->
-        <div class="neo-brutalism bg-primary text-white p-8 flex flex-col gap-6 hover:-translate-y-2 hover:-translate-x-1 transition-transform duration-300">
+        <div class="neo-brutalism bg-primary text-white p-3 md:p-8 flex flex-col gap-2.5 md:gap-6 hover:-translate-y-2 hover:-translate-x-1 transition-transform duration-300">
           <div class="flex justify-between items-start">
-            <span class="material-symbols-outlined text-6xl">stylus_note</span>
-            <span class="font-black text-4xl opacity-40">02</span>
+            <span class="material-symbols-outlined text-[1.6rem] md:text-6xl">stylus_note</span>
+            <span class="font-black text-[1.1rem] md:text-4xl opacity-40">02</span>
           </div>
-          <h3 class="text-4xl font-black uppercase tracking-wide">Brand Identity</h3>
-          <p class="text-lg font-bold leading-tight">Bold typography and fearless logos. We create the DNA of your brand and ensure it stays consistent across every touchpoint.</p>
-          <div class="border-4 border-white h-64 overflow-hidden">
+          <h3 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide">Brand Identity</h3>
+          <p class="text-[13px] md:text-lg font-bold leading-tight md:leading-tight">Bold typography and fearless logos. We create the DNA of your brand and ensure it stays consistent across every touchpoint.</p>
+          <div class="border-4 border-white h-28 md:h-64 overflow-hidden">
             <img alt="Brand identity moodboard" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtSLbL_YkkxQmYq7F9a_rJXDBuRbCHf5g0h86eMJn_kTDXPHY4hY6yuFENKlhiCjMb37yoloURqva87bMFSpXJReDhHH1eAc5INEXfMpUGRNWai-jZ_KWRwMOgedYG-p90_qRsEh5paznAn-ytzwZsI71GgSxKX7vplSZXghRc4zpralt9wvdO8nV9JGRg6VGDNqfCtNAJUyT67kN9-hqAXilFQIlKj-QU2HteCPDdC-rT7YX8elMDKemamQw93InwimkXOp2AxmUP"/>
           </div>
-          <ul class="flex flex-wrap gap-2">
-            <li class="bg-white text-black px-3 py-1 font-bold text-xs uppercase">Visual DNA</li>
-            <li class="bg-white text-black px-3 py-1 font-bold text-xs uppercase">Logo Systems</li>
-            <li class="bg-white text-black px-3 py-1 font-bold text-xs uppercase">Brand Guidelines</li>
+          <ul class="flex flex-wrap gap-1 md:gap-2">
+            <li class="bg-white text-black px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Visual DNA</li>
+            <li class="bg-white text-black px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Logo Systems</li>
+            <li class="bg-white text-black px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Brand Guidelines</li>
           </ul>
         </div>
 
         <!-- Ecommerce Listing Images -->
-        <div class="neo-brutalism bg-accent-lime p-8 flex flex-col gap-6 hover:-translate-y-2 hover:-translate-x-1 transition-transform duration-300">
+        <div class="neo-brutalism bg-accent-lime p-3 md:p-8 flex flex-col gap-2.5 md:gap-6 hover:-translate-y-2 hover:-translate-x-1 transition-transform duration-300">
           <div class="flex justify-between items-start">
-            <span class="material-symbols-outlined text-6xl text-black">storefront</span>
-            <span class="font-black text-4xl text-black opacity-40">03</span>
+            <span class="material-symbols-outlined text-[1.6rem] md:text-6xl text-black">storefront</span>
+            <span class="font-black text-[1.1rem] md:text-4xl text-black opacity-40">03</span>
           </div>
-          <h3 class="text-4xl font-black uppercase tracking-wide">Ecommerce Listing Images</h3>
-          <p class="text-lg font-bold leading-tight text-black">High-converting product images for Amazon, Flipkart and other ecommerce platforms — designed to win the click and beat the competition.</p>
-          <div class="border-4 border-black h-64 overflow-hidden">
+          <h3 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide">Ecommerce Listing Images</h3>
+          <p class="text-[13px] md:text-lg font-bold leading-tight text-black md:leading-tight">High-converting product images for Amazon, Flipkart and other ecommerce platforms — designed to win the click and beat the competition.</p>
+          <div class="border-4 border-black h-28 md:h-64 overflow-hidden">
             <img alt="Amazon product listing image example" class="w-full h-full object-cover" src="images/amazon_listing.png"/>
           </div>
-          <ul class="flex flex-wrap gap-2">
-            <li class="bg-black text-white px-3 py-1 font-bold text-xs uppercase">Amazon A+</li>
-            <li class="bg-black text-white px-3 py-1 font-bold text-xs uppercase">Flipkart</li>
-            <li class="bg-black text-white px-3 py-1 font-bold text-xs uppercase">Infographic Banners</li>
+          <ul class="flex flex-wrap gap-1 md:gap-2">
+            <li class="bg-black text-white px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Amazon A+</li>
+            <li class="bg-black text-white px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Flipkart</li>
+            <li class="bg-black text-white px-1.5 md:px-3 py-1 md:py-1 font-bold text-[10px] md:text-xs uppercase">Infographic Banners</li>
           </ul>
         </div>
 
@@ -139,36 +150,36 @@
   </section>
 
   <!-- Stats -->
-  <section class="grid grid-cols-1 md:grid-cols-3 border-y-4 border-black">
-    <div class="bg-primary p-12 border-b-4 md:border-b-0 md:border-r-4 border-black flex flex-col justify-center items-center text-center gap-4">
-      <p class="text-white text-xl font-extrabold uppercase tracking-widest">Awards Won</p>
-      <p class="text-white text-8xl font-black leading-none italic">42</p>
-      <div class="bg-black text-white px-4 py-1 font-bold uppercase text-sm">+12% YoY</div>
+  <section class="grid grid-cols-3 md:grid-cols-3 border-y-4 border-black">
+    <div class="bg-primary p-4 md:p-12 md:border-b-0 md:border-r-4 border-black flex flex-col justify-center items-center text-center gap-2 md:gap-4 border-r-4">
+      <p class="text-white text-sm md:text-xl font-extrabold uppercase tracking-widest">Awards Won</p>
+      <p class="text-white text-[2.1rem] md:text-8xl font-black leading-none italic md:leading-none">42</p>
+      <div class="bg-black text-white px-2 md:px-4 py-1 md:py-1 font-bold uppercase text-xs md:text-sm">+12% YoY</div>
     </div>
-    <div class="bg-white p-12 border-b-4 md:border-b-0 md:border-r-4 border-black flex flex-col justify-center items-center text-center gap-4">
-      <p class="text-black text-xl font-extrabold uppercase tracking-widest">Brands Launched</p>
-      <p class="text-black text-8xl font-black leading-none italic">150+</p>
-      <div class="bg-primary text-white px-4 py-1 font-bold uppercase text-sm">+25% Growth</div>
+    <div class="bg-white p-4 md:p-12 md:border-b-0 md:border-r-4 border-black flex flex-col justify-center items-center text-center gap-2 md:gap-4 border-r-4">
+      <p class="text-black text-sm md:text-xl font-extrabold uppercase tracking-widest">Brands Launched</p>
+      <p class="text-black text-[2.1rem] md:text-8xl font-black leading-none italic md:leading-none">150+</p>
+      <div class="bg-primary text-white px-2 md:px-4 py-1 md:py-1 font-bold uppercase text-xs md:text-sm">+25% Growth</div>
     </div>
-    <div class="bg-accent-yellow p-12 flex flex-col justify-center items-center text-center gap-4">
-      <p class="text-black text-xl font-extrabold uppercase tracking-widest">Caffeine Intake</p>
-      <p class="text-black text-8xl font-black leading-none italic">9k+</p>
-      <div class="bg-black text-white px-4 py-1 font-bold uppercase text-sm">Liters</div>
+    <div class="bg-accent-yellow p-4 md:p-12 flex flex-col justify-center items-center text-center gap-2 md:gap-4">
+      <p class="text-black text-sm md:text-xl font-extrabold uppercase tracking-widest">Caffeine Intake</p>
+      <p class="text-black text-[2.1rem] md:text-8xl font-black leading-none italic md:leading-none">9k+</p>
+      <div class="bg-black text-white px-2 md:px-4 py-1 md:py-1 font-bold uppercase text-xs md:text-sm">Liters</div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="px-6 md:px-20 py-24 bg-black text-white overflow-hidden relative">
-    <div class="absolute top-0 right-0 opacity-10 pointer-events-none select-none">
-      <span class="text-[300px] leading-none font-black uppercase">PENTOOL</span>
+  <section class="px-6 md:px-20 py-8 md:py-24 bg-black text-white overflow-hidden relative">
+    <div class="absolute top-0 md:top-0 right-0 md:right-0 opacity-10 pointer-events-none select-none">
+      <span class="text-[114px] md:text-[300px] leading-none font-black uppercase">PENTOOL</span>
     </div>
     <div class="max-w-4xl relative z-10">
-      <h2 class="text-6xl md:text-8xl font-black uppercase tracking-wide mb-10 leading-none">
+      <h2 class="text-[2.1rem] md:text-8xl font-black uppercase tracking-wide mb-4 md:mb-10 leading-none">
         READY TO BE THE <span class="text-accent-lime italic">LOUDEST</span> ON THE SHELF?
       </h2>
-      <div class="flex flex-col sm:flex-row gap-6">
-        <a class="neo-brutalism-sm border-white bg-accent-lime text-black px-10 py-5 text-2xl font-black uppercase hover:-translate-y-1 transition-transform inline-block text-center" href="booking.html">Start a Project</a>
-        <a class="neo-brutalism-sm border-white bg-white text-black px-10 py-5 text-2xl font-black uppercase hover:-translate-y-1 transition-transform inline-block text-center" href="portfolio.html">View Portfolio</a>
+      <div class="flex flex-row sm:flex-row gap-2.5 md:gap-6">
+        <a class="neo-brutalism-sm border-white bg-accent-lime text-black px-4 md:px-10 py-2 md:py-5 text-[15px] md:text-2xl font-black uppercase hover:-translate-y-1 transition-transform inline-block text-center" href="booking.html">Start a Project</a>
+        <a class="neo-brutalism-sm border-white bg-white text-black px-4 md:px-10 py-2 md:py-5 text-[15px] md:text-2xl font-black uppercase hover:-translate-y-1 transition-transform inline-block text-center" href="portfolio.html">View Portfolio</a>
       </div>
     </div>
   </section>
@@ -176,17 +187,17 @@
 </main>
 
 <!-- Footer -->
-<footer class="bg-white px-6 py-12 md:px-20 border-t-4 border-black">
-<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 md:flex-row">
-  <a href="index.html" class="flex items-center gap-4 hover:opacity-80 transition-opacity">
-    <img src="logo-full.svg" alt="House of Pentool" class="h-16 md:h-20 w-auto">
+<footer class="bg-white px-6 py-4 md:py-12 md:px-20 border-t-4 border-black">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
+  <a href="index.html" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
+    <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
   </a>
-  <div class="flex gap-6">
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
-    <a class="h-12 w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
+  <div class="flex gap-2.5 md:gap-6">
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-lime hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">language</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">share</span></a>
+    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="#"><span class="material-symbols-outlined text-black">alternate_email</span></a>
   </div>
-  <p class="text-sm font-black uppercase tracking-widest opacity-60">© 2024 House of Pentool. All Rights Unboxed.</p>
+  <p class="text-xs md:text-sm font-black uppercase tracking-widest opacity-60">© 2024 House of Pentool. All Rights Unboxed.</p>
 </div>
 </footer>
 
@@ -211,7 +222,7 @@
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-2" style="
+  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;

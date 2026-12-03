@@ -30,21 +30,32 @@ tailwind.config = {
   .thick-shadow-sm { box-shadow: 4px 4px 0px 0px #0d161c; }
   img { display: block; max-width: 100%; height: auto; }
 </style>
+<style id="phone-scale">
+/* Phones keep the desktop structure: scale the hard shadows and borders with it */
+@media (max-width: 767px) {
+  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
+  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
+  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
+  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
+  .bold-border { border-width: 2px !important; }
+  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
+  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
+  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
+}
+</style>
 </head>
 <body class="bg-background-light font-display text-slate-900">
 
 <!-- Header -->
-<header class="sticky top-0 z-50 bg-[#f33fab] border-b-4 border-[#0d161c] px-4 md:px-10 py-4">
-<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
-  <a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="../index.html">
-    <img src="../logo-full.svg" alt="House of Pentool" class="h-12 md:h-14 w-auto">
-  </a>
-  <nav class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 font-bold uppercase text-sm text-black">
-    <a class="hover:underline underline-offset-4" href="../portfolio.html">Work</a>
-    <a class="hover:underline underline-offset-4" href="../services.html">Services</a>
-    <a class="hover:underline underline-offset-4" href="../process.html">Process</a>
-  </nav>
-  <a href="../portfolio.html" class="bg-accent-lime text-black font-black uppercase px-6 py-2 bold-border thick-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all inline-block text-sm">← Back to Work</a>
+<header class="sticky top-0 z-50 bg-[#f33fab] border-b-4 border-[#0d161c] px-3 md:px-10 py-2 md:py-4">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-2">
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool" class="h-8 md:h-14 w-auto"></a>
+<nav class="flex flex-row items-center gap-3 md:gap-8">
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="../portfolio.html">Work</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="../services.html">Services</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="../process.html">Process</a>
+</nav>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="../portfolio.html">← Back to Work</a>
 </div>
 </header>
 
@@ -61,8 +72,8 @@ tailwind.config = {
 </section>
 
 <!-- Tandoori Mayo: Side by Side -->
-<section class="grid grid-cols-1 md:grid-cols-2 border-b-4 border-[#0d161c]">
-  <div class="border-b-4 md:border-b-0 md:border-r-4 border-[#0d161c]">
+<section class="grid grid-cols-2 md:grid-cols-2 border-b-4 border-[#0d161c]">
+  <div class="md:border-b-0 md:border-r-4 border-[#0d161c] border-r-4">
     <img src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/81cc3f80-eee6-49a9-9a55-9bb2fd451560_rw_1920.png?h=4b7b159b8ae509dd194c88127221bb92&url=aHR0cHM6Ly9taXItczMtY2RuLWNmLmJlaGFuY2UubmV0L3Byb2plY3RfbW9kdWxlcy9zb3VyY2UvYWIxMzRhMjUxMDc1MTkzLjZhYWE2MzA0YjMwOGYucG5n" alt="Tandoori Mayonnaise product shot" class="w-full h-full object-cover" loading="lazy"/>
   </div>
   <div>
@@ -81,8 +92,8 @@ tailwind.config = {
 </section>
 
 <!-- Veg Mayo: Side by Side -->
-<section class="grid grid-cols-1 md:grid-cols-2 border-b-4 border-[#0d161c]">
-  <div class="border-b-4 md:border-b-0 md:border-r-4 border-[#0d161c]">
+<section class="grid grid-cols-2 md:grid-cols-2 border-b-4 border-[#0d161c]">
+  <div class="md:border-b-0 md:border-r-4 border-[#0d161c] border-r-4">
     <img src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/3a9c6f2f-375a-4e8b-bb3e-6efb10177a73_rw_3840.png?h=34653972297ec0533f4506b445711c4e&url=aHR0cHM6Ly9taXItczMtY2RuLWNmLmJlaGFuY2UubmV0L3Byb2plY3RfbW9kdWxlcy9zb3VyY2UvOThjNTA5MjUxMDc1MTkzLjZhMmUxNjg4NTIwYmMucG5n" alt="Veg Mayonnaise product shot" class="w-full h-full object-cover" loading="lazy"/>
   </div>
   <div>
@@ -101,21 +112,21 @@ tailwind.config = {
 </section>
 
 <!-- CTA -->
-<section class="bg-black text-center py-16 px-6">
-  <p class="text-white font-black uppercase tracking-widest mb-6 text-lg">Like what you see?</p>
-  <a href="../contact.html" class="inline-block bg-accent-lime px-10 py-5 bold-border font-black uppercase text-sm hover:-translate-y-1 transition-transform">Start a project with us →</a>
+<section class="bg-black text-center py-5 md:py-16 px-2.5 md:px-6">
+  <p class="text-white font-black uppercase tracking-widest mb-2.5 md:mb-6 text-[13px] md:text-lg">Like what you see?</p>
+  <a href="../contact.html" class="inline-block bg-accent-lime px-4 md:px-10 py-2 md:py-5 bold-border font-black uppercase text-xs md:text-sm hover:-translate-y-1 transition-transform">Start a project with us →</a>
 </section>
 
 </main>
 
 <!-- Footer -->
 <footer class="bg-white border-t-4 border-[#0d161c]">
-<div class="max-w-7xl mx-auto px-4 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-  <a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="../index.html">
-    <img src="../logo-full.svg" alt="House of Pentool" class="h-16 md:h-20 w-auto">
+<div class="max-w-7xl mx-auto px-4 md:px-10 py-4 md:py-10 flex flex-row md:flex-row items-center justify-between gap-2.5 md:gap-6">
+  <a class="flex shrink-0 md:shrink items-center gap-1 md:gap-2 hover:opacity-80 transition-opacity" href="../index.html">
+    <img src="../logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
   </a>
-  <a href="../portfolio.html" class="bg-accent-lime px-6 py-3 bold-border thick-shadow-sm font-black uppercase text-xs hover:-translate-y-1 transition-transform">← Back to all projects</a>
-  <p class="text-xs font-black uppercase tracking-widest opacity-50">© 2026 House of Pentool</p>
+  <a href="../portfolio.html" class="bg-accent-lime px-2.5 md:px-6 py-1.5 md:py-3 bold-border thick-shadow-sm font-black uppercase text-[10px] md:text-xs hover:-translate-y-1 transition-transform">← Back to all projects</a>
+  <p class="text-[10px] md:text-xs font-black uppercase tracking-widest opacity-50">© 2026 House of Pentool</p>
 </div>
 </footer>
 

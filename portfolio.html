@@ -38,38 +38,51 @@
         .thick-shadow { box-shadow: 8px 8px 0px 0px #0d161c; }
         .thick-shadow-sm { box-shadow: 4px 4px 0px 0px #0d161c; }
     </style>
+<style id="phone-scale">
+/* Phones keep the desktop structure: scale the hard shadows and borders with it */
+@media (max-width: 767px) {
+  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
+  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
+  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
+  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
+  .bold-border { border-width: 2px !important; }
+  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
+  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
+  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
+}
+</style>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
 <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
 <!-- Header -->
-<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b-4 border-[#0d161c] px-4 md:px-10 py-4">
-<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0 gap-4">
-<a class="flex items-center gap-2 hover:opacity-80 transition-opacity" href="index.html">
-<img src="logo-full.svg" alt="House of Pentool" class="h-12 md:h-14 w-auto">
-</a>
-<nav class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 my-4 md:my-0 gap-8 font-bold uppercase text-sm"><a class="hover:text-primary transition-colors" href="portfolio.html">Work</a>
-<a class="hover:text-primary transition-colors" href="services.html">Services</a>
-<a class="hover:text-primary transition-colors" href="process.html">Process</a></nav>
-<a href="contact.html"><button class="bg-accent-lime text-black font-black uppercase px-6 py-2 bold-border thick-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">Get Started</button></a>
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b-4 border-[#0d161c] px-3 md:px-10 py-2 md:py-4">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-2">
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="index.html"><img src="logo-full.svg" alt="House of Pentool" class="h-8 md:h-14 w-auto"></a>
+<nav class="flex flex-row items-center gap-3 md:gap-8">
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio.html">Work</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services.html">Services</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process.html">Process</a>
+</nav>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
 </div>
 </header>
-<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-10 py-12">
-<section class="mb-12">
-  <div class="bg-accent-pink p-8 bold-border thick-shadow mb-6">
-    <h2 class="text-6xl md:text-9xl font-black uppercase tracking-wide leading-none text-[#0d161c]">OUR<br/>WORK</h2>
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-10 py-4 md:py-12">
+<section class="mb-4 md:mb-12">
+  <div class="bg-accent-pink p-3 md:p-8 bold-border thick-shadow mb-2.5 md:mb-6">
+    <h2 class="text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-[#0d161c]">OUR<br/>WORK</h2>
   </div>
-  <p class="font-bold text-lg text-slate-600 dark:text-slate-400 max-w-2xl">Click any project to view the full case study.</p>
+  <p class="font-bold text-[13px] md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl">Click any project to view the full case study.</p>
 </section>
-<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-20">
+<section class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 md:gap-6 mb-6 md:mb-20">
 
 <a href="The Oat Project/index.html" class="group cursor-pointer no-underline text-inherit">
   <div class="bg-white dark:bg-slate-800 bold-border thick-shadow-sm group-hover:-translate-y-3 group-hover:rotate-1 transition-all duration-300 h-full flex flex-col">
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="The Oat Project/img/thumb.jpg" alt="The Oat Project – Packaging Design Case Study" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-[#fb7185] text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Case Study</span>
-      <h3 class="text-base font-black uppercase leading-tight">The Oat Project Packaging</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-[#fb7185] text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Case Study</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">The Oat Project Packaging</h3>
     </div>
   </div>
 </a>
@@ -79,9 +92,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="Mister Truk Sauce Range/img/thumb.jpg" alt="Mister Truk sauce range – Launch Catalogue Case Study" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-[#fb7185] text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Case Study</span>
-      <h3 class="text-base font-black uppercase leading-tight">Mister Truk Sauce Range</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-[#fb7185] text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Case Study</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Mister Truk Sauce Range</h3>
     </div>
   </div>
 </a>
@@ -91,9 +104,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="Feronia Catalogue/img/thumb.jpg" alt="Feronia Catalogue 2024 – Jewellery Catalogue Case Study" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-[#fb7185] text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Case Study</span>
-      <h3 class="text-base font-black uppercase leading-tight">Feronia Catalogue 2024</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-[#fb7185] text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Case Study</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Feronia Catalogue 2024</h3>
     </div>
   </div>
 </a>
@@ -103,9 +116,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="Funtrip Mayo Range/img/scene_lineup.webp" alt="Funtrip Mayo Range – Packaging Design Case Study" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-[#fb7185] text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Case Study</span>
-      <h3 class="text-base font-black uppercase leading-tight">Funtrip Mayo Range</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-[#fb7185] text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Case Study</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Funtrip Mayo Range</h3>
     </div>
   </div>
 </a>
@@ -115,9 +128,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/e825286f-aef5-449b-b677-3f96ccf126d6_rw_1920.png?h=4516940db010d8191aeeca11a27d4127&url=aHR0cHM6Ly9taXItczMtY2RuLWNmLmJlaGFuY2UubmV0L3Byb2plY3RfbW9kdWxlcy9zb3VyY2UvYmQzMTVjMjUxMDc1MTkzLjZhYWE2MzA0MDZjODIucG5n" alt="Funtrip Mayonnaise Packaging Design" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-[#fb7185] text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Case Study</span>
-      <h3 class="text-base font-black uppercase leading-tight">Funtrip Mayonnaise Packaging Design</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-[#fb7185] text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Case Study</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Funtrip Mayonnaise Packaging Design</h3>
     </div>
   </div>
 </a>
@@ -127,9 +140,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/228f5be7-cccf-45f5-831b-b68947fb7096_rw_1920.png?h=3db93dc0c38cfbb02000b22cacda4e31" alt="Funtrip MSG Packaging Design" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-primary text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Funtrip MSG Packaging Design</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-primary text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Funtrip MSG Packaging Design</h3>
     </div>
   </div>
 </div>
@@ -139,9 +152,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/24f0a43c-0b6c-41c9-bddd-b605ca86cc1a_rw_3840.jpg?h=be1d77bb081aec346ec42a91e62afe54&url=aHR0cHM6Ly9taXItczMtY2RuLWNmLmJlaGFuY2UubmV0L3Byb2plY3RfbW9kdWxlcy9zb3VyY2UvODM3NjE3MjM0ODEzMTI1LjY4Y2FiNjc4YjUwZmIuanBn" alt="THE BODY SHOP - Campaign" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-accent-lime text-black text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">THE BODY SHOP - Campaign</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-accent-lime text-black text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">THE BODY SHOP - Campaign</h3>
     </div>
   </div>
 </div>
@@ -151,9 +164,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/9d5d0f91-6bf7-44af-887b-c63391b94bc7_rw_3840.jpg?h=b082a15cf70fed71c2896321ce2c5289" alt="Luxury Cosmetics Logo & Branding" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-primary text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Luxury Cosmetics Logo & Branding</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-primary text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Luxury Cosmetics Logo & Branding</h3>
     </div>
   </div>
 </div>
@@ -163,9 +176,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/b64ff118-5d22-435a-afa7-b83c3412dc17_rw_3840.jpg?h=021d42071da6f5c7d23549697121d598" alt="The BodyShop India - The India Edit" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-accent-pink text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">The BodyShop India - The India Edit</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-accent-pink text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">The BodyShop India - The India Edit</h3>
     </div>
   </div>
 </div>
@@ -175,9 +188,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/2e6a90de-44c9-4e16-b381-69c8ae7ac048_rw_1920.png?h=9c44a28100152321144addd167d5da42" alt="Image Retouching & Manipulation for SHAZÉ" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-black text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Image Retouching & Manipulation for SHAZÉ</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-black text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Image Retouching & Manipulation for SHAZÉ</h3>
     </div>
   </div>
 </div>
@@ -187,9 +200,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/4ca2f4e8-a3ed-4578-8ac9-4f0e5d84e6c7_rw_3840.jpg?h=614000f881aae416099ed00a5b1e9934" alt="CloudPop: Women's Wellness Gummies" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-accent-lime text-black text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">CloudPop: Women's Wellness Gummies</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-accent-lime text-black text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">CloudPop: Women's Wellness Gummies</h3>
     </div>
   </div>
 </div>
@@ -199,9 +212,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/0729abc6-e47d-4c21-933f-d5991c67852a_rw_1920.png?h=b7d3510443751e03c27603a1055a80ae" alt="Sushi Zen – Minimalist Japanese Sushi Brand" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-primary text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Sushi Zen – Minimalist Japanese Sushi Brand</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-primary text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Sushi Zen – Minimalist Japanese Sushi Brand</h3>
     </div>
   </div>
 </div>
@@ -211,9 +224,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/e2291790-387c-42b1-ad09-7a9a6fe5e59e_rw_3840.png?h=4e229f74c39ad5a215d03ff3430dd2d1" alt="Allagitek: High-End AI Branding" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-accent-lime text-black text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Allagitek: High-End AI Branding</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-accent-lime text-black text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Allagitek: High-End AI Branding</h3>
     </div>
   </div>
 </div>
@@ -223,9 +236,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/f48622b9-1b84-4036-bfe7-3c94fa104666_rw_3840.jpg?h=c3fc1e94775a4edc6e964f9037466e8a" alt="Potapop Chips Canister: Packaging Design" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-primary text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Potapop Chips Canister: Packaging Design</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-primary text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Potapop Chips Canister: Packaging Design</h3>
     </div>
   </div>
 </div>
@@ -235,9 +248,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/878a1b50-104c-4bfe-919c-230dd6806085_rw_1200.jpg?h=18ab959d359c0bea0130be1e6940fc2b" alt="Logofolio" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-accent-pink text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Logofolio</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-accent-pink text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Logofolio</h3>
     </div>
   </div>
 </div>
@@ -247,9 +260,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/39e3a308-3daa-4a9a-84dd-f43c3ec282ed_rw_1920.png?h=ab392d9beb3d8ac0924fd3f77933bd3e" alt="Upside Logo Evolution" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-black text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Upside Logo Evolution</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-black text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Upside Logo Evolution</h3>
     </div>
   </div>
 </div>
@@ -259,9 +272,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/a6bcbff3-f83f-4e34-a054-cd2c3c2ef670_rw_1920.gif?h=823f4699a8bafee1f04f3d001abac016" alt="Animated Icons for Tromdel" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-accent-lime text-black text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Animated Icons for Tromdel</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-accent-lime text-black text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Animated Icons for Tromdel</h3>
     </div>
   </div>
 </div>
@@ -271,9 +284,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/c8107d3b-f4c7-4c93-ae29-93ee6904c35a_rw_1920.jpg?h=7f09da824c33bf942534bbc3ec344200" alt="Social Media Posts for Pulsehound" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-primary text-white text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Social Media Posts for Pulsehound</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-primary text-white text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Social Media Posts for Pulsehound</h3>
     </div>
   </div>
 </div>
@@ -283,9 +296,9 @@
     <div class="aspect-square bg-slate-200 overflow-hidden bold-border">
       <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://cdn.myportfolio.com/cab04b9d-1c52-4abe-a200-dd61b18987b2/aeb0c1bd-ed4c-44b5-aa81-cdab06bc88ee_rw_1920.png?h=878dec8adc9757373728822f9b44f955" alt="Vibrant TangyO Cereal Packaging Design" loading="lazy"/>
     </div>
-    <div class="p-4">
-      <span class="inline-block bg-accent-lime text-black text-[10px] font-black px-2 py-1 bold-border mb-2 uppercase">View Project</span>
-      <h3 class="text-base font-black uppercase leading-tight">Vibrant TangyO Cereal Packaging Design</h3>
+    <div class="p-2 md:p-4">
+      <span class="inline-block bg-accent-lime text-black text-[9px] md:text-[10px] font-black px-1 md:px-2 py-1 md:py-1 bold-border mb-1 md:mb-2 uppercase">View Project</span>
+      <h3 class="text-[13px] md:text-base font-black uppercase leading-tight md:leading-tight">Vibrant TangyO Cereal Packaging Design</h3>
     </div>
   </div>
 </div>
@@ -294,24 +307,24 @@
 </main>
 
 <div id="project-modal" class="fixed inset-0 z-[100] hidden flex-col bg-white dark:bg-background-dark overflow-hidden">
-  <div class="sticky top-0 z-10 bg-white dark:bg-background-dark border-b-4 border-black px-6 py-4 flex items-center justify-between gap-4">
+  <div class="sticky top-0 md:top-0 z-10 bg-white dark:bg-background-dark border-b-4 border-black px-2.5 md:px-6 py-2 md:py-4 flex items-center justify-between gap-2 md:gap-4">
     <div>
-      <p class="text-xs font-black uppercase tracking-widest text-primary mb-1">House of Pentool — Project</p>
-      <h2 id="modal-title" class="text-2xl md:text-4xl font-black uppercase leading-tight"></h2>
+      <p class="text-[10px] md:text-xs font-black uppercase tracking-widest text-primary mb-1 md:mb-1">House of Pentool — Project</p>
+      <h2 id="modal-title" class="text-[1.1rem] md:text-4xl font-black uppercase leading-tight"></h2>
     </div>
-    <div class="flex items-center gap-3 flex-shrink-0">
-      <a id="modal-ext-link" href="#" target="_blank" class="hidden md:inline-flex items-center gap-2 bg-accent-lime px-4 py-2 bold-border thick-shadow-sm font-black uppercase text-xs hover:-translate-y-1 transition-transform">
+    <div class="flex items-center gap-1.5 md:gap-3 flex-shrink-0">
+      <a id="modal-ext-link" href="#" target="_blank" class="hidden md:inline-flex items-center gap-1 md:gap-2 bg-accent-lime px-2 md:px-4 py-1 md:py-2 bold-border thick-shadow-sm font-black uppercase text-[10px] md:text-xs hover:-translate-y-1 transition-transform">
         Full Case Study ↗
       </a>
-      <button onclick="closeProject()" class="bg-black text-white px-5 py-3 font-black uppercase text-sm border-2 border-black hover:bg-primary transition-colors">✕ Close</button>
+      <button onclick="closeProject()" class="bg-black text-white px-2 md:px-5 py-1.5 md:py-3 font-black uppercase text-xs md:text-sm border-2 border-black hover:bg-primary transition-colors">✕ Close</button>
     </div>
   </div>
   <div class="flex-1 overflow-y-auto">
-    <div id="modal-desc" class="px-6 md:px-20 py-8 max-w-4xl mx-auto text-lg font-bold text-slate-700 dark:text-slate-300 leading-relaxed italic border-b-4 border-black"></div>
-    <div id="modal-images" class="flex flex-col gap-8 px-6 md:px-20 py-8 max-w-5xl mx-auto w-full"></div>
-    <div class="px-6 py-12 text-center border-t-4 border-black bg-black">
-      <p class="text-white font-black uppercase tracking-widest mb-4">Want to see more?</p>
-      <a id="modal-ext-link-bottom" href="#" target="_blank" class="inline-block bg-accent-lime px-8 py-4 bold-border font-black uppercase text-sm hover:-translate-y-1 transition-transform">View Full Case Study on mrpentool.com ↗</a>
+    <div id="modal-desc" class="px-6 md:px-20 py-3 md:py-8 max-w-4xl mx-auto text-[13px] md:text-lg font-bold text-slate-700 dark:text-slate-300 leading-relaxed italic border-b-4 border-black md:leading-relaxed"></div>
+    <div id="modal-images" class="flex flex-col gap-3 md:gap-8 px-6 md:px-20 py-3 md:py-8 max-w-5xl mx-auto w-full"></div>
+    <div class="px-2.5 md:px-6 py-4 md:py-12 text-center border-t-4 border-black bg-black">
+      <p class="text-white font-black uppercase tracking-widest mb-2 md:mb-4">Want to see more?</p>
+      <a id="modal-ext-link-bottom" href="#" target="_blank" class="inline-block bg-accent-lime px-3 md:px-8 py-2 md:py-4 bold-border font-black uppercase text-xs md:text-sm hover:-translate-y-1 transition-transform">View Full Case Study on mrpentool.com ↗</a>
     </div>
   </div>
 </div>
@@ -349,30 +362,30 @@ function closeProject() {
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProject(); });
 </script>
 
-<footer class="bg-[#0d161c] text-white py-16 px-4 md:px-10 mt-auto">
-<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
-<div class="col-span-1 md:col-span-2">
-<a class="flex items-center gap-5 mb-6 hover:opacity-80 transition-opacity" href="index.html">
-<img src="logo-full-white.svg" alt="House of Pentool" class="h-16 md:h-20 w-auto">
+<footer class="bg-[#0d161c] text-white py-5 md:py-16 px-4 md:px-10 mt-auto">
+<div class="max-w-7xl mx-auto grid grid-cols-4 md:grid-cols-4 gap-4 md:gap-12">
+<div class="col-span-2">
+<a class="flex items-center gap-2 md:gap-5 mb-2.5 md:mb-6 hover:opacity-80 transition-opacity" href="index.html">
+<img src="logo-full-white.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
 </a>
-<p class="text-slate-400 font-bold max-w-sm">Crafting iconic packaging experiences that command attention on the shelf and in the home.</p>
+<p class="text-slate-400 font-bold max-w-sm text-xs md:text-base">Crafting iconic packaging experiences that command attention on the shelf and in the home.</p>
 </div>
 <div>
-<h5 class="text-primary font-black uppercase mb-6">Explore</h5>
-<ul class="space-y-4 font-bold uppercase text-sm"><li><a class="hover:text-accent-pink transition-colors" href="portfolio.html">Work</a></li>
+<h5 class="text-primary font-black uppercase mb-2.5 md:mb-6">Explore</h5>
+<ul class="space-y-2 md:space-y-4 font-bold uppercase text-xs md:text-sm"><li><a class="hover:text-accent-pink transition-colors" href="portfolio.html">Work</a></li>
 <li><a class="hover:text-accent-pink transition-colors" href="services.html">Services</a></li>
 <li><a class="hover:text-accent-pink transition-colors" href="process.html">Process</a></li></ul>
 </div>
 <div>
-<h5 class="text-primary font-black uppercase mb-6">Connect</h5>
-<ul class="space-y-4 font-bold uppercase text-sm"><li><a class="hover:text-accent-pink transition-colors" href="portfolio.html">Work</a></li>
+<h5 class="text-primary font-black uppercase mb-2.5 md:mb-6">Connect</h5>
+<ul class="space-y-2 md:space-y-4 font-bold uppercase text-xs md:text-sm"><li><a class="hover:text-accent-pink transition-colors" href="portfolio.html">Work</a></li>
 <li><a class="hover:text-accent-pink transition-colors" href="services.html">Services</a></li>
 <li><a class="hover:text-accent-pink transition-colors" href="process.html">Process</a></li></ul>
 </div>
 </div>
-<div class="max-w-7xl mx-auto border-t border-slate-800 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-black uppercase tracking-widest text-slate-500">
+<div class="max-w-7xl mx-auto border-t border-slate-800 mt-5 md:mt-16 pt-3 md:pt-8 flex flex-row md:flex-row justify-between items-center gap-2 md:gap-4 text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-500">
 <p>© 2024 HOUSE OF PENTOOL. ALL RIGHTS RESERVED.</p>
-<div class="flex gap-8">
+<div class="flex gap-3 md:gap-8">
 <a href="#">Privacy Policy</a>
 <a href="#">Terms of Service</a>
 </div>
@@ -399,7 +412,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProje
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-2" style="
+  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;
