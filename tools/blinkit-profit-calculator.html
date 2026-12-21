@@ -102,6 +102,41 @@ footer{background:#000;color:#fff;padding:28px 0 44px}
 footer .note{color:#cbd5e1;max-width:90ch}
 footer .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
 footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
+
+
+.pbar em small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+.mbar{display:none}
+html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html{scroll-padding-top:66px}}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  main.grid{gap:22px;padding-top:22px;padding-bottom:28px}
+  .card{padding:16px;box-shadow:4px 4px 0 #000;border-width:3px}
+  header.hero .wrap{padding-top:22px;padding-bottom:22px}
+  header.hero h1{font-size:34px}
+  header.hero p{font-size:16px;margin-top:12px}
+  .chip{font-size:12px;margin-bottom:14px;box-shadow:3px 3px 0 #000}
+  .f{grid-template-columns:minmax(0,1fr) 104px;gap:10px;padding:7px 0}
+  .f label{font-size:14px}.f small{font-size:12px}
+  input[type=number],select{padding:8px;border-width:2px}
+  .hero2{gap:10px}.hero2>div{padding:10px 12px;border-width:3px}
+  .hero2 .big{font-size:28px}
+  .kp{gap:10px}.kp b{font-size:19px}.lbl{font-size:11px}
+  .verdict{font-size:14px;padding:10px 12px}
+  .card h2{font-size:19px}
+  .opt{padding:28px 0}.opt>.wrap>h2{font-size:28px}.opt .intro{font-size:14px}
+  .best{font-size:22px}
+  .pbar{grid-template-columns:52px minmax(0,1fr) 86px;gap:8px;font-size:12px}
+  .top .pi{display:none}
+  .top td{font-size:13px;white-space:nowrap;padding:8px 4px}
+  .top td:first-child{padding-left:0}
+  footer{padding-bottom:110px}
+  .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:center;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--lime);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 10px;text-decoration:none;transition:transform .2s,opacity .2s}
+  .mbar.bad{background:var(--rose)}
+  .mbar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  .mbar small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;line-height:1.2}
+  .mbar b{display:block;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap}
+  .mbar .go{width:36px;height:36px;display:grid;place-items:center;background:#000;color:#fff;font-weight:900;font-size:18px}
+}
 @media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.hero2 .big{font-size:30px}.f{grid-template-columns:minmax(0,1fr) 116px}.pbar{grid-template-columns:62px minmax(0,1fr) 100px;font-size:12px}}
 </style>
 </head>
@@ -119,31 +154,31 @@ footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
 <main class="wrap grid">
 <form class="card" id="form" autocomplete="off">
   <fieldset><legend>Your product</legend>
-    <div class="f"><label for="sp">Selling price (₹)<small>What the customer pays on Blinkit</small></label><input type="number" id="sp" value="300" min="1" step="1"></div>
+    <div class="f"><label for="sp">Selling price (₹)<small>What the customer pays on Blinkit</small></label><input type="number" inputmode="decimal" id="sp" value="300" min="1" step="1"></div>
     <div class="chk"><input type="checkbox" id="incl" checked><label for="incl">Price includes GST</label></div>
     <div class="f"><label for="gst">GST on product (%)</label><select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="40">40%</option></select></div>
-    <div class="f"><label for="cogs">Product cost per unit (₹)<small>Manufacturing / landed cost, before GST</small></label><input type="number" id="cogs" value="100" min="0" step="1"></div>
-    <div class="f"><label for="pack">Packaging per unit (₹)</label><input type="number" id="pack" value="5" min="0" step="0.5"></div>
-    <div class="f"><label for="freight">Freight to Blinkit warehouse per unit (₹)</label><input type="number" id="freight" value="6" min="0" step="0.5"></div>
+    <div class="f"><label for="cogs">Product cost per unit (₹)<small>Manufacturing / landed cost, before GST</small></label><input type="number" inputmode="decimal" id="cogs" value="100" min="0" step="1"></div>
+    <div class="f"><label for="pack">Packaging per unit (₹)</label><input type="number" inputmode="decimal" id="pack" value="5" min="0" step="0.5"></div>
+    <div class="f"><label for="freight">Freight to Blinkit warehouse per unit (₹)</label><input type="number" inputmode="decimal" id="freight" value="6" min="0" step="0.5"></div>
   </fieldset>
   <fieldset><legend>Blinkit fees</legend>
     <div class="chk"><input type="checkbox" id="auto" checked><label for="auto">Commission by price slab</label></div>
-    <div class="f"><label for="comm">Commission (%)<small id="commHint">Auto: 2% below ₹500</small></label><input type="number" id="comm" value="2" min="0" max="50" step="0.5"></div>
-    <div class="f"><label for="ful">Fulfilment fee per unit (₹)<small>Typically ₹40–60</small></label><input type="number" id="ful" value="50" min="0" step="1"></div>
-    <div class="f"><label for="inw">Inwarding fee per unit (₹)</label><input type="number" id="inw" value="5" min="0" step="0.5"></div>
-    <div class="f"><label for="stor">Storage per unit per day (₹)</label><input type="number" id="stor" value="1" min="0" step="0.25"></div>
-    <div class="f"><label for="days">Days stock sits before selling</label><input type="number" id="days" value="10" min="0" step="1"></div>
+    <div class="f"><label for="comm">Commission (%)<small id="commHint">Auto: 2% below ₹500</small></label><input type="number" inputmode="decimal" id="comm" value="2" min="0" max="50" step="0.5"></div>
+    <div class="f"><label for="ful">Fulfilment fee per unit (₹)<small>Typically ₹40–60</small></label><input type="number" inputmode="decimal" id="ful" value="50" min="0" step="1"></div>
+    <div class="f"><label for="inw">Inwarding fee per unit (₹)</label><input type="number" inputmode="decimal" id="inw" value="5" min="0" step="0.5"></div>
+    <div class="f"><label for="stor">Storage per unit per day (₹)</label><input type="number" inputmode="decimal" id="stor" value="1" min="0" step="0.25"></div>
+    <div class="f"><label for="days">Days stock sits before selling</label><input type="number" inputmode="decimal" id="days" value="10" min="0" step="1"></div>
   </fieldset>
   <fieldset><legend>Growth and losses</legend>
-    <div class="f"><label for="ads">Ads and discounts (% of price)</label><input type="number" id="ads" value="10" min="0" max="80" step="0.5"></div>
-    <div class="f"><label for="loss">Damage, expiry, returns (% of units)</label><input type="number" id="loss" value="3" min="0" max="50" step="0.5"></div>
-    <div class="f"><label for="units">Units sold per month</label><input type="number" id="units" value="2000" min="0" step="50"></div>
-    <div class="f"><label for="target">Target net margin (%)</label><input type="number" id="target" value="20" min="0" max="70" step="1"></div>
+    <div class="f"><label for="ads">Ads and discounts (% of price)</label><input type="number" inputmode="decimal" id="ads" value="10" min="0" max="80" step="0.5"></div>
+    <div class="f"><label for="loss">Damage, expiry, returns (% of units)</label><input type="number" inputmode="decimal" id="loss" value="3" min="0" max="50" step="0.5"></div>
+    <div class="f"><label for="units">Units sold per month</label><input type="number" inputmode="decimal" id="units" value="2000" min="0" step="50"></div>
+    <div class="f"><label for="target">Target net margin (%)</label><input type="number" inputmode="decimal" id="target" value="20" min="0" max="70" step="1"></div>
   </fieldset>
   <button type="button" class="btn w" id="reset">Reset to defaults</button>
 </form>
 
-<section class="res">
+<section class="res" id="results">
   <div class="card">
     <div class="hero2">
       <div><div class="lbl">Profit per unit</div><div class="big" id="oProfit"></div></div>
@@ -182,14 +217,14 @@ footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
   <div class="og">
     <form class="card" id="oform" autocomplete="off">
       <fieldset><legend>Demand assumptions</legend>
-        <div class="f"><label for="elas">Price sensitivity<small>2.5 means a 10% price cut lifts sales about 25%. Quick-commerce shoppers compare prices, so 2–3 is typical</small></label><input type="number" id="elas" value="2.5" min="0" max="5" step="0.1"></div>
-        <div class="f"><label for="drop">Buyers lost per extra unit in pack (%)<small>Fewer people want bigger packs</small></label><input type="number" id="drop" value="30" min="0" max="90" step="1"></div>
-        <div class="f"><label for="extra">Extra fulfilment + packaging per added unit (₹)<small>Heavier pack, bigger box</small></label><input type="number" id="extra" value="5" min="0" step="0.5"></div>
+        <div class="f"><label for="elas">Price sensitivity<small>2.5 means a 10% price cut lifts sales about 25%. Quick-commerce shoppers compare prices, so 2–3 is typical</small></label><input type="number" inputmode="decimal" id="elas" value="2.5" min="0" max="5" step="0.1"></div>
+        <div class="f"><label for="drop">Buyers lost per extra unit in pack (%)<small>Fewer people want bigger packs</small></label><input type="number" inputmode="decimal" id="drop" value="30" min="0" max="90" step="1"></div>
+        <div class="f"><label for="extra">Extra fulfilment + packaging per added unit (₹)<small>Heavier pack, bigger box</small></label><input type="number" inputmode="decimal" id="extra" value="5" min="0" step="0.5"></div>
       </fieldset>
       <fieldset><legend>Limits</legend>
-        <div class="f"><label for="maxn">Largest pack to test</label><input type="number" id="maxn" value="6" min="1" max="24" step="1"></div>
-        <div class="f"><label for="minm">Minimum net margin (%)</label><input type="number" id="minm" value="10" min="-50" max="70" step="1"></div>
-        <div class="f"><label for="goal">Optimise for</label><select id="goal"><option value="profit" selected>Most monthly profit</option><option value="margin">Highest margin</option></select></div>
+        <div class="f"><label for="maxn">Largest pack to test</label><input type="number" inputmode="decimal" id="maxn" value="6" min="1" max="24" step="1"></div>
+        <div class="f"><label for="minm">Minimum net margin (%)</label><input type="number" inputmode="decimal" id="minm" value="10" min="-50" max="70" step="1"></div>
+        <div class="f"><label for="goal">Optimise for</label><select id="goal"><option value="profit" selected>Monthly profit</option><option value="margin">Margin</option></select></div>
       </fieldset>
       <p class="note">These demand figures are starting assumptions. Replace them with what your own sales or a price test show.</p>
     </form>
@@ -205,6 +240,7 @@ footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
   </div>
 </div></section>
 
+<a href="#results" class="mbar" id="mbar" aria-label="Jump to results"><span><small>Profit / unit</small><b id="mProfit"></b></span><span><small>Margin</small><b id="mMargin"></b></span><span><small>Monthly</small><b id="mMonth"></b></span><span class="go">↓</span></a>
 <footer><div class="wrap">
   <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
   <div class="row"><strong>Packaging that sells itself on Blinkit.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
@@ -300,6 +336,8 @@ function draw(){
   ];
   $("tbl").innerHTML=rows.map(x=>x[1]===null?`<tr><td colspan="2" style="border:0;height:8px"></td></tr>`:`<tr${x[2]?' class="t"':""}><td>${x[0]}</td><td class="${x[1]<0&&x[2]?"neg":""}">${inr(x[1])}</td></tr>`).join("");
   window._rows=rows;
+  $("mProfit").textContent=inr(r.profit);$("mMargin").textContent=r.margin.toFixed(1)+"%";$("mMonth").textContent=inr(r.profit*v.units);
+  $("mbar").classList.toggle("bad",r.profit<0);
   optimise(v,r);
 }
 
@@ -354,11 +392,13 @@ function optimise(v){
   ].map(x=>`<div><span class="lbl">${x[0]}</span><b>${x[1]}</b></div>`).join("");
   const byN=[];for(let n=1;n<=o.maxn;n++){const c=ok.filter(x=>x.n===n).sort((a,b)=>b.month-a.month)[0];byN.push({n,c})}
   const mx=Math.max(...byN.map(x=>x.c?x.c.month:0),1);
-  $("pbars").innerHTML=byN.map(x=>`<div class="pbar${x.n===b.n?" on":""}"><span>${x.n===1?"Single":x.n+"-pack"}</span><div><span style="width:${x.c?Math.max(x.c.month/mx*100,1):0}%"></span></div><em>${x.c?inr(x.c.month)+" @ "+inr(x.c.price):"misses margin"}</em></div>`).join("");
-  $("top").innerHTML=`<tr><td>#</td><td style="text-align:left">Pack</td><td>Price</td><td>Per item</td><td>Margin</td><td>Monthly profit</td></tr>`+
-    ok.slice(0,5).map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${x.n===1?"Single":x.n+"-pack"}</td><td>${inr(x.price)}</td><td>${inr(x.per)}</td><td>${x.margin.toFixed(1)}%</td><td>${inr(x.month)}</td></tr>`).join("");
+  $("pbars").innerHTML=byN.map(x=>`<div class="pbar${x.n===b.n?" on":""}"><span>${x.n===1?"Single":x.n+"-pack"}</span><div><span style="width:${x.c?Math.max(x.c.month/mx*100,1):0}%"></span></div><em>${x.c?inr(x.c.month)+"<small>at "+inr(x.c.price)+"</small>":"misses margin"}</em></div>`).join("");
+  $("top").innerHTML=`<tr><td>#</td><td style="text-align:left">Pack</td><td>Price</td><td class="pi">Per item</td><td>Margin</td><td>Monthly profit</td></tr>`+
+    ok.slice(0,5).map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${x.n===1?"Single":x.n+"-pack"}</td><td>${inr(x.price)}</td><td class="pi">${inr(x.per)}</td><td>${x.margin.toFixed(1)}%</td><td>${inr(x.month)}</td></tr>`).join("");
 }
 $("oform").addEventListener("input",draw);
+const io=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:.15});
+io.observe($("results"));io.observe(document.querySelector(".opt"));io.observe(document.querySelector("footer"));
 $("oform").addEventListener("change",draw);
 
 function set(o){for(const k of ids){const e=$(k);if(e.type==="checkbox")e.checked=o[k];else e.value=o[k]}draw()}
