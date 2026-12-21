@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blinkit Profit Calculator for Sellers | House of Pentool</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Free Blinkit seller calculator: commission, fulfilment, inwarding and storage fees, bank payout, net margin, breakeven price, and an optimiser for the most profitable pack size and price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f5f7;--ink:#0f172a;--blk:#000;--pink:#f33fab;--sky:#5fb8f0;--lime:#bef264;--rose:#fb7185;--white:#fff;--mute:#475569;--sh:6px 6px 0 #000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.02;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#000}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* top bar */
+.topbar{background:var(--pink);border-bottom:4px solid #000}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.topbar{position:sticky;top:0;z-index:50}
+.brand{display:flex;flex:none}.brand img{height:56px;width:auto;display:block}
+.topbar nav{display:flex;gap:32px}
+.topbar nav a{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#000;text-decoration:none;padding:8px 0}
+.topbar nav a:hover,.topbar nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
+@media(max-width:767px){.brand img{height:32px}.topbar nav{gap:8px}.topbar nav a{font-size:10px;letter-spacing:0}.topbar .btn{white-space:nowrap;font-size:10px;padding:6px 8px;min-height:34px;box-shadow:2px 2px 0 #000;border-width:2px}.topbar .wrap{min-height:56px;gap:8px;padding:0 12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:3px solid #000;box-shadow:5px 5px 0 #000;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:#000;background:var(--lime);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+.btn:focus-visible{outline:3px solid #000;outline-offset:3px}
+.btn.w{background:#fff}.btn.p{background:var(--pink);color:#fff}
+/* hero */
+header.hero{background:var(--sky);border-bottom:4px solid #000}
+header.hero .wrap{padding-top:36px;padding-bottom:30px}
+.chip{display:inline-block;background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-weight:900;text-transform:uppercase;font-size:14px;transform:rotate(-2deg);margin-bottom:18px}
+header.hero h1{font-size:clamp(36px,6vw,64px)}
+header.hero h1 span{display:inline-block;background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:0 12px;transform:rotate(-1.5deg);margin-top:6px}
+header.hero p{max-width:62ch;margin:16px 0 0;font-weight:700;font-size:18px;color:#000}
+/* layout + cards */
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-top:32px;padding-bottom:36px}
+@media(max-width:860px){main.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:22px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{display:inline-block;font-weight:900;text-transform:uppercase;background:var(--lime);border:3px solid #000;padding:3px 10px;margin-bottom:10px;font-size:14px;color:#000}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed #000}
+.f:last-child{border-bottom:0}
+.f label{font-size:15px;font-weight:700;color:#000}
+.f small{display:block;color:var(--mute);font-size:13px;line-height:1.3;font-weight:500}
+input[type=number],select{width:100%;background:#fff;color:#000;border:3px solid #000;border-radius:0;padding:9px 10px;font:800 16px "Plus Jakarta Sans",sans-serif;min-height:44px;text-align:right}
+select{text-align:left}
+input[type=number]:disabled{background:#eee;color:#555}
+input:focus-visible,select:focus-visible{outline:none;box-shadow:4px 4px 0 var(--pink)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:#000}
+/* results */
+.res{display:flex;flex-direction:column;gap:28px}
+.hero2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hero2>div{border:4px solid #000;padding:14px 16px;background:var(--lime)}
+.hero2>div+div{background:var(--sky)}
+.big{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.05;color:#000}
+.lbl{color:#000;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.neg{color:#d1006f!important}
+.hero2>div.bad{background:var(--rose)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{border-top:3px solid #000;padding-top:8px}
+.kp b{display:block;font-size:22px;font-weight:900;color:#000}
+.verdict{border:3px solid #000;padding:12px 16px;background:var(--lime);font-size:15px;font-weight:700;color:#000;box-shadow:4px 4px 0 #000}
+.verdict.bad{background:var(--rose)}
+.card h2{font-size:22px}
+.bar{display:flex;height:52px;border:3px solid #000;overflow:hidden;background:#fff}
+.bar span{height:100%;transition:width .25s;border-right:2px solid #000}
+.bar span:last-child{border-right:0}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:14px;font-size:14px;font-weight:700}
+.leg div{display:flex;gap:8px;align-items:center}
+.leg i{width:14px;height:14px;border:2px solid #000;flex:none}
+.leg em{margin-left:auto;font-style:normal;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-bottom:2px solid #000;font-weight:600}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+tr.t td{font-weight:900;border-bottom:0;background:var(--lime);padding:8px 6px;text-transform:uppercase}
+.note{font-size:13px;color:var(--mute);margin:0;font-weight:500}
+.copy{background:var(--pink);color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;min-height:44px;cursor:pointer}
+.copy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+/* optimiser */
+.opt{background:var(--pink);border-top:4px solid #000;border-bottom:4px solid #000;padding:40px 0}
+.opt>.wrap>h2{font-size:clamp(30px,4.5vw,48px);color:#fff;text-shadow:3px 3px 0 #000}
+.opt .intro{color:#fff;max-width:72ch;margin:12px 0 24px;font-weight:700}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
+@media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}}
+.best{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.2;margin:6px 0 16px;color:#000}
+.best b{background:var(--lime);border:3px solid #000;padding:0 8px;font-weight:900;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pbar{display:grid;grid-template-columns:76px minmax(0,1fr) 170px;gap:10px;align-items:center;font-size:14px;font-weight:800;padding:5px 0}
+.pbar div{height:24px;border:2px solid #000;background:#fff}
+.pbar div span{display:block;height:100%;background:var(--sky)}
+.pbar.on div span{background:var(--pink)}
+.pbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.top td:first-child{width:28px}
+.top tr:first-child td{font-weight:900;text-transform:uppercase;font-size:12px}
+/* footer */
+footer{background:#000;color:#fff;padding:28px 0 44px}
+footer .note{color:#cbd5e1;max-width:90ch}
+footer .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
+@media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.hero2 .big{font-size:30px}.f{grid-template-columns:minmax(0,1fr) 116px}.pbar{grid-template-columns:62px minmax(0,1fr) 100px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool"></a>
+<nav><a href="../portfolio.html">Work</a><a href="../services.html">Services</a><a href="../process.html">Process</a><a href="../tools.html" aria-current="page">Tools</a></nav>
+<a class="btn" href="../contact.html">Get started</a></div></div>
+<header class="hero"><div class="wrap">
+  <a class="chip" href="../tools.html" style="color:#000;text-decoration:none">← Free tools for founders</a>
+  <h1>Blinkit profit<br><span>calculator.</span></h1>
+  <p>Enter your price and costs to see what Blinkit deducts, what lands in your bank, and what you actually keep per unit and per month.</p>
+</div></header>
+
+<main class="wrap grid">
+<form class="card" id="form" autocomplete="off">
+  <fieldset><legend>Your product</legend>
+    <div class="f"><label for="sp">Selling price (₹)<small>What the customer pays on Blinkit</small></label><input type="number" id="sp" value="300" min="1" step="1"></div>
+    <div class="chk"><input type="checkbox" id="incl" checked><label for="incl">Price includes GST</label></div>
+    <div class="f"><label for="gst">GST on product (%)</label><select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="40">40%</option></select></div>
+    <div class="f"><label for="cogs">Product cost per unit (₹)<small>Manufacturing / landed cost, before GST</small></label><input type="number" id="cogs" value="100" min="0" step="1"></div>
+    <div class="f"><label for="pack">Packaging per unit (₹)</label><input type="number" id="pack" value="5" min="0" step="0.5"></div>
+    <div class="f"><label for="freight">Freight to Blinkit warehouse per unit (₹)</label><input type="number" id="freight" value="6" min="0" step="0.5"></div>
+  </fieldset>
+  <fieldset><legend>Blinkit fees</legend>
+    <div class="chk"><input type="checkbox" id="auto" checked><label for="auto">Commission by price slab</label></div>
+    <div class="f"><label for="comm">Commission (%)<small id="commHint">Auto: 2% below ₹500</small></label><input type="number" id="comm" value="2" min="0" max="50" step="0.5"></div>
+    <div class="f"><label for="ful">Fulfilment fee per unit (₹)<small>Typically ₹40–60</small></label><input type="number" id="ful" value="50" min="0" step="1"></div>
+    <div class="f"><label for="inw">Inwarding fee per unit (₹)</label><input type="number" id="inw" value="5" min="0" step="0.5"></div>
+    <div class="f"><label for="stor">Storage per unit per day (₹)</label><input type="number" id="stor" value="1" min="0" step="0.25"></div>
+    <div class="f"><label for="days">Days stock sits before selling</label><input type="number" id="days" value="10" min="0" step="1"></div>
+  </fieldset>
+  <fieldset><legend>Growth and losses</legend>
+    <div class="f"><label for="ads">Ads and discounts (% of price)</label><input type="number" id="ads" value="10" min="0" max="80" step="0.5"></div>
+    <div class="f"><label for="loss">Damage, expiry, returns (% of units)</label><input type="number" id="loss" value="3" min="0" max="50" step="0.5"></div>
+    <div class="f"><label for="units">Units sold per month</label><input type="number" id="units" value="2000" min="0" step="50"></div>
+    <div class="f"><label for="target">Target net margin (%)</label><input type="number" id="target" value="20" min="0" max="70" step="1"></div>
+  </fieldset>
+  <button type="button" class="btn w" id="reset">Reset to defaults</button>
+</form>
+
+<section class="res">
+  <div class="card">
+    <div class="hero2">
+      <div><div class="lbl">Profit per unit</div><div class="big" id="oProfit"></div></div>
+      <div><div class="lbl">Net margin</div><div class="big" id="oMargin"></div></div>
+    </div>
+    <div class="kp" style="margin-top:16px">
+      <div><span class="lbl">Blinkit pays you</span><b id="oPayout"></b></div>
+      <div><span class="lbl">Blinkit fees (incl. GST)</span><b id="oFees"></b></div>
+      <div><span class="lbl">Monthly profit</span><b id="oMonth"></b></div>
+      <div><span class="lbl">Breakeven price</span><b id="oBreak"></b></div>
+      <div><span class="lbl">Price for target margin</span><b id="oTarget"></b></div>
+      <div><span class="lbl">Fees as % of price</span><b id="oFeePct"></b></div>
+    </div>
+    <p class="verdict" id="verdict" style="margin-top:16px"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:14px">Where each rupee of the price goes</h2>
+    <div class="bar" id="bar"></div>
+    <div class="leg" id="leg"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:10px">Per-unit breakdown</h2>
+    <table id="tbl"></table>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px">
+      <button type="button" class="copy" id="copy">Copy breakdown</button><span class="note" id="copied"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="opt"><div class="wrap">
+  <h2>Best pack size and price</h2>
+  <p class="intro">The optimiser takes your inputs above and tries every pack size from 1 up to your maximum, at every price from 30% above your current per-item price to 40% below it. It forecasts demand for each one, keeps only the options that meet your minimum margin, and ranks them by monthly profit.</p>
+  <div class="og">
+    <form class="card" id="oform" autocomplete="off">
+      <fieldset><legend>Demand assumptions</legend>
+        <div class="f"><label for="elas">Price sensitivity<small>2.5 means a 10% price cut lifts sales about 25%. Quick-commerce shoppers compare prices, so 2–3 is typical</small></label><input type="number" id="elas" value="2.5" min="0" max="5" step="0.1"></div>
+        <div class="f"><label for="drop">Buyers lost per extra unit in pack (%)<small>Fewer people want bigger packs</small></label><input type="number" id="drop" value="30" min="0" max="90" step="1"></div>
+        <div class="f"><label for="extra">Extra fulfilment + packaging per added unit (₹)<small>Heavier pack, bigger box</small></label><input type="number" id="extra" value="5" min="0" step="0.5"></div>
+      </fieldset>
+      <fieldset><legend>Limits</legend>
+        <div class="f"><label for="maxn">Largest pack to test</label><input type="number" id="maxn" value="6" min="1" max="24" step="1"></div>
+        <div class="f"><label for="minm">Minimum net margin (%)</label><input type="number" id="minm" value="10" min="-50" max="70" step="1"></div>
+        <div class="f"><label for="goal">Optimise for</label><select id="goal"><option value="profit" selected>Most monthly profit</option><option value="margin">Highest margin</option></select></div>
+      </fieldset>
+      <p class="note">These demand figures are starting assumptions. Replace them with what your own sales or a price test show.</p>
+    </form>
+    <div class="card">
+      <div class="lbl">Recommended</div>
+      <p class="best" id="best"></p>
+      <div class="kp" id="bestK"></div>
+      <h2 style="font-size:18px;margin:26px 0 10px">Best monthly profit at each pack size</h2>
+      <div id="pbars"></div>
+      <h2 style="font-size:18px;margin:26px 0 10px">Top 5 options</h2>
+      <div class="scroll"><table class="top" id="top"></table></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
+  <div class="row"><strong>Packaging that sells itself on Blinkit.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
+  <p class="note">The default fees are estimates from public seller guides and news reports (Dec 2026). Blinkit doesn't publish an official rate card, and your agreement may differ. Check every number against your Seller Hub. The auto commission slabs are 2% below ₹500, an estimated 8% for ₹500–1,200, and up to 18% above ₹1,200. You get the 1% TCS back as a GST credit, so it reduces your payout but not your profit. Profit is worked out excluding GST, assuming you claim input credit on Blinkit's fees and your product inputs. This applies to the marketplace model. If Blinkit buys your stock outright (inventory model), your cost is the margin Blinkit takes off MRP instead.</p>
+</div></footer>
+
+<script>
+{
+const D={sp:300,incl:true,gst:"18",cogs:100,pack:5,freight:6,auto:true,comm:2,ful:50,inw:5,stor:1,days:10,ads:10,loss:3,units:2000,target:20};
+const $=i=>document.getElementById(i);
+const ids=Object.keys(D);
+const inr=x=>(x<0?"−":"")+"₹"+Math.abs(x).toLocaleString("en-IN",{maximumFractionDigits:Math.abs(x)<100?2:0});
+const slab=p=>p<500?2:p<=1200?8:18;
+
+function read(){const o={};for(const k of ids){const e=$(k);o[k]=e.type==="checkbox"?e.checked:e.tagName==="SELECT"?+e.value:(+e.value||0)}return o}
+
+function calc(v,sp){
+  sp=sp??v.sp;
+  const g=v.gst/100;
+  const taxable=v.incl?sp/(1+g):sp;
+  const price=v.incl?sp:sp*(1+g); // customer pays
+  const outGst=price-taxable;
+  const commPct=v.auto?slab(price):v.comm;
+  const comm=price*commPct/100;
+  const ful=v.ful,inw=v.inw,stor=v.stor*v.days;
+  const feesEx=comm+ful+inw+stor;
+  const feeGst=feesEx*0.18;
+  const tcs=taxable*0.01;
+  const payout=price-feesEx-feeGst-tcs;
+  const ads=taxable*v.ads/100;
+  const loss=(v.cogs+v.pack+v.freight)*v.loss/100;
+  const profit=taxable-feesEx-v.cogs-v.pack-v.freight-ads-loss;
+  return {price,taxable,outGst,commPct,comm,ful,inw,stor,feesEx,feeGst,tcs,payout,ads,loss,profit,margin:profit/price*100};
+}
+function solve(v,goal){ // smallest price where margin >= goal%
+  const f=p=>{const r=calc(v,p);return r.profit-goal/100*r.price};
+  let lo=1,hi=100000;if(f(hi)<0)return null;
+  for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m)>=0?hi=m:lo=m}
+  // slab jumps: scan down for any lower valid point not needed; return hi
+  return hi;
+}
+
+function draw(){
+  const v=read();
+  $("comm").disabled=v.auto;
+  if(v.auto){const p=v.incl?v.sp:v.sp*(1+v.gst/100);$("comm").value=slab(p);$("commHint").textContent=p<500?"Auto: 2% below ₹500":p<=1200?"Auto: ~8% for ₹500–1,200 (estimate)":"Auto: up to 18% above ₹1,200"}
+  else $("commHint").textContent="Your rate from Seller Hub";
+  const r=calc(v);
+  $("oProfit").textContent=inr(r.profit);$("oProfit").className="big";$("oProfit").parentElement.className=r.profit<0?"bad":"";
+  $("oMargin").textContent=r.margin.toFixed(1)+"%";$("oMargin").className="big"+(r.margin<0?" neg":"");
+  $("oPayout").textContent=inr(r.payout);
+  $("oFees").textContent=inr(r.feesEx+r.feeGst);
+  $("oMonth").textContent=inr(r.profit*v.units);$("oMonth").className=r.profit<0?"neg":"";
+  const be=solve(v,0),tg=solve(v,v.target);
+  $("oBreak").textContent=be?inr(Math.ceil(be)):"—";
+  $("oTarget").textContent=tg?inr(Math.ceil(tg)):"Not reachable";
+  $("oFeePct").textContent=((r.feesEx+r.feeGst)/r.price*100).toFixed(0)+"%";
+  const vd=$("verdict");
+  if(r.profit<0){vd.className="verdict bad";vd.textContent=`You lose ${inr(-r.profit)} on every unit. Fixed fees of about ${inr(r.ful+r.inw+r.stor)} per unit are too heavy at this price. Raise it to at least ${be?inr(Math.ceil(be)):"—"} or sell it as a multipack.`}
+  else if(r.margin<v.target){vd.className="verdict";vd.textContent=`You're profitable but under your ${v.target}% target. Pricing at ${tg?inr(Math.ceil(tg)):"—"} would hit it, or cut ads, freight or how long stock sits.`}
+  else{vd.className="verdict";vd.textContent=`Healthy: you're above your ${v.target}% target margin. At ${v.units.toLocaleString("en-IN")} units a month, that's ${inr(r.profit*v.units)} profit.`}
+
+  const seg=[
+    ["Product GST (to govt)",r.outGst,"#94a3b8"],
+    ["Blinkit fees",r.feesEx,"#f33fab"],
+    ["Product cost",v.cogs,"#ffffff"],
+    ["Packaging + freight",v.pack+v.freight,"#fde68a"],
+    ["Ads & discounts",r.ads,"#fb7185"],
+    ["Damage & returns",r.loss,"#334155"],
+    ["Your profit",Math.max(r.profit,0),"#bef264"]
+  ];
+  const tot=seg.reduce((a,s)=>a+s[1],0)||1;
+  $("bar").innerHTML=seg.map(s=>`<span style="width:${s[1]/tot*100}%;background:${s[2]}" title="${s[0]}"></span>`).join("");
+  $("leg").innerHTML=seg.map(s=>`<div><i style="background:${s[2]}"></i>${s[0]}<em>${(s[1]/r.price*100).toFixed(0)}%</em></div>`).join("")+(r.profit<0?`<div class="neg"><i style="background:#d1006f"></i>Loss<em>${inr(r.profit)}</em></div>`:"");
+
+  const rows=[
+    ["Customer pays",r.price],
+    ["− GST on product",-r.outGst],
+    ["= Your revenue before GST",r.taxable,1],
+    [`− Commission (${r.commPct}%)`,-r.comm],
+    ["− Fulfilment",-r.ful],
+    ["− Inwarding",-r.inw],
+    [`− Storage (${v.days} days)`,-r.stor],
+    ["− Product cost",-v.cogs],
+    ["− Packaging + freight",-(v.pack+v.freight)],
+    [`− Ads & discounts (${v.ads}%)`,-r.ads],
+    [`− Damage & returns (${v.loss}%)`,-r.loss],
+    ["= Profit per unit",r.profit,1],
+    ["",null],
+    ["Blinkit bank payout (after fees + 18% GST on fees + 1% TCS)",r.payout],
+    ["GST on Blinkit fees (you claim it back)",r.feeGst],
+    ["TCS held (you claim it back)",r.tcs]
+  ];
+  $("tbl").innerHTML=rows.map(x=>x[1]===null?`<tr><td colspan="2" style="border:0;height:8px"></td></tr>`:`<tr${x[2]?' class="t"':""}><td>${x[0]}</td><td class="${x[1]<0&&x[2]?"neg":""}">${inr(x[1])}</td></tr>`).join("");
+  window._rows=rows;
+  optimise(v,r);
+}
+
+// ---- Optimiser: exhaustive search over pack size × price ----
+const O={elas:2.5,drop:30,extra:5,maxn:6,minm:10,goal:"profit"};
+function readO(){return{elas:+$("elas").value||0,drop:+$("drop").value||0,extra:+$("extra").value||0,maxn:Math.max(1,Math.min(24,Math.round(+$("maxn").value||1))),minm:+$("minm").value||0,goal:$("goal").value}}
+function pack(v,o,n,packPrice){ // economics of one pack of n items at a customer price
+  const g=v.gst/100;
+  const taxable=packPrice/(1+g);
+  const commPct=v.auto?slab(packPrice):v.comm;
+  const feesEx=packPrice*commPct/100+v.ful+o.extra*(n-1)+v.inw+v.stor*v.days;
+  const goods=n*(v.cogs+v.freight)+v.pack; // packaging once per pack
+  const ads=taxable*v.ads/100;
+  const loss=goods*v.loss/100;
+  const profit=taxable-feesEx-goods-ads-loss;
+  return{profit,margin:profit/packPrice*100,commPct,feesEx};
+}
+function optimise(v){
+  const o=readO();
+  const base=v.incl?v.sp:v.sp*(1+v.gst/100); // current single price, customer pays
+  const res=[];
+  for(let n=1;n<=o.maxn;n++){
+    for(let k=-30;k<=40;k++){ // k = % off per-item price (negative = price rise)
+      const per=base*(1-k/100);
+      const price=Math.round(per*n);
+      if(price<1)continue;
+      const e=pack(v,o,n,price);
+      const buyers=v.units*Math.pow(1-o.drop/100,n-1)*Math.pow(per/base,-o.elas);
+      res.push({n,k,price,per:price/n,...e,packs:buyers,items:buyers*n,month:e.profit*buyers});
+    }
+  }
+  const ok=res.filter(x=>x.margin>=o.minm&&x.profit>0);
+  const key=o.goal==="margin"?(x=>x.margin):(x=>x.month);
+  ok.sort((a,b)=>key(b)-key(a));
+  const cur=res.find(x=>x.n===1&&x.k===0);
+  if(!ok.length){
+    $("best").innerHTML="No combination meets your minimum margin. Lower your product cost, or relax the margin limit.";
+    $("bestK").innerHTML="";$("pbars").innerHTML="";$("top").innerHTML="";return;
+  }
+  const b=ok[0];
+  const off=b.k>0?`${b.k}% off per item`:b.k<0?`${-b.k}% price rise per item`:"same per-item price";
+  const edge=b.k===-30||b.n===o.maxn?`<br><span class="note">This result sits at the edge of the search range (${b.k===-30?"a 30% price rise":"the largest pack"}). The real best may lie beyond it, so check your demand assumptions.</span>`:"";
+  $("best").innerHTML=`Sell a <b>${b.n===1?"single unit":b.n+"-pack"}</b> at <b>${inr(b.price)}</b> <span style="font-size:.6em;font-weight:700">(${inr(b.per)} per item, ${off})</span>${edge}`;
+  const gain=b.month-cur.month;
+  $("bestK").innerHTML=[
+    ["Monthly profit",inr(b.month)],
+    ["vs current setup",(gain>=0?"+":"")+inr(gain)],
+    ["Net margin",b.margin.toFixed(1)+"%"],
+    ["Profit per pack",inr(b.profit)],
+    ["Packs / month",Math.round(b.packs).toLocaleString("en-IN")],
+    ["Commission slab",b.commPct+"%"]
+  ].map(x=>`<div><span class="lbl">${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  const byN=[];for(let n=1;n<=o.maxn;n++){const c=ok.filter(x=>x.n===n).sort((a,b)=>b.month-a.month)[0];byN.push({n,c})}
+  const mx=Math.max(...byN.map(x=>x.c?x.c.month:0),1);
+  $("pbars").innerHTML=byN.map(x=>`<div class="pbar${x.n===b.n?" on":""}"><span>${x.n===1?"Single":x.n+"-pack"}</span><div><span style="width:${x.c?Math.max(x.c.month/mx*100,1):0}%"></span></div><em>${x.c?inr(x.c.month)+" @ "+inr(x.c.price):"misses margin"}</em></div>`).join("");
+  $("top").innerHTML=`<tr><td>#</td><td style="text-align:left">Pack</td><td>Price</td><td>Per item</td><td>Margin</td><td>Monthly profit</td></tr>`+
+    ok.slice(0,5).map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${x.n===1?"Single":x.n+"-pack"}</td><td>${inr(x.price)}</td><td>${inr(x.per)}</td><td>${x.margin.toFixed(1)}%</td><td>${inr(x.month)}</td></tr>`).join("");
+}
+$("oform").addEventListener("input",draw);
+$("oform").addEventListener("change",draw);
+
+function set(o){for(const k of ids){const e=$(k);if(e.type==="checkbox")e.checked=o[k];else e.value=o[k]}draw()}
+$("reset").addEventListener("click",()=>set(D));
+$("form").addEventListener("input",draw);
+$("form").addEventListener("change",draw);
+$("copy").addEventListener("click",async()=>{
+  const t=window._rows.filter(r=>r[1]!==null).map(r=>`${r[0]}: ${inr(r[1])}`).join("\n");
+  try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied"}catch(e){$("copied").textContent="Copy blocked — select the table instead"}
+});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
