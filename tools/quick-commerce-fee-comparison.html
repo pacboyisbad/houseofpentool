@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blinkit vs Zepto vs Instamart vs BigBasket Fee Comparison | House of Pentool</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Free calculator comparing seller fees and profit per unit on Blinkit, Zepto, Swiggy Instamart and BigBasket: commission, fulfilment, inwarding, storage and margin, side by side.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f5f7;--ink:#0f172a;--blk:#000;--pink:#f33fab;--sky:#5fb8f0;--lime:#bef264;--rose:#fb7185;--white:#fff;--mute:#475569;--sh:6px 6px 0 #000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.02;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#000}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* top bar */
+.topbar{background:var(--pink);border-bottom:4px solid #000}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.topbar{position:sticky;top:0;z-index:50}
+.brand{display:flex;flex:none}.brand img{height:56px;width:auto;display:block}
+.topbar nav{display:flex;gap:32px}
+.topbar nav a{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#000;text-decoration:none;padding:8px 0}
+.topbar nav a:hover,.topbar nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
+@media(max-width:767px){.brand img{height:32px}.topbar nav{gap:8px}.topbar nav a{font-size:10px;letter-spacing:0}.topbar .btn{white-space:nowrap;font-size:10px;padding:6px 8px;min-height:34px;box-shadow:2px 2px 0 #000;border-width:2px}.topbar .wrap{min-height:56px;gap:8px;padding:0 12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:3px solid #000;box-shadow:5px 5px 0 #000;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:#000;background:var(--lime);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+.btn:focus-visible{outline:3px solid #000;outline-offset:3px}
+.btn.w{background:#fff}.btn.p{background:var(--pink);color:#fff}
+/* hero */
+header.hero{background:var(--sky);border-bottom:4px solid #000}
+header.hero .wrap{padding-top:36px;padding-bottom:30px}
+.chip{display:inline-block;background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-weight:900;text-transform:uppercase;font-size:14px;transform:rotate(-2deg);margin-bottom:18px}
+header.hero h1{font-size:clamp(36px,6vw,64px)}
+header.hero h1 span{display:inline-block;background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:0 12px;transform:rotate(-1.5deg);margin-top:6px}
+header.hero p{max-width:62ch;margin:16px 0 0;font-weight:700;font-size:18px;color:#000}
+/* layout + cards */
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-top:32px;padding-bottom:36px}
+@media(max-width:860px){main.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:22px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{display:inline-block;font-weight:900;text-transform:uppercase;background:var(--lime);border:3px solid #000;padding:3px 10px;margin-bottom:10px;font-size:14px;color:#000}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed #000}
+.f:last-child{border-bottom:0}
+.f label{font-size:15px;font-weight:700;color:#000}
+.f small{display:block;color:var(--mute);font-size:13px;line-height:1.3;font-weight:500}
+input[type=number],select{width:100%;background:#fff;color:#000;border:3px solid #000;border-radius:0;padding:9px 10px;font:800 16px "Plus Jakarta Sans",sans-serif;min-height:44px;text-align:right}
+select{text-align:left}
+input[type=number]:disabled{background:#eee;color:#555}
+input:focus-visible,select:focus-visible{outline:none;box-shadow:4px 4px 0 var(--pink)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:#000}
+/* results */
+.res{display:flex;flex-direction:column;gap:28px}
+.hero2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hero2>div{border:4px solid #000;padding:14px 16px;background:var(--lime)}
+.hero2>div+div{background:var(--sky)}
+.big{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.05;color:#000}
+.lbl{color:#000;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.neg{color:#d1006f!important}
+.hero2>div.bad{background:var(--rose)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{border-top:3px solid #000;padding-top:8px}
+.kp b{display:block;font-size:22px;font-weight:900;color:#000}
+.verdict{border:3px solid #000;padding:12px 16px;background:var(--lime);font-size:15px;font-weight:700;color:#000;box-shadow:4px 4px 0 #000}
+.verdict.bad{background:var(--rose)}
+.card h2{font-size:22px}
+.bar{display:flex;height:52px;border:3px solid #000;overflow:hidden;background:#fff}
+.bar span{height:100%;transition:width .25s;border-right:2px solid #000}
+.bar span:last-child{border-right:0}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:14px;font-size:14px;font-weight:700}
+.leg div{display:flex;gap:8px;align-items:center}
+.leg i{width:14px;height:14px;border:2px solid #000;flex:none}
+.leg em{margin-left:auto;font-style:normal;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-bottom:2px solid #000;font-weight:600}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+tr.t td{font-weight:900;border-bottom:0;background:var(--lime);padding:8px 6px;text-transform:uppercase}
+.note{font-size:13px;color:var(--mute);margin:0;font-weight:500}
+.copy{background:var(--pink);color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;min-height:44px;cursor:pointer}
+.copy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+/* optimiser */
+.opt{background:var(--pink);border-top:4px solid #000;border-bottom:4px solid #000;padding:40px 0}
+.opt>.wrap>h2{font-size:clamp(30px,4.5vw,48px);color:#fff;text-shadow:3px 3px 0 #000}
+.opt .intro{color:#fff;max-width:72ch;margin:12px 0 24px;font-weight:700}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
+@media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}}
+.best{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.2;margin:6px 0 16px;color:#000}
+.best b{background:var(--lime);border:3px solid #000;padding:0 8px;font-weight:900;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pbar{display:grid;grid-template-columns:76px minmax(0,1fr) 170px;gap:10px;align-items:center;font-size:14px;font-weight:800;padding:5px 0}
+.pbar div{height:24px;border:2px solid #000;background:#fff}
+.pbar div span{display:block;height:100%;background:var(--sky)}
+.pbar.on div span{background:var(--pink)}
+.pbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.top td:first-child{width:28px}
+.top tr:first-child td{font-weight:900;text-transform:uppercase;font-size:12px}
+/* footer */
+footer{background:#000;color:#fff;padding:28px 0 44px}
+footer .note{color:#cbd5e1;max-width:90ch}
+footer .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
+
+
+.pbar em small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+.mbar{display:none}
+html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html{scroll-padding-top:66px}}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  main.grid{gap:22px;padding-top:22px;padding-bottom:28px}
+  .card{padding:16px;box-shadow:4px 4px 0 #000;border-width:3px}
+  header.hero .wrap{padding-top:22px;padding-bottom:22px}
+  header.hero h1{font-size:34px}
+  header.hero p{font-size:16px;margin-top:12px}
+  .chip{font-size:12px;margin-bottom:14px;box-shadow:3px 3px 0 #000}
+  .f{grid-template-columns:minmax(0,1fr) 104px;gap:10px;padding:7px 0}
+  .f label{font-size:14px}.f small{font-size:12px}
+  input[type=number],select{padding:8px;border-width:2px}
+  .hero2{gap:10px}.hero2>div{padding:10px 12px;border-width:3px}
+  .hero2 .big{font-size:28px}
+  .kp{gap:10px}.kp b{font-size:19px}.lbl{font-size:11px}
+  .verdict{font-size:14px;padding:10px 12px}
+  .card h2{font-size:19px}
+  .opt{padding:28px 0}.opt>.wrap>h2{font-size:28px}.opt .intro{font-size:14px}
+  .best{font-size:22px}
+  .pbar{grid-template-columns:52px minmax(0,1fr) 86px;gap:8px;font-size:12px}
+  .top .pi{display:none}
+  .top td{font-size:13px;white-space:nowrap;padding:8px 4px}
+  .top td:first-child{padding-left:0}
+  footer{padding-bottom:110px}
+  .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:center;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--lime);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 10px;text-decoration:none;transition:transform .2s,opacity .2s}
+  .mbar.bad{background:var(--rose)}
+  .mbar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  .mbar small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;line-height:1.2}
+  .mbar b{display:block;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap}
+  .mbar .go{width:36px;height:36px;display:grid;place-items:center;background:#000;color:#fff;font-weight:900;font-size:18px}
+}
+@media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.hero2 .big{font-size:30px}.f{grid-template-columns:minmax(0,1fr) 116px}.pbar{grid-template-columns:62px minmax(0,1fr) 100px;font-size:12px}}
+
+[hidden]{display:none!important}
+main.grid>form{align-self:start}
+@media(min-width:861px){.lcform{position:sticky;top:100px}}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.pc{border:4px solid #000;background:#fff;padding:16px;position:relative}
+.pc.win{background:var(--lime);box-shadow:var(--sh)}
+.pc.off{opacity:.45}
+.pc h3{margin:0 0 6px;font-size:20px;font-weight:900;text-transform:uppercase;color:#000}
+.pc .rank{position:absolute;top:-14px;right:12px;background:#000;color:#fff;font-weight:900;font-size:12px;padding:3px 8px;text-transform:uppercase}
+.pc .big{font-size:34px}
+.pc dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:14px}
+.pc dt{font-weight:600}.pc dd{margin:0;font-weight:900;text-align:right}
+details.acc{border:3px solid #000;margin:0 0 12px;background:#fff}
+details.acc summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:900;text-transform:uppercase;display:flex;align-items:center;gap:10px;min-height:44px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}
+details.acc[open] summary::after{content:"−"}
+details.acc summary input{width:22px;height:22px;accent-color:#000}
+details.acc .in{padding:0 12px 10px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.cmp th{text-align:right;font-weight:900;text-transform:uppercase;font-size:12px;padding:8px 6px;border-bottom:3px solid #000}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0}
+.cmp td{padding:7px 6px;border-bottom:2px solid #000;text-align:right;font-weight:700;white-space:nowrap}
+.cmp tr.t td{background:var(--lime);font-weight:900;text-transform:uppercase}
+.hint{border:3px dashed #000;padding:10px 12px;font-size:14px;font-weight:700;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;border:3px solid #000;padding:8px 12px;font-weight:800;cursor:pointer;background:#fff;min-height:44px;font-size:14px;text-transform:uppercase}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:#000;color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg label{display:flex;gap:8px;align-items:center;border:2px solid #000;padding:8px 10px;font-weight:700;font-size:14px;background:#fff;cursor:pointer;min-height:44px}
+.tg input{width:20px;height:20px;accent-color:#000}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:2px dashed #000}
+.ck li:last-child{border-bottom:0}
+.ck input{width:24px;height:24px;accent-color:#000;margin-top:2px}
+.ck b{display:block;font-size:16px;font-weight:900;color:#000}
+.ck p{margin:3px 0 0;font-size:14px;color:#334155;font-weight:500}
+.ck .src{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;text-transform:uppercase;background:var(--sky);border:2px solid #000;padding:1px 6px}
+.ck li.done b{text-decoration:line-through;text-decoration-thickness:2px}
+.ck .cond{background:var(--rose)}
+.prog{height:22px;border:3px solid #000;background:#fff;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--lime);transition:width .2s}
+.soon{background:#000;color:#fff;border:4px solid #000;box-shadow:var(--sh);padding:18px}
+.soon h2{color:#fff}.soon li{margin:8px 0;font-weight:600}
+.soon b{color:var(--lime)}
+@media(max-width:600px){.pc .big{font-size:28px}.cmp{font-size:13px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool"></a>
+<nav><a href="../portfolio.html">Work</a><a href="../services.html">Services</a><a href="../process.html">Process</a><a href="../tools.html" aria-current="page">Tools</a></nav>
+<a class="btn" href="../contact.html">Get started</a></div></div>
+<header class="hero"><div class="wrap">
+  <a class="chip" href="../tools.html" style="color:#000;text-decoration:none">← Free tools for founders</a>
+  <h1>Quick commerce<br><span>fee comparison.</span></h1>
+  <p>Put in one product and see which app pays you most: Blinkit, Zepto, Swiggy Instamart or BigBasket, side by side.</p>
+</div></header>
+
+<main class="wrap grid">
+<form class="card" id="form" autocomplete="off">
+  <fieldset><legend>Your product</legend>
+    <div class="f"><label for="sp">Selling price (₹)<small>What the customer pays</small></label><input type="number" inputmode="decimal" id="sp" value="300" min="0" step="1"></div>
+    <div class="chk"><input type="checkbox" id="incl" checked><label for="incl">Price includes GST</label></div>
+    <div class="f"><label for="gst">GST on product (%)</label><select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option></select></div>
+    <div class="f"><label for="cogs">Product cost per unit (₹)<small>Landed cost, before GST</small></label><input type="number" inputmode="decimal" id="cogs" value="100" min="0" step="1"></div>
+    <div class="f"><label for="pack">Packaging per unit (₹)</label><input type="number" inputmode="decimal" id="pack" value="5" min="0" step="0.5"></div>
+    <div class="f"><label for="freight">Freight to warehouse per unit (₹)</label><input type="number" inputmode="decimal" id="freight" value="6" min="0" step="0.5"></div>
+    <div class="f"><label for="days">Days stock sits before selling</label><input type="number" inputmode="decimal" id="days" value="10" min="0" step="1"></div>
+    <div class="f"><label for="ads">Ads and discounts (% of price)</label><input type="number" inputmode="decimal" id="ads" value="10" min="0" step="0.5"></div>
+    <div class="f"><label for="loss">Damage, expiry, returns (% of units)</label><input type="number" inputmode="decimal" id="loss" value="3" min="0" step="0.5"></div>
+    <div class="f"><label for="units">Units sold per month, per app</label><input type="number" inputmode="decimal" id="units" value="2000" min="0" step="50"></div>
+  </fieldset>
+  <fieldset><legend>Platform fees</legend>
+    <p class="note" style="margin:0 0 12px">Tap a platform to edit its fees. Untick one to leave it out.</p>
+    <details class="acc"><summary><input type="checkbox" id="on_b" checked aria-label="Include Blinkit">Blinkit</summary><div class="in">
+      <div class="chk"><input type="checkbox" id="b_auto" checked><label for="b_auto">Commission by price slab</label></div>
+      <div class="f"><label for="b_comm">Commission (%)<small>Auto: 2% below ₹500, ~8% to ₹1,200, 18% above</small></label><input type="number" inputmode="decimal" id="b_comm" value="2" min="0" step="0.5"></div>
+      <div class="f"><label for="b_ful">Fulfilment per unit (₹)</label><input type="number" inputmode="decimal" id="b_ful" value="50" min="0" step="1"></div>
+      <div class="f"><label for="b_inw">Inwarding per unit (₹)</label><input type="number" inputmode="decimal" id="b_inw" value="5" min="0" step="0.5"></div>
+      <div class="f"><label for="b_sto">Storage per unit per day (₹)</label><input type="number" inputmode="decimal" id="b_sto" value="1" min="0" step="0.1"></div>
+    </div></details>
+    <details class="acc"><summary><input type="checkbox" id="on_z" checked aria-label="Include Zepto">Zepto</summary><div class="in">
+      <div class="f"><label for="z_comm">Commission (%)<small>Category-based, roughly 3–20%</small></label><input type="number" inputmode="decimal" id="z_comm" value="7" min="0" step="0.5"></div>
+      <div class="f"><label for="z_ful">Fulfilment per unit (₹)</label><input type="number" inputmode="decimal" id="z_ful" value="55" min="0" step="1"></div>
+      <div class="f"><label for="z_inw">Inwarding per unit (₹)</label><input type="number" inputmode="decimal" id="z_inw" value="6" min="0" step="0.5"></div>
+      <div class="f"><label for="z_t1">Storage per day, days 1–15 (₹)</label><input type="number" inputmode="decimal" id="z_t1" value="0.8" min="0" step="0.1"></div>
+      <div class="f"><label for="z_t2">Storage per day, days 16–30 (₹)</label><input type="number" inputmode="decimal" id="z_t2" value="1.2" min="0" step="0.1"></div>
+      <div class="f"><label for="z_t3">Storage per day, after 30 (₹)</label><input type="number" inputmode="decimal" id="z_t3" value="1.8" min="0" step="0.1"></div>
+    </div></details>
+    <details class="acc"><summary><input type="checkbox" id="on_i" checked aria-label="Include Swiggy Instamart">Swiggy Instamart</summary><div class="in">
+      <div class="f"><label for="i_comm">Commission (%)<small>Reported 15%, moving to 20–22%</small></label><input type="number" inputmode="decimal" id="i_comm" value="18" min="0" step="0.5"></div>
+      <div class="f"><label for="i_ful">Delivery fee per order (₹)<small>Reported ₹10–30</small></label><input type="number" inputmode="decimal" id="i_ful" value="20" min="0" step="1"></div>
+      <div class="f"><label for="i_inw">Inwarding per unit (₹)<small>Reported ₹2–4</small></label><input type="number" inputmode="decimal" id="i_inw" value="3" min="0" step="0.5"></div>
+      <div class="f"><label for="i_sto">Storage per unit per day (₹)<small>Reported ₹0.50–1.50</small></label><input type="number" inputmode="decimal" id="i_sto" value="1" min="0" step="0.1"></div>
+      <div class="f"><label for="i_free">Free storage days<small>Reported 15–30</small></label><input type="number" inputmode="decimal" id="i_free" value="15" min="0" step="1"></div>
+    </div></details>
+    <details class="acc"><summary><input type="checkbox" id="on_bb" checked aria-label="Include BigBasket">BigBasket</summary><div class="in">
+      <div class="f"><label for="bb_m">BigBasket's margin (% of selling price)<small>BigBasket mostly buys stock from you. Reported 10–25%</small></label><input type="number" inputmode="decimal" id="bb_m" value="20" min="0" step="0.5"></div>
+      <p class="note">No commission or fulfilment fees: BigBasket pays you the selling price minus its margin, then sells the stock itself.</p>
+    </div></details>
+  </fieldset>
+  <button type="button" class="btn w" id="reset">Reset to defaults</button>
+</form>
+
+<section class="res" id="results">
+  <div class="card">
+    <div class="lbl">Most profitable</div>
+    <p class="best" id="best"></p>
+    <div class="pf" id="cards"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-bottom:12px">Profit per unit</h2>
+    <div id="bars"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-bottom:10px">Side-by-side breakdown</h2>
+    <div class="scroll"><table class="cmp" id="tbl"></table></div>
+    <p class="note" style="margin-top:12px">Per unit. Profit is worked out excluding GST: the GST on platform fees and the 0.5% TCS come back to you as credits.</p>
+  </div>
+</section>
+</main>
+<a href="#results" class="mbar" id="mbar" aria-label="Jump to results"><span><small>Best app</small><b id="mBest"></b></span><span><small>Profit / unit</small><b id="mProfit"></b></span><span><small>Margin</small><b id="mMargin"></b></span><span class="go">↓</span></a>
+
+<footer><div class="wrap">
+  <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
+  <div class="row"><strong>Packaging built to win the quick-commerce shelf.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
+  <p class="note">Default fees are estimates from public seller guides and news reports (December 2026). None of these platforms publishes an official rate card, and your agreement may differ, so edit each platform's fees to match your own terms. Blinkit commission slabs: 2% below ₹500, an estimated 8% for ₹500–1,200, up to 18% above. Zepto: ₹55 fulfilment, ₹6 inwarding, tiered storage. Instamart: commission reported at 15% and rising to 20–22%, delivery ₹10–30 per order. BigBasket mostly buys stock outright at a margin of 10–25%. The 0.5% GST TCS and the 18% GST on fees come back to you as credits.</p>
+</div></footer>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const inr=x=>(x<0?"−":"")+"₹"+Math.abs(x).toLocaleString("en-IN",{maximumFractionDigits:Math.abs(x)<100?2:0});
+const pct=x=>(isFinite(x)?x.toFixed(1):"0")+"%";
+const val=id=>{const e=$(id);if(!e)return 0;return e.type==="checkbox"?e.checked:e.tagName==="SELECT"?e.value:(+e.value||0)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+{
+const slab=p=>p<500?2:p<=1200?8:18;
+const COL={blinkit:"#bef264",zepto:"#f33fab",instamart:"#fb7185",bigbasket:"#5fb8f0"};
+const D={};document.querySelectorAll("#form input,#form select").forEach(e=>D[e.id]=e.type==="checkbox"?e.checked:e.value);
+function calc(){
+  const v={};for(const k in D)v[k]=val(k);
+  const g=+v.gst/100, price=v.incl?v.sp:v.sp*(1+g), tax=price/(1+g);
+  const goods=v.cogs+v.pack+v.freight, ads=tax*v.ads/100, loss=goods*v.loss/100, d=v.days;
+  const mk=(key,name,on,commPct,ful,inw,sto)=>{const comm=price*commPct/100,fees=comm+ful+inw+sto,fg=fees*.18,tcs=tax*.005;
+    return{key,name,on,model:"Marketplace",commPct,comm,ful,inw,sto,margin:0,fees,fg,tcs,payout:price-fees-fg-tcs,profit:tax-fees-goods-ads-loss}};
+  if(v.b_auto)$("b_comm").value=slab(price);$("b_comm").disabled=v.b_auto;
+  const bc=v.b_auto?slab(price):v.b_comm;
+  const zs=Math.min(d,15)*v.z_t1+Math.max(0,Math.min(d,30)-15)*v.z_t2+Math.max(0,d-30)*v.z_t3;
+  const isto=Math.max(0,d-v.i_free)*v.i_sto;
+  const bbT=price*(1-v.bb_m/100), bbTax=bbT/(1+g);
+  const rows=[
+    mk("blinkit","Blinkit",v.on_b,bc,v.b_ful,v.b_inw,v.b_sto*d),
+    mk("zepto","Zepto",v.on_z,v.z_comm,v.z_ful,v.z_inw,zs),
+    mk("instamart","Instamart",v.on_i,v.i_comm,v.i_ful,v.i_inw,isto),
+    {key:"bigbasket",name:"BigBasket",on:v.on_bb,model:"Buys your stock",commPct:0,comm:0,ful:0,inw:0,sto:0,margin:tax-bbTax,fees:tax-bbTax,fg:0,tcs:0,payout:bbT,profit:bbTax-goods-ads-loss}
+  ];
+  rows.forEach(r=>{r.marginPct=r.profit/price*100;r.month=r.profit*v.units;r.feePct=(r.fees+r.fg)/price*100});
+  return{v,price,tax,goods,ads,loss,rows};
+}
+function draw(){
+  const c=calc(), on=c.rows.filter(r=>r.on).sort((a,b)=>b.profit-a.profit);
+  const all=[...on,...c.rows.filter(r=>!r.on)];
+  if(!on.length){$("best").textContent="Tick at least one platform.";$("cards").innerHTML="";$("bars").innerHTML="";$("tbl").innerHTML="";return}
+  const b=on[0], nx=on[1];
+  $("best").innerHTML=b.profit<0?`Every platform loses money at this price. The least bad is <b>${b.name}</b>.`:
+    `<b>${b.name}</b> makes the most: ${inr(b.profit)} per unit${nx?`, ${inr(b.profit-nx.profit)} more than ${nx.name}`:""}.`;
+  $("cards").innerHTML=all.map((r,i)=>`<div class="pc${r.on&&r===b?" win":""}${r.on?"":" off"}">${r.on?`<span class="rank">#${on.indexOf(r)+1}</span>`:""}<h3>${r.name}</h3>
+    <div class="lbl">Profit per unit</div><div class="big${r.profit<0?" neg":""}">${inr(r.profit)}</div>
+    <dl><dt>Margin</dt><dd>${pct(r.marginPct)}</dd><dt>Paid to you</dt><dd>${inr(r.payout)}</dd><dt>Fees, % of price</dt><dd>${pct(r.feePct)}</dd><dt>Monthly profit</dt><dd class="${r.month<0?"neg":""}">${inr(r.month)}</dd></dl></div>`).join("");
+  const mx=Math.max(...on.map(r=>Math.abs(r.profit)),1);
+  $("bars").innerHTML=on.map(r=>`<div class="pbar${r===b?" on":""}"><span>${r.name}</span><div><span style="width:${Math.max(Math.abs(r.profit)/mx*100,1)}%;background:${r.profit<0?"#d1006f":COL[r.key]}"></span></div><em>${inr(r.profit)}<small>${pct(r.marginPct)} margin</small></em></div>`).join("");
+  const L=[["Customer pays",r=>c.price],["− GST on product",r=>-(c.price-c.tax)],["− Commission",r=>-r.comm],["− Fulfilment / delivery",r=>-r.ful],["− Inwarding",r=>-r.inw],[`− Storage (${c.v.days} days)`,r=>-r.sto],["− BigBasket margin",r=>-r.margin],["− Product, packaging, freight",r=>-c.goods],["− Ads & discounts",r=>-c.ads],["− Damage & returns",r=>-c.loss],["= Profit per unit",r=>r.profit,1],["Paid to your bank",r=>r.payout]];
+  $("tbl").innerHTML=`<tr><th>Per unit</th>${on.map(r=>`<th>${r.name}</th>`).join("")}</tr>`+L.map(([t,f,tot])=>`<tr${tot?' class="t"':""}><td>${t}</td>${on.map(r=>{const x=f(r);return`<td class="${tot&&x<0?"neg":""}">${Math.abs(x)<0.005?"—":inr(x)}</td>`}).join("")}</tr>`).join("");
+  $("mBest").textContent=b.name;$("mProfit").textContent=inr(b.profit);$("mMargin").textContent=pct(b.marginPct);
+  $("mbar").classList.toggle("bad",b.profit<0);
+}
+$("form").addEventListener("input",draw);$("form").addEventListener("change",draw);
+document.querySelectorAll("details.acc summary input").forEach(e=>e.addEventListener("click",ev=>ev.stopPropagation()));
+$("reset").addEventListener("click",()=>{for(const k in D){const e=$(k);if(e.type==="checkbox")e.checked=D[k];else e.value=D[k]}draw()});
+const io=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:.15});
+io.observe($("results"));io.observe(document.querySelector("footer"));
+draw();
+}
+
+</script>
+</body>
+</html>

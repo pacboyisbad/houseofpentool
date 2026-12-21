@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon vs Flipkart Seller Profit Calculator | House of Pentool</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Free Amazon India and Flipkart seller fee calculator: referral and commission, closing and fixed fees, weight handling and shipping, FBA pick and pack and storage, payout and profit per order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f5f7;--ink:#0f172a;--blk:#000;--pink:#f33fab;--sky:#5fb8f0;--lime:#bef264;--rose:#fb7185;--white:#fff;--mute:#475569;--sh:6px 6px 0 #000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.02;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#000}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* top bar */
+.topbar{background:var(--pink);border-bottom:4px solid #000}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.topbar{position:sticky;top:0;z-index:50}
+.brand{display:flex;flex:none}.brand img{height:56px;width:auto;display:block}
+.topbar nav{display:flex;gap:32px}
+.topbar nav a{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#000;text-decoration:none;padding:8px 0}
+.topbar nav a:hover,.topbar nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
+@media(max-width:767px){.brand img{height:32px}.topbar nav{gap:8px}.topbar nav a{font-size:10px;letter-spacing:0}.topbar .btn{white-space:nowrap;font-size:10px;padding:6px 8px;min-height:34px;box-shadow:2px 2px 0 #000;border-width:2px}.topbar .wrap{min-height:56px;gap:8px;padding:0 12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:3px solid #000;box-shadow:5px 5px 0 #000;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:#000;background:var(--lime);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+.btn:focus-visible{outline:3px solid #000;outline-offset:3px}
+.btn.w{background:#fff}.btn.p{background:var(--pink);color:#fff}
+/* hero */
+header.hero{background:var(--sky);border-bottom:4px solid #000}
+header.hero .wrap{padding-top:36px;padding-bottom:30px}
+.chip{display:inline-block;background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-weight:900;text-transform:uppercase;font-size:14px;transform:rotate(-2deg);margin-bottom:18px}
+header.hero h1{font-size:clamp(36px,6vw,64px)}
+header.hero h1 span{display:inline-block;background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:0 12px;transform:rotate(-1.5deg);margin-top:6px}
+header.hero p{max-width:62ch;margin:16px 0 0;font-weight:700;font-size:18px;color:#000}
+/* layout + cards */
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-top:32px;padding-bottom:36px}
+@media(max-width:860px){main.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:22px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{display:inline-block;font-weight:900;text-transform:uppercase;background:var(--lime);border:3px solid #000;padding:3px 10px;margin-bottom:10px;font-size:14px;color:#000}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed #000}
+.f:last-child{border-bottom:0}
+.f label{font-size:15px;font-weight:700;color:#000}
+.f small{display:block;color:var(--mute);font-size:13px;line-height:1.3;font-weight:500}
+input[type=number],select{width:100%;background:#fff;color:#000;border:3px solid #000;border-radius:0;padding:9px 10px;font:800 16px "Plus Jakarta Sans",sans-serif;min-height:44px;text-align:right}
+select{text-align:left}
+input[type=number]:disabled{background:#eee;color:#555}
+input:focus-visible,select:focus-visible{outline:none;box-shadow:4px 4px 0 var(--pink)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:#000}
+/* results */
+.res{display:flex;flex-direction:column;gap:28px}
+.hero2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hero2>div{border:4px solid #000;padding:14px 16px;background:var(--lime)}
+.hero2>div+div{background:var(--sky)}
+.big{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.05;color:#000}
+.lbl{color:#000;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.neg{color:#d1006f!important}
+.hero2>div.bad{background:var(--rose)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{border-top:3px solid #000;padding-top:8px}
+.kp b{display:block;font-size:22px;font-weight:900;color:#000}
+.verdict{border:3px solid #000;padding:12px 16px;background:var(--lime);font-size:15px;font-weight:700;color:#000;box-shadow:4px 4px 0 #000}
+.verdict.bad{background:var(--rose)}
+.card h2{font-size:22px}
+.bar{display:flex;height:52px;border:3px solid #000;overflow:hidden;background:#fff}
+.bar span{height:100%;transition:width .25s;border-right:2px solid #000}
+.bar span:last-child{border-right:0}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:14px;font-size:14px;font-weight:700}
+.leg div{display:flex;gap:8px;align-items:center}
+.leg i{width:14px;height:14px;border:2px solid #000;flex:none}
+.leg em{margin-left:auto;font-style:normal;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-bottom:2px solid #000;font-weight:600}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+tr.t td{font-weight:900;border-bottom:0;background:var(--lime);padding:8px 6px;text-transform:uppercase}
+.note{font-size:13px;color:var(--mute);margin:0;font-weight:500}
+.copy{background:var(--pink);color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;min-height:44px;cursor:pointer}
+.copy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+/* optimiser */
+.opt{background:var(--pink);border-top:4px solid #000;border-bottom:4px solid #000;padding:40px 0}
+.opt>.wrap>h2{font-size:clamp(30px,4.5vw,48px);color:#fff;text-shadow:3px 3px 0 #000}
+.opt .intro{color:#fff;max-width:72ch;margin:12px 0 24px;font-weight:700}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
+@media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}}
+.best{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.2;margin:6px 0 16px;color:#000}
+.best b{background:var(--lime);border:3px solid #000;padding:0 8px;font-weight:900;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pbar{display:grid;grid-template-columns:76px minmax(0,1fr) 170px;gap:10px;align-items:center;font-size:14px;font-weight:800;padding:5px 0}
+.pbar div{height:24px;border:2px solid #000;background:#fff}
+.pbar div span{display:block;height:100%;background:var(--sky)}
+.pbar.on div span{background:var(--pink)}
+.pbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.top td:first-child{width:28px}
+.top tr:first-child td{font-weight:900;text-transform:uppercase;font-size:12px}
+/* footer */
+footer{background:#000;color:#fff;padding:28px 0 44px}
+footer .note{color:#cbd5e1;max-width:90ch}
+footer .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
+
+
+.pbar em small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+.mbar{display:none}
+html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html{scroll-padding-top:66px}}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  main.grid{gap:22px;padding-top:22px;padding-bottom:28px}
+  .card{padding:16px;box-shadow:4px 4px 0 #000;border-width:3px}
+  header.hero .wrap{padding-top:22px;padding-bottom:22px}
+  header.hero h1{font-size:34px}
+  header.hero p{font-size:16px;margin-top:12px}
+  .chip{font-size:12px;margin-bottom:14px;box-shadow:3px 3px 0 #000}
+  .f{grid-template-columns:minmax(0,1fr) 104px;gap:10px;padding:7px 0}
+  .f label{font-size:14px}.f small{font-size:12px}
+  input[type=number],select{padding:8px;border-width:2px}
+  .hero2{gap:10px}.hero2>div{padding:10px 12px;border-width:3px}
+  .hero2 .big{font-size:28px}
+  .kp{gap:10px}.kp b{font-size:19px}.lbl{font-size:11px}
+  .verdict{font-size:14px;padding:10px 12px}
+  .card h2{font-size:19px}
+  .opt{padding:28px 0}.opt>.wrap>h2{font-size:28px}.opt .intro{font-size:14px}
+  .best{font-size:22px}
+  .pbar{grid-template-columns:52px minmax(0,1fr) 86px;gap:8px;font-size:12px}
+  .top .pi{display:none}
+  .top td{font-size:13px;white-space:nowrap;padding:8px 4px}
+  .top td:first-child{padding-left:0}
+  footer{padding-bottom:110px}
+  .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:center;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--lime);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 10px;text-decoration:none;transition:transform .2s,opacity .2s}
+  .mbar.bad{background:var(--rose)}
+  .mbar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  .mbar small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;line-height:1.2}
+  .mbar b{display:block;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap}
+  .mbar .go{width:36px;height:36px;display:grid;place-items:center;background:#000;color:#fff;font-weight:900;font-size:18px}
+}
+@media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.hero2 .big{font-size:30px}.f{grid-template-columns:minmax(0,1fr) 116px}.pbar{grid-template-columns:62px minmax(0,1fr) 100px;font-size:12px}}
+
+[hidden]{display:none!important}
+main.grid>form{align-self:start}
+@media(min-width:861px){.lcform{position:sticky;top:100px}}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.pc{border:4px solid #000;background:#fff;padding:16px;position:relative}
+.pc.win{background:var(--lime);box-shadow:var(--sh)}
+.pc.off{opacity:.45}
+.pc h3{margin:0 0 6px;font-size:20px;font-weight:900;text-transform:uppercase;color:#000}
+.pc .rank{position:absolute;top:-14px;right:12px;background:#000;color:#fff;font-weight:900;font-size:12px;padding:3px 8px;text-transform:uppercase}
+.pc .big{font-size:34px}
+.pc dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:14px}
+.pc dt{font-weight:600}.pc dd{margin:0;font-weight:900;text-align:right}
+details.acc{border:3px solid #000;margin:0 0 12px;background:#fff}
+details.acc summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:900;text-transform:uppercase;display:flex;align-items:center;gap:10px;min-height:44px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}
+details.acc[open] summary::after{content:"−"}
+details.acc summary input{width:22px;height:22px;accent-color:#000}
+details.acc .in{padding:0 12px 10px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.cmp th{text-align:right;font-weight:900;text-transform:uppercase;font-size:12px;padding:8px 6px;border-bottom:3px solid #000}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0}
+.cmp td{padding:7px 6px;border-bottom:2px solid #000;text-align:right;font-weight:700;white-space:nowrap}
+.cmp tr.t td{background:var(--lime);font-weight:900;text-transform:uppercase}
+.hint{border:3px dashed #000;padding:10px 12px;font-size:14px;font-weight:700;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;border:3px solid #000;padding:8px 12px;font-weight:800;cursor:pointer;background:#fff;min-height:44px;font-size:14px;text-transform:uppercase}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:#000;color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg label{display:flex;gap:8px;align-items:center;border:2px solid #000;padding:8px 10px;font-weight:700;font-size:14px;background:#fff;cursor:pointer;min-height:44px}
+.tg input{width:20px;height:20px;accent-color:#000}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:2px dashed #000}
+.ck li:last-child{border-bottom:0}
+.ck input{width:24px;height:24px;accent-color:#000;margin-top:2px}
+.ck b{display:block;font-size:16px;font-weight:900;color:#000}
+.ck p{margin:3px 0 0;font-size:14px;color:#334155;font-weight:500}
+.ck .src{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;text-transform:uppercase;background:var(--sky);border:2px solid #000;padding:1px 6px}
+.ck li.done b{text-decoration:line-through;text-decoration-thickness:2px}
+.ck .cond{background:var(--rose)}
+.prog{height:22px;border:3px solid #000;background:#fff;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--lime);transition:width .2s}
+.soon{background:#000;color:#fff;border:4px solid #000;box-shadow:var(--sh);padding:18px}
+.soon h2{color:#fff}.soon li{margin:8px 0;font-weight:600}
+.soon b{color:var(--lime)}
+@media(max-width:600px){.pc .big{font-size:28px}.cmp{font-size:13px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool"></a>
+<nav><a href="../portfolio.html">Work</a><a href="../services.html">Services</a><a href="../process.html">Process</a><a href="../tools.html" aria-current="page">Tools</a></nav>
+<a class="btn" href="../contact.html">Get started</a></div></div>
+<header class="hero"><div class="wrap">
+  <a class="chip" href="../tools.html" style="color:#000;text-decoration:none">← Free tools for founders</a>
+  <h1>Amazon vs Flipkart<br><span>profit calculator.</span></h1>
+  <p>See what Amazon and Flipkart each deduct from one order, what reaches your bank, and which site makes you more.</p>
+</div></header>
+
+<main class="wrap grid">
+<form class="card" id="form" autocomplete="off">
+  <fieldset><legend>Your product</legend>
+    <div class="f"><label for="sp">Selling price incl. GST (₹)<small>What the customer pays</small></label><input type="number" inputmode="decimal" id="sp" value="599" min="0" step="1"></div>
+    <div class="f"><label for="gst">GST on product (%)</label><select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option></select></div>
+    <div class="f"><label for="cogs">Product cost per unit (₹)<small>Landed cost, before GST</small></label><input type="number" inputmode="decimal" id="cogs" value="200" min="0" step="1"></div>
+    <div class="f"><label for="pack">Packaging per unit (₹)<small>Box, mailer, tape</small></label><input type="number" inputmode="decimal" id="pack" value="15" min="0" step="0.5"></div>
+    <div class="f"><label for="wt">Packed weight (grams)</label><input type="number" inputmode="decimal" id="wt" value="400" min="0" step="10"></div>
+    <div class="f"><label for="dl">Box length (cm)</label><input type="number" inputmode="decimal" id="dl" value="20" min="0" step="0.5"></div>
+    <div class="f"><label for="dw">Box width (cm)</label><input type="number" inputmode="decimal" id="dw" value="15" min="0" step="0.5"></div>
+    <div class="f"><label for="dh">Box height (cm)</label><input type="number" inputmode="decimal" id="dh" value="8" min="0" step="0.5"></div>
+    <div class="f"><label for="ads">Ads and discounts (% of price)</label><input type="number" inputmode="decimal" id="ads" value="10" min="0" step="0.5"></div>
+    <div class="f"><label for="ret">Returned orders (%)<small>You lose shipping both ways on these</small></label><input type="number" inputmode="decimal" id="ret" value="5" min="0" step="0.5"></div>
+    <div class="f"><label for="units">Orders per month, per site</label><input type="number" inputmode="decimal" id="units" value="500" min="0" step="10"></div>
+  </fieldset>
+  <details class="acc" open><summary>Amazon fees</summary><div class="in">
+    <div class="f"><label for="a_ch">How Amazon ships it</label><select id="a_ch"><option value="fr" selected>FBA, regional</option><option value="fn">FBA, national</option><option value="es">Easy Ship</option><option value="ss">Self Ship</option></select></div>
+    <div class="f"><label for="a_lo">Referral fee under ₹1,000 (%)<small>0% in most categories</small></label><input type="number" inputmode="decimal" id="a_lo" value="0" min="0" step="0.5"></div>
+    <div class="f"><label for="a_hi">Referral fee at ₹1,000+ (%)<small>Check your category's rate</small></label><input type="number" inputmode="decimal" id="a_hi" value="8" min="0" step="0.5"></div>
+    <div class="chk"><input type="checkbox" id="a_cauto" checked><label for="a_cauto">Closing fee by price band</label></div>
+    <div class="f"><label for="a_close">Closing fee (₹)<small>Auto: ₹21 / ₹19 / ~₹35 / ₹75 by band</small></label><input type="number" inputmode="decimal" id="a_close" value="21" min="0" step="1"></div>
+    <div class="f"><label for="a_days">Days stock sits in FBA<small>For storage at ₹50 per cubic foot a month</small></label><input type="number" inputmode="decimal" id="a_days" value="30" min="0" step="1"></div>
+    <div class="f"><label for="a_ss">Your courier cost per order (₹)<small>Self Ship only</small></label><input type="number" inputmode="decimal" id="a_ss" value="60" min="0" step="1"></div>
+  </div></details>
+  <details class="acc" open><summary>Flipkart fees</summary><div class="in">
+    <div class="f"><label for="f_comm">Commission (%)<small>Check your category's rate</small></label><input type="number" inputmode="decimal" id="f_comm" value="8" min="0" step="0.5"></div>
+    <div class="chk"><input type="checkbox" id="f_zero"><label for="f_zero">Zero commission under ₹1,000 (if your category qualifies)</label></div>
+    <div class="f"><label for="f_coll">Collection fee (%)<small>About 2% prepaid</small></label><input type="number" inputmode="decimal" id="f_coll" value="2" min="0" step="0.1"></div>
+    <div class="chk"><input type="checkbox" id="f_fauto" checked><label for="f_fauto">Fixed fee by price band</label></div>
+    <div class="f"><label for="f_fix">Fixed fee (₹)<small>Auto: ₹20 / ₹30 / ₹60 by band</small></label><input type="number" inputmode="decimal" id="f_fix" value="30" min="0" step="1"></div>
+    <div class="f"><label for="f_zone">Delivery zone</label><select id="f_zone"><option value="l">Local</option><option value="z" selected>Zonal</option><option value="n">National</option></select></div>
+    <div class="f"><label for="f_base">Shipping, first 500 g (₹)</label><input type="number" inputmode="decimal" id="f_base" value="55" min="0" step="1"></div>
+    <div class="f"><label for="f_add">Shipping, each extra 500 g (₹)</label><input type="number" inputmode="decimal" id="f_add" value="20" min="0" step="1"></div>
+  </div></details>
+  <button type="button" class="btn w" id="reset">Reset to defaults</button>
+</form>
+
+<section class="res" id="results">
+  <div class="card">
+    <div class="lbl">Better site for this product</div>
+    <p class="best" id="best"></p>
+    <div class="pf" id="cards"></div>
+    <p class="hint" id="cliff" style="margin-top:16px" hidden></p>
+    <p class="note" id="wnote" style="margin-top:12px"></p>
+  </div>
+  <div class="card">
+    <h2 style="margin-bottom:10px">Side-by-side breakdown</h2>
+    <div class="scroll"><table class="cmp" id="tbl"></table></div>
+    <p class="note" style="margin-top:12px">Per order. Fees carry 18% GST, which you claim back, so profit is worked out excluding GST.</p>
+  </div>
+</section>
+</main>
+<a href="#results" class="mbar" id="mbar" aria-label="Jump to results"><span><small>Amazon</small><b id="mA"></b></span><span><small>Flipkart</small><b id="mF"></b></span><span><small>Better</small><b id="mB"></b></span><span class="go">↓</span></a>
+
+<footer><div class="wrap">
+  <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
+  <div class="row"><strong>Listing images that win the click on Amazon and Flipkart.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
+  <p class="note">Amazon defaults come from Amazon India's published rate card as reported in November 2026: 0% referral fee below ₹1,000 in most categories; closing fees of ₹21 (up to ₹300), ₹19 (₹301–500) and ₹75 (above ₹1,000) for common fee groups, with ~₹35 estimated for ₹501–1,000; weight handling at the Standard tier from 16 March 2026 (FBA regional ₹39, national ₹65, Easy Ship ₹55 for the first 500 g); FBA pick and pack ₹17 up to 1 kg plus ₹5 per extra kg; storage ₹50 per cubic foot a month. Closing fees vary by category group and channel. Flipkart doesn't publish its rate card outside Seller Hub, so its defaults are indicative: replace them with your own. The 0.5% GST TCS and the 18% GST on fees come back to you as credits.</p>
+</div></footer>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const inr=x=>(x<0?"−":"")+"₹"+Math.abs(x).toLocaleString("en-IN",{maximumFractionDigits:Math.abs(x)<100?2:0});
+const pct=x=>(isFinite(x)?x.toFixed(1):"0")+"%";
+const val=id=>{const e=$(id);if(!e)return 0;return e.type==="checkbox"?e.checked:e.tagName==="SELECT"?e.value:(+e.value||0)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+{
+const G={fr:[39,54,78,24,13],fn:[65,85,122,34,18],es:[55,75,112,34,18]};
+const FZ={l:[40,15],z:[55,20],n:[75,25]};
+const D={};document.querySelectorAll("#form input,#form select").forEach(e=>D[e.id]=e.type==="checkbox"?e.checked:e.value);
+const closeAuto=p=>p<=300?21:p<=500?19:p<=1000?35:75;
+const fixAuto=p=>p<=500?20:p<=1000?30:60;
+function wfee(g,w){if(w<=.5)return g[0];if(w<=1)return g[1];if(w<=2)return g[2];if(w<=5)return g[2]+Math.ceil(w-2)*g[3];return g[2]+3*g[3]+Math.ceil(w-5)*g[4]}
+function calc(v,price){
+  const g=+v.gst/100,tax=price/(1+g),vol=v.dl*v.dw*v.dh,w=Math.max(v.wt/1000,vol/5000),goods=v.cogs+v.pack,ads=tax*v.ads/100;
+  // Amazon
+  const ch=v.a_ch,ref=price*(price<1000?v.a_lo:v.a_hi)/100,close=v.a_cauto?closeAuto(price):v.a_close;
+  const wf=ch==="ss"?0:wfee(G[ch],w);
+  const pp=ch==="fr"||ch==="fn"?17+Math.max(0,Math.ceil(Math.min(w,5)-1))*5:0;
+  const sto=ch==="fr"||ch==="fn"?50*(vol/28316.85)*v.a_days/30:0;
+  const courier=ch==="ss"?v.a_ss:0;
+  const aFees=ref+close+wf+pp+sto, aShip=wf+courier, aRet=v.ret/100*aShip*2;
+  const A={name:"Amazon",ref,close,ship:wf,pp,sto,courier,coll:0,fees:aFees,fg:aFees*.18,tcs:tax*.005,ret:aRet};
+  // Flipkart
+  const comm=(v.f_zero&&price<1000)?0:price*v.f_comm/100,coll=price*v.f_coll/100,fix=v.f_fauto?fixAuto(price):v.f_fix;
+  const fs=v.f_base+Math.ceil(Math.max(0,w-.5)/.5)*v.f_add;
+  const fFees=comm+coll+fix+fs,fRet=v.ret/100*fs*2;
+  const F={name:"Flipkart",ref:comm,close:fix,ship:fs,pp:0,sto:0,courier:0,coll,fees:fFees,fg:fFees*.18,tcs:tax*.005,ret:fRet};
+  for(const X of[A,F]){X.payout=price-X.fees-X.fg-X.tcs;X.profit=tax-X.fees-X.courier-goods-ads-X.ret;X.margin=X.profit/price*100;X.month=X.profit*v.units;X.feePct=(X.fees+X.fg)/price*100}
+  return{tax,goods,ads,w,A,F};
+}
+function draw(){
+  const v={};for(const k in D)v[k]=val(k);
+  if(v.a_cauto)$("a_close").value=closeAuto(v.sp);$("a_close").disabled=v.a_cauto;
+  if(v.f_fauto)$("f_fix").value=fixAuto(v.sp);$("f_fix").disabled=v.f_fauto;
+  $("a_ss").disabled=v.a_ch!=="ss";$("a_days").disabled=!(v.a_ch==="fr"||v.a_ch==="fn");
+  const c=calc(v,v.sp),A=c.A,F=c.F,best=A.profit>=F.profit?A:F,other=best===A?F:A;
+  $("best").innerHTML=best.profit<0?`Both sites lose money at this price. <b>${best.name}</b> loses less.`:`<b>${best.name}</b> makes ${inr(best.profit-other.profit)} more per order.`;
+  $("cards").innerHTML=[A,F].map(r=>`<div class="pc${r===best?" win":""}"><h3>${r.name}</h3><div class="lbl">Profit per order</div><div class="big${r.profit<0?" neg":""}">${inr(r.profit)}</div>
+    <dl><dt>Margin</dt><dd>${pct(r.margin)}</dd><dt>Paid to you</dt><dd>${inr(r.payout)}</dd><dt>Fees, % of price</dt><dd>${pct(r.feePct)}</dd><dt>Monthly profit</dt><dd class="${r.month<0?"neg":""}">${inr(r.month)}</dd></dl></div>`).join("");
+  $("wnote").textContent=`Charged on ${c.w.toFixed(2)} kg: the higher of the actual weight and the box's volumetric weight (L × W × H ÷ 5,000).`;
+  const cl=$("cliff");
+  if(v.sp>=1000&&v.sp<1150&&v.a_hi>v.a_lo){const at=calc(v,999).A;cl.hidden=false;cl.textContent=`Price tip: at ₹999 Amazon's referral fee drops to ${v.a_lo}%. Your Amazon profit would be ${inr(at.profit)} per order instead of ${inr(A.profit)}, before any change in sales.`}else cl.hidden=true;
+  const L=[["Customer pays",r=>v.sp],["− GST on product",r=>-(v.sp-c.tax)],["− Referral / commission",r=>-r.ref],["− Closing / fixed fee",r=>-r.close],["− Collection fee",r=>-r.coll],["− Shipping / weight handling",r=>-r.ship],["− Pick & pack (FBA)",r=>-r.pp],["− Storage (FBA)",r=>-r.sto],["− Your courier (Self Ship)",r=>-r.courier],["− Product + packaging",r=>-c.goods],["− Ads & discounts",r=>-c.ads],["− Shipping lost on returns",r=>-r.ret],["= Profit per order",r=>r.profit,1],["Paid to your bank",r=>r.payout]];
+  $("tbl").innerHTML=`<tr><th>Per order</th><th>Amazon</th><th>Flipkart</th></tr>`+L.map(([t,f,tot])=>`<tr${tot?' class="t"':""}><td>${t}</td>${[A,F].map(r=>{const x=f(r);return`<td class="${tot&&x<0?"neg":""}">${Math.abs(x)<0.005?"—":inr(x)}</td>`}).join("")}</tr>`).join("");
+  $("mA").textContent=inr(A.profit);$("mF").textContent=inr(F.profit);$("mB").textContent=best.name;
+  $("mbar").classList.toggle("bad",best.profit<0);
+}
+$("f_zone").addEventListener("change",()=>{const z=FZ[$("f_zone").value];$("f_base").value=z[0];$("f_add").value=z[1]});
+$("form").addEventListener("input",draw);$("form").addEventListener("change",draw);
+$("reset").addEventListener("click",()=>{for(const k in D){const e=$(k);if(e.type==="checkbox")e.checked=D[k];else e.value=D[k]}draw()});
+const io=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:.15});
+io.observe($("results"));io.observe(document.querySelector("footer"));
+draw();
+}
+
+</script>
+</body>
+</html>

@@ -156,7 +156,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html
   <fieldset><legend>Your product</legend>
     <div class="f"><label for="sp">Selling price (₹)<small>What the customer pays on Blinkit</small></label><input type="number" inputmode="decimal" id="sp" value="300" min="1" step="1"></div>
     <div class="chk"><input type="checkbox" id="incl" checked><label for="incl">Price includes GST</label></div>
-    <div class="f"><label for="gst">GST on product (%)</label><select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="40">40%</option></select></div>
+    <div class="f"><label for="gst">GST on product (%)</label><select id="gst"><option value="0">0%</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option></select></div>
     <div class="f"><label for="cogs">Product cost per unit (₹)<small>Manufacturing / landed cost, before GST</small></label><input type="number" inputmode="decimal" id="cogs" value="100" min="0" step="1"></div>
     <div class="f"><label for="pack">Packaging per unit (₹)</label><input type="number" inputmode="decimal" id="pack" value="5" min="0" step="0.5"></div>
     <div class="f"><label for="freight">Freight to Blinkit warehouse per unit (₹)</label><input type="number" inputmode="decimal" id="freight" value="6" min="0" step="0.5"></div>
@@ -244,7 +244,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html
 <footer><div class="wrap">
   <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
   <div class="row"><strong>Packaging that sells itself on Blinkit.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
-  <p class="note">The default fees are estimates from public seller guides and news reports (Dec 2026). Blinkit doesn't publish an official rate card, and your agreement may differ. Check every number against your Seller Hub. The auto commission slabs are 2% below ₹500, an estimated 8% for ₹500–1,200, and up to 18% above ₹1,200. You get the 1% TCS back as a GST credit, so it reduces your payout but not your profit. Profit is worked out excluding GST, assuming you claim input credit on Blinkit's fees and your product inputs. This applies to the marketplace model. If Blinkit buys your stock outright (inventory model), your cost is the margin Blinkit takes off MRP instead.</p>
+  <p class="note">The default fees are estimates from public seller guides and news reports (Dec 2026). Blinkit doesn't publish an official rate card, and your agreement may differ. Check every number against your Seller Hub. The auto commission slabs are 2% below ₹500, an estimated 8% for ₹500–1,200, and up to 18% above ₹1,200. You get the 0.5% GST TCS back as a credit, so it reduces your payout but not your profit. Profit is worked out excluding GST, assuming you claim input credit on Blinkit's fees and your product inputs. This applies to the marketplace model. If Blinkit buys your stock outright (inventory model), your cost is the margin Blinkit takes off MRP instead.</p>
 </div></footer>
 
 <script>
@@ -268,7 +268,7 @@ function calc(v,sp){
   const ful=v.ful,inw=v.inw,stor=v.stor*v.days;
   const feesEx=comm+ful+inw+stor;
   const feeGst=feesEx*0.18;
-  const tcs=taxable*0.01;
+  const tcs=taxable*0.005;
   const payout=price-feesEx-feeGst-tcs;
   const ads=taxable*v.ads/100;
   const loss=(v.cogs+v.pack+v.freight)*v.loss/100;
@@ -330,7 +330,7 @@ function draw(){
     [`− Damage & returns (${v.loss}%)`,-r.loss],
     ["= Profit per unit",r.profit,1],
     ["",null],
-    ["Blinkit bank payout (after fees + 18% GST on fees + 1% TCS)",r.payout],
+    ["Blinkit bank payout (after fees + 18% GST on fees + 0.5% TCS)",r.payout],
     ["GST on Blinkit fees (you claim it back)",r.feeGst],
     ["TCS held (you claim it back)",r.tcs]
   ];

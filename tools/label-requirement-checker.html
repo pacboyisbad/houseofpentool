@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indian Product Label Requirement Checker (FSSAI, Legal Metrology) | House of Pentool</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Free checklist of what must be printed on a product label in India: FSSAI food labelling, Legal Metrology declarations, Cosmetics Rules and nutraceutical rules, by product type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f5f7;--ink:#0f172a;--blk:#000;--pink:#f33fab;--sky:#5fb8f0;--lime:#bef264;--rose:#fb7185;--white:#fff;--mute:#475569;--sh:6px 6px 0 #000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.02;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#000}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* top bar */
+.topbar{background:var(--pink);border-bottom:4px solid #000}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.topbar{position:sticky;top:0;z-index:50}
+.brand{display:flex;flex:none}.brand img{height:56px;width:auto;display:block}
+.topbar nav{display:flex;gap:32px}
+.topbar nav a{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#000;text-decoration:none;padding:8px 0}
+.topbar nav a:hover,.topbar nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
+@media(max-width:767px){.brand img{height:32px}.topbar nav{gap:8px}.topbar nav a{font-size:10px;letter-spacing:0}.topbar .btn{white-space:nowrap;font-size:10px;padding:6px 8px;min-height:34px;box-shadow:2px 2px 0 #000;border-width:2px}.topbar .wrap{min-height:56px;gap:8px;padding:0 12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:3px solid #000;box-shadow:5px 5px 0 #000;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:#000;background:var(--lime);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+.btn:focus-visible{outline:3px solid #000;outline-offset:3px}
+.btn.w{background:#fff}.btn.p{background:var(--pink);color:#fff}
+/* hero */
+header.hero{background:var(--sky);border-bottom:4px solid #000}
+header.hero .wrap{padding-top:36px;padding-bottom:30px}
+.chip{display:inline-block;background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-weight:900;text-transform:uppercase;font-size:14px;transform:rotate(-2deg);margin-bottom:18px}
+header.hero h1{font-size:clamp(36px,6vw,64px)}
+header.hero h1 span{display:inline-block;background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:0 12px;transform:rotate(-1.5deg);margin-top:6px}
+header.hero p{max-width:62ch;margin:16px 0 0;font-weight:700;font-size:18px;color:#000}
+/* layout + cards */
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-top:32px;padding-bottom:36px}
+@media(max-width:860px){main.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:22px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{display:inline-block;font-weight:900;text-transform:uppercase;background:var(--lime);border:3px solid #000;padding:3px 10px;margin-bottom:10px;font-size:14px;color:#000}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed #000}
+.f:last-child{border-bottom:0}
+.f label{font-size:15px;font-weight:700;color:#000}
+.f small{display:block;color:var(--mute);font-size:13px;line-height:1.3;font-weight:500}
+input[type=number],select{width:100%;background:#fff;color:#000;border:3px solid #000;border-radius:0;padding:9px 10px;font:800 16px "Plus Jakarta Sans",sans-serif;min-height:44px;text-align:right}
+select{text-align:left}
+input[type=number]:disabled{background:#eee;color:#555}
+input:focus-visible,select:focus-visible{outline:none;box-shadow:4px 4px 0 var(--pink)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:#000}
+/* results */
+.res{display:flex;flex-direction:column;gap:28px}
+.hero2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hero2>div{border:4px solid #000;padding:14px 16px;background:var(--lime)}
+.hero2>div+div{background:var(--sky)}
+.big{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.05;color:#000}
+.lbl{color:#000;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.neg{color:#d1006f!important}
+.hero2>div.bad{background:var(--rose)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{border-top:3px solid #000;padding-top:8px}
+.kp b{display:block;font-size:22px;font-weight:900;color:#000}
+.verdict{border:3px solid #000;padding:12px 16px;background:var(--lime);font-size:15px;font-weight:700;color:#000;box-shadow:4px 4px 0 #000}
+.verdict.bad{background:var(--rose)}
+.card h2{font-size:22px}
+.bar{display:flex;height:52px;border:3px solid #000;overflow:hidden;background:#fff}
+.bar span{height:100%;transition:width .25s;border-right:2px solid #000}
+.bar span:last-child{border-right:0}
+.leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:14px;font-size:14px;font-weight:700}
+.leg div{display:flex;gap:8px;align-items:center}
+.leg i{width:14px;height:14px;border:2px solid #000;flex:none}
+.leg em{margin-left:auto;font-style:normal;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-bottom:2px solid #000;font-weight:600}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+tr.t td{font-weight:900;border-bottom:0;background:var(--lime);padding:8px 6px;text-transform:uppercase}
+.note{font-size:13px;color:var(--mute);margin:0;font-weight:500}
+.copy{background:var(--pink);color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;min-height:44px;cursor:pointer}
+.copy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+/* optimiser */
+.opt{background:var(--pink);border-top:4px solid #000;border-bottom:4px solid #000;padding:40px 0}
+.opt>.wrap>h2{font-size:clamp(30px,4.5vw,48px);color:#fff;text-shadow:3px 3px 0 #000}
+.opt .intro{color:#fff;max-width:72ch;margin:12px 0 24px;font-weight:700}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
+@media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}}
+.best{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.2;margin:6px 0 16px;color:#000}
+.best b{background:var(--lime);border:3px solid #000;padding:0 8px;font-weight:900;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pbar{display:grid;grid-template-columns:76px minmax(0,1fr) 170px;gap:10px;align-items:center;font-size:14px;font-weight:800;padding:5px 0}
+.pbar div{height:24px;border:2px solid #000;background:#fff}
+.pbar div span{display:block;height:100%;background:var(--sky)}
+.pbar.on div span{background:var(--pink)}
+.pbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.top td:first-child{width:28px}
+.top tr:first-child td{font-weight:900;text-transform:uppercase;font-size:12px}
+/* footer */
+footer{background:#000;color:#fff;padding:28px 0 44px}
+footer .note{color:#cbd5e1;max-width:90ch}
+footer .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
+
+
+.pbar em small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+.mbar{display:none}
+html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html{scroll-padding-top:66px}}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  main.grid{gap:22px;padding-top:22px;padding-bottom:28px}
+  .card{padding:16px;box-shadow:4px 4px 0 #000;border-width:3px}
+  header.hero .wrap{padding-top:22px;padding-bottom:22px}
+  header.hero h1{font-size:34px}
+  header.hero p{font-size:16px;margin-top:12px}
+  .chip{font-size:12px;margin-bottom:14px;box-shadow:3px 3px 0 #000}
+  .f{grid-template-columns:minmax(0,1fr) 104px;gap:10px;padding:7px 0}
+  .f label{font-size:14px}.f small{font-size:12px}
+  input[type=number],select{padding:8px;border-width:2px}
+  .hero2{gap:10px}.hero2>div{padding:10px 12px;border-width:3px}
+  .hero2 .big{font-size:28px}
+  .kp{gap:10px}.kp b{font-size:19px}.lbl{font-size:11px}
+  .verdict{font-size:14px;padding:10px 12px}
+  .card h2{font-size:19px}
+  .opt{padding:28px 0}.opt>.wrap>h2{font-size:28px}.opt .intro{font-size:14px}
+  .best{font-size:22px}
+  .pbar{grid-template-columns:52px minmax(0,1fr) 86px;gap:8px;font-size:12px}
+  .top .pi{display:none}
+  .top td{font-size:13px;white-space:nowrap;padding:8px 4px}
+  .top td:first-child{padding-left:0}
+  footer{padding-bottom:110px}
+  .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:center;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--lime);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 10px;text-decoration:none;transition:transform .2s,opacity .2s}
+  .mbar.bad{background:var(--rose)}
+  .mbar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  .mbar small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;line-height:1.2}
+  .mbar b{display:block;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap}
+  .mbar .go{width:36px;height:36px;display:grid;place-items:center;background:#000;color:#fff;font-weight:900;font-size:18px}
+}
+@media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.hero2 .big{font-size:30px}.f{grid-template-columns:minmax(0,1fr) 116px}.pbar{grid-template-columns:62px minmax(0,1fr) 100px;font-size:12px}}
+
+[hidden]{display:none!important}
+main.grid>form{align-self:start}
+@media(min-width:861px){.lcform{position:sticky;top:100px}}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.pc{border:4px solid #000;background:#fff;padding:16px;position:relative}
+.pc.win{background:var(--lime);box-shadow:var(--sh)}
+.pc.off{opacity:.45}
+.pc h3{margin:0 0 6px;font-size:20px;font-weight:900;text-transform:uppercase;color:#000}
+.pc .rank{position:absolute;top:-14px;right:12px;background:#000;color:#fff;font-weight:900;font-size:12px;padding:3px 8px;text-transform:uppercase}
+.pc .big{font-size:34px}
+.pc dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:14px}
+.pc dt{font-weight:600}.pc dd{margin:0;font-weight:900;text-align:right}
+details.acc{border:3px solid #000;margin:0 0 12px;background:#fff}
+details.acc summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:900;text-transform:uppercase;display:flex;align-items:center;gap:10px;min-height:44px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}
+details.acc[open] summary::after{content:"−"}
+details.acc summary input{width:22px;height:22px;accent-color:#000}
+details.acc .in{padding:0 12px 10px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.cmp th{text-align:right;font-weight:900;text-transform:uppercase;font-size:12px;padding:8px 6px;border-bottom:3px solid #000}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0}
+.cmp td{padding:7px 6px;border-bottom:2px solid #000;text-align:right;font-weight:700;white-space:nowrap}
+.cmp tr.t td{background:var(--lime);font-weight:900;text-transform:uppercase}
+.hint{border:3px dashed #000;padding:10px 12px;font-size:14px;font-weight:700;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;border:3px solid #000;padding:8px 12px;font-weight:800;cursor:pointer;background:#fff;min-height:44px;font-size:14px;text-transform:uppercase}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:#000;color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg label{display:flex;gap:8px;align-items:center;border:2px solid #000;padding:8px 10px;font-weight:700;font-size:14px;background:#fff;cursor:pointer;min-height:44px}
+.tg input{width:20px;height:20px;accent-color:#000}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:2px dashed #000}
+.ck li:last-child{border-bottom:0}
+.ck input{width:24px;height:24px;accent-color:#000;margin-top:2px}
+.ck b{display:block;font-size:16px;font-weight:900;color:#000}
+.ck p{margin:3px 0 0;font-size:14px;color:#334155;font-weight:500}
+.ck .src{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;text-transform:uppercase;background:var(--sky);border:2px solid #000;padding:1px 6px}
+.ck li.done b{text-decoration:line-through;text-decoration-thickness:2px}
+.ck .cond{background:var(--rose)}
+.prog{height:22px;border:3px solid #000;background:#fff;margin-top:8px}
+.prog span{display:block;height:100%;background:var(--lime);transition:width .2s}
+.soon{background:#000;color:#fff;border:4px solid #000;box-shadow:var(--sh);padding:18px}
+.soon h2{color:#fff}.soon li{margin:8px 0;font-weight:600}
+.soon b{color:var(--lime)}
+@media(max-width:600px){.pc .big{font-size:28px}.cmp{font-size:13px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool"></a>
+<nav><a href="../portfolio.html">Work</a><a href="../services.html">Services</a><a href="../process.html">Process</a><a href="../tools.html" aria-current="page">Tools</a></nav>
+<a class="btn" href="../contact.html">Get started</a></div></div>
+<header class="hero"><div class="wrap">
+  <a class="chip" href="../tools.html" style="color:#000;text-decoration:none">← Free tools for founders</a>
+  <h1>Label requirement<br><span>checker.</span></h1>
+  <p>Pick what you sell and get the list of everything Indian rules require on your pack, front and back, before you send it to print.</p>
+</div></header>
+
+<main class="wrap grid">
+<form class="card lcform" id="form" autocomplete="off">
+  <fieldset><legend>What are you selling?</legend>
+    <div class="seg" role="radiogroup" aria-label="Product type">
+      <label><input type="radio" name="cat" value="food" checked>Packaged food</label>
+      <label><input type="radio" name="cat" value="supp">Health supplement</label>
+      <label><input type="radio" name="cat" value="cos">Cosmetic / personal care</label>
+      <label><input type="radio" name="cat" value="other">Household &amp; other goods</label>
+    </div>
+  </fieldset>
+  <fieldset><legend>About your product</legend>
+    <div class="tg">
+      <label><input type="checkbox" id="q_imp">It's imported</label>
+      <label class="fo"><input type="checkbox" id="q_multi" checked>Has more than one ingredient</label>
+      <label class="fo"><input type="checkbox" id="q_nv">Contains egg, meat, fish or other non-veg</label>
+      <label class="fo"><input type="checkbox" id="q_all">Contains a common allergen</label>
+      <label><input type="checkbox" id="q_web" checked>Sold online too</label>
+    </div>
+  </fieldset>
+  <p class="note">This is a checklist of what Indian rules require on the label, current to December 2026. It isn't legal advice: check your final artwork against the rules for your category, or ask us for a label audit.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">
+    <button type="button" class="copy" id="copy">Copy checklist</button>
+    <button type="button" class="btn w" id="clear">Untick all</button>
+    <span class="note" id="copied" style="align-self:center"></span>
+  </div>
+</form>
+
+<section class="res" id="results">
+  <div class="card">
+    <div class="lbl">Your label needs</div>
+    <p class="best" id="sum"></p>
+    <div class="prog"><span id="bar"></span></div>
+    <p class="note" style="margin-top:8px">Tick each item once it's on your artwork.</p>
+  </div>
+  <div class="card"><h2 style="margin-bottom:6px">Front of pack</h2><ul class="ck" id="front"></ul></div>
+  <div class="card"><h2 style="margin-bottom:6px">Back or side of pack</h2><ul class="ck" id="back"></ul></div>
+  <div class="card" id="webcard"><h2 style="margin-bottom:6px">On your online listing</h2><ul class="ck" id="web"></ul></div>
+  <div class="soon">
+    <h2 style="font-size:22px;margin-bottom:8px">Changes coming for food labels</h2>
+    <ul style="padding-left:20px;margin:0">
+      <li><b>Front-of-pack warnings.</b> On 26 November 2026 the Supreme Court told FSSAI to bring in red hexagon warnings ("High Sugar", "High Fat", "High Salt") on packaged food over set limits, one hexagon per nutrient. The thresholds and start date are still to be notified. Leave room on your front panel now.</li>
+      <li><b>FSSAI labelling amendment, 1 July 2027.</b> The Labelling and Display First Amendment Regulations, 2026 take effect then, with changes for items such as infant nutrition products and non-retail containers.</li>
+      <li><b>Bold nutrients of concern.</b> FSSAI has proposed printing sugar, saturated fat and salt/sodium in bold, larger type in the nutrition table.</li>
+    </ul>
+    <a class="btn" href="../contact.html" style="margin-top:14px">Get a free label audit</a>
+  </div>
+</section>
+</main>
+<a href="#results" class="mbar" id="mbar" aria-label="Jump to checklist"><span><small>On your label</small><b id="mDone"></b></span><span><small>Still to add</small><b id="mLeft"></b></span><span><small>Type</small><b id="mCat"></b></span><span class="go">↓</span></a>
+
+<footer><div class="wrap">
+  <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
+  <div class="row"><strong>Labels that pass the rules and still sell.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
+  <p class="note">Based on the FSSAI (Labelling and Display) Regulations 2020 as amended, the FSSAI Nutraceutical Regulations 2022, the Legal Metrology (Packaged Commodities) Rules 2011 as amended to 2026, and the Cosmetics Rules 2020, as of December 2026. Some categories have extra rules (infant food, alcohol, fortified foods, organic claims, products under a BIS Quality Control Order) that aren't covered here. This is a checklist, not legal advice.</p>
+</div></footer>
+
+<script>
+
+const $=i=>document.getElementById(i);
+const inr=x=>(x<0?"−":"")+"₹"+Math.abs(x).toLocaleString("en-IN",{maximumFractionDigits:Math.abs(x)<100?2:0});
+const pct=x=>(isFinite(x)?x.toFixed(1):"0")+"%";
+const val=id=>{const e=$(id);if(!e)return 0;return e.type==="checkbox"?e.checked:e.tagName==="SELECT"?e.value:(+e.value||0)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+{
+const F="FSSAI Labelling 2020",LM="Legal Metrology 2011",CR="Cosmetics Rules 2020",NR="FSSAI Nutra 2022";
+const fs=["food","supp"],all=["food","supp","cos","other"];
+// where: f=front, b=back, w=online listing; cond: when it applies
+const I=[
+ {id:"name",w:"f",c:all,t:"Product name",d:"The common or generic name that tells buyers what it really is (\"Tomato ketchup\", \"Face wash\"), not just the brand name.",s:[F,LM,CR]},
+ {id:"hs",w:"f",c:["supp"],t:"\"HEALTH SUPPLEMENT\" (or NUTRACEUTICAL)",d:"The category name in capital, bold letters right next to the product or brand name.",s:[NR]},
+ {id:"veg",w:"f",c:fs,t:"Veg or non-veg symbol",d:"Green dot in a green square for veg; brown triangle in a brown square for non-veg. Placed near the product or brand name, in a contrasting background.",s:[F]},
+ {id:"netf",w:"f",c:all,t:"Net quantity",d:"Weight, volume or count in standard units (g, kg, ml, l, N). Must sit on the principal display panel in the prescribed minimum font size for your pack size.",s:[LM]},
+ {id:"fssai",w:"b",c:fs,t:"FSSAI logo and licence number",d:"The FSSAI logo with the brand owner's licence or registration number, in a colour that contrasts with the background. Add the manufacturer's or packer's number too if they're different.",s:[F]},
+ {id:"ing",w:"b",c:fs,q:"multi",t:"List of ingredients",d:"Headed \"Ingredients\", in descending order of weight at the time of manufacture. Compound ingredients are listed with their own ingredients.",s:[F]},
+ {id:"add",w:"b",c:fs,q:"multi",t:"Food additives",d:"Each additive declared by its class name plus its name or INS number, e.g. \"Emulsifier (INS 322)\". Flavours declared by type (natural, nature-identical, artificial).",s:[F]},
+ {id:"nut",w:"b",c:fs,t:"Nutrition information table",d:"Per 100 g or 100 ml and per serving: energy, protein, carbohydrate, total sugars, added sugars, total fat, saturated fat, trans fat, cholesterol and sodium, with % RDA per serving. State the serving size.",s:[F]},
+ {id:"allg",w:"b",c:fs,q:"all",t:"Allergen declaration",d:"Declare cereals with gluten, crustaceans, milk, eggs, fish, peanuts, tree nuts, soy and sulphites (10 mg/kg or more), e.g. \"Contains: milk, soy\".",s:[F]},
+ {id:"nv",w:"b",c:fs,q:"nv",t:"Non-veg ingredient named",d:"Where egg is the only non-veg ingredient, you may add a statement saying so next to the brown symbol.",s:[F]},
+ {id:"nmu",w:"b",c:["supp"],t:"\"NOT FOR MEDICINAL USE\"",d:"In capital, bold letters, on the front or back of the pack.",s:[NR]},
+ {id:"use",w:"b",c:["supp"],t:"Recommended usage and duration",d:"The recommended daily usage, duration of use where applicable, and the statement \"Not to exceed the recommended daily usage\".",s:[NR]},
+ {id:"cing",w:"b",c:["cos"],t:"List of ingredients",d:"Ingredients above 1% in descending order of weight or volume, followed by those at 1% or less in any order. Use standard (INCI) names.",s:[CR]},
+ {id:"mlic",w:"b",c:["cos"],q:"!imp",t:"Manufacturing licence number",d:"Preceded by \"M\", \"M.L. No.\" or \"Mfg. Lic. No.\".",s:[CR]},
+ {id:"rc",w:"b",c:["cos"],q:"imp",t:"Import registration certificate number",d:"The CDSCO registration certificate number, plus the name and address of the registration holder in India.",s:[CR]},
+ {id:"cuse",w:"b",c:["cos"],t:"Directions for use and warnings",d:"How to use it safely, plus any cautions the rules require for specific ingredients (hair dyes, fluoride toothpaste and others).",s:[CR]},
+ {id:"addr",w:"b",c:all,t:"Name and address of the manufacturer, packer or brand owner",d:"Full name and complete postal address. For food, name the brand owner, and the manufacturer or packer if different, with the right wording (\"Manufactured by\", \"Marketed by\").",s:[F,LM,CR]},
+ {id:"imp",w:"b",c:all,q:"imp",t:"Importer's name and address, and country of origin",d:"For imported goods: the Indian importer's full name and address, and \"Country of origin: …\".",s:[F,LM]},
+ {id:"mrp",w:"b",c:all,t:"MRP inclusive of all taxes",d:"Printed as \"MRP ₹___ (inclusive of all taxes)\". No stickering over a printed MRP except as the rules allow.",s:[LM]},
+ {id:"usp",w:"b",c:all,t:"Unit sale price",d:"Price per kg, litre, metre or unit, e.g. \"₹249.50 per kg\". Not needed when the pack is exactly one unit (1 kg, 1 litre).",s:[LM]},
+ {id:"mfd",w:"b",c:all,t:"Date of manufacture or packing",d:"Month and year it was made or packed (date, month and year for food).",s:[LM,F,CR]},
+ {id:"bb",w:"b",c:["food","supp","cos"],t:"Best before, use by or expiry date",d:"Food: \"Best before\" or \"Use by\" with the date. Cosmetics: \"Use before\" or expiry date.",s:[F,CR]},
+ {id:"batch",w:"b",c:all,t:"Batch or lot number",d:"A code that identifies the production batch, so you can trace and recall it.",s:[F,CR]},
+ {id:"cc",w:"b",c:all,t:"Consumer care details",d:"Name, address, phone number and email of the person to contact for complaints.",s:[LM]},
+ {id:"inst",w:"b",c:["food","supp","other"],t:"Instructions for use, if needed",d:"How to prepare, use or store it, where the product can't be used correctly without them.",s:[F]},
+ {id:"wl",w:"w",c:all,q:"web",t:"All label details on the product page",d:"Online listings must show the mandatory label information before purchase, except batch number, manufacturing date and best before, which only need to be on the pack.",s:[F,LM]},
+ {id:"wco",w:"w",c:all,q:"web",t:"Country of origin on the listing",d:"Marketplaces must show country of origin and other mandatory declarations on product listings; make sure your listing data includes them.",s:[LM]},
+ {id:"wimg",w:"w",c:all,q:"web",t:"Clear label images",d:"Upload readable photos of the back label so the details above can be checked by buyers and the marketplace.",s:[]}
+];
+const CAT={food:"Food",supp:"Supplement",cos:"Cosmetic",other:"Household"};
+let ticks={};try{ticks=JSON.parse(localStorage.getItem("hop-label-ticks")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("hop-label-ticks",JSON.stringify(ticks))}catch(e){}};
+function state(){return{cat:document.querySelector('input[name=cat]:checked').value,imp:$("q_imp").checked,multi:$("q_multi").checked,nv:$("q_nv").checked,all:$("q_all").checked,web:$("q_web").checked}}
+function list(){const s=state();return I.filter(x=>x.c.includes(s.cat)&&(!x.q||(x.q[0]==="!"?!s[x.q.slice(1)]:s[x.q])))}
+function draw(){
+  const s=state(),L=list(),foodish=s.cat==="food"||s.cat==="supp";
+  document.querySelectorAll(".fo").forEach(e=>e.hidden=!foodish);
+  const li=x=>`<li class="${ticks[x.id]?"done":""}"><input type="checkbox" data-id="${x.id}" id="t_${x.id}" ${ticks[x.id]?"checked":""}><label for="t_${x.id}"><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${x.s.map(r=>`<span class="src">${esc(r)}</span> `).join("")}${x.q&&x.q!=="multi"&&x.q!=="web"?` <span class="src cond">Because of your answers</span>`:""}</label></li>`;
+  for(const w of["f","b","w"]){const el=$({f:"front",b:"back",w:"web"}[w]);const xs=L.filter(x=>x.w===w);el.innerHTML=xs.map(li).join("");if(w==="w")$("webcard").hidden=!xs.length}
+  const done=L.filter(x=>ticks[x.id]).length;
+  $("sum").innerHTML=`<b>${L.length} items</b> for ${CAT[s.cat].toLowerCase()}${s.imp?", imported":""}. ${done} ticked, ${L.length-done} to go.`;
+  $("bar").style.width=(L.length?done/L.length*100:0)+"%";
+  $("mDone").textContent=done;$("mLeft").textContent=L.length-done;$("mCat").textContent=CAT[s.cat];
+}
+$("results").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;ticks[id]=e.target.checked;save();draw()});
+$("form").addEventListener("change",draw);
+$("clear").addEventListener("click",()=>{ticks={};save();draw()});
+$("copy").addEventListener("click",async()=>{const s=state(),L=list();const txt=`Label checklist: ${CAT[s.cat]}${s.imp?" (imported)":""}\n`+L.map(x=>`[${ticks[x.id]?"x":" "}] ${x.t}: ${x.d}`).join("\n")+"\n\nFrom mrpentool.com/tools";try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied"}catch(e){$("copied").textContent="Couldn't copy here"}});
+const io=new IntersectionObserver(es=>{for(const e of es)$("mbar").classList.toggle("hide",e.isIntersecting)},{threshold:.05});
+io.observe($("results"));io.observe(document.querySelector("footer"));
+draw();
+}
+
+</script>
+</body>
+</html>
