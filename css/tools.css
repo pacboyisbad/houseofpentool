@@ -706,12 +706,16 @@ input:where([type='file']):focus {
   display: grid;
 }.h-10 {
   height: 2.5rem;
+}.h-4 {
+  height: 1rem;
 }.h-7 {
   height: 1.75rem;
 }.h-8 {
   height: 2rem;
 }.min-h-screen {
   min-height: 100vh;
+}.w-4 {
+  width: 1rem;
 }.w-8 {
   width: 2rem;
 }.w-auto {
@@ -980,8 +984,16 @@ input:where([type='file']):focus {
     height: 5rem;
   }
 
+  .md\:h-6 {
+    height: 1.5rem;
+  }
+
   .md\:w-12 {
     width: 3rem;
+  }
+
+  .md\:w-6 {
+    width: 1.5rem;
   }
 
   .md\:shrink {
