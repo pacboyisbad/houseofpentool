@@ -82,3 +82,5 @@
 /* one row in one screen on wide, normal-height windows: the picture gives way first */
 @media (min-width:1101px) { .sv-art { aspect-ratio:auto; height:clamp(8.6rem,min(25.5svh,17vw),16rem) } }
 body.sv-here .sticky-cta-container { opacity:0 !important; pointer-events:none !important }
+/* Numbers strip: a low band, not a full screen */
+@media (min-width:768px) { .sv-stats > div { padding:clamp(1.8rem,5.5svh,3rem) 1.5rem !important; gap:.8rem !important } .sv-stats p + p { font-size:clamp(3.2rem,min(6vw,12svh),5.5rem) !important } }

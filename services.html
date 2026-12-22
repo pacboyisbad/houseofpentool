@@ -29,7 +29,7 @@
 }
 </style>
 <link rel="stylesheet" href="css/services.css?v=3"/>
-<link rel="stylesheet" href="services-art.css?v=1"/>
+<link rel="stylesheet" href="services-art.css?v=2"/>
 </head>
 <body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
 <div class="relative flex min-h-screen w-full flex-col">
@@ -109,7 +109,7 @@
   <script>/* the drawn scenes only move while they are on screen */(function(){var a=document.querySelectorAll('.sv-art');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('on')});return}var o=new IntersectionObserver(function(l){l.forEach(function(x){x.target.classList.toggle('on',x.isIntersecting)})},{threshold:.2});a.forEach(function(e){o.observe(e)});/* keep the floating button off the cards */new IntersectionObserver(function(l){document.body.classList.toggle('sv-here',l[0].isIntersecting)},{rootMargin:'-45% 0px -25% 0px'}).observe(document.querySelector('.fit-arsenal'))})()</script>
 
   <!-- Stats -->
-  <section class="screen fit-cells grid grid-cols-3 md:grid-cols-3 border-y-4 border-black">
+  <section class="sv-stats fit-cells grid grid-cols-3 md:grid-cols-3 border-y-4 border-black">
     <div class="bg-primary p-4 md:p-12 md:border-b-0 md:border-r-4 border-black flex flex-col justify-center items-center text-center gap-2 md:gap-4 border-r-4">
       <p class="text-white text-sm md:text-xl font-extrabold uppercase tracking-widest">Free Seller Tools</p>
       <p class="text-white text-[2.1rem] md:text-8xl font-black leading-none italic md:leading-none">4</p>
