@@ -115,7 +115,7 @@
               padding-top: calc(var(--vu) * 4) !important; padding-bottom: calc(var(--vu) * 3) !important; }
   .fit-work > .fit-work-head { display: flex; align-items: flex-end; gap: 1.5rem; margin-bottom: calc(var(--vu) * 3) !important; }
   .fit-work-head > div:first-child { margin-bottom: 0 !important; padding: calc(var(--vu) * 1.6) 1.5rem !important; }
-  .fit-work-head h2 { font-size: clamp(2rem, calc(var(--vu) * 10), 6rem) !important; }
+  .fit-work-head h1 { font-size: clamp(2rem, calc(var(--vu) * 10), 6rem) !important; }
   .fit-work-head p { font-size: clamp(0.85rem, calc(var(--vu) * 2.8), 1.125rem) !important; flex: 1; }
   .fit-work-nav { display: flex !important; gap: 0.75rem; }
   .fit-work-nav button { width: clamp(2.5rem, calc(var(--vu) * 9), 3.5rem); height: clamp(2.5rem, calc(var(--vu) * 9), 3.5rem);

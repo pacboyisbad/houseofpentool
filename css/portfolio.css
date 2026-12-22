@@ -677,14 +677,10 @@ input:where([type='file']):focus {
   position: relative;
 }.sticky {
   position: sticky;
-}.inset-0 {
-  inset: 0px;
 }.top-0 {
   top: 0px;
 }.z-50 {
   z-index: 50;
-}.z-\[100\] {
-  z-index: 100;
 }.col-span-2 {
   grid-column: span 2 / span 2;
 }.mx-auto {
@@ -772,8 +768,6 @@ input:where([type='file']):focus {
   margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
 }.overflow-hidden {
   overflow: hidden;
-}.overflow-y-auto {
-  overflow-y: auto;
 }.overflow-x-hidden {
   overflow-x: hidden;
 }.whitespace-nowrap {
