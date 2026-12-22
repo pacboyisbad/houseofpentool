@@ -692,8 +692,6 @@ input:where([type='file']):focus {
 }.mx-auto {
   margin-left: auto;
   margin-right: auto;
-}.mb-1\.5 {
-  margin-bottom: 0.375rem;
 }.mb-2\.5 {
   margin-bottom: 0.625rem;
 }.mb-4 {
@@ -764,8 +762,6 @@ input:where([type='file']):focus {
   user-select: none;
 }.grid-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}.grid-cols-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }.flex-row {
   flex-direction: row;
 }.flex-col {
@@ -802,8 +798,6 @@ input:where([type='file']):focus {
   overflow-x: hidden;
 }.whitespace-nowrap {
   white-space: nowrap;
-}.break-words {
-  overflow-wrap: break-word;
 }.rounded-full {
   border-radius: 9999px;
 }.border {
@@ -853,8 +847,6 @@ input:where([type='file']):focus {
   object-position: center;
 }.p-2 {
   padding: 0.5rem;
-}.p-2\.5 {
-  padding: 0.625rem;
 }.p-4 {
   padding: 1rem;
 }.p-6 {
@@ -907,10 +899,6 @@ input:where([type='file']):focus {
   font-size: 10px;
 }.text-\[114px\] {
   font-size: 114px;
-}.text-\[11px\] {
-  font-size: 11px;
-}.text-\[12\.5px\] {
-  font-size: 12.5px;
 }.text-\[13px\] {
   font-size: 13px;
 }.text-\[15px\] {
@@ -942,8 +930,6 @@ input:where([type='file']):focus {
   line-height: 0.9;
 }.leading-none {
   line-height: 1;
-}.leading-snug {
-  line-height: 1.375;
 }.leading-tight {
   line-height: 1.25;
 }.tracking-normal {
@@ -1064,10 +1050,6 @@ input:where([type='file']):focus {
     margin-bottom: 3rem;
   }
 
-  .md\:mb-6 {
-    margin-bottom: 1.5rem;
-  }
-
   .md\:mb-\[3vh\] {
     margin-bottom: 3vh;
   }
@@ -1125,16 +1107,8 @@ input:where([type='file']):focus {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .md\:grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .md\:flex-row {
     flex-direction: row;
-  }
-
-  .md\:gap-10 {
-    gap: 2.5rem;
   }
 
   .md\:gap-12 {
@@ -1175,10 +1149,6 @@ input:where([type='file']):focus {
 
   .md\:p-12 {
     padding: 3rem;
-  }
-
-  .md\:p-16 {
-    padding: 4rem;
   }
 
   .md\:p-20 {
@@ -1289,11 +1259,6 @@ input:where([type='file']):focus {
     line-height: 2.25rem;
   }
 
-  .md\:text-4xl {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
-  }
-
   .md\:text-5xl {
     font-size: 3rem;
     line-height: 1;
@@ -1343,14 +1308,6 @@ input:where([type='file']):focus {
   .md\:text-xl {
     font-size: 1.25rem;
     line-height: 1.75rem;
-  }
-
-  .md\:leading-none {
-    line-height: 1;
-  }
-
-  .md\:tracking-wide {
-    letter-spacing: 0.025em;
   }
 
   .md\:tracking-widest {

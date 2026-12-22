@@ -30,3 +30,9 @@ A new embed, script, font or image host must be added there or the browser will 
 ## Page links
 
 Link to pages without `.html` (`href="portfolio"`, `href="./"` for home). GitHub Pages finds the file.
+
+## Homepage motion
+
+`motion.css` and `js/home.js` run the homepage animations (no libraries). They switch off for visitors
+who ask their device for reduced motion. The packs drawn in the hero are in `images/home/`, and their
+outlines are in `PACKS` at the top of the hero section in `js/home.js`.
