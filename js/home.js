@@ -90,11 +90,11 @@
     const P = [[w * (small ? .92 : .88), -20], ...c, [w * .5, h + 20]];
     let d = `M${P[0]}`;
     for (let i = 1; i < P.length; i++) { const k = (P[i][1] - P[i - 1][1]) * .55; d += `C${P[i - 1][0]} ${P[i - 1][1] + k} ${P[i][0]} ${P[i][1] - k} ${P[i]}`; }
-    wire.setAttribute('viewBox', `0 0 ${w} ${h}`); wire.replaceChildren(); wire.style.setProperty('--sw', small ? '8px' : '16px');
+    wire.setAttribute('viewBox', `0 0 ${w} ${h}`); wire.replaceChildren(); wire.style.setProperty('--sw', small ? '8px' : '12px');
     make('path', { d, class: 'ghost' }, wire);
     const edge = make('path', { d, class: 'edge' }, wire), ink = make('path', { d, class: 'ink' }, wire), len = ink.getTotalLength();
     [edge, ink].forEach(p => { p.style.strokeDasharray = len; });
-    const reach = small ? 46 : 105, nodes = c.map(([x, y], i) => {
+    const reach = small ? 46 : 80, nodes = c.map(([x, y], i) => {
       const g = make('g', { class: 'nd' }, wire), r = icons[i].offsetHeight / 2 + reach;
       make('line', { x1: x, y1: y - r, x2: x, y2: y + r }, g);
       [-r, r].forEach(o => make('circle', { cx: x, cy: y + o, r: small ? 5 : 8, class: 'kn' }, g));
@@ -102,7 +102,7 @@
     });
     /* table of height -> distance along the curve, so the tip tracks the scroll position */
     const map = []; for (let i = 0; i <= 300; i++) map.push(ink.getPointAtLength(len * i / 300).y);
-    W = { h, len, edge, ink, nodes, map, man: penMan(small ? 74 : 150, wire) };
+    W = { h, len, edge, ink, nodes, map, man: penMan(small ? 74 : 112, wire) };
     scroll();
   };
   const scroll = () => {

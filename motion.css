@@ -48,13 +48,13 @@ html.js .hm-pack img { clip-path:inset(114% -12% -12% -12%) }
 .hm-ticker { overflow:hidden; background:#000; color:var(--lime); border-bottom:4px solid #000 }
 .hm-ticker div { display:flex; width:max-content; animation:hm-slide 26s linear infinite }
 .hm-ticker:hover div { animation-play-state:paused }
-.hm-ticker span { font-weight:800; text-transform:uppercase; letter-spacing:.04em; font-size:clamp(1rem,2.2vw,1.9rem); padding:.55em 0; white-space:pre }
+.hm-ticker span { font-weight:800; text-transform:uppercase; letter-spacing:.04em; font-size:clamp(.95rem,1.5vw,1.35rem); padding:.7em 0; white-space:pre }
 .hm-ticker b { color:var(--pink) }
 @keyframes hm-slide { to { transform:translateX(-50%) } }
 
 /* ---- statement ---- */
-.hm-say { position:relative; padding:clamp(3rem,11vh,8rem) 1.5rem; border-bottom:4px solid #000; background:#fff }
-.hm-say p { font-weight:800; line-height:1.12; letter-spacing:-.005em; font-size:clamp(1.65rem,5vw,4.6rem); max-width:21em; color:#000; text-wrap:balance }
+.hm-say { position:relative; padding:clamp(3.5rem,17svh,9rem) 1.5rem; border-bottom:4px solid #000; background:#fff }
+.hm-say p { font-weight:800; line-height:1.2; letter-spacing:-.005em; font-size:clamp(1.5rem,min(3.3vw,7svh),3.3rem); max-width:23em; color:#000; text-wrap:balance }
 .hm-say .w { transition:color .25s } html.js .hm-say .w { color:#d9d5d8 } html.js .hm-say .w.on { color:#000 } html.js .hm-say .w.on.k { color:var(--pink) } .hm-say .k { color:var(--pink) }
 .hm-tags { display:flex; flex-wrap:wrap; gap:.9rem 1.1rem; margin-top:clamp(1.5rem,5vh,3rem) }
 
@@ -64,23 +64,23 @@ html.js .hm-h { clip-path:inset(0 0 100% 0); transform:translateY(40%) }
 html.js .in .hm-h { clip-path:inset(-10% -5% -20% -5%); transform:none; transition:clip-path .8s var(--out), transform .8s var(--out) }
 
 /* ---- selected work ---- */
-.hm-work { padding:clamp(3rem,9vh,6rem) 1.5rem; border-bottom:4px solid #000 }
+.hm-work { padding:clamp(3.5rem,13svh,7.5rem) 1.5rem; border-bottom:4px solid #000 }
 .hm-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem 2rem; flex-wrap:wrap; margin-bottom:clamp(1.5rem,5vh,3rem) }
-.hm-head h2 { font-weight:800; text-transform:uppercase; line-height:.95; letter-spacing:.01em; color:#000; font-size:clamp(2.2rem,6.4vw,5.5rem) }
-.hm-btn { display:inline-block; background:#000; color:#fff; font-weight:800; text-transform:uppercase; padding:.9em 1.5em; font-size:clamp(.8rem,1.1vw,1rem); border:3px solid #000; box-shadow:5px 5px 0 var(--pink); transition:transform .2s, box-shadow .2s }
+.hm-head h2 { font-weight:800; text-transform:uppercase; line-height:.95; letter-spacing:.01em; color:#000; font-size:clamp(1.9rem,min(4vw,8.5svh),3.75rem) }
+.hm-btn { display:inline-block; background:#000; color:#fff; font-weight:800; text-transform:uppercase; padding:.8em 1.3em; font-size:clamp(.75rem,.95vw,.95rem); border:3px solid #000; box-shadow:5px 5px 0 var(--pink); transition:transform .2s, box-shadow .2s }
 .hm-btn:hover { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--pink) }
 .hm-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.6rem,3.4vw,3rem) clamp(1rem,2.6vw,2.4rem) }
 .hm-card { position:relative; display:block; color:#000 }
-.hm-shot { position:relative; aspect-ratio:4/3; border:4px solid #000; background:var(--c); overflow:hidden }
+.hm-shot { position:relative; aspect-ratio:1; border:4px solid #000; background:var(--c); overflow:hidden }
 .hm-shot img { width:100%; height:100%; object-fit:cover; transition:transform .6s var(--out), clip-path 1s var(--out) }
 html.js .hm-shot img { clip-path:circle(0 at 0 100%); transform:scale(1.18) }
 html.js .hm-card.in .hm-shot img { clip-path:circle(150% at 0 100%); transform:none; transition-delay:calc(var(--i)*120ms) }
 html.js .hm-card.done .hm-shot img { transition-delay:0s }
 .hm-card:hover .hm-shot img { transform:scale(1.06) }
 .hm-meta { display:flex; justify-content:space-between; align-items:center; gap:.8rem; margin-top:.9rem }
-.hm-meta h3 { font-weight:800; text-transform:uppercase; line-height:1.05; font-size:clamp(.95rem,2vw,1.6rem) }
-.hm-meta p { font-weight:700; opacity:.65; font-size:clamp(.72rem,1.1vw,1rem); margin-top:.2rem }
-.hm-arrow { flex:none; display:grid; place-items:center; width:clamp(2rem,3.6vw,3.2rem); aspect-ratio:1; background:var(--c); border:3px solid #000; font-weight:800; font-size:clamp(.9rem,1.6vw,1.4rem); transition:rotate .35s var(--pop), background-color .2s }
+.hm-meta h3 { font-weight:800; text-transform:uppercase; line-height:1.05; font-size:clamp(.92rem,1.35vw,1.25rem) }
+.hm-meta p { font-weight:700; opacity:.65; font-size:clamp(.7rem,.9vw,.88rem); margin-top:.3rem; line-height:1.35 }
+.hm-arrow { flex:none; display:grid; place-items:center; width:clamp(1.8rem,2.6vw,2.5rem); aspect-ratio:1; background:var(--c); border:3px solid #000; font-weight:800; font-size:clamp(.85rem,1.1vw,1.1rem); transition:rotate .35s var(--pop), background-color .2s }
 .hm-card:hover .hm-arrow { rotate:45deg; background:#000; color:#fff }
 /* the "selected object" frame: square handles, like an artboard selection */
 .hm-sel { position:absolute; inset:-9px; border:2px solid var(--pink); opacity:0; scale:1.04; transition:opacity .2s, scale .35s var(--pop); pointer-events:none; z-index:2 }
@@ -88,31 +88,55 @@ html.js .hm-card.done .hm-shot img { transition-delay:0s }
 .hm-card:hover .hm-sel, .hm-card:focus-visible .hm-sel { opacity:1; scale:1 }
 
 /* ---- services: the pen path ---- */
-.hm-serv { position:relative; background:#f8f5f7; border-bottom:4px solid #000; padding:clamp(3rem,9vh,6rem) 1.5rem clamp(4rem,14vh,9rem); overflow:hidden }
+.hm-serv { position:relative; background:#f8f5f7; border-bottom:4px solid #000; padding:clamp(3.5rem,13svh,7.5rem) 1.5rem clamp(5rem,18svh,10rem); overflow:hidden }
 .hm-wire { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible }
 .hm-wire path { fill:none; stroke-linecap:round }
 .hm-wire .ghost { stroke:#ead9e3; stroke-width:var(--sw) } .hm-wire .edge { stroke:#000; stroke-width:calc(var(--sw) + 8px) } .hm-wire .ink { stroke:var(--pink); stroke-width:var(--sw) }
 .hm-wire line { stroke:#000; stroke-width:2 } .hm-wire .sq { fill:#fff; stroke:#000; stroke-width:3 } .hm-wire .kn { fill:#000 }
 .hm-wire .nd { opacity:0; transition:opacity .3s } .hm-wire .nd.on { opacity:1 }
 .hm-rows { position:relative; display:grid; gap:clamp(4.5rem,17vh,10rem); margin-top:clamp(3rem,9vh,6rem) }
-.hm-row { position:relative; display:flex; align-items:center; gap:clamp(1rem,2.6vw,2.4rem); width:min(100%,56rem) }
-.hm-row:nth-child(2) { margin-left:auto; flex-direction:row-reverse; text-align:right }
+.hm-row { position:relative; display:flex; align-items:center; gap:clamp(1rem,2.6vw,2.4rem); width:min(100%,44rem) }
+.hm-row:nth-child(2) { margin-left:auto; margin-right:clamp(0rem,5vw,5rem); flex-direction:row-reverse; text-align:right }
 .hm-row > div:last-child { min-width:0 }
-.hm-row:nth-child(3) { --in:clamp(0rem,9vw,9rem); margin-left:var(--in); width:min(100% - var(--in),56rem) }
-.hm-ico { flex:none; display:grid; place-items:center; width:clamp(4.4rem,10vw,9rem); aspect-ratio:1; background:var(--c); border:4px solid #000; box-shadow:7px 7px 0 #000; rotate:var(--r) }
-.hm-ico .material-symbols-outlined { font-size:clamp(2.2rem,5.4vw,5rem); color:#000 }
+.hm-row:nth-child(3) { --in:clamp(0rem,9vw,9rem); margin-left:var(--in); width:min(100% - var(--in),44rem) }
+.hm-ico { flex:none; display:grid; place-items:center; width:clamp(4rem,min(7vw,15svh),6.5rem); aspect-ratio:1; background:var(--c); border:4px solid #000; box-shadow:7px 7px 0 #000; rotate:var(--r) }
+.hm-ico .material-symbols-outlined { font-size:clamp(2rem,min(3.8vw,8svh),3.5rem); color:#000 }
 html.js .hm-ico { scale:0 } html.js .hm-row.in .hm-ico { scale:1; transition:scale .6s var(--pop) }
-.hm-row h3 { font-weight:800; text-transform:uppercase; line-height:.95; color:#000; font-size:clamp(1.6rem,5.4vw,4.6rem) }
-.hm-row p { display:inline-block; text-align:left; background:#fff; border:3px solid #000; font-weight:700; color:#000; line-height:1.35; font-size:clamp(.82rem,1.3vw,1.1rem); padding:.7em 1em; margin-top:.8rem; max-width:27em; rotate:var(--p,-1.5deg) }
+.hm-row h3 { font-weight:800; text-transform:uppercase; line-height:.95; color:#000; font-size:clamp(1.4rem,min(3.1vw,6.8svh),2.9rem) }
+.hm-row p { display:inline-block; text-align:left; background:#fff; border:3px solid #000; font-weight:700; color:#000; line-height:1.35; font-size:clamp(.8rem,1.05vw,1rem); padding:.75em 1.1em; margin-top:.8rem; max-width:27em; rotate:var(--p,-1.5deg) }
 html.js .hm-row h3, html.js .hm-row p { opacity:0; translate:var(--dx,-40px) 0 } .hm-row:nth-child(2) { --dx:40px }
 html.js .hm-row.in h3, html.js .hm-row.in p { opacity:1; translate:0 0; transition:opacity .5s .12s, translate .8s var(--out) .12s } html.js .hm-row.in p { transition-delay:.24s }
 
-/* ---- same product: the generic card slumps in, the Pentool card slams in ---- */
-html.js .fit-panels > div > * { opacity:0; translate:0 40px }
-html.js .fit-panels.in > div > * { opacity:1; translate:0 0; transition:opacity .7s, translate .9s var(--out) }
-html.js .fit-panels > div:last-child > .neo-brutalism { scale:.6; rotate:-7deg }
-html.js .fit-panels.in > div:last-child > * { transition:opacity .25s .4s, translate .5s var(--pop) .4s, scale .6s var(--pop) .4s, rotate .6s var(--pop) .4s }
-html.js .fit-panels.in > div:last-child > .neo-brutalism { scale:1; rotate:0deg }
+/* ---- same product: old and new label on the same bottle, in matching 3:4 frames ---- */
+.hm-vs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); flex:1 1 auto }
+.fit-compare > div > .hm-vs { flex:1 1 auto }
+.hm-side { display:flex; align-items:center; justify-content:space-between; gap:clamp(1rem,2.4vw,2.5rem); padding:clamp(2.2rem,7svh,5rem) clamp(1.2rem,3.6vw,3.5rem) }
+.hm-side.dull { background:#e9ecf1; border-right:4px solid #000 } .hm-side.bold { background:var(--lime) }
+.hm-say2 { flex:1 1 0; min-width:0 }
+.hm-say2 h2 { font-weight:800; text-transform:uppercase; line-height:.95; font-size:clamp(1.2rem,min(2.7vw,6.2svh),2.7rem); color:#000 }
+.hm-say2 p { font-weight:800; text-transform:uppercase; line-height:1.25; font-size:clamp(.7rem,1vw,1rem); margin-top:1.1em; color:#000 }
+.dull h2 { color:#8f9bad } .dull p { color:#68758a }
+.hm-say2 ul { display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; margin-top:1.4rem }
+.hm-say2 li { background:#fff; color:#000; border:2px solid #000; box-shadow:3px 3px 0 #000; font-weight:800; font-size:clamp(.62rem,.85vw,.85rem); line-height:1.2; padding:.45em .75em } .hm-say2 li:nth-child(even) { background:#000; color:#fff; box-shadow:none }
+.hm-box { position:relative; flex:none; aspect-ratio:3/4; width:min(56%,max(205px,46svh),25rem); margin:0; border:4px solid #000 }
+.dull .hm-box { background:#fff; border-color:#a9b3c1; overflow:hidden } .bold .hm-box { background:var(--pink); box-shadow:12px 12px 0 #000 }
+.hm-box .bot { position:absolute; left:50%; bottom:6%; height:82%; width:auto; max-width:none; translate:-50% 0 }
+.dull .bot { filter:grayscale(.75) contrast(.85) brightness(1.08) } .dull .ghost { opacity:.32; height:74% } .dull .ghost.l { left:12% } .dull .ghost.r { left:88% }
+.bold .bot { height:100%; bottom:4%; rotate:5deg; filter:drop-shadow(10px 10px 0 rgba(0,0,0,.85)); transition:rotate .5s var(--pop), scale .5s var(--pop) }
+.bold:hover .bot { rotate:-4deg; scale:1.05 }
+.rays { position:absolute; inset:0; overflow:hidden } .rays::before { content:""; position:absolute; inset:-60%; background:repeating-conic-gradient(#ff7cc9 0 10deg,transparent 10deg 20deg); animation:hm-spin 40s linear infinite }
+@keyframes hm-spin { to { transform:rotate(1turn) } }
+.hm-box figcaption { position:absolute; z-index:2; left:-14px; top:16px; rotate:-7deg; font-weight:800; text-transform:uppercase; font-size:clamp(.66rem,1.1vw,1rem); line-height:1; padding:.55em .9em; border:3px solid #000; background:var(--blue); color:#000 }
+.dull .hm-box figcaption { left:12px; rotate:0deg; border-color:#a9b3c1; background:#fff; color:#68758a }
+/* the old one just fades up; the new one slams in and the bottle jumps out of its frame */
+html.js .hm-side .hm-say2 { opacity:0; translate:0 30px } html.js .hm-side.in .hm-say2 { opacity:1; translate:0 0; transition:opacity .6s, translate .8s var(--out) }
+html.js .dull .hm-box { opacity:0 } html.js .dull.in .hm-box { opacity:1; transition:opacity .9s }
+html.js .bold .hm-box { scale:.5; rotate:-10deg; opacity:0 } html.js .bold.in .hm-box { scale:1; rotate:0deg; opacity:1; transition:scale .6s var(--pop) .35s, rotate .6s var(--pop) .35s, opacity .1s .35s }
+html.js .bold .bot { translate:-50% 40%; scale:.7; opacity:0 } html.js .bold.in .bot { translate:-50% 0; scale:1; opacity:1; transition:translate .6s var(--pop) .75s, scale .6s var(--pop) .75s, opacity .1s .75s, rotate .5s var(--pop) }
+html.js .bold.in:hover .bot { scale:1.05; transition-delay:0s }
+@media (min-width:1024px) { .hm-side.dull { padding-left:max(5rem, calc(50vw - 40rem)) } .hm-side.bold { padding-right:max(5rem, calc(50vw - 40rem)) } }
+@media (max-width:1023px) { .hm-side { flex-direction:column-reverse; justify-content:flex-end; align-items:stretch } .hm-side.bold { padding-top:clamp(2.2rem,6vh,3.5rem) } .hm-side.dull { padding-top:clamp(2.2rem,6vh,3.5rem) } .hm-box { width:min(100%,24rem); margin:0 auto } .hm-say2 { flex:none } }
+@media (max-width:767px) { .hm-side.dull, .hm-box { border-width:3px } .bold .hm-box { box-shadow:5px 5px 0 #000 } .bold .bot { filter:drop-shadow(5px 5px 0 rgba(0,0,0,.85)) } .hm-box figcaption { left:-8px; top:10px; border-width:2px } .dull .hm-box figcaption { left:8px } }
 
 /* ---- testimonial: card lands on a stack ---- */
 .hm-stack { position:relative }
@@ -133,7 +157,7 @@ html.js .hm-strike { scale:0 1 } html.js .in .hm-strike { scale:1 1; transition:
 html.js .hm-stamp { scale:3; opacity:0 } html.js .in .hm-stamp { scale:1; opacity:1; transition:scale .35s cubic-bezier(.5,0,.9,.4) .95s, opacity .1s .95s }
 
 /* ---- sign-off ---- */
-.hm-sign { background:var(--pink); overflow:hidden; border-bottom:4px solid #000; display:flex; align-items:flex-end; justify-content:center; gap:.02em; font-weight:800; line-height:.74; font-size:19.4vw; color:#000; padding-top:.16em; user-select:none }
+.hm-sign { background:var(--pink); overflow:hidden; border-bottom:4px solid #000; display:flex; align-items:flex-end; justify-content:center; gap:.02em; font-weight:800; line-height:.74; font-size:min(17vw,calc((100vw - 2*max(5rem, 50vw - 40rem))/5.05)); color:#000; padding-top:.16em; user-select:none }
 .hm-sign span { display:block } .hm-sign svg { height:.86em; margin:0 .03em -.06em }
 html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { transform:none; transition:transform .9s var(--out); transition-delay:calc(var(--i)*60ms) }
 
@@ -145,4 +169,27 @@ html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { tr
   .hm-stage .hm-tag { font-size:.52rem } .hm-pack { height:auto; width:72%; max-width:none; margin-top:14% } .hm-pack img { filter:drop-shadow(5px 6px 0 rgba(0,0,0,.9)) }
   .hm-shot { border-width:3px } .hm-ico { border-width:3px; box-shadow:4px 4px 0 #000 } .hm-arrow { display:none }
 }
-@media (prefers-reduced-motion:reduce) { .hm-ticker div { animation:none } .hm-card *, .hm-btn { transition:none } }
+@media (prefers-reduced-motion:reduce) { .hm-ticker div, .rays::before { animation:none } .hm-card *, .hm-btn { transition:none } }
+
+/* ---- homepage scale: sizes follow the window height as well as its width, so nothing feels zoomed in ---- */
+.hm-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+@media (min-width:900px) { .hm-cards { grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.2rem,2.2vw,2rem) } .hm-card { --i:0 } }
+@media (min-width:768px) {
+  .hm-hero h1 { font-size:clamp(2.4rem,min(4.5vw,9.4vh),5.6rem) !important }
+  .hm-hero .hm-up { font-size:clamp(.9rem,min(1.35vw,2.6vh),1.25rem) !important }
+  .hm-hero .hm-up a { font-size:clamp(.82rem,min(1.05vw,2.2vh),1.05rem) !important; box-shadow:7px 7px 0 #000 }
+  .hm-hero > .fit-hero-text > div:first-child { font-size:clamp(.72rem,1vw,.95rem) !important }
+  .hm-pack { height:min(58%,560px) }
+  .fit-compare .fit-bar { padding-top:clamp(1.2rem,4svh,2.2rem) !important; padding-bottom:clamp(1.2rem,4svh,2.2rem) !important }
+  .fit-compare .fit-bar h2 { font-size:clamp(1.15rem,min(2.3vw,5svh),2.1rem) !important }
+  .hm-stack > .fit-card { padding:clamp(2rem,8svh,4.5rem) clamp(2.2rem,5vw,5rem) !important }
+  .fit-quote-sec { padding-top:clamp(4rem,15svh,8rem) !important; padding-bottom:clamp(4rem,15svh,8rem) !important }
+  .hm-stack { max-width:62rem !important }
+  .fit-quote-sec blockquote { font-size:clamp(1.25rem,min(2.6vw,5.4svh),2.6rem) !important; line-height:1.15 !important }
+  .fit-quote-sec .fit-tag { font-size:clamp(.75rem,1vw,1rem) !important } .fit-quote-sec .fit-name { font-size:clamp(.95rem,1.4vw,1.3rem) !important } .fit-quote-sec .fit-role { font-size:clamp(.78rem,1vw,.95rem) !important }
+  .fit-cta .fit-cta-title { font-size:clamp(2.2rem,min(5.4vw,11.5svh),5.2rem) !important }
+  .fit-cta .fit-cta-sub { font-size:clamp(.85rem,1.2vw,1.1rem) !important }
+  .fit-cta .fit-cta-btn { font-size:clamp(.95rem,1.35vw,1.25rem) !important; padding:.95em 1.9em !important }
+}
+@media (min-width:768px) { .sticky-cta { padding:11px 18px !important; font-size:13px !important; box-shadow:5px 5px 0 var(--pink) !important } .sticky-cta .material-symbols-outlined { font-size:18px !important } }
+@media (max-width:767px) { .hm-sign { font-size:19vw } }
