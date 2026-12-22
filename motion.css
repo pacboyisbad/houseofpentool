@@ -171,6 +171,7 @@ html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { tr
   .hm-shot { border-width:3px } .hm-ico { width:3.6rem; border-width:3px; box-shadow:4px 4px 0 #000 } .hm-arrow { display:none }
 }
 /* ---- client logos ---- */
+.hm-clients + .hm-work { padding-top:clamp(1.8rem,5svh,2.8rem) }
 .hm-clients { background:#f8f5f7; padding-top:clamp(1.5rem,4svh,2.2rem) }
 .hm-clients h2 { font-weight:800; text-transform:uppercase; letter-spacing:.1em; line-height:1.2; font-size:clamp(.85rem,1.15vw,1.05rem); color:#000; padding:0 max(5rem,calc(50% - 40rem)) 1rem }
 .hm-logos { overflow:hidden; background:#fff; border-block:4px solid #000; padding:.85rem 0 }
