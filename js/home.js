@@ -81,43 +81,47 @@
     }
   }
 
-  /* ---------- services: one curve through the three icons ---------- */
-  const serv = $('#serv'), wire = $('.hm-wire'), icons = $$('.hm-ico'), words = $$('#say .w'), say = $('#say');
-  let W = null;
+  /* ---------- services: he draws one line through the three icons, left to right ---------- */
+  const serv = $('#serv'), wire = $('.hm-wire'), rows = $$('.hm-row'), icons = $$('.hm-ico'), words = $$('#say .w'), say = $('#say');
+  let W = null, drawn = moving ? 0 : 1, started = false;
   const layout = () => {
-    const box = serv.getBoundingClientRect(), w = box.width, h = serv.offsetHeight, small = w < 768;
+    const w = serv.clientWidth, h = serv.clientHeight, down = innerWidth < 768;
     const c = icons.map(i => { let x = i.offsetWidth / 2, y = i.offsetHeight / 2, e = i; while (e && e !== serv) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; });
-    const P = [[w * (small ? .92 : .88), -20], ...c, [w * .5, h + 20]];
+    const box = rows[0].parentNode, right = box.offsetLeft + box.offsetWidth;
+    const P = down ? [...c, [c[0][0], c[2][1] + 125]] : [[-20, c[0][1]], ...c, [right - 30, c[2][1]]];
     let d = `M${P[0]}`;
-    for (let i = 1; i < P.length; i++) { const k = (P[i][1] - P[i - 1][1]) * .55; d += `C${P[i - 1][0]} ${P[i - 1][1] + k} ${P[i][0]} ${P[i][1] - k} ${P[i]}`; }
-    wire.setAttribute('viewBox', `0 0 ${w} ${h}`); wire.replaceChildren(); wire.style.setProperty('--sw', small ? '8px' : '12px');
+    for (let i = 1; i < P.length; i++) {
+      const [ax, ay] = P[i - 1], [bx, by] = P[i], k = down ? 0 : (bx - ax) * .4, s = down ? 0 : Math.min(34, k * .3);
+      d += down ? `L${P[i]}` : `C${ax + k} ${ay + s} ${bx - k} ${by - s} ${P[i]}`;
+    }
+    wire.setAttribute('viewBox', `0 0 ${w} ${h}`); wire.replaceChildren();
     make('path', { d, class: 'ghost' }, wire);
     const edge = make('path', { d, class: 'edge' }, wire), ink = make('path', { d, class: 'ink' }, wire), len = ink.getTotalLength();
-    [edge, ink].forEach(p => { p.style.strokeDasharray = len; });
-    const reach = small ? 46 : 80, nodes = c.map(([x, y], i) => {
-      const g = make('g', { class: 'nd' }, wire), r = icons[i].offsetHeight / 2 + reach;
-      make('line', { x1: x, y1: y - r, x2: x, y2: y + r }, g);
-      [-r, r].forEach(o => make('circle', { cx: x, cy: y + o, r: small ? 5 : 8, class: 'kn' }, g));
-      return { g, y };
-    });
-    /* table of height -> distance along the curve, so the tip tracks the scroll position */
-    const map = []; for (let i = 0; i <= 300; i++) map.push(ink.getPointAtLength(len * i / 300).y);
-    W = { h, len, edge, ink, nodes, map, man: penMan(small ? 74 : 112, wire) };
-    scroll();
+    const at = c.map(([x, y]) => { let best = 1e9, f = 0; for (let i = 0; i <= 200; i++) { const q = ink.getPointAtLength(len * i / 200), m = (q.x - x) ** 2 + (q.y - y) ** 2; if (m < best) { best = m; f = i / 200; } } return f; });
+    W = { len, edge, ink, at, man: penMan(down ? 78 : 104, wire) };
+    show();
   };
+  const show = () => {
+    const at = W.len * drawn, q = W.ink.getPointAtLength(at);
+    [W.edge, W.ink].forEach(p => { p.style.strokeDasharray = `${at} ${W.len + 40}`; p.style.opacity = at > 1 ? 1 : 0; });
+    W.man.setAttribute('transform', `translate(${q.x} ${q.y})`);
+    W.man.style.opacity = moving && !started ? 0 : 1;
+    if (started) rows.forEach((r, i) => drawn >= W.at[i] - .01 && r.classList.add('in'));
+  };
+  if (moving) new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting || !W) return;
+    io.disconnect(); started = true;
+    const t0 = performance.now(), run = n => { const t = clamp((n - t0) / 2600); drawn = ease(t); show(); t < 1 && requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: .35 }).observe(rows[0].parentNode);
+  /* keep the floating button off the service descriptions */
+  new IntersectionObserver(([e]) => $('#sticky-cta-wrapper').classList.toggle('hm-away', e.isIntersecting), { rootMargin: '-45% 0px -15% 0px' }).observe(serv);
   const scroll = () => {
-    if (!moving) { W && (W.man.style.display = 'none', W.nodes.forEach(n => n.g.classList.add('on'))); return; }
-    if (W) {
-      const y = innerHeight * .62 - serv.getBoundingClientRect().top;
-      let i = 0; while (i < 300 && W.map[i] < y) i++;
-      const at = W.len * i / 300, q = W.ink.getPointAtLength(at);
-      W.edge.style.strokeDashoffset = W.ink.style.strokeDashoffset = W.len - at;
-      W.man.setAttribute('transform', `translate(${q.x} ${q.y})`);
-      W.nodes.forEach(n => n.g.classList.toggle('on', y > n.y - 30));
-    }
+    if (!moving) return;
     const r = say.getBoundingClientRect(), n = clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .22)) * words.length;
     words.forEach((w, i) => w.classList.toggle('on', i < n));
   };
+  scroll();
   let queued = false;
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; scroll(); }); } }, { passive: true });
   new ResizeObserver(layout).observe(serv);

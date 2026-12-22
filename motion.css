@@ -87,25 +87,22 @@ html.js .hm-card.done .hm-shot img { transition-delay:0s }
 .hm-sel i { position:absolute; width:13px; height:13px; background:#fff; border:2px solid var(--pink); translate:-50% -50% }
 .hm-card:hover .hm-sel, .hm-card:focus-visible .hm-sel { opacity:1; scale:1 }
 
-/* ---- services: the pen path ---- */
-.hm-serv { position:relative; background:#f8f5f7; border-bottom:4px solid #000; padding:clamp(3.5rem,13svh,7.5rem) 1.5rem clamp(5rem,18svh,10rem); overflow:hidden }
+/* ---- services: one line through three icons; it never crosses the text ---- */
+.hm-serv { position:relative; background:#f8f5f7; border-bottom:4px solid #000; padding:clamp(3.5rem,13svh,7.5rem) 1.5rem clamp(3.5rem,14svh,8rem); overflow:hidden }
 .hm-wire { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible }
 .hm-wire path { fill:none; stroke-linecap:round }
-.hm-wire .ghost { stroke:#ead9e3; stroke-width:var(--sw) } .hm-wire .edge { stroke:#000; stroke-width:calc(var(--sw) + 8px) } .hm-wire .ink { stroke:var(--pink); stroke-width:var(--sw) }
-.hm-wire line { stroke:#000; stroke-width:2 } .hm-wire .sq { fill:#fff; stroke:#000; stroke-width:3 } .hm-wire .kn { fill:#000 }
-.hm-wire .nd { opacity:0; transition:opacity .3s } .hm-wire .nd.on { opacity:1 }
-.hm-rows { position:relative; display:grid; gap:clamp(4.5rem,17vh,10rem); margin-top:clamp(3rem,9vh,6rem) }
-.hm-row { position:relative; display:flex; align-items:center; gap:clamp(1rem,2.6vw,2.4rem); width:min(100%,44rem) }
-.hm-row:nth-child(2) { margin-left:auto; margin-right:clamp(0rem,5vw,5rem); flex-direction:row-reverse; text-align:right }
-.hm-row > div:last-child { min-width:0 }
-.hm-row:nth-child(3) { --in:clamp(0rem,9vw,9rem); margin-left:var(--in); width:min(100% - var(--in),44rem) }
-.hm-ico { flex:none; display:grid; place-items:center; width:clamp(4rem,min(7vw,15svh),6.5rem); aspect-ratio:1; background:var(--c); border:4px solid #000; box-shadow:7px 7px 0 #000; rotate:var(--r) }
-.hm-ico .material-symbols-outlined { font-size:clamp(2rem,min(3.8vw,8svh),3.5rem); color:#000 }
-html.js .hm-ico { scale:0 } html.js .hm-row.in .hm-ico { scale:1; transition:scale .6s var(--pop) }
-.hm-row h3 { font-weight:800; text-transform:uppercase; line-height:.95; color:#000; font-size:clamp(1.4rem,min(3.1vw,6.8svh),2.9rem) }
-.hm-row p { display:inline-block; text-align:left; background:#fff; border:3px solid #000; font-weight:700; color:#000; line-height:1.35; font-size:clamp(.8rem,1.05vw,1rem); padding:.75em 1.1em; margin-top:.8rem; max-width:27em; rotate:var(--p,-1.5deg) }
-html.js .hm-row h3, html.js .hm-row p { opacity:0; translate:var(--dx,-40px) 0 } .hm-row:nth-child(2) { --dx:40px }
-html.js .hm-row.in h3, html.js .hm-row.in p { opacity:1; translate:0 0; transition:opacity .5s .12s, translate .8s var(--out) .12s } html.js .hm-row.in p { transition-delay:.24s }
+.hm-wire .ghost { stroke:#d9cfd6; stroke-width:3; stroke-dasharray:2 10 } .hm-wire .edge { stroke:#000; stroke-width:12 } .hm-wire .ink { stroke:var(--pink); stroke-width:6 }
+.hm-rows { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(2rem,5vw,5rem); margin-top:clamp(7.5rem,21svh,10rem) }
+.hm-ico { display:grid; place-items:center; width:clamp(4rem,min(6.4vw,14svh),5.6rem); aspect-ratio:1; background:var(--c); border:4px solid #000; box-shadow:5px 5px 0 #000 }
+.hm-ico .material-symbols-outlined { font-size:clamp(2rem,min(3.4vw,7svh),3rem); color:#000 }
+.hm-row h3 { font-weight:800; text-transform:uppercase; line-height:1.05; color:#000; font-size:clamp(1.15rem,min(1.9vw,4.4svh),1.8rem); margin-top:clamp(1.6rem,5svh,2.6rem) }
+.hm-row p { font-weight:600; color:#3b3540; line-height:1.55; font-size:clamp(.9rem,1.1vw,1.05rem); margin-top:.7rem; max-width:24em }
+html.js .hm-ico { scale:0 } html.js .hm-row.in .hm-ico { scale:1; transition:scale .5s var(--pop) }
+html.js .hm-row h3, html.js .hm-row p { opacity:0; translate:0 18px } html.js .hm-row.in h3, html.js .hm-row.in p { opacity:1; translate:0 0; transition:opacity .5s .1s, translate .7s var(--out) .1s }
+@media (max-width:767px) {
+  .hm-rows { grid-template-columns:1fr; gap:2.8rem; margin-top:5.5rem; padding-bottom:5rem }
+  .hm-row { display:grid; grid-template-columns:auto 1fr; column-gap:1.3rem; align-items:start } .hm-row > div:last-child { min-width:0 } .hm-row h3 { margin-top:.2rem } .hm-row p { margin-top:.4rem }
+}
 
 /* ---- same product: old and new label on the same bottle, in matching 3:4 frames ---- */
 .hm-vs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); flex:1 1 auto }
@@ -167,7 +164,7 @@ html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { tr
 }
 @media (max-width:767px) {
   .hm-stage .hm-tag { font-size:.52rem } .hm-pack { height:auto; width:72%; max-width:none; margin-top:14% } .hm-pack img { filter:drop-shadow(5px 6px 0 rgba(0,0,0,.9)) }
-  .hm-shot { border-width:3px } .hm-ico { border-width:3px; box-shadow:4px 4px 0 #000 } .hm-arrow { display:none }
+  .hm-shot { border-width:3px } .hm-ico { width:3.6rem; border-width:3px; box-shadow:4px 4px 0 #000 } .hm-arrow { display:none }
 }
 @media (prefers-reduced-motion:reduce) { .hm-ticker div, .rays::before { animation:none } .hm-card *, .hm-btn { transition:none } }
 
@@ -193,3 +190,4 @@ html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { tr
 }
 @media (min-width:768px) { .sticky-cta { padding:11px 18px !important; font-size:13px !important; box-shadow:5px 5px 0 var(--pink) !important } .sticky-cta .material-symbols-outlined { font-size:18px !important } }
 @media (max-width:767px) { .hm-sign { font-size:19vw } }
+.sticky-cta-container.hm-away { opacity:0; pointer-events:none; visibility:hidden }
