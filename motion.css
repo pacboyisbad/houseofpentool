@@ -32,7 +32,7 @@ html.js.go .hm-scream { scale:1; transition:scale .55s var(--pop) .42s; animatio
 html.js.go .hm-hero .hm-tag { scale:1; transition:scale .5s var(--pop); transition-delay:calc(var(--i)*110ms) }
 @keyframes hm-shout { 20%{translate:-5px 2px} 40%{translate:6px -3px} 60%{translate:-4px 1px} 80%{translate:3px 0} }
 
-.hm-stage { background:var(--coral); transition:background-color .45s; display:flex; align-items:center; justify-content:center }
+.hm-stage { background:var(--lime); transition:background-color .45s; display:flex; align-items:center; justify-content:center }
 .hm-grid { position:absolute; inset:0; opacity:.16; background-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px); background-size:32px 32px }
 .hm-pack { position:relative; height:min(64%,640px); aspect-ratio:611/880; max-width:62%; margin-top:9%; transition:transform .35s ease-out }
 .hm-pack img, .hm-pack svg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; overflow:visible }
