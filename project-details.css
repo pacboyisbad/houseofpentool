@@ -1,0 +1,35 @@
+/* Project details: used by the pop-up on the Work page and the Funtrip Mayonnaise page */
+.pd { --pink:#f33fab; --lime:#bef264; --blue:#38bdf8; --coral:#fb7185; --yellow:#fde047; --c:var(--lime); color:#000; font-family:"Plus Jakarta Sans",sans-serif }
+.pd h2,.pd h3,.pd p,.pd ul,.pd dl,.pd dd { margin:0 } .pd ul { padding:0; list-style:none }
+#project-modal { background:#f8f5f7 }
+.pd-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; background:#fff; border-bottom:4px solid #000; padding:.7rem max(1.5rem,calc(50% - 40rem)) }
+.pd-bar button { font:inherit; font-weight:800; text-transform:uppercase; font-size:.85rem; line-height:1; color:#000; background:none; border:0; border-bottom:3px solid #000; padding:.5rem 0 .3rem; cursor:pointer }
+.pd-bar button.pd-x { background:#000; color:#fff; padding:.75rem 1.1rem; border:0 } .pd-bar button:hover { color:var(--pink) } .pd-bar button.pd-x:hover { background:var(--pink); color:#000 }
+.pd-bar button:focus-visible, .pd a:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+.pd-wrap { display:grid; grid-template-columns:minmax(18rem,23rem) minmax(0,1fr); gap:clamp(1.8rem,3.4vw,3.4rem); align-items:start; max-width:80rem; margin:0 auto; padding:clamp(1.4rem,4svh,2.6rem) 0 4rem; width:calc(100% - 10rem) }
+.pd-side { position:sticky; top:clamp(1.4rem,4svh,2.6rem) }
+.pd-title { background:var(--c); border:4px solid #000; box-shadow:7px 7px 0 #000; padding:.6em .65em .65em; font-weight:800; text-transform:uppercase; line-height:1.1; letter-spacing:-.01em; font-size:clamp(1.45rem,min(2.5vw,5.2svh),2.3rem); overflow-wrap:break-word }
+.pd-intro { font-weight:600; line-height:1.5; font-size:clamp(.92rem,min(1.15vw,2.6svh),1.08rem); padding-top:1.5rem }
+.pd-facts { display:grid; grid-template-columns:1fr 1fr; background:#000; gap:3px; border:3px solid #000; margin-top:1.3rem !important }
+.pd-facts div { background:#fff; padding:.7rem .8rem .75rem } .pd-facts div.w { grid-column:1/-1 }
+.pd-facts dt { font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:#6b6470 }
+.pd-facts dd { font-weight:800; line-height:1.25; font-size:.95rem; margin-top:.2rem }
+.pd-main { display:flex; flex-direction:column; gap:clamp(1.4rem,3vw,2.2rem); min-width:0 }
+.pd-shot { border:4px solid #000; box-shadow:7px 7px 0 #000; background:#fff } .pd-shot img { display:block; width:100%; height:auto }
+.pd-story { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.4rem,3vw,2.4rem); padding:.9rem 0 1rem }
+.pd-story h3 { font-weight:800; text-transform:uppercase; line-height:1; letter-spacing:-.01em; font-size:clamp(1.5rem,2.5vw,2.2rem) }
+.pd-story p { font-weight:500; line-height:1.6; font-size:1rem; margin-top:.8rem; max-width:34em }
+.pd-made { grid-column:1/-1; border-top:4px solid #000; padding-top:1.4rem }
+.pd-made ul { display:grid; grid-template-columns:1fr 1fr; gap:.75rem 2rem; margin-top:1rem }
+.pd-made li { display:flex; gap:.7rem; font-weight:700; line-height:1.35 } .pd-made li::before { content:""; flex:none; width:.85rem; height:.85rem; margin-top:.2rem; background:var(--c); border:3px solid #000 }
+.pd-end { background:var(--c); border-top:4px solid #000; padding:clamp(2rem,6vw,3.6rem) 1.5rem; text-align:center }
+.pd-end p { font-weight:800; text-transform:uppercase; line-height:1; font-size:clamp(1.6rem,3.6vw,2.8rem) }
+.pd-end a { display:inline-block; margin-top:1.3rem; background:#000; color:#fff; font-weight:800; text-transform:uppercase; padding:1rem 1.8rem; text-decoration:none; transition:transform .2s } .pd-end a:hover { transform:translateY(-3px) }
+body.pd-open .sticky-cta-container { display:none }
+@media (max-width:1100px) { .pd-wrap { width:calc(100% - 5rem) } }
+@media (max-width:900px) {
+  .pd-wrap { grid-template-columns:minmax(0,1fr); width:auto; padding:1.3rem 1.5rem 2.6rem } .pd-side { position:static }
+  .pd-bar { padding:.5rem 1.5rem } .pd-bar button { font-size:.75rem }
+  .pd-title, .pd-shot { border-width:3px; box-shadow:4px 4px 0 #000 } .pd-title { font-size:1.6rem }
+}
+@media (max-width:600px) { .pd-story, .pd-made ul { grid-template-columns:minmax(0,1fr) } .pd-made li, .pd-story p { font-size:.95rem } }

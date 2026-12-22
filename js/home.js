@@ -88,7 +88,7 @@
     const w = serv.clientWidth, h = serv.clientHeight, down = innerWidth < 768;
     const c = icons.map(i => { let x = i.offsetWidth / 2, y = i.offsetHeight / 2, e = i; while (e && e !== serv) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; });
     const box = rows[0].parentNode, right = box.offsetLeft + box.offsetWidth;
-    const P = down ? [...c, [c[0][0], c[2][1] + 125]] : [[-20, c[0][1]], ...c, [right - 30, c[2][1]]];
+    const P = down ? [...c, [c[0][0], c[c.length - 1][1] + 125]] : [[-20, c[0][1]], ...c, [Math.max(right - 30, c[c.length - 1][0] + 90), c[c.length - 1][1]]];
     let d = `M${P[0]}`;
     for (let i = 1; i < P.length; i++) {
       const [ax, ay] = P[i - 1], [bx, by] = P[i], k = down ? 0 : (bx - ax) * .4, s = down ? 0 : Math.min(34, k * .3);

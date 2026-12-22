@@ -1,0 +1,84 @@
+/* Services page: four cards, each with a small drawn scene.
+   The plain rules are the finished picture; movement only runs when the visitor allows it. */
+.sv-grid { --pink:#e91e8c; --lime:#ccff00; --blue:#00d4ff; --coral:#ff4d4d; --yellow:#f9e000;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.1rem,1.9vw,1.9rem) }
+.sv-card { display:flex; flex-direction:column; min-width:0; background:#fff; color:#000; border:4px solid #000; box-shadow:8px 8px 0 #000; transition:transform .3s, box-shadow .3s }
+.sv-card:hover { transform:translate(-4px,-6px); box-shadow:13px 15px 0 #000 }
+.sv-art { position:relative; overflow:hidden; container-type:inline-size; background:var(--c); border-bottom:4px solid #000; aspect-ratio:300/216 }
+.sv-art > svg { position:absolute; inset:0; width:100%; height:100%; display:block }
+.sv-no { position:absolute; z-index:3; left:0; top:0; background:#000; color:#fff; font-weight:800; font-size:.8rem; line-height:1; padding:.45em .6em }
+.sv-body { display:flex; flex-direction:column; flex:1; padding:clamp(.9rem,2.6svh,1.5rem) clamp(.9rem,1.3vw,1.4rem) clamp(1rem,2.8svh,1.6rem) }
+.sv-body h3 { font-weight:800; text-transform:uppercase; line-height:1.04; letter-spacing:.01em; font-size:clamp(1.1rem,min(1.65vw,3.9svh),1.65rem) }
+.sv-body p { font-weight:600; line-height:1.42; color:#2b2630; font-size:clamp(.82rem,min(1.05vw,2.4svh),1rem); margin:.6em 0 1.1em }
+.sv-body ul { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:auto }
+.sv-body li { background:#000; color:#fff; font-weight:700; text-transform:uppercase; font-size:.66rem; line-height:1; padding:.5em .7em }
+.sv-art text { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800 }
+.sv-art svg * { transform-box:fill-box; transform-origin:center }
+
+/* 01 a flat dieline that folds into a box */
+.sv-mat { background:#fff; background-image:linear-gradient(#e91e8c26 1px,transparent 1px),linear-gradient(90deg,#e91e8c26 1px,transparent 1px); background-size:6cqw 6cqw }
+.sv-stage { position:absolute; inset:0; display:grid; place-items:center; perspective:170cqw }
+.sv-box, .sv-box div { position:relative; transform-style:preserve-3d }
+.sv-box { --w:21cqw; --h:26cqw; width:var(--w); height:var(--h); transform-origin:50% 50% calc(var(--w)*-.5); transform:rotateX(-20deg) rotateY(-34deg) scale(1.3) }
+.sv-box .f { position:absolute; top:0; width:var(--w); height:var(--h); border:.75cqw solid #000 }
+.sv-box .fr { inset:0; background:var(--pink); display:grid; place-items:center }
+.sv-box .rt { left:calc(100% + .75cqw*0); margin-left:-.75cqw; background:#a80f62; transform-origin:0 50%; transform:rotateY(90deg) }
+.sv-box .bk { left:100%; margin-left:-.75cqw; background:var(--pink); transform-origin:0 50%; transform:rotateY(90deg) }
+.sv-box .lt { right:100%; margin-right:-.75cqw; background:#a80f62; transform-origin:100% 50%; transform:rotateY(-90deg) }
+.sv-box .tp { top:auto; bottom:100%; margin-bottom:-.75cqw; left:0; height:var(--w); background:var(--lime); transform-origin:50% 100%; transform:rotateX(90deg) }
+.sv-box .bt { top:100%; margin-top:-.75cqw; left:0; height:var(--w); background:var(--lime); transform-origin:50% 0; transform:rotateX(-90deg) }
+.sv-box .fr svg, .sv-box .rt > svg { width:100%; height:100%; display:block }
+
+/* 02-04: finished states */
+.sv-hide { opacity:0 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .sv-art * { animation-duration:7s; animation-iteration-count:infinite; animation-fill-mode:both; animation-play-state:paused }
+  .sv-art.on * { animation-play-state:running }
+
+  .sv-box { animation-name:sv-turn; animation-timing-function:cubic-bezier(.6,0,.2,1) }
+  .sv-box .rt, .sv-box .bk { animation-name:sv-r; animation-timing-function:cubic-bezier(.6,0,.2,1) }
+  .sv-box .lt { animation-name:sv-l; animation-timing-function:cubic-bezier(.6,0,.2,1) }
+  .sv-box .tp { animation-name:sv-t; animation-timing-function:cubic-bezier(.6,0,.2,1) }
+  .sv-box .bt { animation-name:sv-b; animation-timing-function:cubic-bezier(.6,0,.2,1) }
+  @keyframes sv-turn { 0%,14%,97%,100% { transform:translateX(calc(var(--w)*-.5)) scale(.9) } 38% { transform:rotateX(-20deg) rotateY(-34deg) scale(1.3) } 62% { transform:rotateX(-14deg) rotateY(26deg) scale(1.3) } 80% { transform:rotateX(-20deg) rotateY(-34deg) scale(1.3) } }
+  @keyframes sv-r { 0%,14%,97%,100% { transform:none } 34%,82% { transform:rotateY(90deg) } }
+  @keyframes sv-l { 0%,14%,97%,100% { transform:none } 34%,82% { transform:rotateY(-90deg) } }
+  @keyframes sv-t { 0%,20%,95%,100% { transform:none } 40%,80% { transform:rotateX(90deg) } }
+  @keyframes sv-b { 0%,20%,95%,100% { transform:none } 40%,80% { transform:rotateX(-90deg) } }
+
+  .b-line { animation-name:b-line; animation-timing-function:linear }
+  @keyframes b-line { 0%,4% { stroke-dashoffset:1 } 42%,100% { stroke-dashoffset:0 } }
+  .b-nib { animation-name:b-nib; animation-timing-function:linear }
+  @keyframes b-nib { 0% { offset-distance:0%; opacity:0 } 4% { offset-distance:0%; opacity:1 } 42% { offset-distance:100%; opacity:1 } 46%,100% { offset-distance:100%; opacity:0 } }
+  .b-pts { animation-name:b-pts } @keyframes b-pts { 0%,42% { opacity:1 } 50%,100% { opacity:0 } }
+  .b-fill { animation-name:b-fill; animation-timing-function:cubic-bezier(.3,1.6,.5,1) } @keyframes b-fill { 0%,44% { opacity:0; transform:scale(.86) } 52%,96% { opacity:1; transform:none } 100% { opacity:0; transform:none } }
+  .b-face { animation-name:b-face; animation-timing-function:cubic-bezier(.3,1.6,.5,1) } @keyframes b-face { 0%,50% { opacity:0; transform:scale(.4) } 57%,96% { opacity:1; transform:none } 100% { opacity:0; transform:none } }
+  .b-chip { animation-name:b-chip; animation-timing-function:cubic-bezier(.3,1.5,.5,1) } @keyframes b-chip { 0%,calc(56%) { opacity:0; transform:translateX(26px) } 64%,96% { opacity:1; transform:none } 100% { opacity:0; transform:none } }
+  .b-chip.c2 { animation-delay:.12s } .b-chip.c3 { animation-delay:.24s } .b-chip.c4 { animation-delay:.36s }
+
+  .e-dull { animation-name:e-dull } @keyframes e-dull { 0%,18% { opacity:1 } 24%,94% { opacity:0 } 100% { opacity:1 } }
+  .e-hot { animation-name:e-hot; animation-timing-function:cubic-bezier(.3,1.5,.5,1) } @keyframes e-hot { 0%,16% { transform:scale(.62) } 26%,94% { transform:none } 100% { transform:scale(.62) } }
+  .e-cur { animation-name:e-cur; animation-timing-function:cubic-bezier(.5,0,.2,1) } @keyframes e-cur { 0%,24% { transform:translate(96px,52px) } 44% { transform:none } 48% { transform:scale(.82) } 52%,90% { transform:none } 100% { transform:translate(96px,52px) } }
+  .e-add { animation-name:e-add } @keyframes e-add { 0%,48% { opacity:1 } 49%,96% { opacity:0 } 97%,100% { opacity:1 } }
+  .e-ok { animation-name:e-ok } @keyframes e-ok { 0%,48% { opacity:0 } 49%,96% { opacity:1 } 97%,100% { opacity:0 } }
+  .e-ray { animation-name:e-ray } @keyframes e-ray { 0%,48% { opacity:0; transform:scale(.5) } 54% { opacity:1; transform:scale(1) } 62%,100% { opacity:0; transform:scale(1.15) } }
+
+  .w-wire { animation-name:w-wire } @keyframes w-wire { 0%,16% { opacity:1 } 60%,94% { opacity:0 } 100% { opacity:1 } }
+  .w-p { animation-name:w-p; animation-timing-function:cubic-bezier(.3,1.5,.5,1) } @keyframes w-p { 0%,14% { opacity:0; transform:scale(.7) } 22%,94% { opacity:1; transform:none } 100% { opacity:0; transform:none } }
+  .w-p.d2 { animation-delay:.35s } .w-p.d3 { animation-delay:.7s } .w-p.d4 { animation-delay:1.05s }
+  .w-phone { animation-name:w-phone; animation-timing-function:cubic-bezier(.3,1.4,.5,1) } @keyframes w-phone { 0%,40% { transform:translateY(150px) } 50%,94% { transform:none } 100% { transform:translateY(150px) } }
+  .w-scroll { animation-name:w-scroll; animation-timing-function:cubic-bezier(.6,0,.3,1) } @keyframes w-scroll { 0%,56% { transform:none } 68%,78% { transform:translateY(-44px) } 90%,100% { transform:none } }
+}
+
+@media (max-width:1100px) { .sv-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:767px) {
+  .sv-grid { gap:.9rem }
+  .sv-card { border-width:3px; box-shadow:4px 4px 0 #000 } .sv-card:hover { box-shadow:6px 6px 0 #000 } .sv-art { border-bottom-width:3px }
+  .sv-body { padding:.7rem .7rem .8rem } .sv-body h3 { font-size:1rem } .sv-body p { font-size:.8rem; line-height:1.36 }
+  .sv-body li { font-size:.58rem } .sv-no { font-size:.68rem }
+}
+@media (max-width:359px) { .sv-grid { grid-template-columns:1fr } }
+/* one row in one screen on wide, normal-height windows: the picture gives way first */
+@media (min-width:1101px) { .sv-art { aspect-ratio:auto; height:clamp(8.6rem,min(25.5svh,17vw),16rem) } }
+body.sv-here .sticky-cta-container { opacity:0 !important; pointer-events:none !important }

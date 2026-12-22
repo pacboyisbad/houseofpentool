@@ -741,6 +741,9 @@ input:where([type='file']):focus {
 }.bg-\[\#f33fab\] {
   --tw-bg-opacity: 1;
   background-color: rgb(243 63 171 / var(--tw-bg-opacity, 1));
+}.bg-\[\#f8f5f7\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 245 247 / var(--tw-bg-opacity, 1));
 }.bg-accent-lime {
   --tw-bg-opacity: 1;
   background-color: rgb(204 255 0 / var(--tw-bg-opacity, 1));
