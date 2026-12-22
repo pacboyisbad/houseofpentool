@@ -1,0 +1,11 @@
+{
+  "name": "houseofpentool-css",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "0.1.1",
+    "@tailwindcss/forms": "0.5.11",
+    "tailwindcss": "3.4.17"
+  }
+}

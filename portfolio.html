@@ -2,37 +2,13 @@
 
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.myportfolio.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#259df4",
-                        "accent-pink": "#ff71cf",
-                        "accent-lime": "#ccff00",
-                        "background-light": "#f5f7f8",
-                        "background-dark": "#101a22",
-                    },
-                    fontFamily: {
-                        "display": ["Plus Jakarta Sans", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                },
-            },
-        }
-    </script>
 <style>
         .bold-border { border: 3px solid #0d161c; }
         .thick-shadow { box-shadow: 8px 8px 0px 0px #0d161c; }
@@ -52,6 +28,7 @@
   .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
 }
 </style>
+<link rel="stylesheet" href="css/portfolio.css"/>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
 <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
@@ -337,7 +314,7 @@
       <h2 id="modal-title" class="text-[1.1rem] md:text-4xl font-black uppercase leading-tight"></h2>
     </div>
     <div class="flex items-center gap-1.5 md:gap-3 flex-shrink-0">
-      <a id="modal-ext-link" href="#" target="_blank" class="hidden md:inline-flex items-center gap-1 md:gap-2 bg-accent-lime px-2 md:px-4 py-1 md:py-2 bold-border thick-shadow-sm font-black uppercase text-[10px] md:text-xs hover:-translate-y-1 transition-transform">
+      <a id="modal-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 md:gap-2 bg-accent-lime px-2 md:px-4 py-1 md:py-2 bold-border thick-shadow-sm font-black uppercase text-[10px] md:text-xs hover:-translate-y-1 transition-transform">
         Full Case Study ↗
       </a>
       <button onclick="closeProject()" class="bg-black text-white px-2 md:px-5 py-1.5 md:py-3 font-black uppercase text-xs md:text-sm border-2 border-black hover:bg-primary transition-colors">✕ Close</button>
@@ -348,7 +325,7 @@
     <div id="modal-images" class="flex flex-col gap-3 md:gap-8 px-6 md:px-20 py-3 md:py-8 max-w-5xl mx-auto w-full"></div>
     <div class="px-2.5 md:px-6 py-4 md:py-12 text-center border-t-4 border-black bg-black">
       <p class="text-white font-black uppercase tracking-widest mb-2 md:mb-4">Want to see more?</p>
-      <a id="modal-ext-link-bottom" href="#" target="_blank" class="inline-block bg-accent-lime px-3 md:px-8 py-2 md:py-4 bold-border font-black uppercase text-xs md:text-sm hover:-translate-y-1 transition-transform">View Full Case Study on mrpentool.com ↗</a>
+      <a id="modal-ext-link-bottom" href="#" target="_blank" rel="noopener noreferrer" class="inline-block bg-accent-lime px-3 md:px-8 py-2 md:py-4 bold-border font-black uppercase text-xs md:text-sm hover:-translate-y-1 transition-transform">View Full Case Study on mrpentool.com ↗</a>
     </div>
   </div>
 </div>
