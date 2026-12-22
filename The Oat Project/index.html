@@ -384,6 +384,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
 /* same left edge as the rest of the site */
 @media(min-width:1024px){:root{--max:1440px;--gut:80px}}
 </style>
+<link rel="stylesheet" href="../project-details.css?v=3"/>
 </head>
 <body id="top">
 
@@ -397,26 +398,16 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
   </div>
 </header>
 
-<section class="p-hero oat-hero" id="oat" aria-labelledby="oat-h">
-  <div class="wrap">
-    <div class="copy">
-      <span class="sticker">The Oat Project · Packaging</span>
-      <h2 id="oat-h"><span>From a plain</span><span>cup to a shelf</span><span><span class="hl">that pops.</span></span></h2>
-      <p class="big-p">Packaging for The Oat Project's high-protein overnight oats: a 60&nbsp;g ready-to-eat cup, built from the first patterned mock-ups to a five-flavour range with a full label, lid and back panel.</p>
-      <div class="chips" aria-label="Flavours">
-        <span style="background:#ec2f62;color:#fff">Mixed Berry</span><span style="background:#7a4a35;color:#fff">Choco Hazelnut</span><span style="background:#ead7ad">Banana Peanut Butter</span><span style="background:#f3ece2">Tiramisu</span><span style="background:#e0702e">Masala</span>
-      </div>
-    </div>
-    <button class="cover" data-g="hero" data-cap="Final Mixed Berry cup" aria-label="Open final Mixed Berry cup"><img src="img/oat_168-15.jpg" alt="Final Mixed Berry cup on a pink backdrop" width="1440" height="1095"></button>
-  </div>
-</section>
-<div class="metas">
-  <div><span class="eyebrow">Client</span><b>The Oat Project</b></div>
-  <div><span class="eyebrow">Product</span><b>High-protein overnight oats, 60 g cup</b></div>
-  <div><span class="eyebrow">Scope</span><b>Wrap label · Lid · Back panel · Range</b></div>
-  <div><span class="eyebrow">Flavours</span><b>5</b></div>
-  <div><span class="eyebrow">Timeline</span><b>Feb – Mar 2026</b></div>
+<!-- Project details: same layout on every project -->
+<section class="pd pd-page" id="oat" style="--c:var(--pink)">
+<div class="pd-wrap">
+<div class="pd-side"><h1 class="pd-title">The Oat Project Packaging</h1><p class="pd-intro">From a plain patterned cup to a shelf that pops: a five-flavour range of high-protein overnight oats.</p><dl class="pd-facts"><div><dt>Brand</dt><dd>The Oat Project</dd></div><div><dt>Year</dt><dd>2026</dd></div><div class="w"><dt>Category</dt><dd>Food packaging</dd></div><div class="w"><dt>Services</dt><dd>Packaging, label system, range design</dd></div></dl></div>
+<div class="pd-main">
+<button type="button" class="pd-shot pd-zoom" data-g="hero" data-cap="Final Mixed Berry cup" aria-label="Open final Mixed Berry cup"><img src="img/oat_168-15.jpg" alt="Final Mixed Berry cup on a pink backdrop" width="1440" height="1095"></button>
+<div class="pd-story"><section><h2>Brief</h2><p>The brand had a logo and a friendly patterned cup that said nothing about flavour, protein or why to pick it up. The 60 g ready-to-eat cup needed to sell itself in seconds.</p></section><section><h2>Approach</h2><p>We sketched labels, built 3D drafts and put three directions on the table. The chosen one goes big on real fruit and creamy oats, with the flavour name and protein badge up front. Each new flavour keeps the layout and changes the colour and ingredients.</p></section><div class="pd-made"><h2>What was made</h2><ul><li>Wrap label</li><li>Lid design</li><li>Back panel with how-to-use steps</li><li>Claims and badge system</li><li>Three design directions</li><li>Five-flavour range</li></ul></div></div>
 </div>
+</div>
+</section>
 
 <!-- journey -->
 <section class="sec" id="journey" aria-labelledby="j-h" style="background:#fff">
@@ -603,7 +594,8 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
   </div>
 </section>
 
-<footer class="foot">
+<div class="pd" style="--c:var(--pink)"><section class="pd-end"><p>Got a product like this?</p><a href="../contact">Start a project →</a></section>
+</div><footer class="foot">
   <div class="wrap">
     <div class="brandrow">
       <a class="logo" href="#top"><img src="../logo-full.svg" alt="House of Pentool" style="height:72px;width:auto"></a>

@@ -252,6 +252,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
 /* same left edge as the rest of the site */
 @media(min-width:1024px){:root{--max:1440px;--gut:80px}}
 </style>
+<link rel="stylesheet" href="../project-details.css?v=3"/>
 </head>
 <body id="top">
 
@@ -265,24 +266,16 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
   </div>
 </header>
 <!-- ================= PROJECT: FERONIA (Catalogue 1) ================= -->
-<section class="p-hero fer-hero" id="feronia" aria-labelledby="fer-h">
-  <div class="wrap">
-    <div class="copy">
-      <span class="sticker">Feronia · Catalogue 2024</span>
-      <h2 id="fer-h"><span>Sell the</span><span>sparkle, then</span><span><span class="hl">the specs.</span></span></h2>
-      <p class="big-p">A product catalogue for Feronia's lab-grown diamond jewellery. Every category opens on a warm close-up portrait and turns the page into a clean spec sheet of styles and carat weights.</p>
-      <div class="chips" aria-label="Categories"><span>Earrings</span><span>Rings</span><span>Bracelets</span><span>Necklaces</span></div>
-    </div>
-    <button class="cover" data-g="fer" data-i="0" aria-label="Open Feronia cover"><img src="img/feronia_11.jpg" alt="Feronia catalogue 2024 cover: a woman wearing stacked diamond rings against a gold backdrop" width="1200" height="1697"></button>
-  </div>
-</section>
-<div class="metas">
-  <div><span class="eyebrow">Client</span><b>Feronia (Eco-Light Diamond)</b></div>
-  <div><span class="eyebrow">Deliverable</span><b>Product catalogue 2024</b></div>
-  <div><span class="eyebrow">Pages</span><b>11, portrait</b></div>
-  <div><span class="eyebrow">Categories</span><b>Earrings · Rings · Bracelets · Necklaces</b></div>
-  <div><span class="eyebrow">Built in</span><b>Figma</b></div>
+<!-- Project details: same layout on every project -->
+<section class="pd pd-page" id="feronia" style="--c:var(--coral)">
+<div class="pd-wrap">
+<div class="pd-side"><h1 class="pd-title">Feronia Catalogue 2024</h1><p class="pd-intro">A lab-grown diamond catalogue that sells the sparkle first, then the specs.</p><dl class="pd-facts"><div><dt>Brand</dt><dd>Feronia (Eco-Light Diamond)</dd></div><div><dt>Year</dt><dd>2024</dd></div><div class="w"><dt>Category</dt><dd>Jewellery catalogue</dd></div><div class="w"><dt>Services</dt><dd>Catalogue and editorial design</dd></div></dl></div>
+<div class="pd-main">
+<button type="button" style="background:linear-gradient(rgb(168 128 77) 0%,rgb(181 141 84) 12%,rgb(192 152 90) 25%,rgb(198 155 92) 37%,rgb(202 157 92) 50%,rgb(200 156 91) 62%,rgb(194 149 84) 75%,rgb(186 144 80) 87%,rgb(174 134 75) 100%) left/50% 100% no-repeat,linear-gradient(rgb(186 155 107) 0%,rgb(204 179 139) 12%,rgb(215 195 158) 25%,rgb(223 213 193) 37%,rgb(225 219 202) 50%,rgb(225 217 199) 62%,rgb(218 201 166) 75%,rgb(209 182 139) 87%,rgb(196 162 110) 100%) right/50% 100% no-repeat" class="pd-shot pd-tall pd-zoom" data-g="fer" data-i="0" aria-label="Open Feronia cover"><img src="img/feronia_11.jpg" alt="Feronia catalogue 2024 cover: a woman wearing stacked diamond rings against a gold backdrop" width="1200" height="1697"></button>
+<div class="pd-story"><section><h2>Brief</h2><p>Present earrings, rings, bracelets and necklaces in one catalogue that feels like a magazine and still works as a reference for styles and carats.</p></section><section><h2>Approach</h2><p>Every category is a spread. A warm close-up portrait opens it with a single piece, and the facing page lists each style and its carat options in yellow and white gold.</p></section><div class="pd-made"><h2>What was made</h2><ul><li>11-page portrait catalogue</li><li>Front and back cover</li><li>Four category openers</li><li>Four spec sheets</li><li>Brand story page</li></ul></div></div>
 </div>
+</div>
+</section>
 
 <section class="sec fer-sec" id="feronia-spreads" aria-labelledby="fer-sp">
   <div class="wrap">
@@ -321,7 +314,8 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
     <a class="btn" href="../Mister Truk Sauce Range/" style="background:#fff">← Mister Truk</a>
   </div>
 </section>
-<footer class="foot">
+<div class="pd" style="--c:var(--coral)"><section class="pd-end"><p>Got a product like this?</p><a href="../contact">Start a project →</a></section>
+</div><footer class="foot">
   <div class="wrap">
     <div class="brandrow">
       <a class="logo" href="#top"><img src="../logo-full.svg" alt="House of Pentool" style="height:72px;width:auto"></a>
