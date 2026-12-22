@@ -158,9 +158,6 @@ html.js .hm-strike { scale:0 1 } html.js .in .hm-strike { scale:1 1; transition:
 html.js .hm-stamp { scale:1.7; opacity:0 } html.js .in .hm-stamp { scale:1; opacity:1; transition:scale .35s cubic-bezier(.5,0,.9,.4) .95s, opacity .1s .95s }
 
 /* ---- sign-off ---- */
-.hm-sign { background:var(--pink); overflow:hidden; border-bottom:4px solid #000; display:flex; align-items:flex-end; justify-content:center; gap:.02em; font-weight:800; line-height:.74; font-size:min(17vw,calc((100vw - 2*max(5rem, 50vw - 40rem))/5.05)); color:#000; padding-top:.16em; user-select:none }
-.hm-sign span { display:block } .hm-sign svg { height:.86em; margin:0 .03em -.06em }
-html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { transform:none; transition:transform .9s var(--out); transition-delay:calc(var(--i)*60ms) }
 
 @media (min-width:768px) {
   /* own copy of the site edge, so this never depends on another file having loaded */
@@ -205,6 +202,5 @@ html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { tr
   .fit-cta .fit-cta-btn { font-size:clamp(.95rem,1.35vw,1.25rem) !important; padding:.95em 1.9em !important }
 }
 @media (min-width:768px) { .sticky-cta { padding:11px 18px !important; font-size:13px !important; box-shadow:5px 5px 0 var(--pink) !important } .sticky-cta .material-symbols-outlined { font-size:18px !important } }
-@media (max-width:767px) { .hm-sign { font-size:19vw } }
 .sticky-cta-container.hm-away { opacity:0; pointer-events:none; visibility:hidden }
 @media (max-width:767px) { .fit-cta .fit-cta-title { font-size:min(10.4vw,2.9rem) !important } }
