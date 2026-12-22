@@ -42,7 +42,7 @@
   .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
 }
 </style>
-<link rel="stylesheet" href="css/booking.css?v=3"/>
+<link rel="stylesheet" href="css/booking.css?v=4"/>
 </head>
 <body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
 <div class="relative flex min-h-screen w-full flex-col">
@@ -57,7 +57,7 @@
 <a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process">Process</a>
 <a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="tools">Tools</a>
 </nav>
-<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact">Get Started</a>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="#book">Get Started</a>
 </div>
 </header>
 
@@ -97,7 +97,7 @@
   </section>
 
   <!-- Calendly Embed -->
-  <section class="screen screen-center fit-book-cal px-6 md:px-20 py-5 md:py-16 bg-background-light">
+  <section id="book" class="screen screen-center fit-book-cal scroll-mt-20 px-6 md:px-20 py-5 md:py-16 bg-background-light">
     <div class="mx-auto max-w-5xl">
       <div class="neo-brutalism bg-white overflow-hidden">
         <div class="bg-black px-3 md:px-8 py-2 md:py-4 border-b-4 border-black flex items-center gap-1.5 md:gap-3">
@@ -109,6 +109,7 @@
         <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
         <!-- Calendly inline widget end -->
       </div>
+      <p class="mt-6 text-center font-bold text-sm md:text-base">Can’t find a time, or prefer to write? <a class="underline underline-offset-4 font-black" href="contact">Send your project details</a></p>
     </div>
   </section>
 
@@ -148,7 +149,7 @@
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
+  <a href="#book" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;

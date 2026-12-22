@@ -688,6 +688,8 @@ input:where([type='file']):focus {
   margin-bottom: 0.5rem;
 }.mt-2\.5 {
   margin-top: 0.625rem;
+}.mt-6 {
+  margin-top: 1.5rem;
 }.inline-block {
   display: inline-block;
 }.inline {
@@ -732,6 +734,8 @@ input:where([type='file']):focus {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }.transform {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.scroll-mt-20 {
+  scroll-margin-top: 5rem;
 }.flex-row {
   flex-direction: row;
 }.flex-col {
@@ -826,6 +830,8 @@ input:where([type='file']):focus {
 }.py-5 {
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
+}.text-center {
+  text-align: center;
 }.font-display {
   font-family: Plus Jakarta Sans, sans-serif;
 }.text-\[1\.8rem\] {
@@ -866,6 +872,8 @@ input:where([type='file']):focus {
 }.text-white {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}.underline {
+  text-decoration-line: underline;
 }.underline-offset-4 {
   text-underline-offset: 4px;
 }.opacity-60 {
@@ -1042,6 +1050,11 @@ input:where([type='file']):focus {
   .md\:text-7xl {
     font-size: 4.5rem;
     line-height: 1;
+  }
+
+  .md\:text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
 
   .md\:text-sm {
