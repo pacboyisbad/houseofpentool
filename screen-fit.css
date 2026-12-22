@@ -157,3 +157,28 @@
   .fit-book-cal { padding-top: calc(var(--vu) * 4) !important; padding-bottom: calc(var(--vu) * 4) !important; }
   .fit-book-cal .calendly-inline-widget { height: calc(var(--fit-h) - var(--vu) * 8 - 3.75rem - 16px) !important; min-height: 380px; }
 }
+
+/*
+  One left edge for the whole site. --edge is the distance from the window to the logo in
+  the header: 80px, growing on wide screens so content stays inside the 1280px column.
+  Use it as left/right padding on any full-width section.
+*/
+@media (min-width: 768px) {
+  :root { --edge: max(5rem, calc(50% - 40rem)); --edge-vw: max(5rem, calc(50vw - 40rem)); }
+
+  /* Centred columns inside .screen-center must fill the column, not shrink to their text */
+  .screen-center > .mx-auto { width: 100%; }
+
+  .fit-work { max-width: none !important; padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+  .fit-steps, .fit-arsenal, .fit-svc-cta { padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+  .fit-quote-sec > .mx-auto, .fit-book-cal > .mx-auto { max-width: 80rem; }
+  /* The steps stop growing at 1280px, so their text does too */
+  .fit-steps h2 { font-size: clamp(0.95rem, min(calc(var(--vu) * 3.6), 1.6vw), 1.4rem) !important; }
+  .fit-steps p { font-size: clamp(0.72rem, min(calc(var(--vu) * 2.4), 1.05vw), 0.95rem) !important; }
+}
+@media (min-width: 1024px) {
+  .fit-hero-text { padding-left: var(--edge) !important; padding-right: 2.5rem !important; }
+  .fit-contact > div:first-child { padding-left: var(--edge) !important; padding-right: 2.5rem !important; }
+  .fit-compare .fit-panels > div:first-child { padding-left: var(--edge-vw) !important; }
+  .fit-compare .fit-panels > div:last-child { padding-right: var(--edge-vw) !important; }
+}
