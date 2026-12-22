@@ -146,12 +146,15 @@ html.js .hm-stack.in::before, html.js .hm-stack.in::after { opacity:1; transitio
 html.js .hm-stack.in > .fit-card { transform:none; opacity:1; transition:transform .7s var(--pop), opacity .2s }
 
 /* ---- closing line: BABY gets struck out, BRAND gets stamped on ---- */
-.hm-baby { position:relative; display:inline-block }
-.hm-baby s { text-decoration:none }
-.hm-strike { position:absolute; left:-4%; right:-4%; top:50%; height:.11em; background:#000; transform-origin:0 50%; rotate:-3deg }
-.hm-stamp { position:absolute; top:-.8em; left:50%; margin-left:-1.9em; width:3.8em; text-align:center; font-size:.35em; color:#fff; background:#000; padding:.12em 0; line-height:1; border:2px solid #fff; rotate:-4deg }
+.fit-cta .fit-cta-title { letter-spacing:0 !important }
+.hm-cta-line { display:block }
+.hm-cta-swap { display:flex; align-items:center; justify-content:center; gap:.3em; margin:.2em 0 .24em }
+.hm-baby { position:relative; font-size:.8em; line-height:1 } .hm-baby s { text-decoration:none; opacity:.38 }
+.hm-strike { position:absolute; left:-6%; right:-6%; top:50%; height:.1em; margin-top:-.05em; background:#000; transform-origin:0 50% }
+/* padding is in em, so the block always fits the word whatever its size */
+.hm-stamp { display:block; font-size:1.5em; line-height:1; padding:.13em .24em .15em; color:#fff; background:#000; box-shadow:.07em .07em 0 var(--pink) }
 html.js .hm-strike { scale:0 1 } html.js .in .hm-strike { scale:1 1; transition:scale .45s cubic-bezier(.65,0,.35,1) .45s }
-html.js .hm-stamp { scale:3; opacity:0 } html.js .in .hm-stamp { scale:1; opacity:1; transition:scale .35s cubic-bezier(.5,0,.9,.4) .95s, opacity .1s .95s }
+html.js .hm-stamp { scale:1.7; opacity:0 } html.js .in .hm-stamp { scale:1; opacity:1; transition:scale .35s cubic-bezier(.5,0,.9,.4) .95s, opacity .1s .95s }
 
 /* ---- sign-off ---- */
 .hm-sign { background:var(--pink); overflow:hidden; border-bottom:4px solid #000; display:flex; align-items:flex-end; justify-content:center; gap:.02em; font-weight:800; line-height:.74; font-size:min(17vw,calc((100vw - 2*max(5rem, 50vw - 40rem))/5.05)); color:#000; padding-top:.16em; user-select:none }
@@ -184,10 +187,11 @@ html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { tr
   .hm-stack { max-width:62rem !important }
   .fit-quote-sec blockquote { font-size:clamp(1.25rem,min(2.6vw,5.4svh),2.6rem) !important; line-height:1.15 !important }
   .fit-quote-sec .fit-tag { font-size:clamp(.75rem,1vw,1rem) !important } .fit-quote-sec .fit-name { font-size:clamp(.95rem,1.4vw,1.3rem) !important } .fit-quote-sec .fit-role { font-size:clamp(.78rem,1vw,.95rem) !important }
-  .fit-cta .fit-cta-title { font-size:clamp(2.2rem,min(5.4vw,11.5svh),5.2rem) !important }
+  .fit-cta .fit-cta-title { font-size:clamp(2.2rem,min(4.9vw,9.6svh),4.8rem) !important }
   .fit-cta .fit-cta-sub { font-size:clamp(.85rem,1.2vw,1.1rem) !important }
   .fit-cta .fit-cta-btn { font-size:clamp(.95rem,1.35vw,1.25rem) !important; padding:.95em 1.9em !important }
 }
 @media (min-width:768px) { .sticky-cta { padding:11px 18px !important; font-size:13px !important; box-shadow:5px 5px 0 var(--pink) !important } .sticky-cta .material-symbols-outlined { font-size:18px !important } }
 @media (max-width:767px) { .hm-sign { font-size:19vw } }
 .sticky-cta-container.hm-away { opacity:0; pointer-events:none; visibility:hidden }
+@media (max-width:767px) { .fit-cta .fit-cta-title { font-size:min(10.4vw,2.9rem) !important } }
