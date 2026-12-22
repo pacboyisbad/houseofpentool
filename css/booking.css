@@ -746,8 +746,6 @@ input:where([type='file']):focus {
   justify-content: center;
 }.justify-between {
   justify-content: space-between;
-}.gap-1 {
-  gap: 0.25rem;
 }.gap-1\.5 {
   gap: 0.375rem;
 }.gap-2 {
