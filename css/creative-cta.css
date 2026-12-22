@@ -681,10 +681,6 @@ input:where([type='file']):focus {
   position: sticky;
 }.inset-0 {
   inset: 0px;
-}.-right-4 {
-  right: -1rem;
-}.-top-4 {
-  top: -1rem;
 }.top-0 {
   top: 0px;
 }.z-10 {
@@ -700,8 +696,6 @@ input:where([type='file']):focus {
   margin-bottom: 0.625rem;
 }.mb-3 {
   margin-bottom: 0.75rem;
-}.mb-4 {
-  margin-bottom: 1rem;
 }.mt-4 {
   margin-top: 1rem;
 }.inline-block {
@@ -710,9 +704,6 @@ input:where([type='file']):focus {
   display: flex;
 }.grid {
   display: grid;
-}.size-12 {
-  width: 3rem;
-  height: 3rem;
 }.h-10 {
   height: 2.5rem;
 }.h-12 {
@@ -741,8 +732,6 @@ input:where([type='file']):focus {
   width: 100%;
 }.max-w-5xl {
   max-width: 64rem;
-}.max-w-6xl {
-  max-width: 72rem;
 }.max-w-7xl {
   max-width: 80rem;
 }.max-w-full {
@@ -765,9 +754,6 @@ input:where([type='file']):focus {
 }.rotate-2 {
   --tw-rotate: 2deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}.rotate-3 {
-  --tw-rotate: 3deg;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }.rotate-6 {
   --tw-rotate: 6deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -777,8 +763,6 @@ input:where([type='file']):focus {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }.transform {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}.select-none {
-  user-select: none;
 }.grid-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }.grid-cols-3 {
@@ -805,8 +789,6 @@ input:where([type='file']):focus {
   gap: 0.5rem;
 }.gap-2\.5 {
   gap: 0.625rem;
-}.gap-3 {
-  gap: 0.75rem;
 }.gap-4 {
   gap: 1rem;
 }.gap-\[clamp\(5px\2c 1\.8vw\2c 12px\)\] {
@@ -909,9 +891,6 @@ input:where([type='file']):focus {
 }.py-6 {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
-}.py-8 {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
 }.text-center {
   text-align: center;
 }.font-display {
@@ -922,8 +901,6 @@ input:where([type='file']):focus {
   font-size: 1.6rem;
 }.text-\[10px\] {
   font-size: 10px;
-}.text-\[114px\] {
-  font-size: 114px;
 }.text-\[11px\] {
   font-size: 11px;
 }.text-\[12\.5px\] {
@@ -951,8 +928,6 @@ input:where([type='file']):focus {
   font-weight: 700;
 }.uppercase {
   text-transform: uppercase;
-}.italic {
-  font-style: italic;
 }.leading-\[0\.9\] {
   line-height: 0.9;
 }.leading-none {
@@ -970,11 +945,6 @@ input:where([type='file']):focus {
 }.text-black {
   --tw-text-opacity: 1;
   color: rgb(0 0 0 / var(--tw-text-opacity, 1));
-}.text-primary {
-  --tw-text-opacity: 1;
-  color: rgb(243 63 171 / var(--tw-text-opacity, 1));
-}.text-primary\/10 {
-  color: rgb(243 63 171 / 0.1);
 }.text-slate-900 {
   --tw-text-opacity: 1;
   color: rgb(15 23 42 / var(--tw-text-opacity, 1));
@@ -1036,22 +1006,6 @@ input:where([type='file']):focus {
   color: rgb(241 245 249 / var(--tw-text-opacity, 1));
 }@media (min-width: 768px) {
 
-  .md\:-right-10 {
-    right: -2.5rem;
-  }
-
-  .md\:-top-10 {
-    top: -2.5rem;
-  }
-
-  .md\:mb-10 {
-    margin-bottom: 2.5rem;
-  }
-
-  .md\:mb-12 {
-    margin-bottom: 3rem;
-  }
-
   .md\:mb-6 {
     margin-bottom: 1.5rem;
   }
@@ -1074,11 +1028,6 @@ input:where([type='file']):focus {
 
   .md\:mt-\[4vh\] {
     margin-top: 4vh;
-  }
-
-  .md\:size-24 {
-    width: 6rem;
-    height: 6rem;
   }
 
   .md\:h-12 {
@@ -1181,10 +1130,6 @@ input:where([type='file']):focus {
     padding: 0.5rem;
   }
 
-  .md\:p-20 {
-    padding: 5rem;
-  }
-
   .md\:p-6 {
     padding: 1.5rem;
   }
@@ -1224,11 +1169,6 @@ input:where([type='file']):focus {
     padding-bottom: 0px;
   }
 
-  .md\:py-1 {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
-  }
-
   .md\:py-12 {
     padding-top: 3rem;
     padding-bottom: 3rem;
@@ -1242,11 +1182,6 @@ input:where([type='file']):focus {
   .md\:py-20 {
     padding-top: 5rem;
     padding-bottom: 5rem;
-  }
-
-  .md\:py-24 {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
   }
 
   .md\:py-4 {
@@ -1292,10 +1227,6 @@ input:where([type='file']):focus {
   .md\:text-9xl {
     font-size: 8rem;
     line-height: 1;
-  }
-
-  .md\:text-\[300px\] {
-    font-size: 300px;
   }
 
   .md\:text-\[length\:clamp\(0\.95rem\2c 2\.3vh\2c 1\.25rem\)\] {
