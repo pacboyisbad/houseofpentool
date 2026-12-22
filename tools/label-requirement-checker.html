@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<link rel="canonical" href="https://mrpentool.com/tools/label-requirement-checker"/>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Indian Product Label Requirement Checker (FSSAI, Legal Metrology) | House of Pentool</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -187,15 +191,17 @@ details.acc .in{padding:0 12px 10px}
 .soon h2{color:#fff}.soon li{margin:8px 0;font-weight:600}
 .soon b{color:var(--lime)}
 @media(max-width:600px){.pc .big{font-size:28px}.cmp{font-size:13px}}
+/* same left edge as the rest of the site */
+@media(min-width:1024px){.wrap{max-width:1440px;padding-left:80px;padding-right:80px}}
 </style>
 </head>
 <body>
 
-<div class="topbar"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool"></a>
-<nav><a href="../portfolio.html">Work</a><a href="../services.html">Services</a><a href="../process.html">Process</a><a href="../tools.html" aria-current="page">Tools</a></nav>
-<a class="btn" href="../contact.html">Get started</a></div></div>
+<div class="topbar"><div class="wrap"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool"></a>
+<nav><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a></nav>
+<a class="btn" href="../contact">Get started</a></div></div>
 <header class="hero"><div class="wrap">
-  <a class="chip" href="../tools.html" style="color:#000;text-decoration:none">← Free tools for founders</a>
+  <a class="chip" href="../tools" style="color:#000;text-decoration:none">← Free tools for founders</a>
   <h1>Label requirement<br><span>checker.</span></h1>
   <p>Pick what you sell and get the list of everything Indian rules require on your pack, front and back, before you send it to print.</p>
 </div></header>
@@ -244,15 +250,15 @@ details.acc .in{padding:0 12px 10px}
       <li><b>FSSAI labelling amendment, 1 July 2027.</b> The Labelling and Display First Amendment Regulations, 2026 take effect then, with changes for items such as infant nutrition products and non-retail containers.</li>
       <li><b>Bold nutrients of concern.</b> FSSAI has proposed printing sugar, saturated fat and salt/sodium in bold, larger type in the nutrition table.</li>
     </ul>
-    <a class="btn" href="../contact.html" style="margin-top:14px">Get a free label audit</a>
+    <a class="btn" href="../contact" style="margin-top:14px">Get a free label audit</a>
   </div>
 </section>
 </main>
 <a href="#results" class="mbar" id="mbar" aria-label="Jump to checklist"><span><small>On your label</small><b id="mDone"></b></span><span><small>Still to add</small><b id="mLeft"></b></span><span><small>Type</small><b id="mCat"></b></span><span class="go">↓</span></a>
 
 <footer><div class="wrap">
-  <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
-  <div class="row"><strong>Labels that pass the rules and still sell.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
+  <a href="../" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
+  <div class="row"><strong>Labels that pass the rules and still sell.</strong><a class="btn p" href="../booking">Start a project</a></div>
   <p class="note">Based on the FSSAI (Labelling and Display) Regulations 2020 as amended, the FSSAI Nutraceutical Regulations 2022, the Legal Metrology (Packaged Commodities) Rules 2011 as amended to 2026, and the Cosmetics Rules 2020, as of December 2026. Some categories have extra rules (infant food, alcohol, fortified foods, organic claims, products under a BIS Quality Control Order) that aren't covered here. This is a checklist, not legal advice.</p>
 </div></footer>
 

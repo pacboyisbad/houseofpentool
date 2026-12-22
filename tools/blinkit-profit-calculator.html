@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<link rel="canonical" href="https://mrpentool.com/tools/blinkit-profit-calculator"/>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blinkit Profit Calculator for Sellers | House of Pentool</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -138,15 +142,17 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html
   .mbar .go{width:36px;height:36px;display:grid;place-items:center;background:#000;color:#fff;font-weight:900;font-size:18px}
 }
 @media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.hero2 .big{font-size:30px}.f{grid-template-columns:minmax(0,1fr) 116px}.pbar{grid-template-columns:62px minmax(0,1fr) 100px;font-size:12px}}
+/* same left edge as the rest of the site */
+@media(min-width:1024px){.wrap{max-width:1440px;padding-left:80px;padding-right:80px}}
 </style>
 </head>
 <body>
 
-<div class="topbar"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo-full.svg" alt="House of Pentool"></a>
-<nav><a href="../portfolio.html">Work</a><a href="../services.html">Services</a><a href="../process.html">Process</a><a href="../tools.html" aria-current="page">Tools</a></nav>
-<a class="btn" href="../contact.html">Get started</a></div></div>
+<div class="topbar"><div class="wrap"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool"></a>
+<nav><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a></nav>
+<a class="btn" href="../contact">Get started</a></div></div>
 <header class="hero"><div class="wrap">
-  <a class="chip" href="../tools.html" style="color:#000;text-decoration:none">← Free tools for founders</a>
+  <a class="chip" href="../tools" style="color:#000;text-decoration:none">← Free tools for founders</a>
   <h1>Blinkit profit<br><span>calculator.</span></h1>
   <p>Enter your price and costs to see what Blinkit deducts, what lands in your bank, and what you actually keep per unit and per month.</p>
 </div></header>
@@ -242,8 +248,8 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html
 
 <a href="#results" class="mbar" id="mbar" aria-label="Jump to results"><span><small>Profit / unit</small><b id="mProfit"></b></span><span><small>Margin</small><b id="mMargin"></b></span><span><small>Monthly</small><b id="mMonth"></b></span><span class="go">↓</span></a>
 <footer><div class="wrap">
-  <a href="../index.html" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
-  <div class="row"><strong>Packaging that sells itself on Blinkit.</strong><a class="btn p" href="../booking.html">Start a project</a></div>
+  <a href="../" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
+  <div class="row"><strong>Packaging that sells itself on Blinkit.</strong><a class="btn p" href="../booking">Start a project</a></div>
   <p class="note">The default fees are estimates from public seller guides and news reports (Dec 2026). Blinkit doesn't publish an official rate card, and your agreement may differ. Check every number against your Seller Hub. The auto commission slabs are 2% below ₹500, an estimated 8% for ₹500–1,200, and up to 18% above ₹1,200. You get the 0.5% GST TCS back as a credit, so it reduces your payout but not your profit. Profit is worked out excluding GST, assuming you claim input credit on Blinkit's fees and your product inputs. This applies to the marketplace model. If Blinkit buys your stock outright (inventory model), your cost is the margin Blinkit takes off MRP instead.</p>
 </div></footer>
 
@@ -412,6 +418,5 @@ $("copy").addEventListener("click",async()=>{
 draw();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

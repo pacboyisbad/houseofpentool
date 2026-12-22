@@ -1,29 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://forms.formbuilder.com; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<link rel="canonical" href="https://mrpentool.com/contact"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Get a Quote | House of Pentool</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-        darkMode: "class",
-        theme: {
-            extend: {
-                colors: {
-                    "primary": "#e91e8c",
-                    "accent-lime": "#ccff00",
-                    "accent-blue": "#00d4ff",
-                    "accent-coral": "#ff4d4d",
-                    "background-light": "#f5f5f0",
-                },
-                fontFamily: { "display": ["Plus Jakarta Sans", "sans-serif"] },
-            },
-        },
-    }
-</script>
 <style>
     .neo-brutalism { box-shadow: 12px 12px 0px 0px rgba(0,0,0,1); border: 4px solid black; }
     .neo-brutalism-sm { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); border: 3px solid black; }
@@ -51,6 +37,7 @@
   .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
 }
 </style>
+<link rel="stylesheet" href="css/contact.css"/>
 </head>
 <body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
 <div class="relative flex min-h-screen w-full flex-col">
@@ -58,21 +45,21 @@
 <!-- Navigation -->
 <header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-2 py-2 md:py-4 md:px-20">
 <div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-1.5 md:gap-2">
-<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="index.html"><img src="logo-full.svg" alt="House of Pentool" class="h-7 md:h-14 w-auto"></a>
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="./"><img src="logo-full.svg" alt="House of Pentool" class="h-7 md:h-14 w-auto"></a>
 <nav class="flex flex-row items-center gap-[clamp(5px,1.8vw,12px)] md:gap-8">
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio.html">Work</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services.html">Services</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process.html">Process</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="tools.html">Tools</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio">Work</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services">Services</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process">Process</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="tools">Tools</a>
 </nav>
-<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact">Get Started</a>
 </div>
 </header>
 
 <main class="fit-contact flex-1 flex flex-col lg:flex-row">
 
   <!-- Left Panel -->
-  <div class="w-full lg:w-1/2 bg-black flex flex-col justify-center px-3 md:px-8 lg:px-24 py-6 md:py-20 relative overflow-hidden">
+  <div class="w-full lg:w-1/2 bg-black flex flex-col justify-center px-6 md:px-20 lg:px-24 py-6 md:py-20 relative overflow-hidden">
     <div class="absolute top-0 md:top-0 right-0 md:right-0 opacity-10 pointer-events-none select-none leading-none font-black text-[76px] md:text-[200px] uppercase text-white">GO</div>
     <div class="relative z-10 space-y-4 md:space-y-10">
       <div class="inline-block bg-accent-lime text-black px-2 md:px-4 py-1 md:py-2 text-[10px] md:text-xs font-black uppercase tracking-widest border-2 border-accent-lime">
@@ -108,7 +95,7 @@
   </div>
 
   <!-- Right Panel: Form -->
-  <div class="w-full lg:w-1/2 flex items-start justify-center px-3 md:px-8 lg:px-24 py-6 md:py-20 bg-background-light">
+  <div class="w-full lg:w-1/2 flex items-start justify-center px-6 md:px-20 lg:px-24 py-6 md:py-20 bg-background-light">
     <div class="w-full max-w-md">
       <div class="fit-form-head mb-4 md:mb-10">
         <div class="inline-block bg-primary text-white px-2 md:px-4 py-1 md:py-1 text-[10px] md:text-xs font-black uppercase tracking-widest mb-2 md:mb-4">Get a Quote</div>
@@ -126,7 +113,7 @@
 <!-- Footer -->
 <footer class="bg-white px-6 py-4 md:py-12 md:px-20 border-t-4 border-black">
 <div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
-  <a href="index.html" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
+  <a href="./" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
     <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
   </a>
   <div class="flex gap-2.5 md:gap-6">
@@ -159,7 +146,7 @@
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
+  <a href="booking" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;

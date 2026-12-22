@@ -2,34 +2,15 @@
 
 <html lang="en"><head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<link rel="canonical" href="https://mrpentool.com/"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#f33fab",
-                        "accent-lime": "#bef264",
-                        "accent-blue": "#38bdf8",
-                        "accent-coral": "#fb7185",
-                        "background-light": "#f8f5f7",
-                        "background-dark": "#22101b",
-                        "card-dark": "#2d1624",
-                    },
-                    fontFamily: {
-                        "display": ["Plus Jakarta Sans", "sans-serif"]
-                    },
-                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
-                },
-            },
-        }
-    </script>
 <style>
         body {
             letter-spacing: 0.3px;
@@ -56,49 +37,68 @@
   .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
 }
 </style>
+<link rel="stylesheet" href="css/home.css"/>
+<link rel="stylesheet" href="motion.css"/>
+<link rel="preload" as="image" href="images/home/oat.webp"/>
+<script>/* motion on, unless the visitor asked for less of it; intro plays once per visit */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.hopIntro){sessionStorage.hopIntro=1;d.classList.add('intro')}}catch(e){}
+/* safety net: if the script file fails to load, show everything */
+setTimeout(function(){if(!window.hopMotion)d.classList.remove('js','intro')},4000)}</script>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="penman" viewBox="0 0 691 1585"><path d="M357.997 0C381.672 0 405.244 6.04665 428.304 14.4497C550.689 59.066 609.778 182.97 619.826 306.112C627.199 396.441 607.629 492.602 556.781 568.452C508.533 640.433 431.424 684.435 343.696 683.797C247.186 683.093 168.269 630.437 121.207 548.066C62.8228 445.881 54.353 315.648 90.7441 204.408C102.296 169.099 118.925 136.272 140.71 106.491C166.668 71.0037 199.984 42.8527 239.435 23.6382C255.197 15.9614 271.388 10.6409 287.897 6.83953C308.32 2.15634 329.238 0 350.187 0H357.99H357.997Z"/><path d="M367.349 1584.69L367.089 1256.3C392.35 1248.27 411.483 1228.46 418.249 1202.85C424.77 1178.16 417.426 1152.28 400.272 1133.83C383.503 1115.79 358.575 1106.67 333.707 1110.92C299.22 1116.89 273.796 1145.16 271.269 1178.98C268.668 1213.75 290.573 1245.68 324.377 1256.29L324.155 1584.63L161.385 1309.6L0 1036.79L101.667 791.318L199.161 840.729L345.593 791.378L491.876 840.781L589.081 791.622L691 1037.01L630.511 1139.3L491.668 1374.36L367.341 1584.68L367.349 1584.69Z"/><path d="M470.764 684.953L489.163 797.995L345.511 749.525L201.807 798.069L220.147 684.938L277.975 704.049C300.265 709.481 321.895 713.579 344.822 714.32C366.252 714.134 386.215 710.414 407.163 705.761C428.445 699.966 448.356 693.297 470.757 684.961L470.764 684.953Z"/><path d="M296.108 1199.7C289.891 1179.98 296.367 1160.07 310.639 1146.68C324.733 1133.45 345.652 1128.94 364.192 1136.2C387.185 1145.21 400.561 1168.28 397.152 1192.15C393.825 1215.46 374.373 1234.03 351.15 1236.3C326.563 1238.71 303.755 1223.96 296.108 1199.7Z"/></symbol></svg>
+<div class="hm-intro" aria-hidden="true"><svg viewBox="0 -120 560 330"><path class="ln" pathLength="1" d="M30 170 C120 10 200 10 280 110 S440 210 530 40" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+<g fill="#fff" stroke="#000" stroke-width="5"><rect class="pt" x="21" y="161" width="18" height="18" style="animation-delay:.1s"/><rect class="pt" x="271" y="101" width="18" height="18" style="animation-delay:.6s"/><rect class="pt" x="521" y="31" width="18" height="18" style="animation-delay:1.1s"/></g>
+<g class="rider"><use href="#penman" x="-33" y="-138" width="61" height="140"/></g></svg></div>
 <div class="relative flex min-h-screen w-full flex-col">
 <!-- Top Navigation -->
 <header class="sticky top-0 z-50 w-full border-b-4 border-black bg-primary px-2 py-2 md:py-4 md:px-20">
 <div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-1.5 md:gap-2">
-<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="index.html"><img src="logo-full.svg" alt="House of Pentool" class="h-7 md:h-14 w-auto"></a>
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="./"><img src="logo-full.svg" alt="House of Pentool" class="h-7 md:h-14 w-auto"></a>
 <nav class="flex flex-row items-center gap-[clamp(5px,1.8vw,12px)] md:gap-8">
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio.html">Work</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services.html">Services</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process.html">Process</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="tools.html">Tools</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio">Work</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services">Services</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process">Process</a>
+<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="tools">Tools</a>
 </nav>
-<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact.html">Get Started</a>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="contact">Get Started</a>
 </div>
 </header>
 <!-- Hero Section -->
 <main class="flex-1">
-<section class="relative flex min-h-0 md:h-[calc(100svh-92px)] md:min-h-[460px] flex-row border-b-4 border-black bg-accent-blue">
-<div class="flex-1 flex flex-col justify-center p-6 md:px-12 lg:px-20 md:py-[5vh] relative z-10">
-<div class="inline-block self-start mb-2.5 md:mb-[3vh] px-2 md:px-4 py-1 md:py-2 text-[10px] md:text-base bg-white border-2 md:border-4 border-black font-black uppercase tracking-wide -rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">FMCG Packaging Studio</div>
+<section class="hm-hero relative flex min-h-0 md:h-[calc(100svh-92px)] md:min-h-[460px] flex-row border-b-4 border-black bg-accent-blue">
+<div class="fit-hero-text flex-1 flex flex-col justify-center p-6 md:px-12 lg:px-20 md:py-[5vh] relative z-10">
+<div style="--i:0" class="hm-up inline-block self-start mb-2.5 md:mb-[3vh] px-2 md:px-4 py-1 md:py-2 text-[10px] md:text-base bg-white border-2 md:border-4 border-black font-black uppercase tracking-wide -rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">FMCG Packaging Studio</div>
 <h1 class="text-[2.1rem] md:text-[length:clamp(2.75rem,min(5.4vw,11vh),8rem)] font-black leading-[0.9] tracking-wide text-black uppercase">
-            YOUR PRODUCT DESERVES TO <span class="bg-white px-1 md:px-2 border-4 border-black inline-block rotate-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">SCREAM.</span>
+<span class="hm-line"><span style="--i:1">Your product</span></span> <span class="hm-line"><span style="--i:2">deserves to</span></span> <span class="hm-scream bg-white px-1 md:px-2 border-4 border-black inline-block rotate-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">SCREAM.</span>
 </h1>
-<p class="mt-4 md:mt-[3.5vh] max-w-xl text-[15px] md:text-[length:clamp(1rem,2.7vh,1.5rem)] font-bold text-black leading-tight">
+<p style="--i:5" class="hm-up mt-4 md:mt-[3.5vh] max-w-xl text-[15px] md:text-[length:clamp(1rem,2.7vh,1.5rem)] font-bold text-black leading-tight">
             We design packaging that stops consumers mid-aisle. Bold. Vibrant. Built to move product off the shelf.
         </p>
-<div class="mt-4 md:mt-[4vh] flex flex-wrap gap-2.5 md:gap-6">
-<a class="neo-brutalism bg-primary px-4 md:px-8 py-2 md:py-[1.8vh] text-sm md:text-[length:clamp(0.95rem,2.3vh,1.25rem)] font-black uppercase text-white transition-transform duration-300 hover:-translate-y-1 hover:-rotate-2 hover:scale-105 inline-block" href="contact.html">Get a Free Quote</a>
-<a class="neo-brutalism bg-white px-4 md:px-8 py-2 md:py-[1.8vh] text-sm md:text-[length:clamp(0.95rem,2.3vh,1.25rem)] font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="portfolio.html">See Our Work</a>
+<div style="--i:6" class="hm-up mt-4 md:mt-[4vh] flex flex-wrap gap-2.5 md:gap-6">
+<a class="neo-brutalism bg-primary px-4 md:px-8 py-2 md:py-[1.8vh] text-sm md:text-[length:clamp(0.95rem,2.3vh,1.25rem)] font-black uppercase text-white transition-transform duration-300 hover:-translate-y-1 hover:-rotate-2 hover:scale-105 inline-block" href="contact">Get a Free Quote</a>
+<a class="neo-brutalism bg-white px-4 md:px-8 py-2 md:py-[1.8vh] text-sm md:text-[length:clamp(0.95rem,2.3vh,1.25rem)] font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="portfolio">See Our Work</a>
 </div>
 </div>
-<div class="flex-1 border-l-4 border-black relative overflow-hidden">
-<img class="w-full h-full object-cover" src="images/hero_packaging.png" alt="Bold vibrant FMCG packaging design showcase"/>
+<div class="hm-stage flex-1 border-l-4 border-black relative overflow-hidden" id="stage">
+<div class="hm-grid"></div>
+<div class="hm-pack" id="pack"><img src="images/home/oat.webp" width="580" height="786" alt="Packaging designed by House of Pentool: The Oat Project tub, Mister Truk ketchup and Funtrip Tandoori Mayonnaise"/><svg viewBox="0 0 605 880" aria-hidden="true"></svg></div>
+<span class="hm-tag white" style="--i:9;--r:-4deg;bottom:11%;right:4%">Eats beige for breakfast</span>
+<span class="hm-tag" style="--i:10;--r:3deg;bottom:6%;left:7%">Shelf ready</span>
 </div>
 </section>
+<!-- Ticker -->
+<div class="hm-ticker" aria-hidden="true"><div><span> Bold packaging <b>✦</b> No boring boxes <b>✦</b> Made to be picked up <b>✦</b> Loud on every shelf <b>✦</b></span><span> Bold packaging <b>✦</b> No boring boxes <b>✦</b> Made to be picked up <b>✦</b> Loud on every shelf <b>✦</b></span><span> Bold packaging <b>✦</b> No boring boxes <b>✦</b> Made to be picked up <b>✦</b> Loud on every shelf <b>✦</b></span><span> Bold packaging <b>✦</b> No boring boxes <b>✦</b> Made to be picked up <b>✦</b> Loud on every shelf <b>✦</b></span><span> Bold packaging <b>✦</b> No boring boxes <b>✦</b> Made to be picked up <b>✦</b> Loud on every shelf <b>✦</b></span><span> Bold packaging <b>✦</b> No boring boxes <b>✦</b> Made to be picked up <b>✦</b> Loud on every shelf <b>✦</b></span></div></div>
+<!-- Statement -->
+<section class="hm-say"><p id="say"><span class="w">Shelves</span> <span class="w">are</span> <span class="w">loud.</span> <span class="w">We</span> <span class="w">design</span> <span class="w">packaging</span> <span class="w">that’s</span> <span class="w k">louder:</span> <span class="w">bold</span> <span class="w">colour,</span> <span class="w">big</span> <span class="w">type</span> <span class="w">and</span> <span class="w">characters</span> <span class="w">people</span> <span class="w k">remember,</span> <span class="w">built</span> <span class="w">to</span> <span class="w">move</span> <span class="w">your</span> <span class="w">product</span> <span class="w k">off</span> <span class="w k">the</span> <span class="w k">shelf.</span></p>
+<div class="hm-tags" data-in><span class="hm-tag pink hm-pop" style="--r:-3deg">Allergic to beige</span><span class="hm-tag lime hm-pop" style="--r:2deg;--i:1">Fluent in shelf</span><span class="hm-tag hm-pop" style="--r:-2deg;--i:2">Curves on point</span></div></section>
 <!-- Packaging Comparison Section -->
 <section class="screen fit-compare bg-white border-b-4 border-black">
 <div class="mx-auto max-w-full w-full">
   <div class="fit-bar text-center py-4 md:py-10 border-b-4 border-black">
     <h2 class="text-[1.35rem] md:text-5xl font-black uppercase tracking-wide inline-block bg-black text-white px-2.5 md:px-6 py-1.5 md:py-3">Same Product. Different Destiny.</h2>
   </div>
-  <div class="fit-panels grid grid-cols-2 md:grid-cols-2">
+  <div data-in class="fit-panels grid grid-cols-2 md:grid-cols-2">
     <!-- Boring Side -->
     <div class="p-4 md:p-12 md:border-b-0 md:border-r-4 border-black bg-slate-100 flex flex-col justify-start gap-2.5 md:gap-6 border-r-4">
       <h2 class="text-[1.35rem] md:text-5xl font-black uppercase tracking-wide text-slate-400">The Generic Way</h2>
@@ -126,35 +126,29 @@
   </div>
 </div>
 </section>
-<!-- Services Grid -->
-<section class="screen screen-center screen-fill border-b-4 border-black">
-<div class="fit-cells grid grid-cols-3 md:grid-cols-3">
-  <div class="bg-accent-coral p-2.5 md:p-16 md:border-b-0 md:border-r-4 border-black flex flex-col gap-2 md:gap-10 border-r-4">
-    <span class="material-symbols-outlined text-[1.6rem] md:text-6xl">package_2</span>
-    <div>
-      <h3 class="text-[12.5px] md:text-4xl font-black uppercase tracking-normal md:tracking-wide leading-tight md:leading-none mb-1.5 md:mb-6 break-words">Packaging Design</h3>
-      <p class="text-[11px] leading-snug md:text-xl font-bold text-black">FMCG labels, jar designs, canister wraps and pouches that demand attention on every shelf.</p>
-    </div>
-  </div>
-  <div class="bg-accent-blue p-2.5 md:p-16 md:border-b-0 md:border-r-4 border-black flex flex-col gap-2 md:gap-10 border-r-4">
-    <span class="material-symbols-outlined text-[1.6rem] md:text-6xl">stylus_note</span>
-    <div>
-      <h3 class="text-[12.5px] md:text-4xl font-black uppercase tracking-normal md:tracking-wide leading-tight md:leading-none mb-1.5 md:mb-6 break-words">Brand Identity</h3>
-      <p class="text-[11px] leading-snug md:text-xl font-bold text-black">Complete visual systems — logos, colours, typography — built around your product's personality.</p>
-    </div>
-  </div>
-  <div class="bg-accent-lime p-2.5 md:p-16 flex flex-col gap-2 md:gap-10">
-    <span class="material-symbols-outlined text-[1.6rem] md:text-6xl">storefront</span>
-    <div>
-      <h3 class="text-[12.5px] md:text-4xl font-black uppercase tracking-normal md:tracking-wide leading-tight md:leading-none mb-1.5 md:mb-6 break-words">Ecommerce Listing Images</h3>
-      <p class="text-[11px] leading-snug md:text-xl font-bold text-black">High-converting product images for Amazon, Flipkart and other ecommerce platforms — designed to win the click.</p>
-    </div>
-  </div>
-</div>
-</section>
+<!-- Selected work -->
+<section class="hm-work"><div class="hm-head" data-in><h2 class="hm-h">Selected work</h2><a class="hm-btn hm-pop" href="portfolio">See all projects</a></div>
+<div class="hm-cards">
+<a class="hm-card" href="The Oat Project/" style="--c:var(--coral);--i:0"><div style="position:relative"><span class="hm-sel" aria-hidden="true"><i style="left:0%;top:0%"></i><i style="left:50%;top:0%"></i><i style="left:100%;top:0%"></i><i style="left:100%;top:50%"></i><i style="left:100%;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:0%;top:100%"></i><i style="left:0%;top:50%"></i></span><div class="hm-shot"><img src="The Oat Project/img/thumb.jpg" alt="The Oat Project design by House of Pentool" loading="lazy"/></div></div>
+<div class="hm-meta"><div><h3>The Oat Project</h3><p>Packaging · five-flavour range</p></div><span class="hm-arrow" aria-hidden="true">↗</span></div></a>
+<a class="hm-card" href="Mister Truk Sauce Range/" style="--c:var(--lime);--i:1"><div style="position:relative"><span class="hm-sel" aria-hidden="true"><i style="left:0%;top:0%"></i><i style="left:50%;top:0%"></i><i style="left:100%;top:0%"></i><i style="left:100%;top:50%"></i><i style="left:100%;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:0%;top:100%"></i><i style="left:0%;top:50%"></i></span><div class="hm-shot"><img src="Mister Truk Sauce Range/img/thumb.jpg" alt="Mister Truk design by House of Pentool" loading="lazy"/></div></div>
+<div class="hm-meta"><div><h3>Mister Truk</h3><p>Sauce range · launch catalogue</p></div><span class="hm-arrow" aria-hidden="true">↗</span></div></a>
+<a class="hm-card" href="Funtrip Mayo Range/" style="--c:var(--blue);--i:0"><div style="position:relative"><span class="hm-sel" aria-hidden="true"><i style="left:0%;top:0%"></i><i style="left:50%;top:0%"></i><i style="left:100%;top:0%"></i><i style="left:100%;top:50%"></i><i style="left:100%;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:0%;top:100%"></i><i style="left:0%;top:50%"></i></span><div class="hm-shot"><img src="Funtrip Mayo Range/img/scene_veg.webp" alt="Funtrip Mayo design by House of Pentool" loading="lazy"/></div></div>
+<div class="hm-meta"><div><h3>Funtrip Mayo</h3><p>Packaging redesign · three packs</p></div><span class="hm-arrow" aria-hidden="true">↗</span></div></a>
+<a class="hm-card" href="Feronia Catalogue/" style="--c:var(--pink);--i:1"><div style="position:relative"><span class="hm-sel" aria-hidden="true"><i style="left:0%;top:0%"></i><i style="left:50%;top:0%"></i><i style="left:100%;top:0%"></i><i style="left:100%;top:50%"></i><i style="left:100%;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:0%;top:100%"></i><i style="left:0%;top:50%"></i></span><div class="hm-shot"><img src="Feronia Catalogue/img/thumb.jpg" alt="Feronia design by House of Pentool" loading="lazy"/></div></div>
+<div class="hm-meta"><div><h3>Feronia</h3><p>Jewellery catalogue 2024</p></div><span class="hm-arrow" aria-hidden="true">↗</span></div></a>
+</div></section>
+<!-- Services: the pen draws a path through each one as you scroll -->
+<section class="hm-serv" id="serv"><svg class="hm-wire" aria-hidden="true"></svg>
+<div class="hm-head" style="position:relative;margin:0" data-in><h2 class="hm-h">What we draw up</h2></div>
+<div class="hm-rows">
+<div class="hm-row" data-in style="--c:var(--coral);--r:-5deg;--p:-1.5deg"><div class="hm-ico"><span class="material-symbols-outlined">package_2</span></div><div><h3>Packaging Design</h3><p>FMCG labels, jar designs, canister wraps and pouches that demand attention on every shelf.</p></div></div>
+<div class="hm-row" data-in style="--c:var(--blue);--r:4deg;--p:1.2deg"><div class="hm-ico"><span class="material-symbols-outlined">stylus_note</span></div><div><h3>Brand Identity</h3><p>Complete visual systems — logos, colours, typography — built around your product's personality.</p></div></div>
+<div class="hm-row" data-in style="--c:var(--lime);--r:-3deg;--p:-1deg"><div class="hm-ico"><span class="material-symbols-outlined">storefront</span></div><div><h3>Ecommerce Listing Images</h3><p>High-converting product images for Amazon, Flipkart and other ecommerce platforms — designed to win the click.</p></div></div>
+</div></section>
 <!-- Testimonial: Bold High-Contrast Block -->
 <section class="screen screen-center fit-quote-sec bg-primary py-8 md:py-24 px-6 md:px-20 border-b-4 border-black">
-<div class="mx-auto max-w-6xl">
+<div data-in class="hm-stack mx-auto max-w-6xl">
 <div class="fit-card neo-brutalism bg-white p-6 md:p-20 relative overflow-hidden">
 <span class="material-symbols-outlined absolute -top-4 md:-top-10 -right-4 md:-right-10 text-[114px] md:text-[300px] text-primary/10 select-none">format_quote</span>
 <div class="relative z-10">
@@ -178,18 +172,19 @@
 <!-- Final CTA -->
 <section class="screen screen-center fit-cta bg-accent-lime py-6 md:py-20 px-2.5 md:px-6 border-b-4 border-black text-center">
 <div class="mx-auto max-w-5xl">
-<h2 class="fit-cta-title text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-black">LET'S MAKE A <span style="position: relative; display: inline-block;"><s>BABY</s><span style="position: absolute; top: -0.8em; left: 50%; transform: translateX(-50%); font-size: 0.35em; text-transform: uppercase; font-weight: 900; color: white; background: black; padding: 4px 8px; line-height: 1; border: 2px solid white;">BRAND</span></span> TOGETHER</h2>
+<h2 data-in class="fit-cta-title text-[2.5rem] md:text-9xl font-black uppercase tracking-wide leading-none text-black">LET'S MAKE A <span class="hm-baby"><s>BABY</s><span class="hm-strike"></span><span class="hm-stamp">BRAND</span></span> TOGETHER</h2>
 <p class="fit-cta-sub mt-4 md:mt-12 text-[15px] md:text-2xl font-black text-black uppercase">READY TO STAND OUT FROM THE NOISE?</p>
-<a class="fit-cta-btn neo-brutalism mt-4 md:mt-12 bg-black px-4 md:px-12 py-3 md:py-8 text-base md:text-3xl font-black uppercase text-white transition-transform duration-300 hover:scale-105 hover:rotate-2 inline-block" href="contact.html">
+<a class="fit-cta-btn neo-brutalism mt-4 md:mt-12 bg-black px-4 md:px-12 py-3 md:py-8 text-base md:text-3xl font-black uppercase text-white transition-transform duration-300 hover:scale-105 hover:rotate-2 inline-block" href="contact">
             Get a Free Quote
         </a>
 </div>
 </section>
 </main>
+<div class="hm-sign" data-in aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">E</span><span style="--i:2">N</span><span style="--i:3">T</span><span style="--i:4">O</span><span style="--i:5">O</span><span style="--i:6">L</span></div>
 <!-- Footer -->
 <footer class="bg-white px-6 py-4 md:py-12 md:px-20">
 <div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
-<a class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity" href="index.html">
+<a class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity" href="./">
 <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
 </a>
 <div class="flex gap-2.5 md:gap-6">
@@ -221,7 +216,7 @@
   }
 </style>
 <div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking.html" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
+  <a href="booking" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
     background: #000;
     color: #ccff00;
     padding: 16px 28px;
@@ -254,4 +249,5 @@
   });
 </script>
 
+<script src="js/home.js" defer></script>
 </body></html>
