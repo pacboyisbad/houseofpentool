@@ -138,7 +138,8 @@ html.js .hm-stamp { scale:3; opacity:0 } html.js .in .hm-stamp { scale:1; opacit
 html.js .hm-sign > * { transform:translateY(110%) } html.js .hm-sign.in > * { transform:none; transition:transform .9s var(--out); transition-delay:calc(var(--i)*60ms) }
 
 @media (min-width:768px) {
-  .hm-say, .hm-work, .hm-serv { padding-left:var(--edge); padding-right:var(--edge) }
+  /* own copy of the site edge, so this never depends on another file having loaded */
+  .hm-say, .hm-work, .hm-serv { --gap:max(5rem, calc(50% - 40rem)); padding-left:var(--gap); padding-right:var(--gap) }
 }
 @media (max-width:767px) {
   .hm-stage .hm-tag { font-size:.52rem } .hm-pack { height:auto; width:72%; max-width:none; margin-top:14% } .hm-pack img { filter:drop-shadow(5px 6px 0 rgba(0,0,0,.9)) }

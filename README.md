@@ -36,3 +36,8 @@ Link to pages without `.html` (`href="portfolio"`, `href="./"` for home). GitHub
 `motion.css` and `js/home.js` run the homepage animations (no libraries). They switch off for visitors
 who ask their device for reduced motion. The packs drawn in the hero are in `images/home/`, and their
 outlines are in `PACKS` at the top of the hero section in `js/home.js`.
+
+## Publishing style or script changes
+
+Local CSS and JS links end in `?v=2`. When you change one of those files, raise the number in every page
+that uses it, so returning visitors get the new version instead of a saved old one.
