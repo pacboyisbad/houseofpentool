@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.myportfolio.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta name="referrer" content="no-referrer"/>
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"/>
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<title>Client Portal | House of Pentool</title>
+<meta name="robots" content="noindex, nofollow"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  .bold-border { border: 3px solid #0d161c; }
+  .thick-shadow { box-shadow: 8px 8px 0px 0px #0d161c; }
+  .thick-shadow-sm { box-shadow: 4px 4px 0px 0px #0d161c; }
+  img { display: block; max-width: 100%; height: auto; }
+</style>
+<style id="phone-scale">
+/* Phones keep the desktop structure: scale the hard shadows and borders with it */
+@media (max-width: 767px) {
+  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
+  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
+  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
+  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
+  .bold-border { border-width: 2px !important; }
+  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
+  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
+  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
+}
+</style>
+<link rel="stylesheet" href="/css/funtrip-mayonnaise.css?v=4"/>
+<link rel="stylesheet" href="/project-details.css?v=3"/>
+<style>
+.cp{padding:clamp(2.2rem,5vw,4.5rem) max(1.5rem,min(5rem,6vw))}.cp-in{width:100%;max-width:80rem;margin:0 auto}
+.cp h1{font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-.02em;font-size:clamp(2.3rem,5vw,4.4rem);margin:0;overflow-wrap:anywhere}
+.cp h1 span{display:inline-block;background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:.06em .18em .1em;margin-top:.14em;transform:rotate(-1.5deg)}
+.cp-lock{background:#38bdf8;display:flex;align-items:center;min-height:calc(100svh - 6rem)}
+.cp-lock .cp-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.cp-lead{font-weight:600;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.5;max-width:30em;margin:2rem 0 0}
+.cp-card{background:#fff;border:4px solid #000;box-shadow:9px 9px 0 #000;padding:clamp(1.4rem,2.5vw,2.2rem)}
+.cp-card label{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin-bottom:.6rem}
+.cp-pw{display:flex;border:4px solid #000}.cp-pw input{flex:1;min-width:0;border:0;padding:.9rem 1rem;font:600 1.05rem inherit;font-family:inherit;background:#fff;color:#000}.cp-pw input:focus{outline:0;box-shadow:none}.cp-pw:focus-within{outline:4px solid #f33fab;outline-offset:2px}
+.cp-pw button{border:0;border-left:4px solid #000;background:#fde047;font-weight:800;font-size:.8rem;text-transform:uppercase;padding:0 1rem;cursor:pointer}
+.cp-btn{display:inline-block;border:4px solid #000;box-shadow:5px 5px 0 #000;background:#f33fab;color:#000;font-weight:800;text-transform:uppercase;font-size:.95rem;padding:.8rem 1.4rem;text-decoration:none;cursor:pointer;transition:transform .2s;white-space:nowrap;text-align:center}
+.cp-btn:hover{transform:translate(-2px,-3px)}.cp-btn:disabled{opacity:.6;transform:none;cursor:wait}.cp-btn:focus-visible,.cp-pw button:focus-visible,.cp a:focus-visible{outline:4px solid #000;outline-offset:3px}
+.cp-card .cp-btn{width:100%;margin-top:1.2rem;padding:1rem}
+.cp-err{font-weight:700;color:#b91c1c;margin:.9rem 0 0;min-height:1.4em}.cp-help{font-weight:600;color:#475569;font-size:.95rem;margin:.4rem 0 0}.cp-help a,.cp-end a{font-weight:800;color:#000;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.cp-top{background:#bef264;border-bottom:4px solid #000}.cp-top .cp-in{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap}
+.cp-top>.cp-in>div{flex:1 1 20rem;min-width:0}.cp-msg{font-weight:600;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55;max-width:44em;margin:1.4rem 0 0;white-space:pre-line}.cp-date{font-weight:700;font-size:.9rem;margin:.9rem 0 0;color:#334155}
+.cp-body{background:#f8f5f7}.cp-body h2{font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1;margin:0 0 1.3rem}.cp-body section+section{margin-top:clamp(2.4rem,5vw,4rem)}
+.cp-list{list-style:none;margin:0;padding:0;border:4px solid #000;background:#fff;box-shadow:7px 7px 0 #000}
+.cp-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1.4rem;align-items:center;padding:1.1rem 1.3rem}.cp-list li+li{border-top:3px solid #000}
+.cp-list b{display:block;font-weight:800;font-size:1.1rem;line-height:1.25;overflow-wrap:anywhere}.cp-list small{display:block;font-weight:600;font-size:.92rem;color:#475569;margin-top:.25rem;overflow-wrap:anywhere}
+.cp-list .cp-btn{box-shadow:3px 3px 0 #000;border-width:3px;padding:.6rem 1rem;font-size:.85rem;background:#38bdf8}.cp-inv .cp-btn{background:#fde047}
+.cp-list.cp-inv li{grid-template-columns:minmax(0,1fr) auto auto auto}.cp-amt{font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.cp-tag{border:3px solid #000;font-weight:800;font-size:.78rem;text-transform:uppercase;padding:.2rem .6rem;min-width:4.6rem;text-align:center}.cp-tag.paid{background:#bef264}.cp-tag.due{background:#fb7185}
+.cp-end{font-weight:600;margin:clamp(2rem,4vw,3rem) 0 0}
+.cp [hidden],.cp[hidden]{display:none!important}
+@media(max-width:767px){.cp-lock{align-items:flex-start}.cp-lock .cp-in{grid-template-columns:minmax(0,1fr)}.cp-lead{margin-top:1.4rem}.cp-list li{grid-template-columns:minmax(0,1fr)}.cp-list .cp-btn{justify-self:start}.cp-list.cp-inv li{grid-template-columns:minmax(0,1fr) auto}.cp-list.cp-inv li>div{grid-column:1/-1}.cp-list.cp-inv .cp-btn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.cp-btn{transition:none}}
+</style>
+</head>
+<body class="bg-background-light font-display text-slate-900">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-[#f33fab] border-b-4 border-[#0d161c] px-3 md:px-20 py-2 md:py-4">
+<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-1.5 md:gap-2">
+<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="/"><img src="/logo-full.svg" alt="House of Pentool" class="h-8 md:h-14 w-auto"></a>
+<nav class="flex flex-row items-center gap-2 md:gap-8">
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="/portfolio">Work</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="/services">Services</a>
+<a class="text-[11px] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="/process">Process</a>
+</nav>
+<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="/booking#book">Get Started</a>
+</div>
+</header>
+
+<main>
+<section class="cp cp-lock" id="lock"><div class="cp-in">
+<div><h1>Your files are<br/><span>in here.</span></h1><p class="cp-lead">Your designs and invoices in one place. Enter the password we sent you to open them.</p></div>
+<form class="cp-card" id="form">
+<label for="pw">Password</label>
+<div class="cp-pw"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required/><button type="button" id="eye" aria-pressed="false">Show</button></div>
+<button class="cp-btn" id="go">Open my files</button>
+<p class="cp-err" id="err" role="alert"></p>
+<p class="cp-help">Lost your password? Email <a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></p>
+</form></div></section>
+<div id="open" hidden>
+<section class="cp cp-top"><div class="cp-in"><div><h1 id="hi" tabindex="-1" style="outline:0"></h1><p class="cp-msg" id="msg"></p><p class="cp-date" id="date"></p></div><button class="cp-btn" id="out" style="background:#fff">Lock</button></div></section>
+<div class="cp cp-body"><div class="cp-in">
+<section id="fs"><h2>Files</h2><ul class="cp-list" id="files"></ul></section>
+<section id="is"><h2>Invoices</h2><ul class="cp-list cp-inv" id="invs"></ul></section>
+<p class="cp-end">If Google asks for access, sign in with the email address we shared the files with. Something missing? Email <a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></p>
+</div></div></div>
+</main>
+<script>
+const ABC='abcdefghjkmnpqrstuvwxyz23456789',ITER=600000;
+const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const TE=new TextEncoder,TD=new TextDecoder;
+async function portalKey(pw,salt,n){const k=await crypto.subtle.importKey('raw',TE.encode(pw.trim().normalize('NFKC')),'PBKDF2',false,['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:n},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function unlock(box,id,pw){if(box.v!==1||!(box.n>=100000&&box.n<=5000000))throw Error('format');
+const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(box.iv),additionalData:TE.encode(id)},await portalKey(pw,un64(box.s),box.n),un64(box.d));return JSON.parse(TD.decode(p))}
+function safeUrl(u){try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch(e){return''}}
+function fileId(x){return(x.pathname.match(/\/d\/([\w-]{15,})/)||[])[1]||x.searchParams.get('id')}
+function downloadUrl(u){u=safeUrl(u);if(!u)return'';const x=new URL(u),i=fileId(x);
+if(x.hostname==='drive.google.com'&&i&&!/\/folders\//.test(x.pathname))return'https://drive.google.com/uc?export=download&id='+i;
+if(x.hostname==='docs.google.com'&&i&&/^\/(document|spreadsheets)\//.test(x.pathname))return`https://docs.google.com/${x.pathname.split('/')[1]}/d/${i}/export?format=pdf`;
+if(/(^|\.)dropbox\.com$/.test(x.hostname)){x.searchParams.set('dl','1');return x.href}return u}
+function place(u){const h=new URL(u).hostname.replace(/^www\./,'');return/google\.com$/.test(h)?'Google Drive':/figma\.com$/.test(h)?'Figma':/dropbox\.com$/.test(h)?'Dropbox':h}
+
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pid=()=>location.hash.slice(1).toLowerCase();let timer;
+function check(){const ok=/^[a-z0-9]{12}$/.test(pid());$('go').disabled=!ok;$('err').textContent=ok?'':'This link isn’t complete. Open the full link we sent you.'}
+function lock(){clearTimeout(timer);for(const i of['files','invs','hi','msg','date'])$(i).textContent='';$('pw').value='';$('open').hidden=true;$('lock').hidden=false;check()}
+function idle(){clearTimeout(timer);if(!$('open').hidden)timer=setTimeout(lock,18e5)}
+function link(u,t,name){const a=el('a','cp-btn',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',t+' '+name);return a}
+function show(d){$('hi').append('Hi,',el('br'),el('span','',d.name));$('msg').textContent=d.msg||'';$('msg').hidden=!d.msg;$('date').textContent=d.date?'Updated '+d.date:'';
+for(const f of d.files||[]){const u=safeUrl(f.url);if(!u)continue;const l=el('li'),b=el('div');b.append(el('b','',f.name),el('small','',(f.note?f.note+' · ':'')+place(u)));l.append(b,link(u,'Open',f.name));$('files').append(l)}
+for(const f of d.invoices||[]){const u=downloadUrl(f.url);if(!u)continue;const l=el('li'),b=el('div');b.append(el('b','',f.name));if(f.when)b.append(el('small','',f.when));l.append(b,el('span','cp-amt',f.amount||''),el('span','cp-tag '+(f.paid?'paid':'due'),f.paid?'Paid':'Due'),link(u,'Download',f.name));$('invs').append(l)}
+$('fs').hidden=!$('files').children.length;$('is').hidden=!$('invs').children.length;$('lock').hidden=true;$('open').hidden=false;scrollTo(0,0);$('hi').focus({preventScroll:true});idle()}
+$('form').onsubmit=async e=>{e.preventDefault();const id=pid();$('err').textContent='';$('go').disabled=true;$('go').textContent='Opening…';
+try{const r=await fetch('/client-data/'+id+'.json',{cache:'no-cache'});if(r.status===404)throw Error('none');if(!r.ok)throw Error('net');const box=await r.json();let d;try{d=await unlock(box,id,$('pw').value)}catch(x){throw Error('pw')}$('pw').value='';show(d)}
+catch(x){$('err').textContent=x.message==='pw'?'That password didn’t work. Check it and try again.':x.message==='none'?'We couldn’t find this portal. Ask us for a new link.':'Something went wrong. Check your internet and try again.'}
+$('go').textContent='Open my files';$('go').disabled=false};
+$('eye').onclick=()=>{const s=$('pw').type==='password';$('pw').type=s?'text':'password';$('eye').textContent=s?'Hide':'Show';$('eye').setAttribute('aria-pressed',s)};
+$('out').onclick=lock;addEventListener('hashchange',lock);addEventListener('pagehide',lock);for(const v of['pointerdown','keydown','scroll'])addEventListener(v,idle,{passive:true});check();
+</script>
+
+<!-- Footer -->
+<footer class="bg-white border-t-4 border-[#0d161c]">
+<div class="max-w-[90rem] mx-auto px-4 md:px-20 py-4 md:py-10 flex flex-row md:flex-row items-center justify-between gap-2.5 md:gap-6">
+  <a class="flex shrink-0 md:shrink items-center gap-1 md:gap-2 hover:opacity-80 transition-opacity" href="/">
+    <img src="/logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
+  </a>
+  <a href="/portfolio" class="bg-accent-lime px-2.5 md:px-6 py-1.5 md:py-3 bold-border thick-shadow-sm font-black uppercase text-[10px] md:text-xs hover:-translate-y-1 transition-transform">See our work</a>
+  <p class="text-[10px] md:text-xs font-black uppercase tracking-widest opacity-50">© 2026 House of Pentool</p>
+</div>
+</footer>
+
+</body>
+</html>
