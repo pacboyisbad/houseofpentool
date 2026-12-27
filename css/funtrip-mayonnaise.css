@@ -726,9 +726,6 @@ input:where([type='file']):focus {
 }.border-black {
   --tw-border-opacity: 1;
   border-color: rgb(0 0 0 / var(--tw-border-opacity, 1));
-}.bg-\[\#f33fab\] {
-  --tw-bg-opacity: 1;
-  background-color: rgb(243 63 171 / var(--tw-bg-opacity, 1));
 }.bg-accent-lime {
   --tw-bg-opacity: 1;
   background-color: rgb(204 255 0 / var(--tw-bg-opacity, 1));

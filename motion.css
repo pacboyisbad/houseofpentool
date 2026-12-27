@@ -32,21 +32,16 @@ html.js.go .hm-scream { scale:1; transition:scale .55s var(--pop) .42s; animatio
 html.js.go .hm-hero .hm-tag { scale:1; transition:scale .5s var(--pop); transition-delay:calc(var(--i)*110ms) }
 @keyframes hm-shout { 20%{translate:-5px 2px} 40%{translate:6px -3px} 60%{translate:-4px 1px} 80%{translate:3px 0} }
 
-.hm-stage { background:var(--pink); transition:background-color .45s; display:flex; align-items:center; justify-content:center }
-.hm-grid { position:absolute; inset:0; opacity:.16; background-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px); background-size:32px 32px }
-.hm-pack { position:relative; height:min(64%,640px); aspect-ratio:611/880; max-width:62%; margin-top:9%; transition:transform .35s ease-out }
-.hm-pack img, .hm-pack svg { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; overflow:visible }
-.hm-pack img { filter:drop-shadow(14px 16px 0 rgba(0,0,0,.9)) }
-html.js .hm-pack img:not([style]) { display:none }
-html.js .hm-pack img { clip-path:inset(114% -12% -12% -12%) }
-.hm-pack .out { fill:none; stroke:#000; stroke-width:7; stroke-linejoin:round }
-.hm-jar, .hm-jar canvas, .hm-jar .cast { position:absolute; inset:0; width:100%; height:100% }
-.hm-jar .cast { translate:14px 16px; opacity:.9 } .hm-jar[hidden], .hm-pack img[hidden] { display:none }
-.hm-pack .ink3 { fill:none; stroke:#000; stroke-width:6; stroke-linejoin:round; stroke-linecap:round }
+.hm-stage { background:#fff; display:flex; align-items:center; justify-content:center }
+.hm-grid { position:absolute; inset:0; opacity:.07; background-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px); background-size:32px 32px }
+.hm-pack { position:relative; height:min(74%,760px); aspect-ratio:611/880; margin-top:7% }
+.hm-pack svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; z-index:2 }
+.hm-3d { position:absolute; inset:0 } .hm-3d canvas { position:absolute }
+.hm-pack img { position:absolute; left:-35.02%; top:-6.82%; width:170.05%; max-width:none; height:118.18% }
+html.js .hm-pack:not(.flat) img { display:none }
+.hm-pack .out { fill:none; stroke:#000; stroke-width:6; stroke-linejoin:round } .hm-pack .out.thin { stroke-width:4 }
+.hm-pack .ink3 { fill:none; stroke:#000; stroke-width:5; stroke-linejoin:round; stroke-linecap:round }
 .hm-pack .dot3 { fill:#fff; stroke:#000; stroke-width:3 }
-.hm-pack .hnd { stroke:#000; stroke-width:3 }
-.hm-pack .dot { fill:#fff; stroke:#000; stroke-width:5 } .hm-pack .knob { fill:#000 }
-.hm-pack .a { transform-box:fill-box; transform-origin:center; opacity:0; transition:opacity .15s } .hm-pack .a.on { opacity:1 }
 .hm-stage .hm-tag { position:absolute; z-index:3 }
 
 /* ---- ticker ---- */
@@ -169,7 +164,7 @@ html.js .hm-stamp { scale:1.7; opacity:0 } html.js .in .hm-stamp { scale:1; opac
   .hm-say, .hm-work, .hm-serv { --gap:max(5rem, calc(50% - 40rem)); padding-left:var(--gap); padding-right:var(--gap) }
 }
 @media (max-width:767px) {
-  .hm-stage .hm-tag { font-size:.52rem } .hm-pack { height:auto; width:72%; max-width:none; margin-top:14% } .hm-pack img { filter:drop-shadow(5px 6px 0 rgba(0,0,0,.9)) } .hm-jar .cast { translate:5px 6px }
+  .hm-stage .hm-tag { font-size:.5rem } .hm-pack { height:auto; width:86%; margin-top:14% }
   .hm-shot { border-width:3px } .hm-ico { width:3.6rem; border-width:3px; box-shadow:4px 4px 0 #000 } .hm-arrow { display:none }
 }
 /* ---- client logos ---- */
@@ -194,7 +189,6 @@ html.js .hm-stamp { scale:1.7; opacity:0 } html.js .in .hm-stamp { scale:1; opac
   .hm-hero .hm-up { font-size:clamp(.9rem,min(1.35vw,2.6vh),1.25rem) !important }
   .hm-hero .hm-up a { font-size:clamp(.82rem,min(1.05vw,2.2vh),1.05rem) !important; box-shadow:7px 7px 0 #000 }
   .hm-hero > .fit-hero-text > div:first-child { font-size:clamp(.72rem,1vw,.95rem) !important }
-  .hm-pack { height:min(58%,560px) }
   .fit-compare .fit-bar { padding-top:clamp(1.2rem,4svh,2.2rem) !important; padding-bottom:clamp(1.2rem,4svh,2.2rem) !important }
   .fit-compare .fit-bar h2 { font-size:clamp(1.15rem,min(2.3vw,5svh),2.1rem) !important }
   .hm-stack > .fit-card { padding:clamp(2rem,8svh,4.5rem) clamp(2.2rem,5vw,5rem) !important }

@@ -22,79 +22,35 @@
     setTimeout(() => root.classList.remove('intro'), 2200);
   }
 
-  /* ---------- hero: he draws the 3D jar and its label (js/jar.js), then the flat packs ---------- */
-  const PACKS = {"oat":{"w":580,"h":786,"d":"M38 33L48 26L66 17L72 15L76 15L77 14L104 12L105 11L114 11L115 10L124 10L125 9L134 9L135 8L144 8L145 7L154 7L155 6L164 6L165 5L174 5L175 4L185 4L186 3L241 2L242 1L276 1L277 0L311 0L312 1L346 1L347 2L403 3L404 4L414 4L415 5L424 5L425 6L434 6L435 7L444 7L445 8L454 8L455 9L464 9L465 10L504 13L505 14L511 14L521 17L536 26L544 33L550 43L554 54L556 55L561 62L571 68L576 76L576 81L577 82L578 117L579 118L579 147L574 160L572 161L570 165L569 165L563 172L559 182L557 222L556 223L556 237L555 238L555 251L554 252L554 266L553 267L553 281L552 282L552 296L551 297L551 310L550 311L550 325L549 326L549 339L548 340L548 352L547 353L547 365L546 366L546 378L545 379L545 391L544 392L544 404L543 405L543 417L542 418L542 430L541 431L541 443L540 444L540 456L539 457L539 469L538 470L538 482L537 483L537 495L536 496L536 508L535 509L535 521L534 522L533 549L532 550L532 564L531 565L531 578L530 579L530 593L529 594L529 607L528 608L528 622L527 623L527 636L526 637L526 651L525 652L525 665L524 666L524 680L523 681L523 694L522 695L520 738L519 739L518 754L517 754L517 756L514 761L511 762L510 764L493 772L487 774L483 774L482 775L455 777L454 778L445 778L444 779L435 779L434 780L425 780L424 781L415 781L414 782L382 783L381 784L272 786L271 785L233 785L232 784L173 783L172 782L156 781L155 780L149 780L148 779L142 779L141 778L135 778L134 777L127 777L126 776L120 776L119 775L113 775L112 774L106 774L105 773L99 773L98 772L90 771L80 766L70 758L66 750L65 737L64 736L63 710L62 709L62 697L61 696L61 684L60 683L60 671L59 670L59 658L58 657L58 644L57 643L57 631L56 630L56 618L55 617L55 605L54 604L54 592L53 591L53 578L52 577L51 552L50 551L49 527L48 526L48 515L47 514L47 502L46 501L46 490L45 489L45 477L44 476L44 465L43 464L43 452L42 451L42 440L41 439L41 427L40 426L40 415L39 414L39 402L38 401L38 390L37 389L37 377L36 376L36 365L35 364L35 352L34 351L34 340L33 339L33 327L32 326L32 314L31 313L31 301L30 300L30 288L29 287L29 275L28 274L28 262L27 261L27 250L26 249L26 237L25 236L25 224L24 223L24 211L23 210L21 175L19 168L18 168L16 163L7 155L5 150L4 150L3 140L2 139L2 115L1 114L1 80L2 77L3 77L8 71L18 66L18 65L24 60L34 39Z","a":[[48,26],[186,3],[521,17],[574,72],[510,764],[272,786],[70,758],[21,175],[2,77]]},"truk":{"w":322,"h":684,"d":"M33 15L46 7L56 4L67 3L68 2L114 2L115 1L148 1L149 0L195 0L196 1L219 1L220 2L225 2L232 4L273 5L278 7L285 12L295 23L299 31L299 35L300 36L300 53L299 54L299 60L298 61L298 71L297 72L296 87L295 88L295 94L293 101L293 109L292 110L292 115L290 122L290 142L289 143L289 160L288 161L288 177L287 178L287 225L288 226L288 245L289 246L289 259L290 260L291 279L292 280L292 285L294 292L294 299L295 300L295 306L296 307L296 312L298 319L298 326L299 327L300 336L304 349L304 353L305 354L309 378L311 383L311 387L313 392L314 403L317 412L318 422L319 423L321 438L322 439L322 460L321 461L320 470L314 486L296 516L273 548L270 554L270 557L269 558L269 583L270 584L269 655L265 665L259 671L246 677L233 679L228 681L223 681L222 682L195 682L194 683L119 684L118 683L107 683L106 682L84 682L83 681L78 681L71 679L61 674L59 671L56 669L54 664L54 661L53 660L53 649L48 633L49 624L51 618L51 570L52 569L51 553L46 544L40 537L17 503L5 480L4 473L3 472L3 464L2 463L2 459L0 453L0 446L1 445L2 430L3 429L3 425L4 424L4 420L6 414L7 403L10 394L12 379L15 370L15 364L18 354L18 350L19 349L19 345L20 344L20 340L22 334L22 329L24 323L25 312L27 306L27 296L28 295L30 274L31 273L31 262L32 261L32 250L33 249L33 234L34 233L34 218L35 217L35 178L34 177L34 162L33 161L33 140L32 139L32 131L31 130L31 123L30 122L29 104L27 97L27 82L24 72L24 68L22 62L22 55L21 54L21 40L22 39L22 35L27 23Z","a":[[56,4],[273,5],[299,31],[288,245],[322,460],[270,554],[269,655],[246,677],[84,682],[54,664],[51,553],[0,446],[35,217],[21,40]]}};
-  const LOOK = [['truk', '#38bdf8'], ['oat', '#bef264']];
-  const stage = $('#stage'), pack = $('#pack'), img = $('img', pack), svg = $('svg', pack);
+  /* ---------- hero: he draws each 3D pack and its label (js/packs.js) ---------- */
+  const stage = $('#stage'), pack = $('#pack'), svg = $('svg', pack);
   if (moving) {
-    const box = document.createElement('div'); box.className = 'hm-jar'; svg.before(box);
-    const jar = window.hopJar && hopJar(box, svg, make, penMan);
-    if (jar) LOOK.unshift(['jar', '#f33fab']); else box.remove();
-    let look = 0, aim = 0;
-    let k = -1, t0 = 0, warm = false, scene, seen = true, frame = 0, last = 0;
-    const DRAW = 2100, FILL = 650, HOLD = 2300, OUT = 380;
-    const set = () => {
-      k = (k + 1) % LOOK.length;
-      const [name, colour] = LOOK[k], p = PACKS[name];
-      stage.style.backgroundColor = colour;
-      pack.style.translate = '0 0'; pack.style.rotate = '0deg';
-      const solid = name === 'jar'; box.hidden = !solid; img.hidden = solid;
-      if (solid) { jar.start(); scene = { jar }; return; }
-      img.loading = 'eager'; img.src = `images/home/${name}.webp`; img.style.clipPath = 'inset(114% -12% -12% -12%)';
-      svg.setAttribute('viewBox', `0 0 ${p.w} ${p.h}`); svg.replaceChildren(); svg.style.opacity = 1;
-      const path = make('path', { d: p.d, class: 'out', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, svg);
-      const len = path.getTotalLength(), pts = [];
-      for (let i = 0; i <= 260; i++) pts.push(path.getPointAtLength(len * i / 260));
-      const nodes = p.a.map(([x, y]) => {
-        let at = 0, best = 1e9;
-        pts.forEach((q, i) => { const d = (q.x - x) ** 2 + (q.y - y) ** 2; if (d < best) { best = d; at = i; } });
-        const a = pts[Math.max(0, at - 3)], b = pts[Math.min(260, at + 3)], m = Math.hypot(b.x - a.x, b.y - a.y) || 1, dx = (b.x - a.x) / m * 62, dy = (b.y - a.y) / m * 62;
-        const g = make('g', { class: 'a' }, svg);
-        make('line', { x1: x - dx, y1: y - dy, x2: x + dx, y2: y + dy, class: 'hnd' }, g);
-        make('circle', { cx: x - dx, cy: y - dy, r: 7, class: 'knob' }, g); make('circle', { cx: x + dx, cy: y + dy, r: 7, class: 'knob' }, g);
-        make('rect', { x: x - 11, y: y - 11, width: 22, height: 22, class: 'dot' }, g);
-        return { g, at: at / 260 };
-      });
-      scene = { path, len, nodes, man: penMan(p.h * .245, svg) };
-    };
-    const tick = now => {
-      frame = 0;
-      if (!seen || document.hidden) return;
-      const dt = Math.min(now - last, 60); last = now; t0 += dt;           // time only passes while visible
-      if (!scene) { set(); t0 = 0; }
-      if (scene.jar) {
-        if (jar.failed()) { LOOK.shift(); k = -1; set(); t0 = 0; }
-        else {
-          look += (aim - look) * .08;
-          t0 = jar.frame(t0, look);
-          const o = clamp((t0 - jar.end) / jar.exit);
-          if (o > 0) { pack.style.translate = `0 ${o * o * 130}%`; pack.style.rotate = `${o * 9}deg`; }
-          else if (t0 > jar.end - 1500 && !warm) { warm = true; LOOK.forEach(([n]) => { if (PACKS[n]) new Image().src = `images/home/${n}.webp`; }); }
-          if (o >= 1) { set(); t0 = 0; }
-          frame = requestAnimationFrame(tick); return;
-        }
+    const box = document.createElement('div'); box.className = 'hm-3d'; svg.before(box);
+    const packs = window.hopPacks && hopPacks(box, svg, make, penMan);
+    if (!packs) pack.classList.add('flat');                                 // no 3D here: the still picture stays
+    else {
+      const show = [...packs.names]; let k = -1, t = 0, seen = false, frame = 0, last = 0, look = 0, aim = 0;
+      const next = () => { k = (k + 1) % show.length; t = 0; pack.style.translate = '0 0'; pack.style.opacity = 1; packs.start(show[k]); };
+      const tick = now => {
+        frame = 0; if (!seen || document.hidden) return;
+        packs.pace(Math.min(now - last, 100)); t += Math.min(now - last, 60); last = now; look += (aim - look) * .08;  // time only passes while visible
+        if (k < 0) next();
+        if (packs.failed()) { show.splice(k, 1); if (!show.length) { box.remove(); svg.replaceChildren(); pack.classList.add('flat'); return; } k--; next(); }
+        t = packs.frame(t, look);
+        if (t > packs.end() - 6000) packs.warm(show[(k + 1) % show.length]);    // fetch the next pack in good time
+        const o = clamp((t - packs.end()) / packs.exit);
+        if (o > 0) { pack.style.translate = `${o * o * 26}% 0`; pack.style.opacity = 1 - o; }
+        if (o >= 1) next();
+        frame = requestAnimationFrame(tick);
+      };
+      const wake = () => { if (!frame && seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+      setTimeout(() => new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(stage), root.classList.contains('intro') ? 1700 : 300);
+      document.addEventListener('visibilitychange', wake);
+      if (matchMedia('(hover:hover)').matches) {
+        const hero = $('.hm-hero');
+        hero.addEventListener('pointermove', e => { aim = (e.clientX / innerWidth - .5) * .9; });
+        hero.addEventListener('pointerleave', () => { aim = 0; });
       }
-      const d = clamp(t0 / DRAW), e = ease(d), f = clamp((t0 - DRAW) / FILL), o = clamp((t0 - DRAW - FILL - HOLD) / OUT);
-      scene.path.setAttribute('stroke-dashoffset', 1 - e);
-      const q = scene.path.getPointAtLength(scene.len * e);
-      const hop = f * (1 - f) * 260, wob = d < 1 ? Math.sin(t0 / 70) * 3 : 0;
-      scene.man.setAttribute('transform', `translate(${q.x} ${q.y - hop}) rotate(${wob})`);
-      scene.nodes.forEach(n => n.g.classList.toggle('on', d < 1 && e >= n.at && e - n.at < .3));
-      img.style.clipPath = f >= 1 ? 'inset(-12%)' : `inset(${(1 - ease(f)) * 126 - 12}% -12% -12% -12%)`;
-      if (f >= 1) scene.path.style.opacity = 0;
-      if (o > 0) { pack.style.translate = `0 ${o * o * 130}%`; pack.style.rotate = `${o * 9}deg`; }
-      if (o >= 1) { set(); t0 = 0; }
-      frame = requestAnimationFrame(tick);
-    };
-    const wake = () => { if (!frame && seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); } };
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(stage);
-    document.addEventListener('visibilitychange', wake);
-    setTimeout(wake, root.classList.contains('intro') ? 1700 : 300);
-    seen = false; setTimeout(() => { seen = true; wake(); }, root.classList.contains('intro') ? 1700 : 300);
-    if (matchMedia('(hover:hover)').matches) {
-      const hero = $('.hm-hero');
-      hero.addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; aim = x * .7; pack.style.transform = `translate(${x * -26}px,${y * -20}px) rotate(${x * 5}deg)`; });
-      hero.addEventListener('pointerleave', () => { pack.style.transform = ''; aim = 0; });
     }
   }
 
