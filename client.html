@@ -52,7 +52,7 @@
 .cp-err{font-weight:700;color:#b91c1c;margin:.9rem 0 0;min-height:1.4em}.cp-help{font-weight:600;color:#475569;font-size:.95rem;margin:.4rem 0 0}.cp-help a,.cp-end a{font-weight:800;color:#000;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .cp-top{background:#bef264;border-bottom:4px solid #000}.cp-top .cp-in{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap}
 .cp-top>.cp-in>div{flex:1 1 20rem;min-width:0}.cp-msg{font-weight:600;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55;max-width:44em;margin:1.4rem 0 0;white-space:pre-line}.cp-date{font-weight:700;font-size:.9rem;margin:.9rem 0 0;color:#334155}
-.cp-body{background:#f8f5f7}.cp-body h2{font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1;margin:0 0 1.3rem}.cp-body section+section{margin-top:clamp(2.4rem,5vw,4rem)}
+.cp-body{background:#f8f5f7}.cp-body h2{font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1;margin:0 0 1.3rem}.cp-body section+section,.cp-body div+section{margin-top:clamp(2.4rem,5vw,4rem)}
 .cp-list{list-style:none;margin:0;padding:0;border:4px solid #000;background:#fff;box-shadow:7px 7px 0 #000}
 .cp-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1.4rem;align-items:center;padding:1.1rem 1.3rem}.cp-list li+li{border-top:3px solid #000}
 .cp-list b{display:block;font-weight:800;font-size:1.1rem;line-height:1.25;overflow-wrap:anywhere}.cp-list small{display:block;font-weight:600;font-size:.92rem;color:#475569;margin-top:.25rem;overflow-wrap:anywhere}
@@ -93,7 +93,7 @@
 <div id="open" hidden>
 <section class="cp cp-top"><div class="cp-in"><div><h1 id="hi" tabindex="-1" style="outline:0"></h1><p class="cp-msg" id="msg"></p><p class="cp-date" id="date"></p></div><button class="cp-btn" id="out" style="background:#fff">Lock</button></div></section>
 <div class="cp cp-body"><div class="cp-in">
-<section id="fs"><h2>Files</h2><ul class="cp-list" id="files"></ul></section>
+<div id="files"></div>
 <section id="is"><h2>Invoices</h2><ul class="cp-list cp-inv" id="invs"></ul></section>
 <p class="cp-end">If Google asks for access, sign in with the email address we shared the files with. Something missing? Email <a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></p>
 </div></div></div>
@@ -121,9 +121,9 @@ function lock(){clearTimeout(timer);for(const i of['files','invs','hi','msg','da
 function idle(){clearTimeout(timer);if(!$('open').hidden)timer=setTimeout(lock,18e5)}
 function link(u,t,name){const a=el('a','cp-btn',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',t+' '+name);return a}
 function show(d){$('hi').append('Hi,',el('br'),el('span','',d.name));$('msg').textContent=d.msg||'';$('msg').hidden=!d.msg;$('date').textContent=d.date?'Updated '+d.date:'';
-for(const f of d.files||[]){const u=safeUrl(f.url);if(!u)continue;const l=el('li'),b=el('div');b.append(el('b','',f.name),el('small','',(f.note?f.note+' · ':'')+place(u)));l.append(b,link(u,'Open',f.name));$('files').append(l)}
+const lists=Object.create(null);for(const f of d.files||[]){const u=safeUrl(f.url);if(!u)continue;const l=el('li'),b=el('div');b.append(el('b','',f.name),el('small','',(f.note?f.note+' · ':'')+place(u)));l.append(b,link(u,'Open',f.name));const g=f.group||'Files';if(!lists[g]){const s=el('section'),q=lists[g]=el('ul','cp-list');s.append(el('h2','',g),q);$('files').append(s)}lists[g].append(l)}
 for(const f of d.invoices||[]){const u=downloadUrl(f.url);if(!u)continue;const l=el('li'),b=el('div');b.append(el('b','',f.name));if(f.when)b.append(el('small','',f.when));l.append(b,el('span','cp-amt',f.amount||''),el('span','cp-tag '+(f.paid?'paid':'due'),f.paid?'Paid':'Due'),link(u,'Download',f.name));$('invs').append(l)}
-$('fs').hidden=!$('files').children.length;$('is').hidden=!$('invs').children.length;$('lock').hidden=true;$('open').hidden=false;scrollTo(0,0);$('hi').focus({preventScroll:true});idle()}
+$('is').hidden=!$('invs').children.length;$('lock').hidden=true;$('open').hidden=false;scrollTo(0,0);$('hi').focus({preventScroll:true});idle()}
 $('form').onsubmit=async e=>{e.preventDefault();const id=pid();$('err').textContent='';$('go').disabled=true;$('go').textContent='Opening…';
 try{const r=await fetch('/client-data/'+id+'.json',{cache:'no-cache'});if(r.status===404)throw Error('none');if(!r.ok)throw Error('net');const box=await r.json();let d;try{d=await unlock(box,id,$('pw').value)}catch(x){throw Error('pw')}$('pw').value='';show(d)}
 catch(x){$('err').textContent=x.message==='pw'?'That password didn’t work. Check it and try again.':x.message==='none'?'We couldn’t find this portal. Ask us for a new link.':'Something went wrong. Check your internet and try again.'}
