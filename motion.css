@@ -22,7 +22,7 @@ html.intro .hm-intro { display:grid; place-items:center; position:fixed; inset:0
 /* ---- hero ---- */
 .hm-line { display:block; overflow:hidden; padding:.06em .12em .06em 0; margin-bottom:-.06em }
 .hm-line > span { display:inline-block }
-.hm-scream { transform-origin:0 100% }
+.hm-hero .hm-scream { transform-origin:0 50%; display:block; width:max-content; line-height:1; letter-spacing:.01em; margin-top:.16em; padding:.055em .2em .125em .17em; border-width:max(3px,.07em); box-shadow:.12em .12em 0 #000; transform:none }
 html.js .hm-line > span { transform:translateY(115%) rotate(4deg); transform-origin:0 100% }
 html.js .hm-up { opacity:0; transform:translateY(28px) }
 html.js .hm-scream, html.js .hm-hero .hm-tag { scale:0 }
