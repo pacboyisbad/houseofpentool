@@ -37,7 +37,8 @@
         if (k < 0) next();
         if (packs.failed()) { show.splice(k, 1); if (!show.length) { box.remove(); svg.replaceChildren(); pack.classList.add('flat'); return; } k--; next(); }
         t = packs.frame(t, look);
-        if (t > packs.end() - 6000) packs.warm(show[(k + 1) % show.length]);    // fetch the next pack in good time
+        stage.classList.toggle('near', packs.near() > .25);
+        if (t > packs.end() - 9000) packs.warm(show[(k + 1) % show.length]);    // fetch the next pack in good time
         const o = clamp((t - packs.end()) / packs.exit);
         if (o > 0) { pack.style.translate = `${o * o * 26}% 0`; pack.style.opacity = 1 - o; }
         if (o >= 1) next();

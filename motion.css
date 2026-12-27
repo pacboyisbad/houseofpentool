@@ -30,6 +30,7 @@ html.js.go .hm-line > span { transform:none; transition:transform .9s var(--out)
 html.js.go .hm-up { opacity:1; transform:none; transition:opacity .6s, transform .8s var(--out); transition-delay:calc(var(--i)*90ms) }
 html.js.go .hm-scream { scale:1; transition:scale .55s var(--pop) .42s; animation:hm-shout .5s .95s }
 html.js.go .hm-hero .hm-tag { scale:1; transition:scale .5s var(--pop); transition-delay:calc(var(--i)*110ms) }
+html.js.go .hm-hero .hm-stage.near .hm-tag { scale:0; transition:scale .3s ease-in } html.js.go .hm-hero .hm-stage .hm-tag { transition-delay:0s }
 @keyframes hm-shout { 20%{translate:-5px 2px} 40%{translate:6px -3px} 60%{translate:-4px 1px} 80%{translate:3px 0} }
 
 .hm-stage { background:#fff; display:flex; align-items:center; justify-content:center }
