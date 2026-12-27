@@ -55,8 +55,7 @@
 }
 </style>
 <link rel="stylesheet" href="css/home.css?v=5"/>
-<link rel="stylesheet" href="motion.css?v=10"/>
-<link rel="preload" as="image" href="images/home/oat.webp"/>
+<link rel="stylesheet" href="motion.css?v=11"/>
 <script>/* motion on, unless the visitor asked for less of it; intro plays once per visit */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.hopIntro){sessionStorage.hopIntro=1;d.classList.add('intro')}}catch(e){}
 /* safety net: if the script file fails to load, show everything */
@@ -99,7 +98,7 @@ setTimeout(function(){if(!window.hopMotion)d.classList.remove('js','intro')},400
 </div>
 <div class="hm-stage flex-1 border-l-4 border-black relative overflow-hidden" id="stage">
 <div class="hm-grid"></div>
-<div class="hm-pack" id="pack"><img src="images/home/oat.webp" width="580" height="786" alt="Packaging designed by House of Pentool: The Oat Project tub, Mister Truk ketchup and Funtrip Tandoori Mayonnaise"/><svg viewBox="0 0 605 880" aria-hidden="true"></svg></div>
+<div class="hm-pack" id="pack"><img src="images/home/jar-3d.webp" loading="lazy" width="611" height="880" alt="Funtrip Tandoori Mayonnaise jar, label designed by House of Pentool"/><svg viewBox="0 0 605 880" aria-hidden="true"></svg></div>
 <span class="hm-tag white" style="--i:9;--r:-4deg;bottom:11%;right:4%">Eats beige for breakfast</span>
 <span class="hm-tag" style="--i:10;--r:3deg;bottom:6%;left:7%">Shelf ready</span>
 </div>
@@ -232,5 +231,6 @@ setTimeout(function(){if(!window.hopMotion)d.classList.remove('js','intro')},400
   });
 </script>
 
-<script src="js/home.js?v=4" defer></script>
+<script src="js/jar.js?v=1" defer></script>
+<script src="js/home.js?v=5" defer></script>
 </body></html>
