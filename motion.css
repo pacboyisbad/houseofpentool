@@ -165,7 +165,7 @@ html.js .hm-stamp { scale:1.7; opacity:0 } html.js .in .hm-stamp { scale:1; opac
   .hm-say, .hm-work, .hm-serv { --gap:max(5rem, calc(50% - 40rem)); padding-left:var(--gap); padding-right:var(--gap) }
 }
 @media (max-width:767px) {
-  .hm-stage .hm-tag { font-size:.5rem } .hm-pack { height:auto; width:86%; margin-top:14% }
+  .hm-hero h1 { font-size:clamp(1.35rem,6.5vw,2.1rem) } .hm-hero .hm-up a { white-space:nowrap; padding-left:.8rem; padding-right:.8rem; font-size:clamp(.68rem,3.4vw,.875rem) } .hm-stage .hm-tag { font-size:clamp(.4rem,2vw,.5rem) } .hm-pack { height:auto; width:86%; margin-top:14% }
   .hm-shot { border-width:3px } .hm-ico { width:3.6rem; border-width:3px; box-shadow:4px 4px 0 #000 } .hm-arrow { display:none }
 }
 /* ---- client logos ---- */
@@ -186,7 +186,7 @@ html.js .hm-stamp { scale:1.7; opacity:0 } html.js .in .hm-stamp { scale:1; opac
 .hm-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
 @media (min-width:900px) { .hm-cards { grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1.2rem,2.2vw,2rem) } .hm-card { --i:0 } }
 @media (min-width:768px) {
-  .hm-hero h1 { font-size:clamp(2.4rem,min(4.5vw,9.4vh),5.6rem) !important }
+  .hm-hero h1 { font-size:clamp(2.2rem,min(3.95vw,9vh),3.85rem) !important } .hm-hero > .fit-hero-text { padding-right:2rem !important }
   .hm-hero .hm-up { font-size:clamp(.9rem,min(1.35vw,2.6vh),1.25rem) !important }
   .hm-hero .hm-up a { font-size:clamp(.82rem,min(1.05vw,2.2vh),1.05rem) !important; box-shadow:7px 7px 0 #000 }
   .hm-hero > .fit-hero-text > div:first-child { font-size:clamp(.72rem,1vw,.95rem) !important }
