@@ -65,7 +65,7 @@ const t = {
     { name: 'Blooprint: late and cancelled order penalties, FBF and rate card changes', url: 'https://blooprint.in/blog/flipkart-seller-fees-explained/' },
   ], checked: CHECKED,
   disclaimer: 'Flipkart shows its rate card only inside Seller Hub. Commission, fixed fee, shipping and collection fees here are the middle of ranges published by third parties. We use the same shipping for FBF, and an example rate of ₹20 for each kg above 5 kg.',
-  related: ['amazon-flipkart-profit-calculator', 'roas-acos-calculator', 'myntra-seller-fee-calculator', 'meesho-profit-calculator'],
+  related: ['amazon-flipkart-profit-calculator', 'roas-break-even-calculator', 'myntra-seller-fee-calculator', 'meesho-profit-calculator'],
   cta: ['Smaller box, smaller fee', 'A box that fits can drop you a whole shipping slab. We design mailers and cartons around the parcel weight.'],
 };
 const r = sim(t), m = x => r.h.money(x);

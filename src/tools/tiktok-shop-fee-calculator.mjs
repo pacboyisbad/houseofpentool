@@ -75,6 +75,6 @@ ${table('The same product in both countries', ['', 'United States', 'United King
     { name: 'Dropified: US referral fee and holiday changes', url: 'https://www.dropified.com/blog/tiktok-shop-fees/' },
   ], checked: DAY,
   disclaimer: 'TikTok’s own policy pages need a seller login, so these rates come from sites that checked them. Confirm yours in Seller Center before you set prices.',
-  related: ['amazon-fba-calculator-us', 'etsy-fee-calculator', 'shopify-plan-calculator', 'thumbnail-test'],
+  related: ['ebay-fee-calculator', 'etsy-fee-calculator', 'shopify-plan-calculator', 'thumbnail-test'],
   cta: ['Packs that look good in someone’s hand', 'Creators hold your product up to a phone. We design packs that read in the first second of that shot.'],
 };

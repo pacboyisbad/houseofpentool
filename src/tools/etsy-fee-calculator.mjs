@@ -74,6 +74,6 @@ ${table('One item at 30, with 5 postage paid by the buyer', ['Bank account in', 
     { name: 'Etsy Help: Regulatory Operating Fee', url: 'https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee' },
     { name: 'The Maker Ledger: fee changes by country, June 2026', url: 'https://themakerledger.com/guides/etsy-fees-by-country/' },
   ], checked: DAY,
-  related: ['tiktok-shop-fee-calculator', 'faire-wholesale-calculator', 'shopify-plan-calculator', 'barcode-generator'],
+  related: ['ebay-fee-calculator', 'tiktok-shop-fee-calculator', 'faire-wholesale-calculator', 'shopify-plan-calculator', 'barcode-generator'],
   cta: ['Outgrowing kraft boxes and stickers', 'When your Etsy shop turns into a real brand, we design the label, box and logo that go with it.'],
 };

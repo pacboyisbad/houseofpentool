@@ -60,7 +60,7 @@ const t = {
     { name: 'Press Information Bureau: GST on clothing from 22 September 2025', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2163905' },
   ], checked: CHECKED,
   disclaimer: 'Myntra doesn’t publish its commission. Every rate here is a third-party estimate and the guides disagree widely, so type your own. We assume commission and fixed fee are reversed on returned orders. GST on Myntra’s fees is left out because registered sellers claim it back.',
-  related: ['flipkart-seller-fee-calculator', 'meesho-profit-calculator', 'nykaa-seller-commission-calculator', 'roas-acos-calculator'],
+  related: ['flipkart-seller-fee-calculator', 'meesho-profit-calculator', 'nykaa-seller-commission-calculator', 'roas-break-even-calculator'],
   cta: ['Fewer returns start with the unboxing', 'Tags, polybags and boxes that feel like a brand make a piece harder to send back. We design the full set.'],
 };
 const r = sim(t), m = x => r.h.money(x);

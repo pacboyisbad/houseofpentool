@@ -61,7 +61,7 @@ const t = {
     { name: 'Business Standard: cosmetics left out of the 2025 GST cut', url: 'https://www.business-standard.com/amp/industry/news/no-gst-cut-for-detergents-cosmetics-surprises-fmcg-firms-analysts-125090700516_1.html' },
   ], checked: CHECKED,
   disclaimer: 'Nykaa doesn’t publish rates for sellers. Commission, shipping, marketing and sale figures come from third-party guides that disagree. Samples and units per order are examples. We assume you pay for all discounts, and that returned units earn nothing and are written off.',
-  related: ['myntra-seller-fee-calculator', 'roas-acos-calculator', 'mrp-calculator', 'legal-metrology-font-size-calculator'],
+  related: ['myntra-seller-fee-calculator', 'roas-break-even-calculator', 'mrp-calculator', 'legal-metrology-font-size-calculator'],
   cta: ['Beauty packs that hold their price', 'A carton and label that look worth ₹599 need less discount to sell. That’s the work we do for beauty brands.'],
 };
 const r = sim(t), m = x => r.h.money(x), k = r({});
