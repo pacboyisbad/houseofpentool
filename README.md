@@ -20,7 +20,8 @@ npm install
 npm run build
 ```
 
-Page colours live in `tailwind/pages.mjs`.
+Only the homepage uses Tailwind. Every other page uses `css/shell.css` (top bar, font), `css/foot.css`, `css/site.css` and `css/main.css`.
+Tools, service pages, locations and the /tools page are made from `src/`: see `src/README.md`.
 
 ## Adding outside services
 
