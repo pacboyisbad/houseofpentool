@@ -4,14 +4,14 @@ export const YEAR = 2026;
 export const esc = s => String(s ?? '').replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`;
-export const V = { css: 3, tool: 1, shell: 1, foot: 1, js: 1 };
+export const V = { css: 4, tool: 2, shell: 1, foot: 1, js: 1 };
 
 // Top bar for every page. "Contact" only shows inside the phone menu.
 export const header = (r, cur) => `<a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="${r}"><img src="${r}logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
 <button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-<nav id="site-nav" aria-label="Main">${[['portfolio', 'Work'], ['services', 'Services'], ['process', 'Process'], ['tools', 'Tools'], ['contact', 'Contact']].map(([h, t]) => `<a${h === 'contact' ? ' class="m"' : ''} href="${r}${h}"${cur === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+<nav id="site-nav" aria-label="Main">${[['portfolio', 'Work'], ['services', 'Services'], ['process', 'Process'], ['tools', 'Tools'], ['articles', 'Articles'], ['contact', 'Contact']].map(([h, t]) => `<a${h === 'contact' ? ' class="m"' : ''} href="${r}${h}"${cur === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <a class="tb-go" href="${r}booking#book">Get started</a></div></header>`;
 // Shared styles and script, in the order every page loads them
 export const shellCss = r => `<link rel="preload" href="${r}fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>

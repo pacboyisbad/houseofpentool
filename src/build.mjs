@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { shell, crumbs, faqHtml, esc, strip, ORG, SITE, V } from './lib.mjs';
+import { articlePage, artCard } from './article.mjs';
 import { LEGACY, GROUPS, REGIONS, FOOT } from './site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,7 +19,7 @@ const load = async d => {
   }
   return out;
 };
-const tools = await load('tools'), pages = await load('pages'), places = await load('locations');
+const tools = await load('tools'), pages = await load('pages'), places = await load('locations'), articles = (await load('articles')).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date) || a.slug.localeCompare(b.slug));
 const allTools = [...LEGACY, ...tools];
 const links = {
   services: pages.filter(p => p.footer).map(p => [p.path, p.short]),
@@ -77,10 +78,16 @@ ${t.form === false ? '' : '<a href="#out" class="mbar hide" id="mbar" aria-label
 }
 
 // ---------- service pages, hubs, articles: body is ready HTML ----------
-const ctx = { tools: allTools, pages, places, toolCard, GROUPS, REGIONS, faqHtml, srcList };
+const ctx = { articles, artCard, tools: allTools, pages, places, toolCard, GROUPS, REGIONS, faqHtml, srcList };
 for (const p of pages) {
   const body = typeof p.body === 'function' ? p.body(ctx) : p.body;
   write(p.path, shell({ ...p, share: share(p.share || `${p.path.split('/').pop()}.jpg`), schema: [crumbs([['Home', ''], ...(p.trail || []), [p.short, p.path]]), ...(p.schema || []), ...faqSchema(p.faqs)] }, body + (p.faqs ? `\n<section class="sec tint"><div class="wrap">${faqHtml(p.faqs)}</div></section>` : ''), links));
+}
+
+// ---------- articles ----------
+for (const a of articles) {
+  const { html, schema } = articlePage(a, ctx), path_ = `articles/${a.slug}`;
+  write(path_, shell({ path: path_, title: a.title, desc: a.desc, nav: 'articles', ogType: 'article', share: share(`${a.slug}.jpg`), schema: [...schema, crumbs([['Home', ''], ['Articles', 'articles'], [a.short || a.title, path_]])] }, html, links));
 }
 
 // ---------- locations ----------
@@ -113,7 +120,7 @@ if (!only) {
   // sitemap: hand-written pages listed in site.mjs keep their dates, built pages use their "checked"/"updated" date
   const { SITEMAP } = await import('./site.mjs');
   const iso = d => { const x = new Date(d + ' UTC'); return isNaN(x) ? null : x.toISOString().slice(0, 10); };
-  const rows = [...SITEMAP, ...tools.map(t => [`tools/${t.slug}`, iso(t.checked)]), ...pages.filter(p => !p.noindex && !SITEMAP.some(s => s[0] === p.path)).map(p => [p.path, iso(p.updated)]), ...places.map(p => [`locations/${p.slug}`, iso(p.checked)])];
+  const rows = [...SITEMAP, ...tools.map(t => [`tools/${t.slug}`, iso(t.checked)]), ...pages.filter(p => !p.noindex && !SITEMAP.some(s => s[0] === p.path)).map(p => [p.path, iso(p.updated)]), ...places.map(p => [`locations/${p.slug}`, iso(p.checked)]), ...articles.map(a => [`articles/${a.slug}`, a.updated || a.date])];
   fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.map(([p, d]) => `<url><loc>${SITE}/${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 }
-console.log(`${n} pages built (${tools.length} tools, ${pages.length} pages, ${places.length} locations)`);
+console.log(`${n} pages built (${tools.length} tools, ${pages.length} pages, ${places.length} locations, ${articles.length} articles)`);
