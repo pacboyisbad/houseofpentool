@@ -26,11 +26,10 @@ export default {
 <div class="scroll"><table class="lt"><thead><tr><th>File</th><th>What it’s for</th></tr></thead><tbody>
 <tr><th>Print-ready PDF</th><td>Goes to the printer. Real size, on their dieline, with bleed, outlined fonts and the barcode placed.</td></tr>
 <tr><th>Finish layers</th><td>Spot UV, foil or white ink, each on its own named layer so nobody guesses which bit shines.</td></tr>
-<tr><th>Open source file</th><td>Illustrator artwork you own. You’ll need it when the address changes or a new flavour comes.</td></tr>
 <tr><th>Pack images</th><td>Clean front views for your website, a buyer deck or a marketplace listing.</td></tr>
 <tr><th>Colour and type notes</th><td>One page with the exact colours, fonts and rules for adding a variant.</td></tr>
 </tbody></table></div>
-<p class="note">Your quote lists which of these are included, how many design directions you’ll see and how many rounds of changes. Ask every studio for the same list. It’s the only fair way to compare two prices.</p></div></section>
+<p class="note">Ask about the editable source file before you sign with anyone, because you’ll need it when the address changes or a new flavour comes. A good quote lists which of these are included, how many design directions you’ll see and how many rounds of changes. Ask every studio, us included, for the same list. It’s the only fair way to compare two prices.</p></div></section>
 
 <section class="sec tint"><div class="wrap split"><div><h2>A real one: The Oat Project</h2>
 <p>The brand came with a logo and a friendly pink checked cup. Nice cup. It didn’t say the flavour, the protein or why you’d pick it up.</p>

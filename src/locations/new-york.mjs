@@ -45,7 +45,7 @@ ${card('July 2026', 'Fruit Bliss goes west', 'The Brooklyn dried-fruit company r
 <p>Avoid the look everyone calls “DTC”: chunky serif, two flat colors, a wink on the back flap. It was fresh once.</p></div>
 <div><h2>How the hours work</h2>
 <p>In winter we’re 10 and a half hours ahead. In daylight time it’s nine and a half. When it’s 9 am in Queens it’s 7:30 pm or 6:30 pm here.</p>
-<p>We do one live call early in your day, and you find new work waiting the next morning. Comments you leave at 6 pm get handled while you sleep.</p>
+<p>Your morning is our evening, so that’s the easiest time for a live call. Written comments can come whenever suits you.</p>
 <p>For press checks you’ll need a person in the room. We’ll write them a one-page list of what to look for, with the color targets.</p></div></div></section>`,
   faqs: [
     ['Can we use pastel packaging after the Van Leeuwen case?', 'Pastels aren’t banned. The ruling was about a specific combination of features in ice cream pints. Check your whole look against others in your category and ask a trademark attorney if it feels close.'],

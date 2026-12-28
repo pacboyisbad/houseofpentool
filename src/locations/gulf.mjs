@@ -46,8 +46,8 @@ ${c('manama', 'Manama', `<p>Awal Dairy, based in Manama, started in 1963 as the 
 <p>If you have nobody, Bahrain is small and lets you test. The UAE gives you the biggest trade show. Saudi Arabia is where volume is, and it’s also where an Arabic front panel matters most.</p>
 <p>Don’t print for all six at once. Print the front for everyone and the back for two, then let sales pick the third.</p></div>
 <div><h2>How we work with Gulf teams</h2>
-<p>Saudi Arabia, Qatar, Kuwait and Bahrain are two and a half hours behind India. The UAE and Oman are an hour and a half behind. Nobody changes clocks, so a weekly call stays put.</p>
-<p>We draw Arabic and English together, using Arabic fonts made for packaging. Your translator or ours writes the text, and a native reader on your team signs it off.</p>
+<p>Saudi Arabia, Qatar, Kuwait and Bahrain are two and a half hours behind India. The UAE and Oman are an hour and a half behind. Nobody changes clocks, so a call time stays put all year.</p>
+<p>We draw Arabic and English together, using Arabic fonts made for packaging. Your translator writes the text, and a native reader on your team signs it off.</p>
 <p>Weekends differ from India’s, so we agree in the first week which days are for calls and which are for quiet work.</p></div></div></section>`,
   faqs: [
     ['Can we ship the same pack to all Gulf countries?', 'You can share the front. The back needs each importer’s details, and Kuwait asks for a few items the others don’t. A multi-country back panel works on larger packs if every importer agrees to it.'],

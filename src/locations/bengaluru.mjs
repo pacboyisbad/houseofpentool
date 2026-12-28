@@ -42,7 +42,7 @@ export default {
   faqs: [
     ['Can we A/B test packaging like a landing page?', 'Partly. Test the main photo and headline as ads or listing images, which costs little. Then test two printed versions in two areas for a month. Change one thing at a time or you’ll learn nothing.'],
     ['Does the Kannada rule apply if my co-packer is in Tamil Nadu?', 'The circular talks about goods manufactured and sold in Karnataka. If yours are made elsewhere, ask a lawyer to confirm. National rules for food labels, in English or Hindi, apply either way.'],
-    ['We’ve got an in-house designer. What would you add?', 'Print and shelf experience. Your designer can keep social and web moving while we set up the pack system, and we hand over working files they can extend.'],
+    ['We’ve got an in-house designer. What would you add?', 'Print and shelf experience. Your designer can keep social and web moving while we set up the pack system. Agree at the start which files they’ll need to extend it.'],
     ['Can you work in our sprint cycle?', 'Design, yes. Print, no. Film, cartons and jars have their own lead times, so we plan backwards from the day you need stock and freeze the artwork early.'],
   ],
   sources: [

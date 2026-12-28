@@ -6,7 +6,7 @@ export default {
   faqs: [
     ['Can I skip strategy and go straight to design?', 'Yes, if you can finish this sentence without a meeting: “People who buy ___ will switch to us because ___.” If two founders write two different answers, do the strategy first.'],
     ['Do you do market research surveys?', 'No. We study shelves, app listings, prices and reviews, and we’ll tell you which questions to ask real buyers. If you need a proper survey with a large sample, hire a research firm and we’ll work from their findings.'],
-    ['Will you check if the name is free to use?', 'We do a first search of the trademark register, domains and marketplaces to drop the obvious clashes. A trademark lawyer has to clear the final name before you print it.'],
+    ['Will you check if the name is free to use?', 'Checking that is a legal job, not a design one. Search the official trademark register, domains and the marketplaces you plan to sell on, then have a trademark lawyer clear the final name before you print it.'],
   ],
   body: (c) => {
     const t = (s, x) => c.tools.some(k => k.slug === s) ? `<a href="{{root}}tools/${s}">${x}</a>` : x;
