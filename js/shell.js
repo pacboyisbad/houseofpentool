@@ -1,4 +1,11 @@
 /* On every page: the phone menu, and the floating "Start a project" button. No libraries. */
+/* Chrome fetches a page of ours when someone rests the pointer on its link or starts a tap, so it opens faster. Other browsers skip this. */
+(function () {
+  if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !(navigator.connection && navigator.connection.saveData))) return;
+  var hint = document.createElement('script'); hint.type = 'speculationrules';
+  hint.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/client*' } }] }, eagerness: 'moderate' }] });
+  document.head.appendChild(hint);
+})();
 (function () {
   var bar = document.querySelector('.topbar'), btn = bar && bar.querySelector('.tb-menu');
   if (!bar) return;

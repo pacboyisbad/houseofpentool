@@ -1,3 +1,4 @@
+import { readStrip } from '../article.mjs';
 const sources = [
   { name: '21 CFR 101.9, nutrition labeling of food (Cornell Law School)', url: 'https://www.law.cornell.edu/cfr/text/21/101.9' },
   { name: 'FDA: the nine major food allergens', url: 'https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen' },
@@ -66,6 +67,7 @@ export default {
 <li><div><h3>Notes in one place</h3><p>One marked-up PDF from one person. Comments scattered over email, text and a deck are where mistakes come from.</p></div></li>
 <li><div><h3>Straight to your converter</h3><p>We talk to your printer or co-packer directly on templates and proofs, with you copied in.</p></div></li></ol></div></section>
 
+${readStrip(c.articles, 'CPG rebrands, old against new', 6)}
 <section class="sec lime"><div class="wrap"><h2>Got a buyer meeting coming up?</h2><p class="lead">Send the date and the current pack. We’ll tell you what can be fixed before it, and what should wait for the next print run.</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}packaging-design-agency">What you get</a></div></div></section>
 ${pick.length ? `<section class="sec"><div class="wrap"><h2>Free tools for US sellers</h2><div class="cards">${pick.map(x => c.toolCard(x)).join('')}</div></div></section>` : ''}
 <section class="sec tint"><div class="wrap">${c.srcList(sources, '29 December 2026')}</div></section>`;

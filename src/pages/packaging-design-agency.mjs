@@ -1,3 +1,4 @@
+import { readStrip } from '../article.mjs';
 const sources = [
   { name: 'FSSAI Labelling and Display Regulations, version IX (4 December 2026)', url: 'https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf' },
   { name: 'GS1 UK: barcode size, colour and placement for retail', url: 'https://www.gs1uk.org/sites/default/files/barcoding_getting_it_right_for_retail.pdf' },
@@ -69,6 +70,7 @@ export default {
 <div class="card"><h3>Approving on a screen</h3><p>Everything looks big at 200% zoom. Print it at actual size, cut it out, stick it on the jar and stand back.</p></div>
 </div></div></section>
 
+${readStrip(c.articles, 'What we notice on other packs', 0)}
 <section class="sec lime"><div class="wrap"><h2>Show us the pack you’re stuck with</h2><p class="lead">Bring a photo to a free 30-minute call. We’ll tell you what to keep, what to change and if you need a redesign at all.</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}contact">Send a brief</a></div></div></section>
 ${pick.length ? `<section class="sec"><div class="wrap"><h2>Free tools for this stage</h2><div class="cards">${pick.map(x => c.toolCard(x)).join('')}</div></div></section>` : ''}
 <section class="sec tint"><div class="wrap">${c.srcList(sources, '29 December 2026')}</div></section>`;

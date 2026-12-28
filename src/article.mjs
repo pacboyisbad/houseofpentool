@@ -37,8 +37,27 @@ export const xray = x => `<div class="xray"><div class="xr">${side(x.before, 'Be
 /* Real before and after pictures, only for our own projects or pictures Udbhav has the right to use */
 export const slider = (b, a, cap, w = 900, h = 675) => `<figure class="ba"><div class="bas" style="--p:50%;aspect-ratio:${w}/${h}"><img src="{{root}}${a[0]}" alt="${esc(a[1])}" width="${w}" height="${h}" loading="lazy"><img class="b" src="{{root}}${b[0]}" alt="${esc(b[1])}" width="${w}" height="${h}" loading="lazy"><i></i><span class="l">Before</span><span class="r">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" oninput="this.parentNode.style.setProperty('--p',this.value+'%')"></div><figcaption>${cap}</figcaption></figure>`;
 
+/* The same sketch without words, for cards, the articles page and share pictures */
+export const HUE = { lime: '#bef264', sun: '#fde047', rose: '#fb7185', white: '#fff', sky: '#38bdf8' };
+const mini = s => { const [p, [fx, fy, fw, fh]] = SH[s.shape] || SH.box; return `<svg viewBox="0 0 200 260" aria-hidden="true"><g fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round">${p}</g><g stroke="#000" stroke-width="3">${s.blocks.map(([k, x, y, w, h]) => `<rect x="${Math.round(fx + fw * x / 100)}" y="${Math.round(fy + fh * y / 100)}" width="${Math.round(fw * w / 100)}" height="${Math.round(fh * h / 100)}" fill="${C[k]}"/>`).join('')}</g></svg>`; };
+export const pair = x => `<span class="pr">${mini(x.before)}<i aria-hidden="true"></i>${mini(x.after)}</span>`;
+
+/* What an article is about, worked out from its own fields */
+const plain = h => String(h || '').replace(/<[^>]+>/g, '');
+const fact = (a, re) => plain((a.facts || []).find(([k]) => re.test(k))?.[1]);
+export const isOurs = a => a.own === true || /house of pentool|mr\.? pentool|udbhav/i.test(fact(a, /who|design|agency|studio/i));
+export const isIndia = a => /\bindia\b/i.test(`${a.where || ''} ${fact(a, /country|market/i)}`);
+const CATS = [['drinks', 'Drinks', /drink|beverage|juice|soda|water|beer|wine|spirit|whisk|vodka|gin\b|tea|coffee|cola|kombucha|seltzer|tequila|lager|cider|kefir/i], ['beauty', 'Beauty and care', /beauty|skin|cosmetic|personal care|hair|perfume|fragrance|soap|hygiene|deodorant|baby/i], ['home', 'Home and pets', /home|clean|laundry|household|detergent|pet\b|crayon|toy|stationery|art suppl/i], ['snacks', 'Snacks and sweets', /snack|crisp|chip|biscuit|cookie|chocolate|candy|confection|sweet|popcorn|bar\b|namkeen|nut\b|nuts|ice cream|cracker/i], ['food', 'Food', /food|sauce|cereal|dairy|milk|meat|pasta|spice|masala|oil|rice|flour|bread|bak|cake|frozen|grocer|ghee|oat|mayo|noodle|condiment|meal|plant/i]];
+export const catOf = a => a.type !== 'review' ? '' : (CATS.find(c => c[2].test(fact(a, /categor|product/i)))?.[0] || (a.facts ? 'other' : 'trend'));
+export const CATNAME = { ...Object.fromEntries(CATS.map(c => [c[0], c[1]])), other: 'Everything else', trend: 'Trends' };
+// our own projects show the real pack instead of a sketch
+const OWN = [[/funtrip.*(msg|seasoning)/, 'funtrip-msg-monosodium-glutamate-packaging-design'], [/funtrip.*(jar|tandoori)/, 'funtrip-mayonnaise'], [/funtrip/, 'funtrip-mayo-range'], [/truk/, 'mister-truk-sauce-range'], [/oat-project/, 'the-oat-project'], [/body-shop/, 'the-bodyshop-india-the-india-edit'], [/potapop/, 'potapop-chips-canister-packaging-design'], [/cloudpop/, 'cloudpop-packaging-design-for-womens-wellness-gummies']];
+export const photo = a => isOurs(a) ? OWN.find(([re]) => re.test(a.slug))?.[1] : undefined;
+
 const words = h => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-export const artCard = (a, r = '{{root}}') => `<a class="card art ${a.type}" href="${r}articles/${a.slug}"><span class="tag">${a.type === 'review' ? (a.where || 'Review') : 'Guide'}</span><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`;
+export const artTag = a => a.type !== 'review' ? 'Guide' : isOurs(a) ? 'Our work' : plain(a.where) || 'Review';
+// reviews show the two sketches; a guide's headline is its picture
+export const artCard = (a, r = '{{root}}', extra = '') => { const t = `<span class="tag">${artTag(a)}</span>`, h = `<h3>${a.short || a.title}</h3>`, ph = photo(a), c = `style="--c:${HUE[a.color] || '#fff'}"`; return `<a class="card art ${a.xray || ph ? 'review' : 'guide'}" href="${r}articles/${a.slug}"${extra}>${ph ? `<span class="ap-pic ph"><img src="${r}images/work/${ph}.webp" alt="" width="640" height="640" loading="lazy" data-sizes="(min-width:1000px) 30vw, 92vw"></span>${t}${h}` : a.xray ? `<span class="ap-pic" ${c}>${pair(a.xray)}</span>${t}${h}` : `<div class="ap-pic" ${c}>${t}${h}</div>`}<p>${a.card}</p></a>`; };
 export function articlePage(a, c) {
   const body = typeof a.body === 'function' ? a.body({ ...c, xray, slider }) : a.body;
   const mins = Math.max(2, Math.round(words(body) / 210));
@@ -62,3 +81,5 @@ ${tools.length ? `<section class="sec tint"><div class="wrap"><h2>Tools that hel
   const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, datePublished: a.date, dateModified: a.updated || a.date, author: AUTHOR, publisher: ORG, mainEntityOfPage: `${SITE}/articles/${a.slug}`, image: `${SITE}/images/share/${a.slug}.jpg`, ...(a.brand ? { about: { '@type': 'Brand', name: a.brand } } : {}) }];
   return { html, schema, words: words(body) };
 }
+// three articles for a service page: start = which one to begin with, so the pages don't all show the same ones
+export const readStrip = (list, title, start = 0) => { const l = list.filter(a => a.type === 'review'), p = l.length > 5 ? [0, 1, 2].map(i => l[(start + i) % l.length]) : list.slice(0, 3); return p.length < 3 ? '' : `<section class="sec tint"><div class="wrap"><h2>${title}</h2><div class="cards">${p.map(a => artCard(a)).join('')}</div><p class="also"><a href="{{root}}articles">All reviews and guides</a></p></div></section>`; };

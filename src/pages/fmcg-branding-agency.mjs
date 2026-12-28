@@ -1,3 +1,4 @@
+import { readStrip } from '../article.mjs';
 const sources = [
   { name: 'Outlook Business: Britannia, GST and the ₹5 and ₹10 packs', url: 'https://www.outlookbusiness.com/corporate/how-britannia-turned-a-gst-disruption-into-a-3qfy26-comeback' },
   { name: 'Business Standard: online share of urban FMCG sales, December 2025 quarter', url: 'https://www.business-standard.com/industry/news/fmcg-sales-growth-moderates-to-7-8-in-december-quarter-amid-gst-revamp-126030600575_1.html' },
@@ -63,6 +64,7 @@ export default {
 <li><div><h3>Draw the packs</h3><p>Pouch, bottle, carton, outer case and the ₹10 sachet, <a href="{{root}}packaging-design-agency">ready for the printer</a>.</p></div></li>
 <li><div><h3>Make the selling pictures</h3><p>Listing images for the apps, plus a simple range sheet your distributor can forward on WhatsApp.</p></div></li></ol></div></section>
 
+${readStrip(c.articles, 'FMCG packs we’ve reviewed', 9)}
 <section class="sec lime"><div class="wrap"><h2>Tell us your MRP</h2><p class="lead">Bring the price, the pack size and one photo of the shelf. Thirty minutes, free, and you’ll know if your pack is fighting the right battle.</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}contact">Send a brief</a></div></div></section>
 ${pick.length ? `<section class="sec"><div class="wrap"><h2>Check your numbers first</h2><div class="cards">${pick.map(x => c.toolCard(x)).join('')}</div></div></section>` : ''}
 <section class="sec tint"><div class="wrap">${c.srcList(sources, '29 December 2026')}</div></section>`;

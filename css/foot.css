@@ -1,11 +1,12 @@
 /* Shared footer. The HTML comes from footer() in src/lib.mjs. */
-.foot{background:#000;color:#fff;padding:clamp(36px,4vw,60px) 0 36px;font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:0;text-align:left}
+.foot{background:#000;color:#fff;padding:clamp(36px,4vw,60px) 0 36px;font:500 15px/1.5 "Plus Jakarta Sans",PJF,system-ui,sans-serif;letter-spacing:0;text-align:left}
 .foot .wrap{max-width:none;margin:0;padding:0 var(--edge)}
 .foot .cols{display:grid;gap:32px 20px;grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
 .foot .who{grid-column:1/-1}
 .foot .who img{display:block;height:56px;width:auto;max-width:none}
 .foot .who p{max-width:36ch;margin:16px 0 0;font-size:15.5px;line-height:1.55;color:#e2e8f0}
-.foot h2{color:#bef264;font:800 15px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:0 0 8px}
+.foot .who .go{display:flex;flex-wrap:wrap;gap:2px 18px;margin:12px 0 0;max-width:none}.foot .who .go a{color:#fff;font-weight:800;font-size:15px;padding:10px 0;text-decoration-color:#f33fab;text-decoration-thickness:2px;text-underline-offset:4px}
+.foot h2{color:#bef264;font:800 15px/1.3 "Plus Jakarta Sans",PJF,system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:0 0 8px}
 .foot ul{list-style:none;margin:0;padding:0}.foot li{margin:0;padding:0}
 .foot li a{display:inline-block;overflow-wrap:anywhere;padding:6px 0;font-size:15px;font-weight:600;color:#fff;text-decoration:none;line-height:1.35}
 .foot li a:hover{text-decoration:underline;text-decoration-color:#f33fab;text-decoration-thickness:2px;text-underline-offset:3px}

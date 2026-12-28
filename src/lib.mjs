@@ -1,10 +1,30 @@
 // Shared page shell. Every page under src/ is turned into static HTML by build.mjs.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://mrpentool.com';
 export const YEAR = 2026;
 export const esc = s => String(s ?? '').replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`;
-export const V = { css: 4, tool: 2, shell: 1, foot: 1, js: 1 };
+export const V = { css: 5, tool: 2, shell: 2, foot: 2, js: 2 };
+
+/* Pictures: when name-360.webp, name-700.webp, name-1000.webp or name.webp sits next to a picture, phones get the smaller
+   file through srcset. dir = folder of the page the HTML belongs to, from the site root. Pictures with a srcset are left alone. */
+const webpW = f => { const b = fs.readFileSync(f), t = b.toString('latin1', 12, 16); return t === 'VP8X' ? 1 + b.readUIntLE(24, 3) : t === 'VP8L' ? 1 + (b.readUInt16LE(21) & 0x3fff) : b.readUInt16LE(26) & 0x3fff; };
+const memo = {};
+const variants = f => memo[f] ??= [360, 700, 1000].map(w => [f.replace(/\.\w+$/, `-${w}.webp`), w]).filter(([x]) => fs.existsSync(x)).concat([f.replace(/\.\w+$/, '.webp')].filter(x => fs.existsSync(x)).map(x => [x, webpW(x)])).filter(([, w], i, l) => i === l.length - 1 || w < l.at(-1)[1]);
+export const pics = (html, dir = '', sizes = '(min-width:900px) 46vw, 92vw') => html.replace(/<img\b[^>]*>/g, tag => {
+  const src = tag.match(/\ssrc="([^"$]+)"/)?.[1];
+  if (!src || tag.includes("srcset=") || /^(https?:|data:)|\.svg/.test(src)) return tag;
+  const [clean, q] = src.split('?'), f = path.join(ROOT, clean.startsWith('/') ? '' : dir, decodeURI(clean));
+  if (!fs.existsSync(f)) return tag;
+  const v = variants(f); if (v.length < 2) return tag;
+  const url = x => encodeURI(decodeURI(clean).replace(/[^/]+$/, path.basename(x))) + (q ? '?' + q : '');
+  const own = tag.match(/\sdata-sizes="([^"]+)"/)?.[1] || sizes;
+  return tag.replace(/\sdata-sizes="[^"]+"/, '').replace(/\ssrc="[^"]+"/, ` src="${url(v.at(-1)[0])}" srcset="${v.map(([x, w]) => `${url(x)} ${w}w`).join(', ')}" sizes="${/loading="?lazy/.test(tag) ? 'auto, ' : ''}${own}"`);
+});
 
 // Top bar for every page. "Contact" only shows inside the phone menu.
 export const header = (r, cur) => `<a class="skip" href="#main">Skip to content</a>
@@ -21,11 +41,16 @@ export const shellJs = r => `<script src="${r}js/shell.js?v=${V.js}" defer></scr
 
 // links: { tools:[[href,label]], places:[[href,label]] } chosen in build.mjs
 export const footer = (r, links) => `<footer class="foot"><div class="wrap"><div class="cols">
-<div class="who"><img src="${r}logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div class="who"><img src="${r}logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p><p class="go"><a href="${r}portfolio">Our work</a><a href="${r}articles">Articles</a><a href="${r}udbhav-midha">About Udbhav</a></p></div>
 ${[['Services', links.services], ['Free tools', links.tools], ['Where we work', links.places], ['Say hello', [['booking#book', 'Book a free call'], ['contact', 'Send a brief'], ['mailto:udbhav@mrpentool.com', 'udbhav@mrpentool.com'], ['https://www.instagram.com/mr_pentool/', 'Instagram'], ['https://www.linkedin.com/in/mrpentool/', 'LinkedIn'], ['client', 'Client portal']]]].map(([h, l]) => `<div><h2>${h}</h2><ul>${l.map(([a, t]) => `<li><a href="${/^(https?:|mailto:)/.test(a) ? a : r + a}"${/^https/.test(a) ? ' target="_blank" rel="noopener"' : ''}>${t}</a></li>`).join('')}</ul></div>`).join('\n')}
 </div><div class="end"><span>© ${YEAR} House of Pentool</span></div></div></footer>`;
 
 export const faqHtml = (faqs, title = 'Common questions') => !faqs?.length ? '' : `<div class="faq"><h2>${title}</h2>${faqs.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary>${/^<(p|ul)/.test(a) ? a : `<p>${a}</p>`}</details>`).join('')}</div>`;
+
+// City pages are mostly text, so each one gets four real packs before the call to action. The set changes from page to page.
+const WORK = [['The%20Oat%20Project/', 'the-oat-project', 'The Oat Project', 'Overnight oats range'], ['Funtrip%20Mayo%20Range/', 'funtrip-mayo-range', 'Funtrip', '1 kg mayo pouches'], ['Mister%20Truk%20Sauce%20Range/', 'mister-truk-sauce-range', 'Mister Truk', 'Sauce launch catalogue'], ['the-bodyshop-india-the-india-edit', 'the-bodyshop-india-the-india-edit', 'The Body Shop India', 'The India Edit campaign'], ['potapop-chips-canister-packaging-design', 'potapop-chips-canister-packaging-design', 'Potapop', 'Chips canister'], ['funtrip-msg-monosodium-glutamate-packaging-design', 'funtrip-msg-monosodium-glutamate-packaging-design', 'Funtrip', 'MSG pouch'], ['cloudpop-packaging-design-for-womens-wellness-gummies', 'cloudpop-packaging-design-for-womens-wellness-gummies', 'CloudPop', 'Wellness gummies jar'], ['Funtrip%20Mayonnaise/', 'funtrip-mayonnaise', 'Funtrip', 'Mayonnaise jars']];
+export const workStrip = (seed, title = 'Some of our work') => { const n = [...seed].reduce((s, c) => s + c.charCodeAt(0), 0), l = [0, 1, 2, 3].map(i => WORK[(n % 8 + i * 3) % 8]); return `<section class="sec ws"><div class="wrap"><h2>${title}</h2><ul>${l.map(([h, f, a, b]) => `<li><a href="{{root}}${h}"><img src="{{root}}images/work/${f}.webp" alt="" width="602" height="602" loading="lazy" data-sizes="(min-width:900px) 23vw, 46vw"><b>${a}</b><span>${b}</span></a></li>`).join('')}</ul></div></section>\n`; };
+const withWork = (body, seed) => { const at = body.lastIndexOf('<section class="sec tint"><div class="wrap"><div class="faq">'); return at < 0 ? body : body.slice(0, at) + workStrip(seed) + body.slice(at); };
 
 export function shell(p, body, links) {
   // p: { path:'tools/x', title, desc, schema:[], share, nav, bodyClass, script }
@@ -63,7 +88,7 @@ ${p.style ? `<style>${p.style}</style>\n` : ''}<script type="application/ld+json
 <body${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>
 ${header(r, p.nav)}
 <main id="main">
-${body.replaceAll('{{root}}', r)}
+${pics((p.path.startsWith('locations/') ? withWork(body, p.path) : body).replaceAll('{{root}}', r), path.dirname(p.path))}
 </main>
 ${footer(r, links)}
 ${shellJs(r)}

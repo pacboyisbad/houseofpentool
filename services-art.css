@@ -12,7 +12,7 @@
 .sv-body p { font-size:16px; line-height:1.5; margin:10px 0 18px }
 .sv-body ul { display:flex; flex-wrap:wrap; gap:6px; margin:auto 0 0; padding:0; list-style:none }
 .sv-body li { background:#000; color:#fff; font-weight:700; font-size:13px; line-height:1.2; padding:5px 9px }
-.sv-art text { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800 }
+.sv-art text { font-family:"Plus Jakarta Sans",PJF,sans-serif; font-weight:800 }
 .sv-art svg * { transform-box:fill-box; transform-origin:center }
 
 /* 01 a flat dieline that folds into a box */

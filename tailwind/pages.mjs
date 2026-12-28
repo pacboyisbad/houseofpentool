@@ -18,6 +18,7 @@ export default {
           "fontFamily": {
             "display": [
               "Plus Jakarta Sans",
+              "PJF",
               "sans-serif"
             ]
           },

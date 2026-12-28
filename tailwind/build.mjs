@@ -16,6 +16,8 @@ for (const [name, { page, config }] of Object.entries(pages)) {
   const result = await postcss([
     tailwindcss({ ...config, content: [{ raw, extension: 'html' }], plugins: [forms, containerQueries] }),
   ]).process('@tailwind base;@tailwind components;@tailwind utilities;', { from: undefined });
-  fs.writeFileSync(path.join(root, 'css', `${name}.css`), result.css);
+  // small and safe: drop comments and line breaks (Tailwind's empty variables need their space)
+  const min = result.css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/;}/g, '}').replace(/ {/g, '{');
+  fs.writeFileSync(path.join(root, 'css', `${name}.css`), min);
   console.log(`css/${name}.css  <-  ${page}`);
 }

@@ -1,7 +1,11 @@
 /* Shared by every page: font, page edge, top bar with phone menu, floating button, icons.
    Loaded before the page's own stylesheet, so selectors here use two classes. */
+/* the ext file only carries letters the main file doesn't have. It must not list the plain space, or every page downloads it */
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/jakarta-latin.woff2) format("woff2");unicode-range:U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
-@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/jakarta-latin-ext.woff2) format("woff2");unicode-range:U+D,U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20AB,U+20AD-20AE,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/jakarta-latin-ext.woff2) format("woff2");unicode-range:U+100-130,U+132-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20AB,U+20AD-20AE,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113}
+/* stand-in while the font loads: Arial at the same width and height, so nothing moves when it swaps */
+@font-face{font-family:PJF;font-weight:200 600;src:local("Arial"),local("Roboto");size-adjust:105%;ascent-override:99%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:PJF;font-weight:700 800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold");size-adjust:101%;ascent-override:103%;descent-override:22%;line-gap-override:0%}
 /* --edge = distance from the window to the page grid. The grid stops growing at 1280px. */
 :root{--edge:20px}
 @media(min-width:768px){:root{--edge:40px}}
@@ -9,20 +13,20 @@
 html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
 @media(max-width:767px){html{scroll-padding-top:80px}}
 .ic{display:inline-block;width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.15em}
-a.skip{position:absolute;left:12px;top:-80px;background:#000;color:#fff;padding:12px 18px;z-index:99;font:800 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none}a.skip:focus{top:12px}
+a.skip{position:absolute;left:12px;top:-80px;background:#000;color:#fff;padding:12px 18px;z-index:99;font:800 15px/1.2 "Plus Jakarta Sans",PJF,system-ui,sans-serif;text-decoration:none}a.skip:focus{top:12px}
 /* top bar: 92px high on desktop, 64px on phones, the same on every page */
-.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:4px solid #000;font:800 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:0;color:#000}
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:4px solid #000;font:800 14px/1.2 "Plus Jakarta Sans",PJF,system-ui,sans-serif;letter-spacing:0;color:#000}
 .topbar .tb-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding:0 var(--edge);box-sizing:border-box}
 .topbar .brand{display:flex;flex:none;align-items:center;min-height:44px}.topbar .brand img{height:56px;width:auto;max-width:none;display:block}
-.topbar nav{display:flex;gap:32px}
+.topbar nav{display:flex;gap:clamp(20px,2.3vw,32px)}
 .topbar nav a{display:flex;align-items:center;min-height:44px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#000;text-decoration:none}
 .topbar nav a:hover,.topbar nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
 .topbar nav .m{display:none}
-.topbar .tb-go,.topbar .tb-menu{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;margin:0;padding:8px 20px;border:3px solid #000;border-radius:0;box-shadow:5px 5px 0 #000;background:#bef264;color:#000;font:800 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.topbar .tb-go,.topbar .tb-menu{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;margin:0;padding:8px 20px;border:3px solid #000;border-radius:0;box-shadow:5px 5px 0 #000;background:#bef264;color:#000;font:800 14px/1.2 "Plus Jakarta Sans",PJF,system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .12s,box-shadow .12s}
 .topbar .tb-go:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
 .topbar .tb-menu{display:none}
 .topbar a:focus-visible,.topbar button:focus-visible,a.start:focus-visible{outline:3px solid #000;outline-offset:3px}
-@media(max-width:1023px){.topbar nav{gap:22px}.topbar nav a{letter-spacing:.06em}}
+@media(max-width:1023px){.topbar nav{gap:clamp(16px,2.3vw,22px)}.topbar nav a{letter-spacing:.03em}.topbar .tb-go{padding:8px 15px}}
 @media(max-width:767px){
 .topbar .tb-in{min-height:60px;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .topbar .brand{margin-right:auto}.topbar .brand img{height:38px}
@@ -39,7 +43,7 @@ a.skip{position:absolute;left:12px;top:-80px;background:#000;color:#fff;padding:
 }
 @media(max-width:350px){.topbar .brand img{height:32px}.topbar .tb-go,.topbar .tb-menu{font-size:12px;padding:6px 9px}.njs .topbar .tb-menu{min-width:64px}}
 /* floating button: js/shell.js only shows it where nothing is underneath */
-a.start{position:fixed;right:24px;bottom:24px;z-index:40;display:none;align-items:center;min-height:46px;box-sizing:border-box;padding:10px 18px;background:#000;color:#bef264;border:3px solid #000;box-shadow:5px 5px 0 #f33fab;font:800 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+a.start{position:fixed;right:24px;bottom:24px;z-index:40;display:none;align-items:center;min-height:46px;box-sizing:border-box;padding:10px 18px;background:#000;color:#bef264;border:3px solid #000;box-shadow:5px 5px 0 #f33fab;font:800 14px/1.2 "Plus Jakarta Sans",PJF,system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 a.start.on{opacity:1;visibility:visible}a.start:hover{background:#f33fab;color:#000;box-shadow:5px 5px 0 #000}
 @media(min-width:768px){a.start{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){.topbar .tb-go,a.start{transition:none}}

@@ -3,6 +3,7 @@
 //   node src/build.mjs tools/x    build only paths containing "tools/x"
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { shell, crumbs, faqHtml, esc, strip, ORG, SITE, V } from './lib.mjs';
 import { articlePage, artCard } from './article.mjs';
@@ -46,13 +47,27 @@ const field = f => {
   return `<div class="f${wide ? ' full' : ''}" id="w-${f.id}"><label for="${f.id}">${f.label}${help}</label>${ctl}</div>`;
 };
 const js = v => typeof v === 'function' ? (/^(async\s+)?(function|\(|[\w$]+\s*=>)/.test(v.toString()) ? v.toString() : 'function ' + v.toString()) : JSON.stringify(v);
+// everything under the tool itself: help text, sources, call to action, related tools
+const after = (t, rel) => `<section class="sec"><div class="wrap"><div class="prose">
+${t.learn}
+${faqHtml(t.faqs)}
+${srcList(t.sources, t.checked)}
+${t.disclaimer ? `<p class="note" style="margin-top:24px">${t.disclaimer}</p>` : ''}
+</div></div></section>
+${t.cta ? `<section class="sec lime"><div class="wrap"><h2>${t.cta[0]}</h2><p class="lead">${t.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></div></div></section>` : ''}
+${rel.length ? `<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards">${rel.map(x => toolCard(x)).join('')}</div></div></section>` : ''}`;
 for (const t of tools) {
   const fields = t.inputs.flatMap(g => g.fields);
   const rel = (t.related || []).map(s => allTools.find(x => x.slug === s)).filter(Boolean);
   const path_ = `tools/${t.slug}`;
   const cfg = `{currency:${js(t.currency || 'USD')},locale:${js(t.locale || 'en-US')},fields:[${fields.map(f => `{id:${js(f.id)},type:${js(f.type)}${f.min != null ? `,min:${f.min}` : ''}${f.max != null ? `,max:${f.max}` : ''}${f.numeric ? ',numeric:true' : ''}${f.show ? `,show:${js(f.show)}` : ''}}`).join(',')}]${t.compute ? `,compute:${js(t.compute)}` : ''}${t.mount ? `,mount:${js(t.mount)}` : ''}${t.update ? `,update:${js(t.update)}` : ''}}`;
-  const body = `<header class="hero ${t.color || ''}"><div class="wrap"><p class="crumb"><a href="{{root}}tools">Free tools</a> / ${GROUPS[t.group]}</p>
-<h1>${t.h1[0]} <span class="box">${t.h1[1]}</span></h1><p class="sub">${t.intro}</p></div></header>
+  // game: ['kit', 'my-game'] loads those files from js/games, with a slim title bar so the first screen is the game itself
+  const gv = f => crypto.createHash('md5').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
+  const top = t.game ? `<header class="hero gh ${t.color || ''}"><div class="wrap"><h1>${t.h1.join(' ')}</h1><p class="crumb"><a href="{{root}}tools">All games</a></p></div></header>
+<div class="gwrap"><div class="gs" id="game"><p class="gs-load">Loading the game. It needs JavaScript switched on.</p></div></div>` : `<header class="hero ${t.color || ''}"><div class="wrap"><p class="crumb"><a href="{{root}}tools">Free tools</a> / ${GROUPS[t.group]}</p>
+<h1>${t.h1[0]} <span class="box">${t.h1[1]}</span></h1><p class="sub">${t.intro}</p></div></header>`;
+  const body = t.game ? `${top}
+${after(t, rel)}` : `${top}
 <div class="wrap tool${t.wide ? ' wide' : ''}">
 ${t.form === false ? '' : `<form class="card" id="form" autocomplete="off">
 ${t.inputs.map(g => `<fieldset><legend>${g.legend}</legend>${g.fields.map(field).join('\n')}</fieldset>`).join('\n')}
@@ -60,20 +75,13 @@ ${t.inputs.map(g => `<fieldset><legend>${g.legend}</legend>${g.fields.map(field)
 </form>`}
 <div><div class="out" id="out"${t.form === false ? '' : ' aria-live="polite"'}></div>${t.compute && t.copy !== false ? `<div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div>` : ''}</div>
 </div>
-<section class="sec"><div class="wrap"><div class="prose">
-${t.learn}
-${faqHtml(t.faqs)}
-${srcList(t.sources, t.checked)}
-${t.disclaimer ? `<p class="note" style="margin-top:24px">${t.disclaimer}</p>` : ''}
-</div></div></section>
-${t.cta ? `<section class="sec lime"><div class="wrap"><h2>${t.cta[0]}</h2><p class="lead">${t.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></div></div></section>` : ''}
-${rel.length ? `<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards">${rel.map(x => toolCard(x)).join('')}</div></div></section>` : ''}
+${after(t, rel)}
 ${t.form === false ? '' : '<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>'}`; // form:false = a game that draws its own controls
   write(path_, shell({
-    path: path_, title: t.title, desc: t.desc, nav: 'tools', bodyClass: t.form === false ? '' : 'has-mbar', share: share(`${t.slug}.jpg`) || 'tools.jpg', lang: t.lang, style: t.style,
+    path: path_, title: t.title, desc: t.desc, nav: 'tools', bodyClass: t.form === false ? '' : 'has-mbar', share: share(`${t.slug}.jpg`) || 'tools.jpg', lang: t.lang, style: t.game ? fs.readFileSync(path.join(root, 'css/games.css'), 'utf8') + (t.style || '') : t.style,
     schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.short, url: `${SITE}/${path_}`, description: t.desc, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: t.currency || 'USD' }, publisher: ORG },
       crumbs([['Home', ''], ['Free tools', 'tools'], [t.short, path_]]), ...faqSchema(t.faqs)],
-    script: `<script>window.TOOL=${cfg.replace(/<\/script/gi, '<\\/script')}</script>\n<script src="../js/tool.js?v=${V.tool}"></script>`,
+    script: `<script>window.TOOL=${cfg.replace(/<\/script/gi, '<\\/script')}</script>\n<script src="../js/tool.js?v=${V.tool}"></script>${(t.game || []).map(g => `\n<script src="../js/games/${g}.js?v=${gv(`js/games/${g}.js`)}"></script>`).join('')}`,
   }, body, links));
 }
 

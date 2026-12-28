@@ -10,6 +10,14 @@
   /* The character stands on his nib: the tip of the logo sits exactly on (0,0) */
   const penMan = (h, parent) => { const g = make('g', {}, parent); make('use', { href: '#penman', width: h * .436, height: h, x: -h * .2318, y: -h }, g); return g; };
 
+  /* ---------- client logos: the row is copied here so the page itself only carries it once ---------- */
+  const track = $('.hm-track'), row = track && $('ul', track);
+  if (moving && row) {
+    $$('img', row).forEach(i => { i.loading = 'eager'; });
+    for (let i = 0; i < 5; i++) { const c = row.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('img', c).forEach(m => { m.alt = ''; }); track.append(c); }
+    track.classList.add('run');
+  }
+
   /* ---------- reveal on scroll ---------- */
   if (moving) {
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -24,7 +32,8 @@
 
   /* ---------- hero: he draws each 3D pack and its label (js/packs.js) ---------- */
   const stage = $('#stage'), pack = $('#pack'), svg = $('svg', pack);
-  if (moving) {
+  // 3D set-up waits until the page has painted and the phone is idle; the loop stops while the hero is off screen
+  const hero3d = () => {
     const box = document.createElement('div'); box.className = 'hm-3d'; svg.before(box);
     const packs = window.hopPacks && hopPacks(box, svg, make, penMan);
     if (!packs) pack.classList.add('flat');                                 // no 3D here: the still picture stays
@@ -53,7 +62,8 @@
         hero.addEventListener('pointerleave', () => { aim = 0; });
       }
     }
-  }
+  };
+  if (moving) requestAnimationFrame(() => setTimeout(() => (window.requestIdleCallback || setTimeout)(hero3d, window.requestIdleCallback ? { timeout: 700 } : 1), 0));
 
   /* ---------- services: he draws one line through the three icons, left to right ---------- */
   const serv = $('#serv'), wire = $('.hm-wire'), rows = $$('.hm-row'), icons = $$('.hm-ico'), words = $$('#say .w'), say = $('#say');

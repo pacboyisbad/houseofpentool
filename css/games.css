@@ -1,0 +1,26 @@
+/* Game pages: pasted into the page head by src/build.mjs when a tool has game:[...] */
+.hero.gh{border-bottom-width:4px}.hero.gh .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-top:10px;padding-bottom:10px}
+.gh h1{font-size:clamp(17px,2vw,27px);line-height:1.15}.gh .crumb{margin:0 0 0 auto;font-size:14px}
+.gwrap{padding-top:18px;padding-bottom:36px;max-width:1440px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.gs{position:relative;height:clamp(560px,calc(100svh - 92px - 58px - 44px),780px);border:4px solid #000;box-shadow:8px 8px 0 #000;background:#fff;overflow:hidden;color:#000;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.gs-in{position:absolute;inset:0}.gs-in canvas.full,.gs-in>canvas{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block}.gs canvas{outline-offset:-6px}
+.gs.play{touch-action:none}.gs button{touch-action:manipulation}
+.gs h2{outline:none}.gs p{max-width:none}
+@media(max-width:767px){.hero.gh .wrap{padding-top:7px;padding-bottom:7px;flex-wrap:nowrap}.gh h1{font-size:16px}.gh .crumb{font-size:13px;white-space:nowrap}.gwrap{padding:0 0 24px}.gs{height:calc(100svh - 64px - 42px);min-height:500px;max-height:820px;border-width:0 0 4px;box-shadow:none}}
+/* round buttons in a corner of the game */
+.gs-ic{display:grid;place-items:center;width:44px;height:44px;padding:0;border:3px solid #000;background:#fff;color:#000;cursor:pointer;font:800 15px "Plus Jakarta Sans",sans-serif}.gs-ic svg{width:24px;height:24px;fill:currentColor}.gs-ic:hover{background:var(--lime)}.gs-ic:disabled{opacity:.4;cursor:not-allowed}
+/* screens over the game */
+.gs-over{position:absolute;inset:0;z-index:8;display:flex;overflow:auto;padding:14px;background:rgba(15,10,30,.45);user-select:text;-webkit-user-select:text;touch-action:pan-y}
+.gs-pane{margin:auto;width:min(100%,520px);background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:clamp(16px,2.4vw,28px);animation:gsin .28s cubic-bezier(.2,1.5,.5,1)}@keyframes gsin{from{transform:translateY(26px) scale(.94);opacity:0}}
+.gs-over.res .gs-pane{width:min(100%,600px)}
+.gs-pane h2{font-size:clamp(26px,3vw,38px)}.gs-pane h2+p{margin-top:10px}.gs-pane p{font-weight:600;color:#000}
+.gs-k{display:inline-block;background:var(--pink);border:3px solid #000;font-weight:800;padding:3px 10px;margin:0 0 10px;font-size:15px}
+.gs-pane .gs-big{font-size:clamp(34px,5vw,60px);line-height:1;text-transform:none}.gs-line{font-size:17.5px;font-weight:700!important;line-height:1.45;margin:12px 0 14px}
+.gs-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}.gs-btns .btn{min-height:46px;padding:9px 16px;font-size:13.5px;box-shadow:4px 4px 0 #000}.gs-btns .btn.go{font-size:18px;min-height:58px;padding:12px 34px;background:var(--pink)}
+.gs-note{margin-top:10px;min-height:22px;font-weight:700;font-size:15px;color:#000}.gs-ta{width:100%;min-height:100px;border:3px solid #000;padding:10px;font:500 15px/1.5 "Plus Jakarta Sans",sans-serif}
+.gs-bars{display:grid;gap:9px;margin:14px 0}.gs-bars>div>span{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;line-height:1.3;color:#000}.gs-bars i{display:block;height:16px;border:3px solid #000;background:#fff;margin-top:3px}.gs-bars u{display:block;height:100%;width:var(--v);animation:gsbar .8s .15s both cubic-bezier(.2,.8,.3,1)}@keyframes gsbar{from{width:0}}
+.gs-link{border:0;background:none;padding:10px 4px;min-height:44px;font:800 15px "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;color:#000;cursor:pointer}
+.gs-tabs{display:flex;flex-wrap:wrap;gap:8px}.gs-tabs button{border:3px solid #000;background:#fff;color:#000;padding:7px 12px;min-height:44px;font:800 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}.gs-tabs button[aria-pressed=true]{background:#000;color:#fff}
+.gs-dare{background:var(--sun);border:3px solid #000;font-weight:800!important;padding:6px 12px;margin:0 0 12px}
+.gs-load{display:grid;place-items:center;height:100%;font-weight:800;padding:24px;text-align:center}
+@media(max-width:600px){.gs-pane{box-shadow:4px 4px 0 #000;border-width:3px;padding:16px}.gs-over{padding:10px}}

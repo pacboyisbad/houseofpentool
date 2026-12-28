@@ -7,7 +7,7 @@
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Simulator Game Online: Run a Snack Brand, Free</title>
-<meta name="description" content="Free business simulator game in your browser. Pick a pack, set prices, sell to shops and supermarkets, and see if your snack brand survives 12 months.">
+<meta name="description" content="Free business simulator game in your browser. Design a snack pack, stand it beside rivals in four shops, send the van and survive 12 months without going bust.">
 <link rel="canonical" href="https://mrpentool.com/tools/snack-brand-simulator">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
@@ -16,334 +16,112 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="House of Pentool">
 <meta property="og:title" content="Business Simulator Game Online: Run a Snack Brand, Free">
-<meta property="og:description" content="Free business simulator game in your browser. Pick a pack, set prices, sell to shops and supermarkets, and see if your snack brand survives 12 months.">
+<meta property="og:description" content="Free business simulator game in your browser. Design a snack pack, stand it beside rivals in four shops, send the van and survive 12 months without going bust.">
 <meta property="og:url" content="https://mrpentool.com/tools/snack-brand-simulator">
 <meta property="og:image" content="https://mrpentool.com/images/share/snack-brand-simulator.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/shell.css?v=1">
-<link rel="stylesheet" href="../css/foot.css?v=1">
-<link rel="stylesheet" href="../css/site.css?v=3">
-<style>.tool.wide{padding-top:26px}.gm{padding:clamp(14px,2vw,26px)}.gm h2{font-size:clamp(23px,2.5vw,32px);outline-offset:4px}.gm h2:focus{outline:none}.gm h2+p{margin-top:10px}.gm p{max-width:64ch}
-.gm-start{display:grid;gap:24px;align-items:center}@media(min-width:900px){.gm-start{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px}}
-.gm-start ol{padding-left:22px;margin:14px 0 18px;font-weight:600}.gm-start li{margin-bottom:6px}
-.gm-opts{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}.gm-opts legend{background:none;border:0;padding:0;font-size:15px;margin-bottom:8px;float:left;width:100%}.gm-opts legend+*{clear:both}
-.gm-opts label{position:relative;cursor:pointer}.gm-opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.gm-opts span{display:block;border:3px solid #000;padding:9px 14px;min-height:44px;font-weight:800;font-size:14.5px;line-height:1.35;background:#fff;color:#000}.gm-opts input:checked+span{background:#000;color:#fff}.gm-opts input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
-.gm-hud{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;border-bottom:3px solid #000;padding-bottom:12px;margin-bottom:16px;font-weight:700;font-size:15px;color:#000}.gm-hud b{font-weight:800;font-variant-numeric:tabular-nums}.gm-hud span{white-space:nowrap}
-.gm-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}.gm-btns .btn{min-height:46px;padding:9px 18px;font-size:13.5px;box-shadow:4px 4px 0 #000}.btn:disabled{opacity:.45;cursor:not-allowed}
-.gm-res{display:grid;gap:26px}@media(min-width:900px){.gm-res{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:start}.gm-more{grid-column:1/-1}}
-.gm-r canvas{display:block;width:100%;max-width:340px;height:auto;border:3px solid #000}.gm-k{font-weight:800;margin:0 0 6px;color:var(--pinkink)}.gm .gm-big{font-size:clamp(38px,5.5vw,68px);line-height:1;text-transform:none;overflow-wrap:anywhere}.gm-line{font-size:19px;font-weight:700;color:#000;margin:14px 0 18px}
-.gm-note{margin-top:12px;min-height:24px;font-weight:700}.gm-ta{width:100%;min-height:110px;border:3px solid #000;padding:10px;font:500 15px/1.5 "Plus Jakarta Sans",sans-serif}
-.gm-bars{display:grid;gap:12px;margin:18px 0}.gm-bars>div>span{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;color:#000}.gm-bars i{display:block;height:18px;border:3px solid #000;background:#fff;margin-top:4px}.gm-bars i u{display:block;height:100%;background:var(--sky)}
-.gm-why{border:3px solid #000;background:var(--sun);padding:12px 16px;font-weight:600;color:#000;margin:16px 0 0}.gm-why.ok{background:var(--lime)}.gm-why.no{background:var(--rose)}.gm-why b{font-weight:800}.gm-why p{margin:0;max-width:none}.gm-why p+p{margin-top:6px}
-.gm-dare{display:inline-block;background:var(--pink);border:3px solid #000;font-weight:800;padding:6px 12px;color:#000;margin:0 0 14px}
-.gm input[type=range]{width:100%;height:44px;margin:0;accent-color:#f33fab;cursor:pointer;background:transparent}.sn-s{align-items:start}.sn-n{margin:16px 0}.sn-n label{display:block;font-weight:800;color:#000;margin-bottom:6px;font-size:15px}.sn-n input{border:3px solid #000;padding:9px 12px;font:800 18px "Plus Jakarta Sans",sans-serif;width:100%;max-width:260px;min-height:48px}
-.gm .sn-c span{width:46px;height:46px;padding:0}.gm .sn-c input:checked+span{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #000}
-.sn-p,.sn-ch{border:0;padding:0;margin:0}.sn-p legend,.sn-ch legend{background:none;border:0;padding:0;font-size:16px;margin-bottom:10px}.sn-p label,.sn-ch label{position:relative;display:block;cursor:pointer;margin-bottom:10px}.sn-p input{position:absolute;opacity:0}.sn-p label>span{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 16px;border:3px solid #000;padding:10px 14px;align-items:center;color:#000}.sn-p i{grid-row:1/3;font-style:normal}.sn-p b{align-self:end}.sn-p small,.sn-ch small{display:block;font-size:14px;line-height:1.4;color:var(--mute);align-self:start}.sn-p input:checked+span{background:var(--lime);box-shadow:4px 4px 0 #000}.sn-p input:checked+span small{color:#000}.sn-p input:focus-visible+span,.sn-ch input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
-.sn-b{border-top:3px solid #000;margin-top:26px;padding-top:18px}.sn-b ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.sn-b li{border:2px dashed #94a3b8;padding:8px 12px;font-size:14px;line-height:1.4}.sn-b li b{display:block}.sn-b li.on{border:3px solid #000;background:var(--sun);color:#000}
-.sn-h h2{margin-right:auto}.sn-h .low{background:var(--rose);padding:0 5px}
-.sn-t{display:grid;gap:26px}@media(min-width:900px){.sn-t{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:start}.sn-a{position:sticky;top:110px}}
-.gm section h3{margin-bottom:6px}.sn-r{margin-bottom:18px}.sn-r dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0 0}.sn-r dl div{border-top:3px solid #000;padding-top:6px}.sn-r dt{font-size:13.5px;color:var(--mute);font-weight:600}.sn-r dd{margin:0;font-weight:800;color:#000;font-variant-numeric:tabular-nums}
-.sn-e{border:3px solid #000;background:var(--sun);padding:12px 16px;margin-bottom:18px;color:#000}.sn-e p{margin:0}.sn-e .gm-opts{margin:12px 0 0}
-.sn-sl{border-top:2px dashed #cbd5e1;padding:12px 0 6px}.sn-sl label{display:flex;justify-content:space-between;gap:12px;font-weight:800;color:#000}.sn-sl output{font-size:19px;font-variant-numeric:tabular-nums}.sn-hint{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;color:var(--mute);margin:0 0 8px;font-weight:600}p.sn-hint{display:block}.sn-hint button{border:2px solid #000;background:#fff;font:800 13px "Plus Jakarta Sans",sans-serif;padding:6px 12px;min-height:40px;cursor:pointer;color:#000}.sn-hint b{color:#000}.sn-hint .neg{background:var(--rose)}
-.sn-ch{border-top:2px dashed #cbd5e1;padding-top:14px;display:grid;gap:10px}@media(min-width:560px){.sn-ch{grid-template-columns:1fr 1fr}}.sn-ch legend{float:left;margin:0}.sn-ch legend+*{clear:both}.sn-ch legend:not(.sr){grid-column:1/-1}.sn-ch label{margin:0;display:grid}.sn-ch input{position:absolute;opacity:0}.sn-ch label>span{display:block;border:3px solid #000;padding:10px 12px;color:#000}.sn-ch input:checked+span{background:var(--lime)}.sn-ch input:checked+span small{color:#000}.sn-ch em{font-style:normal;font-weight:800;color:#000}
-.sn-u{border-top:2px dashed #cbd5e1;margin-top:14px;padding-top:6px}.sn-u summary{font-weight:800;color:#000;cursor:pointer;padding:10px 0}.sn-u .sn-ch{border:0;padding-top:4px}
-.sn-shelf{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;border:3px solid #000;border-bottom-width:9px;background:#f1f5f9;padding:10px 8px 0}.sn-shelf svg{display:block}.sn-shelf .no{opacity:.12}.sn-g{display:block;width:100%;border:3px solid #000;background:#fff;margin:12px 0}
-.sn-sum{border:3px solid #000;margin-bottom:16px}.sn-sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:2px solid #e2e8f0;font-weight:600;font-size:15px}.sn-sum b{color:#000;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}.sn-sum div:last-of-type{background:var(--lime);border:0;color:#000}.sn-sum .bad:last-of-type{background:var(--rose)}.sn-sum p{margin:0;padding:10px 14px;font-weight:700;font-size:14.5px;color:#000;border-top:3px solid #000}.sn-a>.btn{width:100%;min-height:54px}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Snack brand business simulator","url":"https://mrpentool.com/tools/snack-brand-simulator","description":"Free business simulator game in your browser. Pick a pack, set prices, sell to shops and supermarkets, and see if your snack brand survives 12 months.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Snack brand business simulator","item":"https://mrpentool.com/tools/snack-brand-simulator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this business simulator free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and there’s nothing to download or sign up for. Your badges and best score are saved in your own browser."}},{"@type":"Question","name":"What’s a good score?","acceptedAnswer":{"@type":"Answer","text":"We ran thousands of automatic games on normal. The careful plans we tried stayed open somewhere between half and three-quarters of the time, and random choices went bust every time. If you end above your starting cash, you beat most of them."}},{"@type":"Question","name":"How do I challenge a friend?","acceptedAnswer":{"@type":"Answer","text":"Finish a game and press “Copy result”. The link gives your friend the same year, the same events and the same luck, so only the decisions differ."}},{"@type":"Question","name":"Can I use it in a class?","acceptedAnswer":{"@type":"Answer","text":"Yes. Give everyone the same challenge link, let them play for ten minutes, then compare where each brand ran short of cash. The month-by-month table at the end is good for that."}}]}]</script>
+<link rel="stylesheet" href="../css/shell.css?v=2">
+<link rel="stylesheet" href="../css/foot.css?v=2">
+<link rel="stylesheet" href="../css/site.css?v=5">
+<style>/* Game pages: pasted into the page head by src/build.mjs when a tool has game:[...] */
+.hero.gh{border-bottom-width:4px}.hero.gh .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-top:10px;padding-bottom:10px}
+.gh h1{font-size:clamp(17px,2vw,27px);line-height:1.15}.gh .crumb{margin:0 0 0 auto;font-size:14px}
+.gwrap{padding-top:18px;padding-bottom:36px;max-width:1440px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.gs{position:relative;height:clamp(560px,calc(100svh - 92px - 58px - 44px),780px);border:4px solid #000;box-shadow:8px 8px 0 #000;background:#fff;overflow:hidden;color:#000;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.gs-in{position:absolute;inset:0}.gs-in canvas.full,.gs-in>canvas{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block}.gs canvas{outline-offset:-6px}
+.gs.play{touch-action:none}.gs button{touch-action:manipulation}
+.gs h2{outline:none}.gs p{max-width:none}
+@media(max-width:767px){.hero.gh .wrap{padding-top:7px;padding-bottom:7px;flex-wrap:nowrap}.gh h1{font-size:16px}.gh .crumb{font-size:13px;white-space:nowrap}.gwrap{padding:0 0 24px}.gs{height:calc(100svh - 64px - 42px);min-height:500px;max-height:820px;border-width:0 0 4px;box-shadow:none}}
+/* round buttons in a corner of the game */
+.gs-ic{display:grid;place-items:center;width:44px;height:44px;padding:0;border:3px solid #000;background:#fff;color:#000;cursor:pointer;font:800 15px "Plus Jakarta Sans",sans-serif}.gs-ic svg{width:24px;height:24px;fill:currentColor}.gs-ic:hover{background:var(--lime)}.gs-ic:disabled{opacity:.4;cursor:not-allowed}
+/* screens over the game */
+.gs-over{position:absolute;inset:0;z-index:8;display:flex;overflow:auto;padding:14px;background:rgba(15,10,30,.45);user-select:text;-webkit-user-select:text;touch-action:pan-y}
+.gs-pane{margin:auto;width:min(100%,520px);background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:clamp(16px,2.4vw,28px);animation:gsin .28s cubic-bezier(.2,1.5,.5,1)}@keyframes gsin{from{transform:translateY(26px) scale(.94);opacity:0}}
+.gs-over.res .gs-pane{width:min(100%,600px)}
+.gs-pane h2{font-size:clamp(26px,3vw,38px)}.gs-pane h2+p{margin-top:10px}.gs-pane p{font-weight:600;color:#000}
+.gs-k{display:inline-block;background:var(--pink);border:3px solid #000;font-weight:800;padding:3px 10px;margin:0 0 10px;font-size:15px}
+.gs-pane .gs-big{font-size:clamp(34px,5vw,60px);line-height:1;text-transform:none}.gs-line{font-size:17.5px;font-weight:700!important;line-height:1.45;margin:12px 0 14px}
+.gs-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}.gs-btns .btn{min-height:46px;padding:9px 16px;font-size:13.5px;box-shadow:4px 4px 0 #000}.gs-btns .btn.go{font-size:18px;min-height:58px;padding:12px 34px;background:var(--pink)}
+.gs-note{margin-top:10px;min-height:22px;font-weight:700;font-size:15px;color:#000}.gs-ta{width:100%;min-height:100px;border:3px solid #000;padding:10px;font:500 15px/1.5 "Plus Jakarta Sans",sans-serif}
+.gs-bars{display:grid;gap:9px;margin:14px 0}.gs-bars>div>span{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;line-height:1.3;color:#000}.gs-bars i{display:block;height:16px;border:3px solid #000;background:#fff;margin-top:3px}.gs-bars u{display:block;height:100%;width:var(--v);animation:gsbar .8s .15s both cubic-bezier(.2,.8,.3,1)}@keyframes gsbar{from{width:0}}
+.gs-link{border:0;background:none;padding:10px 4px;min-height:44px;font:800 15px "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;color:#000;cursor:pointer}
+.gs-tabs{display:flex;flex-wrap:wrap;gap:8px}.gs-tabs button{border:3px solid #000;background:#fff;color:#000;padding:7px 12px;min-height:44px;font:800 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}.gs-tabs button[aria-pressed=true]{background:#000;color:#fff}
+.gs-dare{background:var(--sun);border:3px solid #000;font-weight:800!important;padding:6px 12px;margin:0 0 12px}
+.gs-load{display:grid;place-items:center;height:100%;font-weight:800;padding:24px;text-align:center}
+@media(max-width:600px){.gs-pane{box-shadow:4px 4px 0 #000;border-width:3px;padding:16px}.gs-over{padding:10px}}
+.gs .sg{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;color:#000;outline:none}.sg.full{position:fixed;z-index:200;height:100dvh}.sg button{font-family:inherit;color:#000;cursor:pointer;touch-action:manipulation}.sg button:focus-visible,.sg input:focus-visible,.sg select:focus-visible,.sg input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}.sg [hidden]{display:none!important}
+.sg-hud{display:flex;align-items:center;gap:8px 18px;padding:7px 12px;border-bottom:3px solid #000;font-weight:800;min-height:56px;flex:none}.sg[data-view=title] .sg-hud{display:none}.sg-mo{width:104px;flex:none}.sg-mo b{display:block;font-size:16px;line-height:1.2}.sg-mo i{display:block;height:8px;border:2px solid #000;margin-top:4px;background:#fff}.sg-mo u{display:block;height:100%;background:var(--pink);width:0}
+.sg-n small{display:block;font-size:12px;font-weight:700;line-height:1.2;color:#334155}.sg-n b{font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums;display:inline-block;padding:0 3px;margin-left:-3px}.sg-n.low b{background:var(--rose)}.sg-n.pop b{animation:sgpop .22s}@keyframes sgpop{40%{transform:scale(1.16)}}
+.sg-bt{margin-left:auto;display:flex;gap:6px}.sg-bt button{width:44px;height:44px;display:grid;place-items:center;border:3px solid #000;background:#fff;padding:0}.sg-bt button:hover{background:var(--lime)}.sg:not([data-view=run]) [data-pause]{display:none}
+.sg-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#7dd3fc}.sg-stage canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}.sg[data-view=run] .sg-stage canvas{cursor:pointer}
+.sg-over{position:absolute;z-index:2;font-weight:800}.sg-over.toast{left:0;right:0;top:14px;text-align:center;pointer-events:none}.sg-over.toast span{display:inline-block;background:var(--sun);border:3px solid #000;padding:7px 14px;font-size:15px;animation:sgin .25s cubic-bezier(.2,1.6,.5,1)}@keyframes sgin{from{transform:translateY(-16px) scale(.9);opacity:0}}
+.sg-over.pause{inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35)}.sg-over.tools{left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.sg-sh{display:flex;flex-wrap:wrap;gap:6px}.sg-sh button,.sg-sh span,.sg-over .sq{border:3px solid #000;background:#fff;font-weight:800;font-size:13px;padding:6px 10px;min-height:42px;display:inline-flex;align-items:center;gap:6px}.sg-over [aria-pressed=true]{background:#000;color:#fff}.sg-over .sq:not([aria-pressed=true]){background:var(--sun)}
+.sg-panel{flex:none;border-top:3px solid #000;padding:14px 18px 16px;background:#fff;min-height:216px;max-height:62%;overflow:auto}.sg-panel>*{animation:sgup .26s both}@keyframes sgup{from{transform:translateY(10px);opacity:0}}.sg-panel.wait{min-height:216px}
+.sg h2{font-size:clamp(20px,2vw,26px);line-height:1.15;text-transform:none;margin:0;outline:none}.sg p{margin:6px 0 0;font-size:15.5px;line-height:1.45;font-weight:600;color:#1e293b;max-width:78ch}
+.sg-op{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.sg-op button{border:3px solid #000;background:#fff;padding:9px 12px 10px;text-align:left;min-height:64px;box-shadow:4px 4px 0 #000;transition:transform .08s,box-shadow .08s;display:flex;flex-direction:column;justify-content:flex-start;gap:2px}.sg-op button:hover:not(:disabled){background:var(--lime)}.sg-op button:active:not(:disabled){transform:translate(4px,4px);box-shadow:0 0 0 #000}.sg-op button:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}.sg-op b{font-size:16.5px;line-height:1.2;font-weight:800}.sg-op small{font-size:13.5px;line-height:1.3;font-weight:600;color:#334155}.sg-op [aria-pressed=true]{background:var(--lime)}.sg-op [aria-pressed=true] small,.sg-op button:hover:not(:disabled) small{color:#000}
+.sg-op.big{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-op.four b{font-size:26px}.sg-op em{font-style:normal;font-weight:800;font-size:13px;background:#000;color:#fff;padding:1px 7px;align-self:flex-start;margin-bottom:3px}.sg-op .k-shop em{background:var(--sky);color:#000}.sg-op .k-design em{background:var(--pink);color:#000}
+.sg-op.cols{grid-template-columns:repeat(12,minmax(0,1fr))}.sg-op.cols button{padding:0;min-height:54px;box-shadow:none}.sg-op.cols i{display:block;flex:1;width:100%}.sg-op.cols [aria-pressed=true]{outline:4px solid #000;outline-offset:3px}
+.sg-tabs{display:flex;gap:4px;margin-bottom:12px}.sg-tabs button{flex:1;border:0;border-bottom:5px solid #e2e8f0;background:none;font-weight:700;font-size:14px;padding:4px 2px 7px;min-height:40px;color:#334155}.sg-tabs [aria-selected=true]{border-color:var(--pink);color:#000;font-weight:800}
+.sg .btn{min-height:48px;font-size:14.5px;padding:10px 20px;box-shadow:4px 4px 0 #000}.sg-next{margin-top:14px;min-width:200px}.sg .lnk{border:0;background:none;font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;padding:10px 4px;min-height:44px}.sg-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:14.5px;font-weight:700;margin-top:8px}.sg-foot .r{background:var(--rose);padding:0 5px}
+.sg-ev{display:flex;gap:16px;align-items:center}.sg-ev canvas{width:92px;height:92px;flex:none}.sg-act{border-top:2px dashed #94a3b8;padding-top:10px;margin-top:14px!important}
+.sg-goal{position:relative;border:3px solid #000;height:30px;margin-top:14px!important;max-width:none!important}.sg-goal span{position:absolute;left:0;top:0;bottom:0;background:var(--sun)}.sg-goal b{position:relative;display:block;padding:1px 10px;font-size:13.5px;line-height:22px}
+.sg-panel.day{display:flex;flex-direction:column}.sg-day{flex:1;display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.sg-day button{position:relative;border:3px solid #000;background:#fff;box-shadow:4px 4px 0 #000;padding:10px 12px;min-height:84px;text-align:left;font-weight:800}.sg-day button:active{transform:translate(4px,4px);box-shadow:none}.sg-day b{font-size:15.5px;display:block;padding-right:22px;line-height:1.2}.sg-day .low{background:var(--rose)}.sg-day .on{background:var(--lime)}.sg-day .ring{background:var(--pink);animation:sgring .3s infinite alternate}@keyframes sgring{to{transform:translateY(-3px)}}.sg-day kbd{position:absolute;right:8px;top:8px;border:2px solid #000;font:800 12px var(--f,"Plus Jakarta Sans"),sans-serif;width:21px;text-align:center;background:#fff}
+.pips{display:flex;gap:3px;margin-top:9px}.pips i{flex:1;max-width:22px;height:13px;border:2px solid #000;background:#fff}.pips .y{background:#000}
+.sg-tal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:10px}.sg-tal dl{margin:0}.sg-tal dl div{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;padding:3px 0;border-bottom:2px solid #e2e8f0}.sg-tal dt,.sg-tal dd{margin:0}.sg-tal dd{font-weight:800;font-variant-numeric:tabular-nums}.sg-tal .g{background:var(--lime);padding:0 6px}.sg-tal .i dt,.sg-tal .i dd{color:#475569}.sg-tal .r dd{background:var(--rose);padding:0 6px}
+.sg-look>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:14.5px;padding:3px 0}.sg-look em{display:flex;gap:3px}.sg-look em i{width:13px;height:13px;border-radius:50%;border:2px solid #000;background:#fff}.sg-look em .y{background:var(--pink)}.sg-look small{font-size:13px;font-weight:600;color:#334155}.sg p.sg-why{background:var(--sun);border:3px solid #000;padding:7px 12px;margin-top:12px;max-width:none;color:#000}
+.sg-t{display:grid;gap:12px 40px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.sg-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:flex-end}.sg-name span{display:block;font-size:13.5px;font-weight:700;margin-bottom:4px}.sg-name input{border:3px solid #000;font:800 18px "Plus Jakarta Sans",sans-serif;padding:8px 12px;width:150px;height:54px;border-radius:0}.sg .sg-go{background:var(--pink);font-size:19px;min-height:54px;padding:8px 36px}
+.sg-dare{display:inline-block;background:var(--sun);border:3px solid #000;padding:5px 12px;font-weight:800!important;color:#000!important}.sg-packs{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sg-packs legend{background:none;border:0;padding:0;font-weight:800;font-size:15px;margin-bottom:6px}.sg-packs legend small{font-weight:600;font-size:13.5px;margin-left:8px;color:#334155}.sg-packs label{position:relative;cursor:pointer}.sg-packs input{position:absolute;opacity:0}.sg-packs span{display:block;border:3px solid #000;text-align:center;padding:6px 4px}.sg-packs canvas{width:52px;height:65px;margin:0 auto;display:block}.sg-packs b{font-size:13px;line-height:1.2;display:block}.sg-packs input:checked+span{background:var(--lime)}.sg-packs .no{cursor:not-allowed}.sg-packs .no canvas{filter:brightness(0);opacity:.28}
+.sg-sets{display:flex;gap:18px;margin-top:10px;font-weight:700;font-size:14px}.sg-sets select{border:3px solid #000;border-radius:0;background:#fff;font:800 14px "Plus Jakarta Sans",sans-serif;padding:6px 8px;min-height:44px;margin-left:6px;color:#000}
+.sg-end{display:grid;gap:14px 44px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.sg-stars{display:flex;gap:6px;margin-bottom:6px}.sg-stars svg{width:46px;height:46px;fill:#e5e7eb;stroke:#000;stroke-width:3;stroke-linejoin:round}.sg-stars .y{fill:var(--sun);animation:sgstar .5s both cubic-bezier(.2,1.9,.4,1)}@keyframes sgstar{from{transform:scale(0) rotate(-90deg)}}.sg-sc b{font-size:19px;color:#000}.sg-end h3{font-size:17px;text-transform:none;margin:0 0 8px}.sg-end ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.42;font-weight:600}.sg-end li{border-left:7px solid var(--rose);padding:1px 0 1px 11px;margin-bottom:9px}.sg-end li.ok{border-color:var(--lime)}.sg-msg{font-weight:700;min-height:22px;margin-top:8px}.sg-msg textarea{width:100%;min-height:90px;border:3px solid #000;font:500 15px/1.4 "Plus Jakarta Sans",sans-serif;padding:8px}
+@media(max-width:759px){.sg-hud{gap:6px 12px;padding:6px 10px}.sg-mo{width:82px}.sg-mo b{font-size:14px}.sg-n b{font-size:16px}.sg-n small{font-size:11.5px}.sg-bt{gap:5px}.sg-bt button{width:40px;height:44px}.sg-panel{padding:12px 14px calc(12px + env(safe-area-inset-bottom));min-height:226px;max-height:64%}.sg h2{font-size:19.5px}.sg p{font-size:14.5px;line-height:1.4}.sg-op,.sg-op.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-op{gap:9px}.sg-op button{padding:8px 10px;min-height:60px}.sg-op b{font-size:15.5px}.sg-op small{font-size:13px}.sg-op.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.sg-op.four button{padding:7px 6px}.sg-op.four b{font-size:24px}.sg-op.four small{font-size:12px}.sg-op.cols{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.sg-op.cols button{min-height:50px}.sg-tabs{margin-bottom:8px}.sg-tabs button{font-size:13.5px}.sg-next{width:100%}.sg-day{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-day.n1{grid-template-columns:1fr}.sg-day button{min-height:70px;padding:8px 10px}.sg-day kbd{display:none}.sg-day b{padding:0;font-size:15px}.sg-tal{grid-template-columns:1fr;gap:8px}.sg-t,.sg-end{grid-template-columns:1fr}.sg-ev{gap:12px;align-items:flex-start}.sg-ev canvas{width:72px;height:72px}.sg[data-view=title] .sg-panel{max-height:66%}.sg[data-view=end] .sg-panel{max-height:74%}.sg-packs canvas{width:38px;height:47px}.sg-packs b{font-size:12.5px}.sg-row{margin-top:9px}.sg-row .btn{padding:9px 14px}.sg .sg-go{flex:1}.sg-name input{width:138px}}
+@media(prefers-reduced-motion:reduce){.sg *{animation:none!important;transition:none!important}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Snack brand business simulator","url":"https://mrpentool.com/tools/snack-brand-simulator","description":"Free business simulator game in your browser. Design a snack pack, stand it beside rivals in four shops, send the van and survive 12 months without going bust.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Snack brand business simulator","item":"https://mrpentool.com/tools/snack-brand-simulator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this business simulator free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and there’s nothing to download or sign up for. Your stars and the month you’re on are saved in your own browser."}},{"@type":"Question","name":"How do I get three stars?","acceptedAnswer":{"@type":"Answer","text":"Finish December with a brand worth twice your starting cash. One star means you stayed open, two means you grew by a fifth. Stars add up across games and open new packs: the pouch, the carton and the canister."}},{"@type":"Question","name":"How do I challenge a friend?","acceptedAnswer":{"@type":"Answer","text":"Finish a game and press “Copy dare”. Your friend gets the same street, the same rivals and the same luck. “Today’s street” is also the same for everybody who plays it on that date."}},{"@type":"Question","name":"How hard is it?","acceptedAnswer":{"@type":"Answer","text":"%%HARD%%"}},{"@type":"Question","name":"Can I use it in a class?","acceptedAnswer":{"@type":"Answer","text":"Yes. Give everyone the same dare link, play for ten minutes, then compare which packs got noticed and who ran short of cash first."}}]}]</script>
 </head>
-<body>
+<body class="has-mbar">
 <a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
 <button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a href="../articles">Articles</a><a class="m" href="../contact">Contact</a></nav>
 <a class="tb-go" href="../booking#book">Get started</a></div></header>
 <main id="main">
-<header class="hero rose"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Games and quizzes</p>
-<h1>Snack brand <span class="box">business simulator.</span></h1><p class="sub">Sell to corner shops, quick commerce, supermarkets or export. Every month something goes wrong, or very right.</p></div></header>
-<div class="wrap tool wide">
-
-<div><div class="out" id="out"></div></div>
-</div>
+<header class="hero gh rose"><div class="wrap"><h1>Snack brand business simulator</h1><p class="crumb"><a href="../tools">All games</a></p></div></header>
+<div class="gwrap"><div class="gs" id="game"><p class="gs-load">Loading the game. It needs JavaScript switched on.</p></div></div>
 <section class="sec"><div class="wrap"><div class="prose">
 <h2>How to play</h2>
-<p>You get one pot of cash. Each month you decide how many packs to make, the shelf price, how much to spend on ads and which shops to sell in. Packs and ads are paid for today. Most buyers pay later. At month end the bills go out, and if your bank balance drops below zero the game stops.</p>
-<h2>Five things that keep you alive</h2>
-<ol><li><strong>Test small.</strong> People may love your snack or shrug at it, and you can’t see which until month one is over. Make 2,000 to 3,000 packs first.</li><li><strong>Watch what you keep, not the price.</strong> At a shelf price of ₹50, a corner shop route that passes on 60% gives you ₹30. If the pack costs ₹19 to make, you have ₹11 left for ads, bills and mistakes.</li><li><strong>Add slow payers late.</strong> A supermarket sells a lot, but here it pays after two months. You make two or three batches before the first payment shows up.</li><li><strong>Keep ads steady.</strong> The first few thousand do most of the work. After that you’re paying more for each new customer.</li><li><strong>Stock up a month before a festival.</strong> April and October are busy.</li></ol>
+<p>Design your pack, then pick how many crates to make. When the month starts, shoppers walk up to the shelf and look. Tap a shop to send the van there before its shelf runs dry. If you forget, the driver goes on their own, just later. Now and then a shop shouts for a party order: get three crates there before the bar runs out and you’re paid in cash. Twelve months, one pot of cash.</p>
+<p>A gold coin is money you have. A white IOU is money a shop still owes you. Bills only accept the first kind.</p>
+<h2>How shoppers decide</h2>
+<p>Every shopper you see is a real sum in the game, and each one stands for 100 packs. First they notice you, or they don’t. That depends on how far your colour is from the rivals on that same shelf, how big the name is and whether the finish glares. If they notice, they weigh the price against how the pack looks. Then there has to be one left to buy.</p>
+<h2>What a packaging designer would do</h2>
+<ol><li><strong>Look at the shelf before the pack.</strong> Yellow is loud on its own and invisible beside two yellow packs. The best colour changes from shop to shop.</li><li><strong>Squint.</strong> The Squint button blurs the shelf. If you can still point at your pack, shoppers will find it too. We do the same thing in the studio with real packs.</li><li><strong>Think of the thumbnail.</strong> On a delivery app the pack is about as big as a fingernail. A small name is gone.</li><li><strong>Mind the lights.</strong> Gloss looks bright in a corner shop and turns into a white streak under supermarket tubes. Matte costs a little more and stays readable.</li><li><strong>Show what’s inside.</strong> A bold pattern gets looks, but people buy what they understand. A clear window helps too, though light gets in and the snack goes stale a month sooner.</li></ol>
 <h2>Why a selling brand can still go bust</h2>
-<p>Because profit and cash aren’t the same thing. Say you sell 4,000 packs and earn ₹12 on each. That’s ₹48,000 of profit. But you paid for the packs in March and the shop pays in May, so April’s rent has to come from somewhere else. It’s the most common way to lose this game, and it’s the reason the page tells you how much you were owed on the day you ran out.</p>
-<p>In India the law gives small suppliers some help. A buyer who takes more than 45 days to pay a registered micro or small enterprise owes compound interest at three times the bank rate. It’s worth knowing, though it won’t pay April’s rent.</p>
+<p>Because sales and cash aren’t the same thing. In the game the app pays you the same day, the corner shop pays next month, and the supermarket takes two months, or three if you sign the buyer’s offer. You pay for the crates today. So a brilliant month at the supermarket can leave you short on rent, and the ending tells you how much you were owed on the day you closed.</p>
+<p>In India the law gives small suppliers some help. A buyer who takes more than 45 days to pay a registered micro or small enterprise owes compound interest at three times the bank rate. It’s worth knowing, though it won’t pay this month’s rent.</p>
 <h2>What’s real and what’s a game</h2>
-<p>The cash-flow sums are honest: every rupee in and out adds up. The prices, shop shares, fees and sales are made up for play, and the dollar and pound versions are the same game with different numbers on the labels. For your own product, use the <a href="../tools/margin-chain-calculator">margin calculator</a> or, if you sell on Blinkit, the <a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a>.</p>
-<div class="faq"><h2>Common questions</h2><details open><summary>Is this business simulator free?</summary><p>Yes, and there’s nothing to download or sign up for. Your badges and best score are saved in your own browser.</p></details><details><summary>What’s a good score?</summary><p>We ran thousands of automatic games on normal. The careful plans we tried stayed open somewhere between half and three-quarters of the time, and random choices went bust every time. If you end above your starting cash, you beat most of them.</p></details><details><summary>How do I challenge a friend?</summary><p>Finish a game and press “Copy result”. The link gives your friend the same year, the same events and the same luck, so only the decisions differ.</p></details><details><summary>Can I use it in a class?</summary><p>Yes. Give everyone the same challenge link, let them play for ten minutes, then compare where each brand ran short of cash. The month-by-month table at the end is good for that.</p></details></div>
+<p>The cash sums are honest: every rupee in and out adds up, and shoppers follow the rules above with no hidden cheating. The prices, shop shares, fees and crowds are made up for play. Dollars and pounds are the same game with other numbers on the labels. For your own product, use the <a href="../tools/margin-chain-calculator">margin calculator</a> or, if you sell on Blinkit, the <a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a>.</p>
+<h2>Keys</h2>
+<p>Number keys pick an option or send the van. Tab and Enter work everywhere. P pauses, M turns the sound off.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Is this business simulator free?</summary><p>Yes, and there’s nothing to download or sign up for. Your stars and the month you’re on are saved in your own browser.</p></details><details><summary>How do I get three stars?</summary><p>Finish December with a brand worth twice your starting cash. One star means you stayed open, two means you grew by a fifth. Stars add up across games and open new packs: the pouch, the carton and the canister.</p></details><details><summary>How do I challenge a friend?</summary><p>Finish a game and press “Copy dare”. Your friend gets the same street, the same rivals and the same luck. “Today’s street” is also the same for everybody who plays it on that date.</p></details><details><summary>How hard is it?</summary><p>%%HARD%%</p></details><details><summary>Can I use it in a class?</summary><p>Yes. Give everyone the same dare link, play for ten minutes, then compare which packs got noticed and who ran short of cash first.</p></details></div>
 <div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.dcmsme.gov.in/publications/LegalFramework.pdf" rel="noopener" target="_blank">Ministry of MSME: legal framework, delayed payments to micro and small enterprises</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
 <p class="note" style="margin-top:24px">This is a game, not financial advice.</p>
 </div></div></section>
 <section class="sec lime"><div class="wrap"><h2>Building the real thing?</h2><p class="lead">We design packs and brands for food and drink founders, and we’ll tell you honestly which pack your margin can carry.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
 <section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/margin-chain-calculator"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p></a><a class="card" href="../tools/blinkit-profit-calculator"><h3>Blinkit profit calculator</h3><p>Blinkit’s fees, your bank payout and your real profit per unit.</p></a><a class="card" href="../tools/shelf-test-game"><h3>Supermarket shelf game</h3><p>Find the right pack on a crowded shelf, then see which design trick your eye fell for.</p></a></div></div></section>
-
 </main>
 <footer class="foot"><div class="wrap"><div class="cols">
-<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p><p class="go"><a href="../portfolio">Our work</a><a href="../articles">Articles</a><a href="../udbhav-midha">About Udbhav</a></p></div>
 <div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
 <div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 87 free tools</a></li></ul></div>
 <div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
 <div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
-<script src="../js/shell.js?v=1" defer></script>
-<script>window.TOOL={currency:"USD",locale:"en-US",fields:[],mount:function mount(out, h) {
-function gameKit(out, h, slug, name) {
-  const E = h.esc, K = { E }, url = 'https://mrpentool.com/tools/' + slug;
-  out.innerHTML = '<div class="card gm"><div class="gm-in"></div><div class="sr" role="status" aria-live="polite"></div></div>';
-  const box = out.querySelector('.gm-in'), live = out.querySelector('[role=status]');
-  K.box = box; K.$ = q => box.querySelector(q); K.$$ = q => [...box.querySelectorAll(q)];
-  K.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  K.get = (k, d) => { try { const x = localStorage.getItem('hop-' + slug + '-' + k); return x == null ? d : JSON.parse(x); } catch (e) { return d; } };
-  K.set = (k, v) => { try { localStorage.setItem('hop-' + slug + '-' + k, JSON.stringify(v)); } catch (e) { /* private window: play on without saving */ } };
-  K.say = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 60); };
-  K.rng = s => { let a = s >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
-  K.shuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  // links look like #c=48213-71-x : same set of questions, score to beat, chosen option
-  K.link = () => { const m = /^#c=(\d{1,9})-(\d{1,7})(?:-([a-z0-9]{1,12}))?$/.exec(location.hash); return m ? { seed: +m[1], score: +m[2], opt: m[3] || '' } : null; };
-  K.seed = () => Math.floor(Math.random() * 1e6);
-  // keep the better score; low = true when a smaller number wins
-  K.best = (key, v, low) => { const b = K.get('best-' + key, null), win = b == null || (low ? v < b : v > b); if (win) K.set('best-' + key, v); return { old: b, best: win ? v : b, win: win && b != null }; };
-  K.show = (html, quiet) => {
-    box.innerHTML = html; const f = box.querySelector('[data-f]');
-    if (quiet) return; const y = out.getBoundingClientRect().top;
-    if (y < 60 || y > innerHeight * 0.35) scrollTo({ top: Math.max(0, scrollY + y - (innerWidth < 768 ? 84 : 108)), behavior: K.still ? 'auto' : 'smooth' });
-    if (f) f.focus({ preventScroll: true });
-  };
-  K.copy = (t, note) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { note.textContent = 'Copied'; }, () => { note.innerHTML = '<textarea class="gm-ta" readonly aria-label="Your result, ready to copy">' + E(t) + '</textarea>'; note.querySelector('textarea').select(); });
-  // o: {big, line, bars:[{label,text,v}], rows:[[a,b]], bg, share, seed, score, opt, html, again, more}
-  K.result = o => {
-    const link = url + '#c=' + o.seed + '-' + o.score + (o.opt ? '-' + o.opt : ''), text = o.share + '\n' + (o.dare || 'Try to beat me') + ': ' + link;
-    K.show(`<div class="gm-res"><div class="gm-l"><p class="gm-k">${E(o.kicker || 'Your result')}</p><h2 tabindex="-1" data-f class="gm-big">${E(o.big)}</h2><p class="gm-line">${E(o.line)}</p>${o.html || ''}
-<div class="gm-btns"><button type="button" class="btn" data-again>${E(o.again || 'Play again')}</button><button type="button" class="btn w" data-save>Save as image</button><button type="button" class="btn w" data-copy>Copy result</button></div><div class="note gm-note" role="status"></div></div>
-<div class="gm-r"><canvas width="1080" height="1350" role="img" aria-label="${E('Result card: ' + o.big + '. ' + o.line)}"></canvas></div>${o.more ? `<div class="gm-more">${o.more}</div>` : ''}</div>`);
-    const c = K.$('canvas'), x = c.getContext('2d'), F = (w, s) => { x.font = `${w} ${s}px "Plus Jakarta Sans", Arial, sans-serif`; };
-    const wrap = (t, X, Y, W, L, max) => { const ls = []; let l = ''; for (const w of String(t).split(' ')) { if (l && x.measureText(l + ' ' + w).width > W) { ls.push(l); l = w; } else l = l ? l + ' ' + w : w; } ls.push(l); ls.slice(0, max || 9).forEach((s, i) => x.fillText(s, X, Y + i * L)); return Y + Math.min(ls.length, max || 9) * L; };
-    const draw = () => {
-      x.fillStyle = o.bg || '#bef264'; x.fillRect(0, 0, 1080, 1350); x.fillStyle = '#000'; x.fillRect(84, 84, 936, 1106); x.fillStyle = '#fff'; x.fillRect(68, 68, 920, 1090); x.fillStyle = '#000';
-      x.lineWidth = 10; x.strokeStyle = '#000'; x.strokeRect(68, 68, 920, 1090); F(800, 40);
-      const nw = x.measureText(name.toUpperCase()).width; x.fillStyle = '#f33fab'; x.fillRect(116, 116, nw + 48, 74); x.lineWidth = 6; x.strokeRect(116, 116, nw + 48, 74); x.fillStyle = '#000'; x.fillText(name.toUpperCase(), 140, 167);
-      let s = 150; F(800, s); while (x.measureText(o.big).width > 820 && s > 54) { s -= 4; F(800, s); } x.fillText(o.big, 112, 240 + s * 0.8); let y = 240 + s * 0.8 + 76;
-      F(700, 40); y = wrap(o.line, 116, y, 820, 54, 4) + 26;
-      if (o.bars) for (const b of o.bars.slice(0, 7)) { if (y > 1090) break; F(700, 32); x.fillStyle = '#000'; x.fillText(b.label, 116, y + 28); x.textAlign = 'right'; F(800, 32); x.fillText(b.text, 940, y + 28); x.textAlign = 'left'; x.fillStyle = '#e2e8f0'; x.fillRect(116, y + 42, 824, 26); x.fillStyle = b.c || '#38bdf8'; x.fillRect(116, y + 42, 824 * Math.max(0.015, Math.min(1, b.v)), 26); x.lineWidth = 4; x.strokeRect(116, y + 42, 824, 26); y += 96; }
-      if (o.rows) for (const r of o.rows.slice(0, 7)) { if (y > 1110) break; F(600, 34); x.fillStyle = '#334155'; x.fillText(r[0], 116, y + 30); x.textAlign = 'right'; F(800, 34); x.fillStyle = '#000'; x.fillText(r[1], 940, y + 30); x.textAlign = 'left'; x.fillStyle = '#cbd5e1'; x.fillRect(116, y + 48, 824, 3); y += 70; }
-      x.fillStyle = '#000'; F(800, 46); x.fillText('mrpentool.com', 68, 1272); F(600, 32); x.fillText('Free packaging games by House of Pentool', 68, 1316);
-      x.fillStyle = '#f33fab'; x.fillRect(934, 1226, 78, 78); x.lineWidth = 6; x.strokeRect(934, 1226, 78, 78);
-    };
-    draw(); if (document.fonts && document.fonts.load) Promise.all([600, 700, 800].map(w => document.fonts.load(w + ' 40px "Plus Jakarta Sans"'))).then(draw, () => {});
-    const note = K.$('.gm-note');
-    K.$('[data-save]').onclick = () => c.toBlob(b => { h.save(slug + '-result.png', b, 'image/png'); note.textContent = 'Image saved to your downloads'; }, 'image/png');
-    K.$('[data-copy]').onclick = () => K.copy(text, note);
-    K.$('[data-again]').onclick = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); o.onAgain(); };
-  };
-  return K;
-}
-function packArt(o) {
-  const sh = { pouch: ['M14 10h72l6 112q-42 8-84 0Z', 'M14 10h72l.7 12H13.3Z'], box: ['M14 8h72v116H14Z', 'M14 8h72v14H14Z'], jar: ['M16 34q0-8 8-8h52q8 0 8 8v82q0 8-8 8H24q-8 0-8-8Z', 'M20 8h60v18H20Z'], can: ['M18 18q32-10 64 0v96q-32 12-64 0Z', 'M18 18q32-10 64 0v8q-32-10-64 0Z'], bottle: ['M40 24h20v14q22 10 22 28v50q0 8-8 8H26q-8 0-8-8V66q0-18 22-28Z', 'M38 6h24v18H38Z'], tube: ['M22 8h56l-8 98H30Z', 'M32 106h36v18H32Z'] }[o.shape || 'pouch'];
-  const c = o.c || '#f33fab', ink = o.ink || '#000', tall = o.shape === 'bottle', top = tall ? 72 : 40, W = o.shape === 'tube' ? 42 : tall ? 58 : 60;
-  const pic = [
-    '<circle r="13"/><circle r="5" cx="13" cy="9"/>', '<path d="M0-15 15 11H-15Z"/>', '<path d="M-14 0Q0-20 14 0 0 20-14 0Z"/>',
-    '<rect x="-12" y="-12" width="24" height="24" rx="3"/>', '<path d="M0-15 4-4 15 0 4 4 0 15-4 4-15 0-4-4Z"/>', '<path d="M-14-5h28v10h-28zM-5-14h10v28h-10z"/>',
-  ][o.m || 0];
-  const n = o.name || '', half = Math.ceil(n.length / 2), t = (s, y, f) => `<text x="50" y="${y}" font-size="${f}" text-anchor="middle" font-weight="800" font-family="Plus Jakarta Sans,Arial,sans-serif" fill="${ink}">${s}</text>`;
-  const fit = (s, mx) => Math.min(mx, W / (s.length * 0.78)).toFixed(1), py = tall ? 104 : 88;
-  const words = o.big ? (() => { const a = n.slice(0, half), b = n.slice(half), f = +fit(a.length >= b.length ? a : b, 34); return t(a, top + f * 0.55, f) + t(b, top + f * 1.5, f); })() : t(n, top + 8, fit(n, 13.5));
-  return `<svg viewBox="0 0 100 130" aria-hidden="true" focusable="false"><path d="${sh[0]}" fill="${c}" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/><path d="${sh[1]}" fill="${o.cap || '#fff'}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>${n ? words : ''}${o.big && n.length ? '' : `<g transform="translate(50 ${py})" fill="${o.pc || '#fff'}" stroke="#000" stroke-width="2.5">${pic}</g>`}</svg>`;
-}
-function snackEngine(r, mode) {
-  const MODE = { easy: { start: 620000, late: 0.12 }, normal: { start: 500000, late: 0.2 }, hard: { start: 460000, late: 0.3 } }[mode || 'normal'];
-  const PACK = { bag: { name: 'Pillow bag', cost: 2.5, pull: 0.92, life: 3, art: 35000 }, pouch: { name: 'Stand-up pouch', cost: 6, pull: 1.1, life: 5, art: 50000 }, can: { name: 'Paper canister', cost: 13.5, pull: 1.38, life: 9, art: 65000 } };
-  const CH = {
-    shop: { name: 'Corner shops (kirana)', base: 2600, keep: 0.60, lag: 1, open: 15000 },
-    quick: { name: 'Quick commerce', base: 1900, keep: 0.55, lag: 0, open: 30000 },
-    super: { name: 'Supermarket', base: 3600, keep: 0.54, lag: 2, open: 60000 },
-    export: { name: 'Export', base: 2600, keep: 0.72, lag: 3, open: 90000 },
-  };
-  const FOOD = 11, FIXED = 55000, START = MODE.start; let TASTE = 0.66 + r() * 0.85; // how much people like the snack: hidden, you learn it from sales
-  const EV = {
-    festival: { t: 'Festival month', d: 'Shoppers are buying gifts and party food. Expect about half as many sales again.', dem: 1.5 },
-    resin: { t: 'Resin price jump', d: 'Plastic film got dearer. Printed packs cost 35% more for the next three months.' },
-    rival: { t: 'A big rival cuts its price', d: 'Expect about a quarter fewer sales this month and next.', dem: 0.75 },
-    reel: { t: 'A creator posts your pack', d: 'A reel took off. Up to twice the usual orders this month, if you have the stock.', dem: 2 },
-    creator: { t: 'A snack reviewer writes to you', d: 'They want a fee for a video. It may lift sales for months, or do nothing.', ask: ['Pay the fee', 'Say no thanks'], fee: 25000 },
-    label: { t: 'Label mistake found', d: 'Your allergen line is wrong. Pay for correction stickers, or stop selling for the month while you reprint.', ask: ['Pay for stickers', 'Stop sales this month'], fee: 30000 },
-    bulk: { t: 'A bulk buyer calls', d: 'They’ll take up to 3,000 packs now, paid today, at 40% of your shelf price.', ask: ['Sell to them', 'Turn it down'] },
-  };
-  // one-off moves: each can be bought once
-  const UP = {
-    recipe: { name: 'Improve the recipe', d: 'Taste tests and a new batch. More people come back.', cost: 40000 },
-    design: { name: 'Redesign the pack', d: 'New artwork that stands out. More people pick it up.', cost: 45000 },
-    machine: { name: 'Buy a filling machine', d: 'Each pack costs less to make.', cost: 90000 },
-    rep: { name: 'Hire a salesperson', d: 'Shops and supermarkets order more, but your monthly bills go up.', cost: 10000 },
-  }, LOAN = { get: 150000, pay: 30000, months: 6 };
-  const S = { goal: 12, up: {}, loan: null, m: 0, cash: START, stock: [], due: Array(40).fill(0), aw: 0.45, open: {}, pack: 'bag', log: [], over: null, resin: 0, rival: 0, made: 0, sold: 0, wasted: 0, wasteCost: 0, adTotal: 0, late: 0, news: null, paidFor: {} };
-  const units = () => S.stock.reduce((a, b) => a + b.q, 0), owed = () => S.due.slice(S.m).reduce((a, b) => a + b, 0);
-  const packCost = () => PACK[S.pack].cost * (S.resin > 0 ? 1.35 : 1);
-  // small batches waste set-up time, so each pack costs more
-  const unitCost = q => (FOOD - (S.up.machine ? 2.2 : 0) + packCost()) * (1 + 0.3 * Math.exp(-Math.max(0, q) / 2500));
-  const buzz = ad => 0.34 * (1 - Math.exp(-ad / 26000));
-  function demand(ch, price, ad, ev) {
-    const fair = 42 * PACK[S.pack].pull + 8, p = Math.pow(price / fair, price > fair ? -2.4 : -1.5), out = {};
-    const aw = Math.min(1.7, S.aw + buzz(ad)), e = (ev && ev.dem || 1) * (S.rival > 0 && !(ev && ev.id === 'rival') ? 0.75 : 1);
-    for (const c of ch) out[c] = CH[c].base * PACK[S.pack].pull * (S.up.design ? 1.12 : 1) * (S.up.rep && (c === 'shop' || c === 'super') ? 1.25 : 1) * p * aw * e * (S.open[c] === S.m ? 0.7 : 1);
-    return out;
-  }
-  function start(pack) { S.pack = pack; S.cash -= PACK[pack].art; S.log.push({ m: 0, cash: S.cash }); roll(); return S; }
-  function roll() {
-    const x = r(); let id = null;
-    if (S.m % 12 === 3 || S.m % 12 === 9) id = 'festival'; else if (S.m > 0 && x < 0.62) { const pool = ['resin', 'rival', 'reel', 'creator', 'label', 'bulk'].filter(k => k !== S.lastEv && !(k === 'label' && S.hadLabel) && !(k === 'bulk' && units() < 800)); id = pool[Math.floor(r() * pool.length)]; }
-    S.news = id ? { id, ...EV[id] } : null; S.lastEv = id;
-    if (id === 'resin') S.resin = 3; if (id === 'rival') S.rival = 2; if (id === 'label') S.hadLabel = true;
-  }
-  // what this month's plan would cost before any sale
-  const fixed = () => FIXED + (S.up.rep ? 14000 : 0) + (S.m >= 12 ? 20000 : 0) + (S.loan && S.loan.left > 0 ? LOAN.pay : 0);
-  const planCost = d => d.make * unitCost(d.make) * (d.make > 0 ? 1 : 0) + d.ad + d.ch.reduce((a, c) => a + (S.open[c] == null ? CH[c].open : 0), 0) + (S.news && S.news.fee && d.yes ? S.news.fee : 0) + (d.up || []).reduce((a, u) => a + (S.up[u] ? 0 : UP[u].cost), 0) - (d.loan && !S.loan ? LOAN.get : 0);
-  function month(d) {
-    if (planCost(d) > S.cash + 1) return { error: 'You don’t have that much cash.' };
-    const L = { m: S.m + 1, make: d.make, ad: d.ad, price: d.price, news: S.news && S.news.id, before: S.cash, notes: [] };
-    if (d.loan && !S.loan) { S.loan = { left: LOAN.months }; S.cash += LOAN.get; L.loan = LOAN.get; }
-    for (const u of d.up || []) if (!S.up[u]) { S.up[u] = S.m + 1; S.cash -= UP[u].cost; L.upCost = (L.upCost || 0) + UP[u].cost; if (u === 'recipe') TASTE *= 1.14; }
-    const uc = unitCost(d.make);
-    for (const c of d.ch) if (S.open[c] == null) { S.open[c] = S.m; S.cash -= CH[c].open; L.opened = (L.opened || 0) + CH[c].open; }
-    if (d.make > 0) { S.stock.push({ q: d.make, age: 0, cost: uc }); S.cash -= d.make * uc; S.made += d.make; }
-    L.makeCost = d.make * uc; S.cash -= d.ad; S.adTotal += d.ad;
-    const take = q => { let left = q, cost = 0; for (const b of S.stock) { const t = Math.min(b.q, left); b.q -= t; left -= t; cost += t * b.cost; } S.stock = S.stock.filter(b => b.q > 0.5); return [q - left, cost]; };
-    L.sold = 0; L.sales = 0; L.goods = 0;
-    if (S.news && S.news.ask) {
-      if (d.yes && S.news.fee) { S.cash -= S.news.fee; L.fee = S.news.fee; }
-      if (S.news.id === 'creator' && d.yes) { if (r() < 0.6) { S.aw += 0.3; L.notes.push('The review landed well and more people know your name.'); } else L.notes.push('The review came and went. Hardly anyone noticed.'); }
-      if (S.news.id === 'bulk' && d.yes) { const [n, k] = take(Math.min(3000, units())); S.cash += n * d.price * 0.4; L.sold += n; L.sales += n * d.price * 0.4; L.goods += k; L.notes.push('The bulk buyer paid on the spot.'); }
-    }
-    const want = demand(d.ch, d.price, d.ad, S.news); let total = 0;
-    for (const c in want) { want[c] *= TASTE * (0.8 + r() * 0.4); if (S.news && S.news.id === 'label' && !d.yes) want[c] = 0; total += want[c]; }
-    const have = units(), share = total > 0 ? Math.min(1, have / total) : 0; L.want = Math.round(total); L.by = {};
-    for (const c in want) { const [n, k] = take(want[c] * share), pay = n * d.price * CH[c].keep; L.sold += n; L.sales += pay; L.goods += k; L.by[c] = n; if (n > 0) S.due[S.m + CH[c].lag] += pay; }
-    if (share < 0.98 && total > 0) { S.aw *= 0.93; L.short = Math.round(total - have); }
-    // late payment: anything owed by shops, supermarkets or importers this month may slip a month
-    if (S.m > 0 && S.due[S.m] > 30000 && r() < MODE.late) { const slip = S.due[S.m] * 0.6; S.due[S.m] -= slip; S.due[S.m + 1] += slip; S.late += slip; L.late = slip; L.notes.push('A buyer paid late. Part of this month’s money moves to next month.'); }
-    L.got = S.due[S.m]; L.fixed = fixed(); S.cash += S.due[S.m] - L.fixed; if (S.loan && S.loan.left > 0) S.loan.left--;
-    if (r() < 0.07 && units() > 1500) { const [n, k] = take(units() * 0.25); S.wasted += n; S.wasteCost += k; L.waste = n; L.wasteCost = k; L.notes.push('Damp got into the store room and spoiled a quarter of your stock.'); }
-    for (const b of S.stock) if (++b.age >= PACK[S.pack].life) { S.wasted += b.q; S.wasteCost += b.q * b.cost; L.waste = (L.waste || 0) + b.q; L.wasteCost = (L.wasteCost || 0) + b.q * b.cost; b.q = 0; L.expired = true; }
-    if (L.expired) L.notes.push('Some packs passed their date and went in the bin.');
-    S.stock = S.stock.filter(b => b.q > 0.5); S.sold += L.sold; S.aw = Math.max(0.3, Math.min(1.7, (S.aw + buzz(d.ad)) * 0.86 + Math.min(0.06, L.sold / 90000)));
-    if (S.resin > 0) S.resin--; if (S.rival > 0) S.rival--;
-    S.m++; L.cash = S.cash; L.owed = owed(); L.units = Math.round(units()); L.profit = L.sales - L.goods - d.ad - L.fixed - (L.wasteCost || 0) - (L.fee || 0) - (L.opened || 0) - (L.upCost || 0); S.log.push(L);
-    if (S.cash < 0) S.over = 'bust'; else if (S.m >= S.goal) S.over = worth() >= START ? 'profit' : 'survived'; else roll();
-    return L;
-  }
-  // what you'd walk away with: cash, money still owed, and half price for unsold stock
-  const worth = () => S.cash + owed() + S.stock.reduce((a, b) => a + b.q * b.cost * 0.5, 0) - (S.loan ? S.loan.left * LOAN.pay : 0);
-  // carry on after a good year; bills go up because the brand is bigger
-  const again = () => { S.goal += 12; S.over = null; roll(); };
-  // Plain-words reason the year went the way it did. money() turns game rupees into text.
-  function explain(money) {
-    const L = S.log.slice(1), sum = k => L.reduce((a, l) => a + (l[k] || 0), 0), N = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], mn = l => N[(l.m - 1) % 12];
-    const last = L[L.length - 1], got = sum('sales'), goods = sum('goods'), sold = sum('sold'), gross = got - goods, stockV = S.stock.reduce((a, b) => a + b.q * b.cost, 0), n = x => Math.round(x).toLocaleString('en-IN');
-    if (S.over === 'bust') {
-      const need = -S.cash, big = L.slice().sort((a, b) => b.makeCost - a.makeCost)[0], ads = L.slice().sort((a, b) => b.ad - a.ad)[0], bills = sum('fixed'), open = sum('opened') + sum('upCost');
-      if (sold > 0 && gross <= 0) return { m: last.m, t: 'Every pack lost money', p: `After shops took their share you got about ${money(got / sold)} a pack, and each one cost about ${money(goods / sold)} to make. Selling more only emptied the bank faster.`, tip: 'Raise the price, pick a cheaper pack, or make bigger batches so each one costs less.' };
-      if (owed() >= need) return { m: last.m, t: 'You ran out of cash, not customers', p: `Buyers still owed you ${money(owed())} on the day you were ${money(need)} short. On paper the money was yours. In the bank it wasn’t.`, tip: 'Before you add a slow payer, keep enough cash to cover the bills until its first payment lands.' };
-      if (sum('wasteCost') > need * 0.6 && sum('wasteCost') > stockV) return { m: big.m, t: 'Your stock went out of date', p: `Packs worth ${money(sum('wasteCost'))} ended in the bin. The biggest batch was ${n(big.make)} packs in ${mn(big)}.`, tip: 'Make closer to what you sell, or pay for a pack with a longer life.' };
-      if (stockV >= need) return { m: big.m, t: 'Your cash was sitting in the store room', p: `You closed with ${n(units())} unsold packs that cost ${money(stockV)} to make. ${mn(big)}’s batch of ${n(big.make)} used up the cushion.`, tip: 'Look at likely sales before each batch. Stock isn’t money until somebody pays for it.' };
-      if (S.adTotal > Math.max(gross * 0.6, bills * 0.4)) return { m: ads.m, t: 'Ads cost more than they brought in', p: `You spent ${money(S.adTotal)} on ads. All your sales together left ${money(gross)} after making the packs.`, tip: 'Double the ads and you don’t double the sales. Spend in the middle, and steadily.' };
-      if (open > gross * 0.6 && open > 100000) return { m: last.m, t: 'You opened too many doors at once', p: `New channels and one-off moves cost ${money(open)} before they’d earned it back.`, tip: 'Add one thing, wait until it pays, then add the next.' };
-      return { m: last.m, t: 'The monthly bills outran your sales', p: `Rent, licence, helper and other bills came to ${money(bills)}. Your sales left ${money(gross)} after making the packs.`, tip: sold ? 'You need more packs sold each month, or more kept on each one. A second channel often does it.' : 'A brand that sells nothing still pays rent.' };
-    }
-    const best = L.slice().sort((a, b) => b.profit - a.profit)[0], why = best.news === 'festival' ? 'You had stock ready for the festival rush.' : best.news === 'reel' ? 'A reel took off and you had packs to sell.' : best.news === 'bulk' ? 'The bulk buyer’s cash helped.' : Object.keys(best.by || {}).length > 2 ? 'Three or more channels were selling at once.' : best.ad < 15000 ? 'People already knew you, so sales came without heavy ads.' : 'Price, ads and stock lined up.';
-    return { m: best.m, t: S.over === 'profit' ? `${mn(best)} made your year` : `${mn(best)} was your best month`, p: `You made ${money(best.profit)} that month on ${n(best.sold)} packs. ${why}`, tip: S.over === 'profit' ? 'Try it on hard mode, or with a pack you haven’t used.' : sum('short') > sum('sold') * 0.12 ? `You turned away about ${n(sum('short'))} packs’ worth of orders. More stock at the right time would have paid.` : sum('wasteCost') > 30000 ? `${money(sum('wasteCost'))} of stock was wasted. That alone would have changed the ending.` : 'You stayed open, which is hard. Next time, test a higher price for one month and watch what happens.' };
-  }
-  return { S, taste: () => TASTE, PACK, CH, UP, LOAN, FIXED, START, FOOD, start, month, demand, unitCost, planCost, fixed, units, owed, worth, again, explain };
-}
-  const K = gameKit(out, h, 'snack-brand-simulator', 'Snack brand simulator'), E = K.E, MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const CUR = { INR: 1, USD: 0.08, GBP: 0.05 }, LO = { INR: 'en-IN', USD: 'en-US', GBP: 'en-GB' }, COL = ['#fde047', '#38bdf8', '#f33fab', '#bef264', '#fdba74', '#c4b5fd'], LAG = ['paid the same month', 'paid next month', 'paid after 2 months', 'paid after 3 months'];
-  const BADGE = { first: ['First year done', 'Stay open for 12 months'], profit: ['In profit', 'End a year with more than you started'], waste: ['Nothing binned', 'Finish a year with no wasted stock'], full: ['Never sold out', 'Finish a year without running short'], hard: ['Hard-mode survivor', 'Finish a year on hard'], two: ['Two years running', 'Survive a second year'], triple: ['Tripled it', 'End with three times your starting cash'], lean: ['No ads needed', 'Finish a year spending nothing on ads after June'] };
-  let g, cfg, D, cur = 'INR', est = null, prev;
-  const mo = (x, d) => { const v = x * CUR[cur], a = Math.abs(v), p = d ? (cur === 'INR' ? (a < 100 && Math.abs(a - Math.round(a)) > 0.05 ? 1 : 0) : 2) : 0; return (v < 0 && +a.toFixed(p) ? '−' : '') + a.toLocaleString(LO[cur], { style: 'currency', currency: cur, minimumFractionDigits: p, maximumFractionDigits: p }); };
-  const num = x => Math.round(x).toLocaleString(LO[cur]), sum = o => Object.values(o).reduce((a, b) => a + b, 0), pack = o => packArt({ shape: { bag: 'pouch', pouch: 'pouch', can: 'can' }[cfg.pack], c: cfg.c, name: cfg.name.toUpperCase(), big: cfg.name.length > 3, ...o });
-  const rad = (name, v, on, label) => `<label><input type="radio" name="${name}" value="${v}"${on ? ' checked' : ''}><span>${label}</span></label>`;
-  function home() {
-    const c = K.link(), won = K.get('badges', []), opt = c ? c.opt : '', bestV = K.get('best-worth', null);
-    cfg = K.get('cfg', { name: 'Munjo', pack: 'pouch', c: COL[0], cur: /India|Calcutta|Kolkata/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'INR' : 'USD', mode: 'normal' }); if (/^(easy|normal|hard)$/.test(opt)) cfg.mode = opt; cur = cfg.cur;
-    const P = snackEngine(Math.random).PACK;
-    K.show(`${c ? `<p class="gm-dare">Your friend ended on ${c.score} points. You’ll get the same year and the same luck.</p>` : ''}<div class="gm-start sn-s"><div><h2>Start your snack brand</h2><p>Twelve months, one pot of cash, bills every month. Run out of money and it’s over. A game takes about six minutes.</p>
-<div class="sn-n"><label for="sn-name">Brand name</label><input id="sn-name" maxlength="9" value="${E(cfg.name)}" autocomplete="off" spellcheck="false"></div>
-<fieldset class="gm-opts sn-c"><legend>Pack colour</legend>${COL.map((x, i) => `<label><input type="radio" name="col" value="${x}"${x === cfg.c ? ' checked' : ''} aria-label="${['Yellow', 'Blue', 'Pink', 'Lime', 'Orange', 'Lilac'][i]}"><span style="background:${x}"></span></label>`).join('')}</fieldset>
-<fieldset class="gm-opts"><legend>Money</legend>${Object.keys(CUR).map(k => rad('cur', k, k === cfg.cur, { INR: '₹ Rupees', USD: '$ Dollars', GBP: '£ Pounds' }[k])).join('')}</fieldset>
-<fieldset class="gm-opts"><legend>Difficulty</legend>${[['easy', 'Easy: rich uncle'], ['normal', 'Normal'], ['hard', 'Hard: late payers']].map(([k, t]) => rad('mode', k, k === cfg.mode, t)).join('')}</fieldset></div>
-<div><fieldset class="sn-p"><legend>Choose your pack</legend>${Object.keys(P).map(k => `<label><input type="radio" name="pack" value="${k}"${k === cfg.pack ? ' checked' : ''}><span><i data-a="${k}"></i><b>${P[k].name}</b><small data-d="${k}"></small></span></label>`).join('')}</fieldset>
-<div class="gm-btns"><button type="button" class="btn" data-go>Open for business</button>${bestV != null ? `<span class="note">Your best: ${bestV} points</span>` : ''}</div></div></div>
-<div class="sn-b"><h3>Badges: ${won.length} of ${Object.keys(BADGE).length}</h3><ul>${Object.keys(BADGE).map(k => `<li${won.includes(k) ? ' class="on"' : ''}><b>${BADGE[k][0]}</b> ${BADGE[k][1]}</li>`).join('')}</ul></div>`, true);
-    const paint = () => { const q = n => K.$(`[name=${n}]:checked`).value; cfg = { name: K.$('#sn-name').value.replace(/[<>&"]/g, '').trim() || 'Munjo', pack: q('pack'), c: q('col'), cur: q('cur'), mode: q('mode') }; cur = cfg.cur;
-      for (const k in P) { K.$(`[data-a=${k}]`).innerHTML = packArt({ shape: k === 'can' ? 'can' : k === 'bag' ? 'pouch' : 'box', c: cfg.c, name: cfg.name.toUpperCase(), big: cfg.name.length > 3 }); K.$(`[data-d=${k}]`).textContent = `${mo(P[k].cost, 1)} a pack. Good for ${P[k].life} months. ${{ bag: 'Cheap, but plain.', pouch: 'Stands up and looks the part.', can: 'Looks premium, so you can charge more.' }[k]}`; } };
-    paint(); K.box.onchange = e => { if (K.$('[data-go]')) paint(); }; K.$('#sn-name').oninput = paint;
-    K.$('[data-go]').onclick = () => { K.set('cfg', cfg); K.box.onchange = null; g = snackEngine(K.rng(cfg.seed = c ? c.seed : K.seed()), cfg.mode); cfg.dare = c; g.start(cfg.pack); prev = null; est = null; D = { price: { bag: 46, pouch: 54, can: 74 }[cfg.pack], make: 2500, ad: 15000, ch: ['shop'], up: [], loan: false, yes: false }; plan(); };
-  }
-  const chart = (w, H, mark) => {
-    const L = g.S.log, v = [g.START].concat(L.map(l => l.cash)), hi = Math.max(...v) * 1.08, lo = Math.min(0, ...v) * 1.15, n = Math.max(g.S.goal, 12), X = i => 6 + (w - 12) * Math.max(0, i - 1) / n, Y = c => H - 8 - (H - 16) * (c - lo) / (hi - lo), pts = v.map((c, i) => X(i).toFixed(1) + ' ' + Y(c).toFixed(1));
-    return `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Cash in the bank by month. Now ${E(mo(g.S.cash))}." class="sn-g"><path d="M0 ${Y(0)}H${w}" stroke="#fb7185" stroke-width="3" stroke-dasharray="7 5"/><path d="M${pts.join('L')}" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/>${v.slice(1).map((c, i) => `<circle cx="${X(i + 1)}" cy="${Y(c)}" r="${mark === i ? 9 : 5}" fill="${mark === i ? '#f33fab' : c < 0 ? '#fb7185' : '#bef264'}" stroke="#000" stroke-width="2.5"/>`).join('')}<text x="${w - 4}" y="${Y(0) - 7}" text-anchor="end" font-size="13" font-weight="700" fill="#000">zero</text></svg>`;
-  };
-  function plan() {
-    const S = g.S, nw = S.news, L = prev, yr = S.m >= 12 ? ' of year 2' : '', maxAd = 80000;
-    D.up = []; D.loan = false; D.yes = false; D.make = Math.min(D.make, 12000);
-    const chs = Object.keys(g.CH), ups = Object.keys(g.UP).filter(u => !S.up[u]);
-    K.show(`<div class="gm-hud sn-h"><h2 tabindex="-1" data-f>${MN[S.m % 12]}${yr}</h2><span>Cash <b class="${S.cash < 90000 ? 'low' : ''}">${mo(S.cash)}</b></span><span>Owed to you <b>${mo(g.owed())}</b></span><span>Stock <b>${num(g.units())}</b> packs</span></div>
-<div class="sn-t"><div>${L ? `<section class="sn-r"><h3>What happened in ${MN[(L.m - 1) % 12]}</h3><p>${report(L)}</p><dl><div><dt>Money in</dt><dd>${mo(L.got + bulk(L))}</dd></div><div><dt>Making packs</dt><dd>${mo(-L.makeCost)}</dd></div><div><dt>Ads and one-offs</dt><dd>${mo(-(L.ad + (L.fee || 0) + (L.opened || 0) + (L.upCost || 0)))}</dd></div><div><dt>Monthly bills</dt><dd>${mo(-L.fixed)}</dd></div></dl></section>` : `<section class="sn-r"><h3>Your first month</h3><p>Nobody knows ${E(cfg.name)} yet. Make a small batch, see how it sells, then make more. ${mo(g.FIXED)} in bills goes out at the end of every month.</p></section>`}
-${nw ? `<section class="sn-e"><h3>${E(nw.t)}</h3><p>${E(nw.d)}${nw.fee ? ` Cost: ${mo(nw.fee)}.` : ''}</p>${nw.ask ? `<fieldset class="gm-opts"><legend class="sr">Your answer</legend>${rad('yes', 1, false, E(nw.ask[0]))}${rad('yes', 0, true, E(nw.ask[1]))}</fieldset>` : ''}</section>` : S.m % 12 === 2 || S.m % 12 === 8 ? '<section class="sn-e"><h3>A festival is coming next month</h3><p>Sales usually jump. Packs you make now will be ready for it.</p></section>' : ''}
-<section class="sn-f">
-<div class="sn-sl"><label for="d-make">Packs to make <output data-o="make"></output></label><input type="range" id="d-make" min="0" max="12000" step="250" value="${D.make}"><div class="sn-hint"><span data-o="unit"></span><button type="button" data-fill>Match likely sales</button></div></div>
-<div class="sn-sl"><label for="d-price">Shelf price <output data-o="price"></output></label><input type="range" id="d-price" min="20" max="120" step="1" value="${D.price}"><p class="sn-hint" data-o="keep"></p></div>
-<div class="sn-sl"><label for="d-ad">Ads this month <output data-o="ad"></output></label><input type="range" id="d-ad" min="0" max="${maxAd}" step="2500" value="${D.ad}"></div>
-<fieldset class="sn-ch"><legend>Where you sell</legend>${chs.map(c => `<label><input type="checkbox" value="${c}"${D.ch.includes(c) ? ' checked' : ''}><span><b>${E(g.CH[c].name)}</b><small>You get ${Math.round(g.CH[c].keep * 100)}% of the price, ${LAG[g.CH[c].lag]}. ${S.open[c] == null ? `<em>${mo(g.CH[c].open)} to open</em>` : 'Open'}</small></span></label>`).join('')}</fieldset>
-${ups.length || !S.loan ? `<details class="sn-u"><summary>One-off moves and loan</summary><fieldset class="sn-ch"><legend class="sr">One-off moves</legend>${ups.map(u => `<label><input type="checkbox" data-up="${u}"><span><b>${E(g.UP[u].name)}</b><small>${E(g.UP[u].d)} <em>${mo(g.UP[u].cost)}</em></small></span></label>`).join('')}${S.loan ? '' : `<label><input type="checkbox" data-loan><span><b>Take the bank loan</b><small>${mo(g.LOAN.get)} today. Pay back ${mo(g.LOAN.pay)} a month for ${g.LOAN.months} months. Once per game.</small></span></label>`}</fieldset></details>` : ''}
-</section></div>
-<aside class="sn-a"><div class="sn-shelf" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<span${i < Math.ceil(g.units() / 900) ? '' : ' class="no"'}>${pack()}</span>`).join('')}</div><p class="note">Your store room. Each pack drawn is about 900.</p>${chart(420, 170)}
-<div class="sn-sum" data-sum></div><button type="button" class="btn" data-run>Run ${MN[S.m % 12]}</button></aside></div>`);
-    const upd = () => {
-      D.make = +K.$('#d-make').value; D.price = +K.$('#d-price').value; D.ad = +K.$('#d-ad').value; D.ch = K.$$('.sn-ch input[value]:checked').map(x => x.value).filter(x => g.CH[x]); D.up = K.$$('[data-up]:checked').map(x => x.dataset.up); const lo = K.$('[data-loan]'); D.loan = !!(lo && lo.checked); const y = K.$('[name=yes]:checked'); D.yes = !!(y && y.value === '1');
-      const o = (k, t) => { const e = K.$(`[data-o=${k}]`); if (e) e.innerHTML = t; }, uc = g.unitCost(D.make || 2500) - (D.up.includes('machine') ? 2.2 : 0), cost = g.planCost(D), left = S.cash - cost, blocked = nw && nw.id === 'label' && !D.yes;
-      const w = blocked ? 0 : sum(g.demand(D.ch, D.price, D.ad, nw)) * (est || 1), low = w * (est ? 0.82 : 0.65), hi = w * (est ? 1.18 : 1.45), have = g.units() + D.make, sell = Math.min(w, have);
-      const now = g.S.due[S.m] + (D.ch.includes('quick') && w ? sell * sum(g.demand(['quick'], D.price, D.ad, nw)) / sum(g.demand(D.ch, D.price, D.ad, nw)) * D.price * g.CH.quick.keep : 0), end = left + now - g.fixed() - (D.loan ? g.LOAN.pay : 0) - (D.up.includes('rep') ? 14000 : 0);
-      o('make', num(D.make)); o('price', mo(D.price, 1)); o('ad', mo(D.ad)); o('unit', D.make ? `${mo(uc, 1)} each at this batch size` : 'Selling old stock only'); let fill = Math.max(0, Math.min(12000, Math.ceil((w - g.units()) / 250) * 250)); while (fill > 0 && g.planCost({ ...D, make: fill }) > S.cash) fill -= 250; K.$('[data-fill]').dataset.v = fill;
-      o('keep', D.ch.length ? 'After making it, you keep ' + D.ch.map(c => { const k = D.price * g.CH[c].keep - uc; return `<b class="${k < 0 ? 'neg' : ''}">${mo(k, 1)}</b> in ${{ shop: 'shops', quick: 'quick commerce', super: 'supermarkets', export: 'export' }[c]}`; }).join(', ') + '.' : 'Pick at least one place to sell.');
-      K.$('[data-sum]').innerHTML = `<div><span>Likely sales</span><b>${num(low)} to ${num(hi)}</b></div><div><span>This plan costs</span><b>${mo(cost)}</b></div><div class="${end < 0 ? 'bad' : ''}"><span>Cash by month end, about</span><b>${mo(end)}</b></div>${left < -1 ? '<p>You can’t pay for this plan. Make fewer packs or trim something.</p>' : end < 0 ? '<p>Careful. If sales go as expected, you run out of cash this month.</p>' : ''}`;
-      const b = K.$('[data-run]'); b.disabled = left < -1; D.exp = sum(g.demand(D.ch, D.price, D.ad, nw));
-    };
-    K.box.oninput = upd; upd();
-    K.$('[data-fill]').onclick = e => { K.$('#d-make').value = e.currentTarget.dataset.v; upd(); K.say('Set to ' + K.$('#d-make').value + ' packs'); };
-    K.$('[data-run]').onclick = () => {
-      // measure again after the move is made, because one-off moves change how much people want it
-      const r = g.month({ ...D }); if (r.error) return K.say(r.error); K.box.oninput = null; prev = r;
-      if (r.want > 0 && D.exp > 0) { const e = r.want / D.exp; est = est ? est * 0.55 + e * 0.45 : e; }
-      g.S.over ? end() : plan();
-    };
-  }
-  const bulk = L => { let s = 0; for (const c in L.by) s += L.by[c] * L.price * g.CH[c].keep; return Math.max(0, L.sales - s) + (L.loan || 0); };
-  function report(L) {
-    const a = [L.sold ? `You sold ${num(L.sold)} packs.` : 'You sold nothing.']; if (L.short > 50) a.push(`People wanted ${num(L.short)} more than you had. Empty shelves cost you some fans.`); else if (L.units > L.sold * 1.5 && L.units > 1500) a.push(`${num(L.units)} packs are still in the store room.`);
-    if (L.m === 1 && est) a.push(est > 1.15 ? 'Early buyers love the taste.' : est < 0.85 ? 'Early buyers are lukewarm about the taste.' : 'Early buyers think it’s decent.'); return E(a.concat(L.notes).join(' '));
-  }
-  function end() {
-    const S = g.S, X = g.explain(mo), L = S.log.slice(1), w = g.worth(), won = S.over !== 'bust', pts = Math.max(0, Math.round(won ? w / 1000 : S.m * 8)), have = K.get('badges', []), nb = [];
-    const sm = k => L.reduce((a, l) => a + (l[k] || 0), 0), add = (k, ok) => { if (ok && !have.includes(k)) { have.push(k); nb.push(BADGE[k][0]); } };
-    if (won) { add('first', true); add('profit', S.over === 'profit'); add('waste', S.wasted < 1); add('full', !sm('short')); add('hard', cfg.mode === 'hard'); add('two', S.m >= 24); add('triple', w >= g.START * 3); add('lean', L.slice(6, 12).every(l => !l.ad)); } K.set('badges', have);
-    const b = K.best('worth', pts), months = S.m, dare = cfg.dare ? (pts > cfg.dare.score ? 'You beat your friend' : pts === cfg.dare.score ? 'Level with your friend' : 'Your friend did better') : '';
-    const big = won ? (S.over === 'profit' ? 'Profit' : 'Survived') : 'Bust', line = won ? `${cfg.name} is worth ${mo(w)} after ${months} months. You started with ${mo(g.START)}.` : `${cfg.name} ran out of cash in ${MN[(S.m - 1) % 12]}${S.m > 12 ? ' of year 2' : ''}, month ${S.m}.`;
-    K.result({ kicker: [dare, nb.length ? 'New badge: ' + nb.join(', ') : b.win ? 'New best' : ''].filter(Boolean).join('. ') || 'How it ended', big, line, bg: won ? (S.over === 'profit' ? '#bef264' : '#fde047') : '#fb7185', seed: cfg.seed, score: pts, opt: cfg.mode,
-      rows: [['Points', String(pts)], ['Packs sold', num(S.sold)], ['Spent on ads', mo(S.adTotal)], ['Packs wasted', num(S.wasted)], ['Difficulty', cfg.mode], ['Turning point', MN[(X.m - 1) % 12]]],
-      html: `<div class="gm-why ${won ? 'ok' : 'no'}"><p><b>${E(X.t)}.</b> ${E(X.p)}</p><p>${E(X.tip)}</p></div>${won ? '<div class="gm-btns"><button type="button" class="btn" data-more>Run year 2</button></div>' : ''}`,
-      more: `<h3>Your cash, month by month</h3>${chart(innerWidth < 700 ? 380 : 900, innerWidth < 700 ? 200 : 230, X.m)}<p class="note">The pink dot is the turning point.${S.stock.length || g.owed() ? ` Worth counts cash of ${mo(S.cash)}, ${mo(g.owed())} still owed to you${S.loan && S.loan.left ? ', less the loan' : ''} and unsold stock at half its cost.` : ''}</p><div class="scroll"><table class="lt"><thead><tr><th>Month</th><th>Made</th><th>Sold</th><th>Price</th><th>Ads</th><th>Money in</th><th>Cash left</th></tr></thead><tbody>${L.map(l => `<tr><td>${MN[(l.m - 1) % 12].slice(0, 3)}</td><td>${num(l.make)}</td><td>${num(l.sold)}</td><td>${mo(l.price, 1)}</td><td>${mo(l.ad)}</td><td>${mo(l.got + bulk(l))}</td><td>${mo(l.cash)}</td></tr>`).join('')}</tbody></table></div>`,
-      share: won ? `I ran a snack brand called ${cfg.name} for ${months} months and ended ${S.over === 'profit' ? 'in profit' : 'still standing'}: ${pts} points on ${cfg.mode}.` : `My snack brand ${cfg.name} went bust in month ${S.m}. ${X.t}.`, dare: 'Same year, same luck, your turn', again: 'New brand', onAgain: home });
-    const mb = K.$('[data-more]'); if (mb) mb.onclick = () => { g.again(); prev = L[L.length - 1]; plan(); };
-  }
-  home();
-}}</script>
-<script src="../js/tool.js?v=1"></script>
+<script src="../js/shell.js?v=2" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[]}</script>
+<script src="../js/tool.js?v=2"></script>
+<script src="../js/games/snack.js?v=fb340289"></script>
 </body>
 </html>

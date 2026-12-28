@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/shell.css?v=1">
 <link rel="stylesheet" href="../css/foot.css?v=1">
-<link rel="stylesheet" href="../css/site.css?v=3">
+<link rel="stylesheet" href="../css/site.css?v=4">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Distributor and retailer margin calculator","url":"https://mrpentool.com/tools/margin-chain-calculator","description":"Work out retailer, distributor and super stockist margins from your MRP or shelf price. See your ex-factory price, profit per unit and true margin.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Distributor and retailer margin calculator","item":"https://mrpentool.com/tools/margin-chain-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I give the same margin to every retailer?","acceptedAnswer":{"@type":"Answer","text":"Most small shops in one area talk to each other, so different rates cause trouble. Keep one base margin and use short schemes, such as free units on a case, when you want to push harder."}},{"@type":"Question","name":"What if a supermarket asks for listing fees too?","acceptedAnswer":{"@type":"Answer","text":"Treat listing fees, promoter costs and returns as extra cost per unit. Divide the yearly total by the units you honestly expect to sell there, then add it to your making cost above."}}]}]</script>
 </head>
 <body class="has-mbar">
@@ -33,7 +33,7 @@
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
 <button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a href="../articles">Articles</a><a class="m" href="../contact">Contact</a></nav>
 <a class="tb-go" href="../booking#book">Get started</a></div></header>
 <main id="main">
 <header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
@@ -84,6 +84,6 @@
       rows: [['Shelf price', h.money(v.mrp, 'INR', 2)], ['Less tax', h.money(-(v.mrp - net), 'INR', 2)], ['Retailer pays', h.money(a, 'INR', 2)], ['Distributor pays', h.money(b, 'INR', 2)], ['You’re paid', h.money(c, 'INR', 2)], ['Cost to make', h.money(-v.cost, 'INR', 2)], ['Profit per unit', h.money(profit, 'INR', 2), 1]],
     };
   }}</script>
-<script src="../js/tool.js?v=1"></script>
+<script src="../js/tool.js?v=2"></script>
 </body>
 </html>

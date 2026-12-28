@@ -1,3 +1,4 @@
+import { readStrip } from '../article.mjs';
 export default {
   path: 'brand-strategy-agency', short: 'Brand strategy', nav: 'services', footer: true, updated: '29 December 2026',
   title: 'Brand Strategy Agency for Consumer Products',
@@ -58,6 +59,7 @@ export default {
 <li><div><h3>A range and size map</h3><p>What launches now, what waits, and how each pack stays part of the family.</p></div></li>
 <li><div><h3>The front-of-pack order</h3><p>First, second and third thing a shopper should read. This is where strategy turns into <a href="{{root}}packaging-design-agency">packaging design</a>.</p></div></li></ol></div></section>
 
+${readStrip(c.articles, 'Rebrands we’ve picked apart', 3)}
 <section class="sec lime"><div class="wrap"><h2>Bring the argument you keep having</h2><p class="lead">Name, flavour count, price, who it’s for. Tell us the one your team can’t settle and we’ll work on it live in a free 30-minute call.</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}fmcg-branding-agency">FMCG branding</a></div></div></section>
 ${pick.length ? `<section class="sec"><div class="wrap"><h2>Free tools for planning a range</h2><div class="cards">${pick.map(x => c.toolCard(x)).join('')}</div></div></section>` : ''}`;
   },
