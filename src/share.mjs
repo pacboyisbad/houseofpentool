@@ -1,4 +1,4 @@
-// Makes the 1200x630 pictures shown when a page is shared. Needs playwright-core + Chrome; run by hand: node src/share.mjs [slug]
+// Makes the 1200x630 pictures shown when a page is shared. Needs playwright-core + Chrome; run by hand: node src/share.mjs [slug or @articles]
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { createRequire } from 'node:module';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = createRequire(process.env.PW_FROM || import.meta.url)('playwright-core');
@@ -21,7 +21,7 @@ if (fs.existsSync(path.join(root, 'src/articles'))) {
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] }), pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 let n = 0;
 for (const [i, [slug, h, tag, sub, art]] of out.entries()) {
-  if (process.argv[2] && !slug.includes(process.argv[2])) continue;
+  if (process.argv[2] === '@articles' ? !art : process.argv[2] && !slug.includes(process.argv[2])) continue;
   if (art) {
     const c = HUE[art.color] || '#fde047', big = !art.xray, size = big ? (h.length < 30 ? 118 : h.length < 46 ? 100 : 84) : (h.length < 26 ? 74 : h.length < 44 ? 62 : 52);
     await pg.setContent(`<style>@font-face{font-family:J;font-weight:200 800;src:url(data:font/woff2;base64,${b64('fonts/jakarta-latin.woff2')})}*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;border:12px solid #000;font-family:J;color:#000;display:grid;grid-template-columns:${big ? '1fr' : '560px 1fr'};background:${c}}

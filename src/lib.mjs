@@ -15,7 +15,7 @@ export const V = { css: 5, tool: 2, shell: 2, foot: 2, js: 2 };
 const webpW = f => { const b = fs.readFileSync(f), t = b.toString('latin1', 12, 16); return t === 'VP8X' ? 1 + b.readUIntLE(24, 3) : t === 'VP8L' ? 1 + (b.readUInt16LE(21) & 0x3fff) : b.readUInt16LE(26) & 0x3fff; };
 const memo = {};
 const variants = f => memo[f] ??= [360, 700, 1000].map(w => [f.replace(/\.\w+$/, `-${w}.webp`), w]).filter(([x]) => fs.existsSync(x)).concat([f.replace(/\.\w+$/, '.webp')].filter(x => fs.existsSync(x)).map(x => [x, webpW(x)])).filter(([, w], i, l) => i === l.length - 1 || w < l.at(-1)[1]);
-export const pics = (html, dir = '', sizes = '(min-width:900px) 46vw, 92vw') => html.replace(/<img\b[^>]*>/g, tag => {
+export const pics = (html, dir = '', sizes = '(min-width:900px) 46vw, 92vw') => { let first = !/fetchpriority=/.test(html); return html.replace(/<img\b[^>]*>/g, tag => {
   const src = tag.match(/\ssrc="([^"$]+)"/)?.[1];
   if (!src || tag.includes("srcset=") || /^(https?:|data:)|\.svg/.test(src)) return tag;
   const [clean, q] = src.split('?'), f = path.join(ROOT, clean.startsWith('/') ? '' : dir, decodeURI(clean));
@@ -23,8 +23,9 @@ export const pics = (html, dir = '', sizes = '(min-width:900px) 46vw, 92vw') => 
   const v = variants(f); if (v.length < 2) return tag;
   const url = x => encodeURI(decodeURI(clean).replace(/[^/]+$/, path.basename(x))) + (q ? '?' + q : '');
   const own = tag.match(/\sdata-sizes="([^"]+)"/)?.[1] || sizes;
-  return tag.replace(/\sdata-sizes="[^"]+"/, '').replace(/\ssrc="[^"]+"/, ` src="${url(v.at(-1)[0])}" srcset="${v.map(([x, w]) => `${url(x)} ${w}w`).join(', ')}" sizes="${/loading="?lazy/.test(tag) ? 'auto, ' : ''}${own}"`);
-});
+  const lazy = /loading="?lazy/.test(tag), hero = first && !lazy; first = false; // the first picture, if it isn't lazy, is the main one: fetch it early
+  return tag.replace(/\sdata-sizes="[^"]+"/, '').replace(/\ssrc="[^"]+"/, ` src="${url(v.at(-1)[0])}" srcset="${v.map(([x, w]) => `${url(x)} ${w}w`).join(', ')}" sizes="${lazy ? 'auto, ' : ''}${own}"${hero ? ' fetchpriority="high"' : ''}`);
+}); };
 
 // Top bar for every page. "Contact" only shows inside the phone menu.
 export const header = (r, cur) => `<a class="skip" href="#main">Skip to content</a>

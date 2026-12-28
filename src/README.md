@@ -3,6 +3,7 @@
 `node src/build.mjs` turns the files here into static pages. `node src/test.mjs [slug]` checks every calculator.
 Never edit a generated page by hand: change its source file and build again.
 
+- `order.mjs` decides which articles lead. `build.mjs` runs `sync.mjs` at the end of a full build.
 - `lib.mjs` page shell (head, top bar, footer). `site.mjs` groups, regions, footer picks, sitemap of hand-written pages.
 - `tools/<slug>.mjs` → `/tools/<slug>`. Copy `margin-chain-calculator.mjs`; it shows every field.
 - `pages/<name>.mjs` → `/<path>`: `{path, short, title, desc, h1.., body (HTML or fn(ctx)), faqs, footer:true (show in footer), updated, schema, trail, nav}`.
@@ -20,5 +21,5 @@ Body can be a function: `({slider}) => ...`; `slider([img,alt],[img,alt],caption
 - After `build.mjs` run `node src/sync.mjs`. It gives the hand-written pages the shared top bar and stylesheet numbers from `lib.mjs`, fills `<!--latest-->` (three newest articles) and `<!--read-->` (articles that link to that project), and adds phone-size pictures.
 - `pages/articles.mjs` builds `/articles` from every article. Lead story: `lead: true` on an article, otherwise the newest review with a sketch. Filters read `where`, `facts` (Category, Country, Design) and House of Pentool as the designer means "Our work".
 - Pictures: put `name-360.webp`, `name-700.webp`, `name-1000.webp` or `name.webp` next to a picture and `pics()` in `lib.mjs` adds the `srcset` by itself.
-- Share pictures: `PW_FROM=<folder with playwright-core>/package.json CHROME=<chrome> node src/share.mjs [slug]`, then build again.
+- Share pictures: `PW_FROM=<folder with playwright-core>/package.json CHROME=<chrome> node src/share.mjs [slug or @articles]`, then build again.
 - When a file in `css/` or `js/` changes, raise its number in `V` (lib.mjs).

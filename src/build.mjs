@@ -2,7 +2,7 @@
 //   node src/build.mjs            build all
 //   node src/build.mjs tools/x    build only paths containing "tools/x"
 import fs from 'node:fs';
-import path from 'node:path';
+import path from 'node:path'; import { byOrder } from './order.mjs';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { shell, crumbs, faqHtml, esc, strip, ORG, SITE, V } from './lib.mjs';
@@ -20,7 +20,7 @@ const load = async d => {
   }
   return out;
 };
-const tools = await load('tools'), pages = await load('pages'), places = await load('locations'), articles = (await load('articles')).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date) || a.slug.localeCompare(b.slug));
+const tools = await load('tools'), pages = await load('pages'), places = await load('locations'), articles = (await load('articles')).sort(byOrder);
 const allTools = [...LEGACY, ...tools];
 const links = {
   services: pages.filter(p => p.footer).map(p => [p.path, p.short]),
@@ -131,4 +131,5 @@ if (!only) {
   const rows = [...SITEMAP, ...tools.map(t => [`tools/${t.slug}`, iso(t.checked)]), ...pages.filter(p => !p.noindex && !SITEMAP.some(s => s[0] === p.path)).map(p => [p.path, iso(p.updated)]), ...places.map(p => [`locations/${p.slug}`, iso(p.checked)]), ...articles.map(a => [`articles/${a.slug}`, a.updated || a.date])];
   fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.map(([p, d]) => `<url><loc>${SITE}/${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 }
+if (!only) await import('./sync.mjs');
 console.log(`${n} pages built (${tools.length} tools, ${pages.length} pages, ${places.length} locations, ${articles.length} articles)`);

@@ -40,6 +40,8 @@ window.HOP = function (slug, title) {
     try { ac = new A(); out = ac.createGain(); out.gain.value = mute ? 0 : 0.5; out.connect(ac.destination); } catch (e) { ac = null; }
   }
   addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
+  /* the focus ring shows for keyboard players only */
+  addEventListener('pointerdown', function () { root.classList.remove('kb'); }, true); addEventListener('keydown', function () { root.classList.add('kb'); }, true);
   /* one note: pitch, length, wave, loudness, start delay, pitch to slide to */
   K.note = function (f, d, w, v, at, to) {
     if (!ac || mute || ac.state !== 'running') return;
@@ -137,10 +139,10 @@ window.HOP = function (slug, title) {
     function wrap(t, X, Y, W, L, max) { var ls = [], l = ''; String(t).split(' ').forEach(function (w) { if (l && x.measureText(l + ' ' + w).width > W) { ls.push(l); l = w; } else l = l ? l + ' ' + w : w; }); ls.push(l); ls = ls.slice(0, max); ls.forEach(function (s, i) { x.fillText(s, X, Y + i * L); }); return Y + ls.length * L; }
     K.fontsReady(function () {
       x.fillStyle = o.bg || '#bef264'; x.fillRect(0, 0, 1080, 1350); x.fillStyle = '#000'; x.fillRect(84, 84, 936, 1106); x.fillStyle = '#fff'; x.fillRect(68, 68, 920, 1090);
-      var y = 68;
-      if (o.art) { x.save(); x.beginPath(); x.rect(68, 68, 920, 430); x.clip(); x.translate(68, 68); o.art(x, 920, 430); x.restore(); x.fillStyle = '#000'; x.fillRect(68, 498, 920, 10); y = 450; }
+      var y = 68, ah = (o.bars || []).length ? 430 : 700;
+      if (o.art) { x.save(); x.beginPath(); x.rect(68, 68, 920, ah); x.clip(); x.translate(68, 68); o.art(x, 920, ah); x.restore(); x.fillStyle = '#000'; x.fillRect(68, 68 + ah, 920, 10); }
       x.lineWidth = 10; x.strokeStyle = '#000'; x.strokeRect(68, 68, 920, 1090);
-      F(800, 36); var nw = x.measureText(title.toUpperCase()).width, ty = o.art ? 464 : 116; x.fillStyle = '#f33fab'; x.fillRect(110, ty, nw + 44, 68); x.lineWidth = 6; x.strokeRect(110, ty, nw + 44, 68); x.fillStyle = '#000'; x.fillText(title.toUpperCase(), 132, ty + 47);
+      F(800, 36); var nw = x.measureText(title.toUpperCase()).width, ty = o.art ? ah + 34 : 116; x.fillStyle = '#f33fab'; x.fillRect(110, ty, nw + 44, 68); x.lineWidth = 6; x.strokeRect(110, ty, nw + 44, 68); x.fillStyle = '#000'; x.fillText(title.toUpperCase(), 132, ty + 47);
       var s = 130; F(800, s); while (x.measureText(o.big).width > 820 && s > 50) { s -= 4; F(800, s); } y = ty + 100 + s * 0.8; x.fillText(o.big, 110, y); y += 66;
       F(700, 37); y = wrap(o.line, 112, y, 830, 49, 4) + 14;
       (o.bars || []).slice(0, 5).forEach(function (b) { if (y > 1070) return; F(700, 29); x.fillStyle = '#000'; x.fillText(b.label, 112, y + 24); x.textAlign = 'right'; F(800, 29); x.fillText(b.text, 944, y + 24); x.textAlign = 'left'; x.fillStyle = '#e2e8f0'; x.fillRect(112, y + 34, 832, 22); x.fillStyle = b.c; x.fillRect(112, y + 34, 832 * K.clamp(b.v, 0.015, 1), 22); x.lineWidth = 4; x.strokeRect(112, y + 34, 832, 22); y += 74; });

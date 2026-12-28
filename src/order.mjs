@@ -1,0 +1,4 @@
+// Which articles come first on the hub, homepage and author page. Anything not listed follows, newest first.
+export const ORDER = ['morningstar-farms-packaging-redesign', 'thums-up-new-logo-2026', 'oreo-new-logo', 'mother-dairy-new-milk-packet-2026', '7up-new-can-design', 'bikaji-new-logo-packaging', 'magic-spoon-new-packaging', 'lays-new-packaging-india', 'waterloo-sparkling-water-redesign', 'id-fresh-batter-new-packaging', 'tanica-bottle-redesign', 'mister-truk-ketchup-label-redesign', 'red-hexagon-food-label-india', 'packaging-design-for-blinkit-zepto', 'matte-vs-glossy-packaging', 'packaging-design-cost'];
+const at = s => { const i = ORDER.indexOf(s); return i < 0 ? 999 : i; };
+export const byOrder = (a, b) => at(a.slug) - at(b.slug) || (b.updated || b.date).localeCompare(a.updated || a.date) || a.slug.localeCompare(b.slug);

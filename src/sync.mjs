@@ -3,12 +3,12 @@
 //  - <!--latest-->...<!--/latest--> three newest articles (homepage markup, or cards on pages that load site.css)
 //  - <!--read-->...<!--/read-->     on project pages: the articles that link to that project
 //  - smaller pictures for phones (srcset), where name-360/-700/-1000.webp exist
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import { byOrder } from './order.mjs'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { header, V, pics } from './lib.mjs';
 import { artCard, artTag, pair, HUE } from './article.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = path.join(root, 'src/articles'), articles = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !f.startsWith('_')) : []) { try { articles.push((await import(pathToFileURL(path.join(dir, f)))).default); } catch (e) { console.error(`SKIPPED ${f}: ${e.message}`); process.exitCode = 1; } }
-articles.sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date) || a.slug.localeCompare(b.slug));
+articles.sort(byOrder);
 // two reviews and a guide when there are enough of each, so the row isn't three of the same
 const rev = articles.filter(a => a.type === 'review'), gui = articles.filter(a => a.type !== 'review');
 const top = [...rev.slice(0, gui.length ? 2 : 3), ...gui.slice(0, 1)], latest = [...top, ...articles.filter(a => !top.includes(a))].slice(0, 3);

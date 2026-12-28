@@ -40,7 +40,7 @@ const UPS = {
 };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const BATCH = [10, 20, 35, 55], FOOD = 4.6, LEN = 18;
-const ACTS = [{ name: 'Get on the shelf', goal: 40 }, { name: 'Grow the street', goal: 95 }, { name: 'The festive rush', goal: 150 }];
+const ACTS = [{ name: 'Get on the shelf', goal: 55 }, { name: 'Grow the street', goal: 95 }, { name: 'The festive rush', goal: 150 }];
 const MODES = { easy: { cash: 105000, bills: 14000 }, normal: { cash: 84000, bills: 16500 }, hard: { cash: 84000, bills: 18000 } };
 const SEASON = [1, 1, 1, 1.05, 1.05, 1, 0.95, 1, 1.05, 1.75, 1.25, 1.2]; // October is the festival
 
@@ -106,9 +106,12 @@ function create(o) {
     if (W.food < 0.02) out.push({ bad: 0.16, t: 'A pattern gets looks, but shoppers can’t tell what’s inside.', fix: 'Show the snack.' });
     const good = L.stand > 0.62 ? `Nobody else on that shelf is ${say(d.col)}, so you’re easy to find.` : L.name > 0.8 ? 'The name reads from across the aisle.' : W.food > 0.15 ? 'You can see what you’re buying.' : W.dear < 0.9 ? 'The price feels like a bargain.' : 'Nothing is badly wrong here.';
     out.sort((a, b) => b.bad - a.bad);
-    return { shop, notice: L.notice, want: W.p, bad: out[0] || null, good, all: out };
+    return { i, shop, notice: L.notice, want: W.p, bad: out[0] || null, good, all: out };
   };
   const say = c => ({ sky: 'sky blue', navy: 'navy blue' }[c] || c), cap = s => (s = say(s))[0].toUpperCase() + s.slice(1);
+
+  // the colour that would have been noticed most across every shop you sell in
+  G.bestColour = () => { const op = S.shops.map((s, i) => i).filter(i => S.shops[i].open), all = op.reduce((a, i) => a + SHOPS[i].n, 0), score = c => op.reduce((a, i) => a + G.look(i, { ...D(), col: c }).notice * SHOPS[i].n, 0) / all; const top = COLS.map(([c]) => [c, score(c)]).sort((a, b) => b[1] - a[1])[0]; return { col: say(top[0]), n: Math.round(top[1] * 100), mine: Math.round(score(D().col) * 100), same: top[0] === D().col }; };
 
   /* ---------- events: every one is a choice ---------- */
   const inr = x => G.fmt ? G.fmt(x) : '₹' + Math.round(x).toLocaleString('en-IN');
@@ -278,7 +281,7 @@ function pic(c, id, y, k, ink, body) {
   c.restore();
 }
 function rawPack(c, d) {
-  const body = seen(d), ink = inkOn(body), sh = d.shape || 'bag', tw = sh === 'can' ? 36 : 44;
+  const body = seen(d), ink = inkOn(body), sh = d.shape || 'bag', tw = sh === 'can' ? 34 : sh === 'pouch' ? 38 : 40;
   outline(c, sh); c.fillStyle = body; c.fill(); c.save(); outline(c, sh); c.clip();
   if (d.pic === 'pattern') { c.fillStyle = mix(body, ink === '#ffffff' ? '#ffffff' : '#000000', 0.2); for (let i = -4; i < 6; i++) { c.beginPath(); c.moveTo(-34, i * 18 - 40); c.lineTo(34, i * 18 - 62); c.lineTo(34, i * 18 - 53); c.lineTo(-34, i * 18 - 31); c.fill(); } }
   if (d.fin === 'kraft') { c.fillStyle = 'rgba(80,50,20,.22)'; for (let i = 0; i < 26; i++) c.fillRect(-28 + i * 23 % 56, -78 + i * 31 % 76, 3, 1); }
@@ -369,9 +372,13 @@ function shopFront(c, i, s, up, lit) {
   const nm = SHOPS[i].name.toUpperCase(); box(c, 22, -4, SW - 44, 19, 3, s.open ? '#fff' : '#d4d4d8', 2.4); text(c, nm, SW / 2, 6.4, 10.5, INK);
   if (up) { box(c, SW - 19, 126, 14, 20, 2, '#f33fab', 1.8); }
 }
-function shutter(c, k) { // k: 1 closed, 0 fully open
-  if (k <= 0) return; const h = (SH - 34) * k; c.save(); c.beginPath(); c.rect(2, 30, SW - 4, h); c.clip(); c.fillStyle = '#cbd5e1'; c.fillRect(0, 28, SW, SH); c.strokeStyle = '#94a3b8'; c.lineWidth = 2; for (let y = 36 - (1 - k) * 30; y < SH; y += 9) { c.beginPath(); c.moveTo(0, y); c.lineTo(SW, y); c.stroke(); } c.restore(); c.fillStyle = INK; c.fillRect(2, 28 + h, SW - 4, 4);
-  if (k > 0.95) { const x = SW / 2, y = 88; c.lineWidth = 4; c.strokeStyle = INK; c.beginPath(); c.arc(x, y - 8, 8, Math.PI, 0); c.lineTo(x + 8, y); c.moveTo(x - 8, y - 8); c.lineTo(x - 8, y); c.stroke(); box(c, x - 13, y - 2, 26, 20, 3, '#fde047', 2.6); dot(c, x, y + 7, 2.6, INK); }
+function shutter(c, k, i, riv) { // k: 1 closed, 0 fully open
+  if (k <= 0) return; const h = (SH - 34) * k; c.save(); c.beginPath(); c.rect(2, 30, SW - 4, h); c.clip(); const tint = mix(LOOKS[i].aw[0], '#dbe2ea', 0.62); c.fillStyle = tint; c.fillRect(0, 28, SW, SH); c.strokeStyle = mix(tint, '#1e293b', 0.22); c.lineWidth = 2; for (let y = 36 - (1 - k) * 30; y < SH; y += 9) { c.beginPath(); c.moveTo(0, y); c.lineTo(SW, y); c.stroke(); } c.restore(); c.fillStyle = INK; c.fillRect(2, 28 + h, SW - 4, 4);
+  if (k > 0.95) { // a poster for a rival, and something asleep on the step
+    c.save(); c.translate(i % 2 ? 132 : 38, 100); c.rotate(i % 2 ? 0.07 : -0.06); box(c, -17, -31, 34, 46, 1, '#fff', 2); c.fillStyle = mix(HEX[riv.col], '#ffffff', 0.6); c.fillRect(-15, -29, 30, 42); pack(c, riv, 0, 10, 0.42); c.restore();
+    if (i === 2) { c.save(); c.translate(128, 151); c.lineWidth = 2; c.strokeStyle = INK; c.beginPath(); c.ellipse(0, 0, 17, 9, 0, Math.PI, 0); c.lineTo(17, 4); c.lineTo(-17, 4); c.closePath(); c.fillStyle = '#fb923c'; c.fill(); c.stroke(); poly(c, [[-22, -9], [-20, -14], [-16, -10], [-13, -14], [-11, -8]], '#fb923c', 2); dot(c, -16, -3, 7, '#fb923c', 2); c.beginPath(); c.arc(-19, -3, 1.6, 0, 3.1); c.moveTo(-11.4, -3); c.arc(-13, -3, 1.6, 0, 3.1); c.moveTo(16, 2); c.quadraticCurveTo(24, 0, 20, -8); c.lineWidth = 1.7; c.stroke(); text(c, 'z z', -10, -23, 9, INK); c.restore(); }
+    else { const X = i === 1 ? 26 : 30; box(c, X - 9, 136, 18, 18, 2, '#c2410c', 2); for (const a of [-7, 0, 7]) { c.beginPath(); c.ellipse(X + a, 128 - (a ? 0 : 5), 4, 9, a / 12, 0, 7); c.fillStyle = '#4d7c0f'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = INK; c.stroke(); } }
+    const x = SW / 2, y = 88; c.lineWidth = 4; c.strokeStyle = INK; c.beginPath(); c.arc(x, y - 8, 8, Math.PI, 0); c.lineTo(x + 8, y); c.moveTo(x - 8, y - 8); c.lineTo(x - 8, y); c.stroke(); box(c, x - 13, y - 2, 26, 20, 3, '#fde047', 2.6); dot(c, x, y + 7, 2.6, INK); }
 }
 
 /* ---------- sounds, made in code ---------- */
@@ -408,7 +415,7 @@ function SnackGame(out) {
   /* ---------- where things stand ---------- */
   function resize() {
     const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return; W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); bgKey = '';
-    if (W / H < 1.25) { const need = 458, s = Math.min(W / 390, H / need), uw = W / s, uh = H / s, x0 = (uw - 390) / 2, pav = 17, road = 38, sky = uh - (SH * 2 + pav * 2 + road + 6);
+    if (Math.min(W / 390, H / 456) > Math.min(W / 940, H / 330) * 1.25) { const need = 456, s = Math.min(W / 390, H / need), uw = W / s, uh = H / s, x0 = (uw - 390) / 2, pav = 17, road = 38, sky = uh - (SH * 2 + pav * 2 + road + 6);
       const y1 = sky, y2 = sky + SH + pav + road + 6; geo = { tall: true, s, uw, uh, shops: [[x0 + 5, y1], [x0 + 213, y1], [x0 + 5, y2], [x0 + 213, y2]], fac: [uw / 2, sky], roadY: y1 + SH + pav + road - 9, pav, road: [y1 + SH + pav, road], midX: uw / 2, ground: sky }; }
     else { const s = Math.min(W / 940, H / 330), uw = W / s, uh = H / s, pav = 20, road = 44, y = uh - road - pav - SH, x0 = (uw - 910) / 2; geo = { tall: false, s, uw, uh, shops: [0, 1, 2, 3].map(i => [x0 + 184 + i * 184, y]), fac: [x0 + 84, y + SH], roadY: uh - 12, pav, road: [uh - road, road], midX: x0 + 84, ground: y + SH - 26 }; }
   }
@@ -431,8 +438,24 @@ function SnackGame(out) {
     if (g.tall) { c.fillStyle = '#4b5563'; c.fillRect(g.midX - 17, base, 34, g.road[0] - base + 6); }
     c.fillStyle = '#d6c6a5'; c.fillRect(0, g.road[0] - g.pav, g.uw, g.pav); if (g.tall) { c.fillStyle = '#d6c6a5'; c.fillRect(0, g.uh - g.pav, g.uw, g.pav); c.fillStyle = '#4b5563'; c.fillRect(g.midX - 17, g.road[0] - g.pav - 2, 34, g.pav + 4); }
     c.fillStyle = '#4b5563'; c.fillRect(0, g.road[0], g.uw, g.road[1]); c.fillStyle = '#111'; c.fillRect(0, g.road[0] - 2, g.uw, 2.4); c.fillStyle = '#fde047'; for (let x = 6; x < g.uw; x += 34) c.fillRect(x, g.road[0] + g.road[1] / 2 - 1.5, 17, 3);
+    if (!g.tall) S.shops.forEach((s, i) => flats(c, i, g.shops[i][0], g.shops[i][1] + 14, floors()));
     factory(c, S);
     S.shops.forEach((s, i) => { c.save(); c.translate(...g.shops[i]); shopBack(c, i, s, S.up.sign); c.restore(); });
+  }
+  // homes above the shops, when there's room for them
+  const floors = () => geo.tall ? 0 : Math.max(0, Math.min(2, Math.floor((geo.shops[0][1] - 34) / 52)));
+  const winAt = (i, f, k) => [20 + k * 48, -(f + 1) * 52 + 10];
+  function flats(c, i, x, y, n) {
+    n -= n > 1 && (i === 1 || i === 3) ? 1 : 0; if (n < 1) return; const h = n * 52, col = ['#fecaca', '#fef3c7', '#bfdbfe', '#fed7aa'][i]; c.save(); c.translate(x, y); box(c, 4, -h, SW - 8, h + 4, 0, col, 3); box(c, -1, -h - 6, SW + 2, 9, 1, '#fff', 2.6);
+    for (let f = 0; f < n; f++) for (let k = 0; k < 3; k++) { const [wx, wy] = winAt(i, f, k); box(c, wx, wy, 30, 27, 2, '#93c5fd', 2.4); c.fillStyle = '#fff'; c.fillRect(wx + 14, wy + 1, 2, 25); if ((i + f + k) % 3 === 0) { box(c, wx - 3, wy + 24, 36, 8, 1, '#c2410c', 2); for (let q = 0; q < 4; q++) dot(c, wx + 3 + q * 8, wy + 23, 4.4, q % 2 ? '#65a30d' : '#4d7c0f', 1.4); } }
+    if (i === 0) { box(c, 116, -h - 34, 32, 26, 3, '#1f2937', 2.4); box(c, 113, -h - 38, 38, 6, 2, '#374151', 2); } // water tank
+    if (i === 2) { c.lineWidth = 2; c.strokeStyle = INK; c.beginPath(); c.moveTo(40, -h - 6); c.lineTo(40, -h - 34); c.moveTo(28, -h - 32); c.lineTo(52, -h - 32); c.moveTo(31, -h - 25); c.lineTo(49, -h - 25); c.stroke(); }
+    c.restore();
+  }
+  function homes(c) { // lights at dusk, washing in the wind
+    const n0 = floors(); if (!n0) return; const lit = clamp((sky - 0.74) * 8);
+    geo.shops.forEach(([x, y], i) => { const n = n0 - (n0 > 1 && (i === 1 || i === 3) ? 1 : 0); c.save(); c.translate(x, y + 14); if (lit) { c.globalAlpha = lit; c.fillStyle = '#fde047'; for (let f = 0; f < n; f++) for (let k = 0; k < 3; k++) if ((i * 5 + f * 3 + k * 7) % 4) { const [wx, wy] = winAt(i, f, k); c.fillRect(wx + 1.6, wy + 1.6, 12, 23.6); c.fillRect(wx + 16.4, wy + 1.6, 12, 23.6); } c.globalAlpha = 1; }
+      if (i % 2) { const ty = -n * 52 - 26; c.lineWidth = 2; c.strokeStyle = INK; c.beginPath(); c.moveTo(18, ty + 20); c.lineTo(18, ty); c.quadraticCurveTo(80, ty + 7, 146, ty); c.lineTo(146, ty + 20); c.stroke(); ['#f33fab', '#fff', '#38bdf8', '#fde047'].forEach((q, k) => { const w = STILL ? 0 : Math.sin(now * 2 + k) * 2.4, a = 34 + k * 27, b = ty + 4; poly(c, [[a, b], [a + 17, b], [a + 17 + w, b + 15], [a + w, b + 15]], q, 1.8); }); } c.restore(); });
   }
   function factory(c, S) {
     const g = geo, k = g.tall ? clamp(g.fac[1] / 96, 0.62, 1.05) : 1.12; c.save(); c.translate(g.fac[0], g.fac[1]); c.scale(k, k);
@@ -451,6 +474,7 @@ function SnackGame(out) {
     { const sx = 24 + sky * (g.uw - 48), hh = g.tall ? g.ground : g.ground * 0.8, sy = hh * 0.95 - Math.sin(clamp(sky, 0.03, 0.97) * Math.PI) * hh * 0.7; if (!S.rain || view !== 'run') dot(c, sx, sy, 13, sky > 0.93 ? '#fef9c3' : '#fde047', 2.4); }
     if (!STILL) { c.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 3; i++) { const x = (now * (5 + i * 2) + i * 170) % (g.uw + 80) - 40, y = 12 + i * 13; c.beginPath(); c.ellipse(x, y, 17, 6, 0, 0, 7); c.ellipse(x + 9, y - 4, 10, 6, 0, 0, 7); c.fill(); } }
     c.save(); c.scale(1 / g.s / dpr, 1 / g.s / dpr); c.drawImage(bg, 0, 0); c.restore();
+    homes(c);
     // factory life: smoke, crates in the window
     { const k = g.tall ? clamp(g.fac[1] / 96, 0.62, 1.05) : 1.12, n = Math.round(stock); c.save(); c.translate(g.fac[0], g.fac[1]); c.scale(k, k);
       if (!STILL) for (let i = 0; i < 4; i++) { const t = (now * 0.45 + i / 4) % 1; c.globalAlpha = (1 - t) * (conveyor > 0 ? 0.95 : 0.5); dot(c, 41.5 + Math.sin(t * 5 + i) * 4 + t * 14, -95 - t * 26, 4 + t * 7, '#fff'); } c.globalAlpha = 1;
@@ -461,7 +485,7 @@ function SnackGame(out) {
     S.shops.forEach((s, i) => {
       const [x, y] = g.shops[i], sq = squash[i] = Math.max(0, squash[i] - dt * 3.4); shutters[i] += ((s.open && !(view === 'end' && S.over === 'broke') ? 0 : 1) - shutters[i]) * Math.min(1, dt * 5); c.save(); c.translate(x + SW / 2, y + SH); if (sq && !STILL) c.scale(1 + Math.sin(sq * 9) * sq * 0.03, 1 - Math.sin(sq * 9) * sq * 0.05); c.translate(-SW / 2, -SH);
       if (shutters[i] < 0.98) shelf(c, i, s, S);
-      shopFront(c, i, s, S.up.sign && s.open); shutter(c, shutters[i] < 0.02 ? 0 : shutters[i]); if (shutters[i] > 0.02) { c.save(); c.beginPath(); c.rect(-10, -10, SW + 20, 44); c.clip(); shopFront(c, i, s); c.restore(); }
+      shopFront(c, i, s, S.up.sign && s.open); shutter(c, shutters[i] < 0.02 ? 0 : shutters[i], i, s.riv[1]); if (shutters[i] > 0.02) { c.save(); c.beginPath(); c.rect(-10, -10, SW + 20, 44); c.clip(); shopFront(c, i, s); c.restore(); }
       if (view === 'run' && s.open && T.queue.includes(i)) { const k = Math.sin(now * 8) * (STILL ? 0 : 2); poly(c, [[SW / 2 - 9, -26 + k], [SW / 2 + 9, -26 + k], [SW / 2, -14 + k]], '#f33fab', 2.4); }
       const od = view === 'run' && T.orders.find(o => o.st === 1 && o.i === i); if (od) { const w = STILL ? 0 : Math.sin(now * 22) * 0.05, left = 1 - od.t / od.len; c.save(); c.translate(SW / 2, 44); c.rotate(w); box(c, -62, -15, 124, 31, 6, '#f33fab', 2.8); c.fillStyle = '#fff'; c.fillRect(-57, 7, 114, 5); c.fillStyle = INK; c.fillRect(-57, 7, 114 * left, 5); text(c, 'Party! 3 crates, cash', 0, -4, 10.6, INK); c.restore(); }
       c.restore();
@@ -522,7 +546,7 @@ function SnackGame(out) {
     e.on = (k, p) => { const quiet = view === 'title'; const i = p.i;
       if (k === 'buy') { const [x, y] = slotAt(i); squash[i] = Math.max(squash[i], 0.5); if (quiet) return bits(x, y, 3, ['#fde047', '#fff'], 40); const to = hudX(SHOPS[i].lag ? '.owed' : '.cash'); fx.push({ k: SHOPS[i].lag ? 'iou' : 'coin', t: 0, d: 0.62, x, y, tx: to[0], ty: to[1], end: () => pulse(SHOPS[i].lag ? '.owed' : '.cash') }); fx.push({ k: 'txt', t: 0, d: 0.9, x, y: y - 28, s: '+' + cash(p.money), c: SHOPS[i].lag ? '#475569' : INK }); bits(x, y, 4, ['#fde047', HEX[e.S.design.col], '#fff'], 45); if (SHOPS[i].lag) snd.iou(); else snd.coin(); if (hint && hint.i === i && e.S.shops[i].shelf > 3) hint = null; }
       else if (k === 'empty') { if (quiet) return; shake = 0.5; snd.miss(); squash[i] = 0.4; if (!helped) hint = { i, t: 'Tap here to send the van' }; }
-      else if (k === 'drop') { const [x, y] = slotAt(i), v = vanPos(e.T.van); for (let n = 0; n < Math.min(p.n, 4); n++) fx.push({ k: 'crate', t: -n * 0.3, d: 0.3, x: v.x, y: v.y - 20, tx: x, ty: y, c: HEX[e.S.design.col], end: n ? null : () => { squash[i] = 1; bits(x, y + 14, 8, ['#d6a567', '#fff', HEX[e.S.design.col]], 70); if (!quiet) snd.drop(); } }); }
+      else if (k === 'drop') { const [x, y] = slotAt(i), v = vanPos(e.T.van); for (let n = 0; n < Math.min(p.n, 4); n++) fx.push({ k: 'crate', t: -n * 0.3, d: 0.3, x: v.x, y: v.y - 20, tx: x, ty: y, c: HEX[e.S.design.col], end: n ? null : () => { squash[i] = 1; bits(x, y + 14, 8, ['#d6a567', '#fff', HEX[e.S.design.col]], 70); if (!quiet) snd.drop(); } }); if (hint && hint.i === i) hint = null; }
       else if (k === 'ring') { if (!quiet) { snd.ring(); say(`Party order at the ${SHOPS[i].name}. Three crates, cash.`); } }
       else if (k === 'late') { if (!quiet) { snd.miss(); fx.push({ k: 'txt', t: 0, d: 1.1, x: geo.shops[i][0] + SW / 2, y: geo.shops[i][1] + 44, s: 'Too late', z: 14, c: '#be123c' }); } }
       else if (k === 'order') { const [x, y] = slotAt(i); bits(x, y - 10, 26, ['#fde047', '#f33fab', '#bef264', '#fff'], 130); if (quiet) return; const to = hudX('.cash'); for (let n = 0; n < 7; n++) fx.push({ k: 'coin', t: -n * 0.12, d: 0.6, x: x + n * 4 - 12, y, tx: to[0], ty: to[1], end: () => { pulse('.cash'); snd.coin(); } }); fx.push({ k: 'txt', t: 0, d: 1.3, x: geo.shops[i][0] + SW / 2, y: y - 34, s: 'Party! +' + cash(p.money), z: 15 }); }
@@ -549,7 +573,7 @@ function SnackGame(out) {
   let tiny = null;
   function drawDesign(dt) {
     const c = ctx; desPop = Math.max(0, desPop - dt * 2.6); squint += ((squintOn ? 1 : 0) - squint) * Math.min(1, dt * 9); c.setTransform(dpr, 0, 0, dpr, 0, 0); const tall = H > W * 0.75, fz = Math.min(2.3, H / 190); closeup(c, W, H, desShop, des, E().S, { sy: tall ? 0.66 : 0.8, folk: () => { // three shoppers looking up at the shelf
-      for (let i = 0; i < 3; i++) { const t = now * 0.7 + i * 2.1, x = W * (0.2 + i * 0.3) + (STILL ? 0 : Math.sin(t) * W * 0.05); c.save(); c.translate(x, H + (tall ? 6 : 34) * fz / 2); c.scale(fz * (Math.cos(t) > 0 ? 1 : -1), fz); person(c, { look: [1207, 389, 2570][i], rider: desShop === 1, gx: STILL ? 0 : Math.sin(t * 2.3) * 3, gy: -2.6 }, 0, true); c.restore(); } } });
+      for (let i = 0; i < 3; i++) { const t = now * 0.7 + i * 2.1, x = W * (0.2 + i * 0.3) + (STILL ? 0 : Math.sin(t) * W * 0.05); c.save(); c.translate(x, H + (tall ? 6 : 48) * fz / 2); c.scale(fz * (Math.cos(t) > 0 ? 1 : -1), fz); person(c, { look: [1207, 389, 2570][i], rider: desShop === 1, gx: STILL ? 0 : Math.sin(t * 2.3) * 3, gy: -2.6 }, 0, true); c.restore(); } } });
     if (squint > 0.02) { // a blur made by shrinking the picture, which every browser can do
       const n = 1 + squint * 21; tiny = tiny || document.createElement('canvas'); tiny.width = Math.max(8, W / n); tiny.height = Math.max(8, H / n); const z = tiny.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(cv, 0, 0, tiny.width, tiny.height); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(tiny, 0, 0, W, H); c.fillStyle = INK; const lid = H * 0.13 * squint; c.fillRect(0, 0, W, lid); c.fillRect(0, H - lid, W, lid);
     }
@@ -579,9 +603,8 @@ function SnackGame(out) {
     full(false); G = null; paused = false; const dare = link(), run = store.get('run', null), total = Object.values(store.get('stars', {})).reduce((a, b) => a + b, 0), dd = store.get('daily', {}), done = dd.day === today();
     cfg = store.get('cfg', { name: 'Munjo', shape: 'bag', mode: 'normal', cur: /India|Calcutta|Kolkata/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'INR' : 'USD' }); cfg.daily = 0; cfg.dare = null; if (total < SHAPES[cfg.shape].need) cfg.shape = 'bag'; cur = cfg.cur; cfg.design = store.get('design', { col: 'pink', size: 2, pic: 'food', fin: 'gloss', price: 1 }); cfg.design.shape = cfg.shape; attract = null; demo(); go('title'); mute();
     put(`${dare ? `<p class="sg-dare">Your friend scored ${dare.score}. Same street, same luck. Beat it.</p>` : ''}<div class="sg-t"><div><h2>Get your snack noticed. Don’t run out of cash.</h2><div class="sg-row"><label class="sg-name"><span>Your brand</span><input maxlength="9" value="${esc(cfg.name)}" autocomplete="off" spellcheck="false"></label><button type="button" class="btn sg-go" data-go>${dare ? 'Take the dare' : run ? 'New game' : 'Play'}</button></div>
-<div class="sg-row two">${run && !dare ? `<button type="button" class="btn w" data-res>Carry on: ${MONTHS[Math.min(11, run.S.m)]}</button>` : ''}<button type="button" class="btn w" data-day>${done ? `Today’s street: ${dd.stars} star${dd.stars === 1 ? '' : 's'}` : 'Today’s street'}</button></div></div>
-<div><fieldset class="sg-packs"><legend>Pack <small>${total} star${total === 1 ? '' : 's'} earned</small></legend>${Object.keys(SHAPES).map(k => `<label class="${total < SHAPES[k].need ? 'no' : ''}"><input type="radio" name="sg-shape" value="${k}"${k === cfg.shape ? ' checked' : ''}${total < SHAPES[k].need ? ' disabled' : ''}><span><canvas width="120" height="150" data-pk="${k}"></canvas><b>${total < SHAPES[k].need ? SHAPES[k].need + ' stars' : SHAPES[k].name}</b></span></label>`).join('')}</fieldset>
-<div class="sg-sets"><label>Level <select data-mode>${[['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']].map(m => `<option value="${m[0]}"${m[0] === cfg.mode ? ' selected' : ''}>${m[1]}</option>`).join('')}</select></label><label>Money <select data-cur>${[['INR', '₹ Rupees'], ['USD', '$ Dollars'], ['GBP', '£ Pounds']].map(m => `<option value="${m[0]}"${m[0] === cur ? ' selected' : ''}>${m[1]}</option>`).join('')}</select></label></div></div></div>`, 'title', false);
+<div class="sg-row two">${run && !dare ? `<button type="button" class="btn sg-res" data-res>Carry on: ${MONTHS[Math.min(11, run.S.m)]}</button>` : ''}<button type="button" class="btn w" data-day>${done ? `Today’s street: ${dd.stars} star${dd.stars === 1 ? '' : 's'}` : 'Today’s street'}</button><label class="sg-set"><span class="sr">Level</span><select data-mode>${[['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']].map(m => `<option value="${m[0]}"${m[0] === cfg.mode ? ' selected' : ''}>${m[1]}</option>`).join('')}</select></label><label class="sg-set"><span class="sr">Money</span><select data-cur>${[['INR', '₹ INR'], ['USD', '$ USD'], ['GBP', '£ GBP']].map(m => `<option value="${m[0]}"${m[0] === cur ? ' selected' : ''}>${m[1]}</option>`).join('')}</select></label></div></div>
+<div><fieldset class="sg-packs"><legend>Pack <small>${total} star${total === 1 ? '' : 's'} earned</small></legend>${Object.keys(SHAPES).map(k => `<label class="${total < SHAPES[k].need ? 'no' : ''}"><input type="radio" name="sg-shape" value="${k}"${k === cfg.shape ? ' checked' : ''}${total < SHAPES[k].need ? ' disabled' : ''}><span><canvas width="120" height="150" data-pk="${k}"></canvas><b>${total < SHAPES[k].need ? SHAPES[k].need + ' stars' : SHAPES[k].name}</b></span></label>`).join('')}</fieldset></div></div>`, 'title', false);
     const thumbs = () => $$('[data-pk]').forEach(k => { const c = k.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 120, 150); c.translate(60, 142); c.scale(1.62, 1.62); rawPack(c, { ...cfg.design, shape: k.dataset.pk, name: cfg.name, fin: 'gloss' }); }); thumbs(); if (document.fonts && document.fonts.load) document.fonts.load('800 20px "Plus Jakarta Sans"').then(() => { sprites.clear(); if (view === 'title') thumbs(); }, () => {});
     const read = () => { cfg.name = $('.sg-name input').value.replace(/[<>&"]/g, '').trim().slice(0, 9) || 'Munjo'; const s = $('[name=sg-shape]:checked'); if (s) cfg.shape = s.value; cfg.mode = $('[data-mode]').value; cur = cfg.cur = $('[data-cur]').value; cfg.design.shape = cfg.shape; attract.S.design = { ...cfg.design, name: cfg.name }; bgKey = ''; thumbs(); };
     panel.oninput = read; const begin = f => { read(); panel.oninput = null; store.set('cfg', { name: cfg.name, shape: cfg.shape, mode: cfg.mode, cur: cfg.cur }); snd.wake(); snd.tap(); f(); };
@@ -631,12 +654,12 @@ function SnackGame(out) {
   function batch() {
     const S = G.S, L = S.log[S.log.length - 1], have = G.stock(), onShelf = S.shops.reduce((a, s) => a + s.shelf, 0); go('plan'); S.evDone = true; save();
     const tip = !L ? 'Nobody knows you yet. Most first months sell 5 to 15 crates.' : S.m === 9 ? `Festival month. Last month ${L.sold + L.missed} crates were wanted, and this one is far busier.` : `Last month people wanted ${L.sold + L.missed} crates.${S.reel > 1 ? ' The reel will bring more.' : ''}${S.m === 8 ? ' The festival is next month.' : ''}`;
-    put(`<h2 tabindex="-1" data-f>How many crates will you make?</h2><p>${tip}${have + onShelf ? ` You have ${have} left, plus ${onShelf} on shelves.` : ''}</p><div class="sg-op four">${BATCH.map((q, i) => { const c = G.batchCost(q); return `<button type="button" data-q="${q}"${c > S.cash ? ' disabled' : ''}><b>${q}</b><small>${cash(c)}</small><small>${small(G.unit(q))} a pack</small></button>`; }).join('')}</div><div class="sg-foot"><button type="button" class="lnk" data-q="0">Make none</button><span>${cash(G.bills())} of bills at month end</span></div>`, 'batch');
+    put(`<h2 tabindex="-1" data-f>How many crates will you make?</h2><p>${tip}${have + onShelf ? ` You have ${have} left, plus ${onShelf} on shelves.` : ''}</p><div class="sg-op four">${BATCH.map((q, i) => { const c = G.batchCost(q); return `<button type="button" data-q="${q}"${c > S.cash ? ' disabled' : ''}><b>${q}</b><small>${cash(c)}</small><small>${small(G.unit(q))} each</small></button>`; }).join('')}</div><div class="sg-foot"><button type="button" class="lnk" data-q="0">Make none</button><span>${cash(G.bills())} of bills at month end</span></div>`, 'batch');
     $$('[data-q]').forEach(b => b.onclick = () => { const q = +b.dataset.q; if (!q && !have && !onShelf && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sure? You have nothing to sell'; return; } if (!G.run(q)) return; if (q) { snd.make(); conveyor = 1.6; } day(); });
   }
   function day() {
     acc = 0; const S = G.S, op = S.shops.map((s, i) => i).filter(i => S.shops[i].open); go('run'); G.T.wait = S.m === 0 ? 2.6 : 1.5;
-    put(`<div class="sg-day n${op.length}">${op.map((i, k) => `<button type="button" data-send="${i}"><b>${SHOPS[i].name}</b><span class="pips"></span><kbd>${k + 1}</kbd></button>`).join('')}</div><div class="sg-foot"><span data-live></span><button type="button" class="lnk" data-speed>${speed === 1 ? 'Faster' : 'Normal speed'}</button></div>`, 'day', false);
+    put(`<div class="sg-day n${op.length}">${op.map((i, k) => `<button type="button" data-send="${i}"><b>${SHOPS[i].name}</b><span class="pips"></span><kbd>${k + 1}</kbd></button>`).join('')}${S.shops.map((s, i) => s.open ? '' : `<div class="sg-shut"><b>${SHOPS[i].name}</b>Not selling here yet</div>`).join('')}</div><div class="sg-foot"><span data-live></span><button type="button" class="lnk" data-speed>${speed === 1 ? 'Faster' : 'Normal speed'}</button></div>`, 'day', false);
     $$('[data-send]').forEach(b => b.onclick = () => send(+b.dataset.send)); $('[data-speed]').onclick = e => { speed = speed === 1 ? 2 : 1; e.currentTarget.textContent = speed === 1 ? 'Faster' : 'Normal speed'; }; dayButtons(); el.focus({ preventScroll: true });
     if (S.m === 9) toast('Festival rush!');
   }
@@ -649,10 +672,13 @@ function SnackGame(out) {
   /* ---------- month end ---------- */
   function tally() {
     const T = G.T, L = G.close(), S = G.S; go('tally'); const rv = S.shops.map((s, i) => ({ i, s })).filter(x => x.s.open && T.by[x.i].n).map(x => ({ ...G.review(x.i), i: x.i, by: T.by[x.i] })), worst = rv.slice().sort((a, b) => (b.bad ? b.bad.bad : 0) - (a.bad ? a.bad.bad : 0))[0];
-    const line = worst && worst.bad ? `<b>${worst.bad.t}</b> ${worst.bad.fix}` : worst ? `<b>${worst.good}</b>` : '';
+    const at = i => SHOPS[i].name, notes = []; // a different note each month, starting with whatever cost the most
+    if (L.missed > 5) notes.push(G.stock() ? `<b>${L.missed} people found an empty shelf while crates sat in the factory.</b> Send the van before the last pack goes.` : `<b>${L.missed} people wanted your pack and there was none left.</b> Make a bigger batch.`);
+    rv.forEach(x => x.all.forEach(y => notes.push([y.bad, `<b>${at(x.i)}: ${y.t[0].toLowerCase() === y.t[0] ? y.t : y.t}</b> ${y.fix}`]))); const lead = typeof notes[0] === 'string' ? notes.shift() : '', rest = notes.sort((a, b) => b[0] - a[0]).map(n => n[1]);
+    const line = lead && L.m % 2 ? lead : rest.length ? rest[Math.floor(L.m / 2) % rest.length] : lead || (worst ? `<b>${at(worst.i)}: ${worst.good}</b>` : '');
     if (L.cash >= 0) snd.till(); else snd.bad(); save();
     put(`<h2 tabindex="-1" data-f>${MONTHS[L.m]}: ${L.sold} crates sold</h2><div class="sg-tal"><dl><div><dt>Cash in</dt><dd class="g">${cash(L.got + L.inCash)}</dd></div>${L.makeCost ? `<div><dt>Making packs</dt><dd>${cash(-L.makeCost)}</dd></div>` : ''}<div><dt>Rent, wages, bills</dt><dd>${cash(-L.bills)}</dd></div>${L.iou ? `<div class="i"><dt>Still to be paid</dt><dd>${cash(L.iou)}</dd></div>` : ''}${L.stale ? `<div class="r"><dt>Went stale</dt><dd>${L.stale} crates</dd></div>` : ''}</dl>
-<div class="sg-look">${rv.map(r => { const k = Math.round(r.by.saw / r.by.n * 10); return `<div><span>${SHOPS[r.i].name}</span><em aria-label="${k} in 10 shoppers noticed your pack">${Array.from({ length: 10 }, (_, j) => `<i${j < k ? ' class="y"' : ''}></i>`).join('')}</em></div>`; }).join('')}<small>Shoppers who noticed your pack</small></div></div><p class="sg-why">${line}${L.missed > 3 ? ` ${L.missed} people found the shelf empty.` : ''}</p><button type="button" class="btn sg-next" data-n>Next</button>`, 'tally');
+<div class="sg-look">${rv.map(r => { const k = Math.round(r.by.saw / r.by.n * 10); return `<div><span>${SHOPS[r.i].name}</span><em aria-label="${k} in 10 shoppers noticed your pack">${Array.from({ length: 10 }, (_, j) => `<i${j < k ? ' class="y"' : ''}></i>`).join('')}</em></div>`; }).join('')}<small>Shoppers who noticed your pack</small></div></div><p class="sg-why">${line}</p><button type="button" class="btn sg-next" data-n>Next</button>`, 'tally');
     say(`${MONTHS[L.m]}. ${L.sold} crates sold. Cash ${cash(S.cash)}.`);
     $('[data-n]').onclick = () => { snd.tap(); if (S.over === 'broke') return G.canLoan() ? bank() : end(); if (L.act) return curtain(L.act); move(); };
   }
@@ -680,7 +706,10 @@ function SnackGame(out) {
     go('end'); if (won) { snd.fan(); [0, 1, 2].forEach(i => { if (i < st) setTimeout(() => { snd.star(i); bits(geo.uw * (0.25 + i * 0.25), geo.uh * 0.2, 26, ['#fde047', '#f33fab', '#bef264', '#38bdf8'], 150); }, 500 + i * 420); }); } else snd.lose();
     const by = SHOPS.map((s, i) => S.log.reduce((a, l) => { a.n += l.by[i].n; a.saw += l.by[i].saw; a.empty += l.by[i].empty; return a; }, { i, n: 0, saw: 0, empty: 0 })).filter(b => b.n), tot = by.reduce((a, b) => a + b.n, 0), saw = by.reduce((a, b) => a + b.saw, 0), nt = Math.round(saw / Math.max(1, tot) * 100), sold = S.log.reduce((a, l) => a + l.sold, 0), missed = S.log.reduce((a, l) => a + l.missed, 0), owed = G.owedAll(), stale = S.log.reduce((a, l) => a + l.stale, 0);
     const why = won ? (st === 3 ? `Your brand is worth ${cash(w)}. You started with ${cash(G.start)}.` : `Your brand is worth ${cash(w)}. ${cash(G.start * (st === 2 ? 2 : 1.2))} gets you ${st === 2 ? 'three' : 'two'} stars.`) : owed > -S.cash ? `You were ${cash(-S.cash)} short while shops owed you ${cash(owed)}. You ran out of cash, not customers.` : stale + G.stock() > 15 ? `${stale + G.stock()} crates never got sold. Your cash was sitting in boxes.` : nt < 45 ? `Only ${nt} in 100 shoppers noticed your pack. You can’t sell what nobody sees.` : 'The bills came to more than your sales. You needed another shop, or a dearer pack.';
-    const rev = by.map(b => G.review(b.i)), notes = rev.map(r => `<li class="${r.bad ? '' : 'ok'}"><b>${SHOPS[SHOPS.findIndex(s => s.name.toLowerCase() === r.shop)].name}.</b> ${r.bad ? r.bad.t + ' ' + r.bad.fix : r.good}</li>`).join('');
+    const rev = by.map(b => G.review(b.i)), clash = rev.filter(r => r.bad && /too close|sits next/.test(r.bad.t)), nm = r => SHOPS[r.i].name.toLowerCase(), bc = G.bestColour(), li = (t, ok) => `<li class="${ok ? 'ok' : ''}">${t}</li>`;
+    let notes = clash.length > 1 ? li(`<b>${S.design.col === 'sky' ? 'Sky blue' : S.design.col[0].toUpperCase() + S.design.col.slice(1)} was already taken</b> at the ${clash.slice(0, -1).map(nm).join(', ')} and the ${nm(clash[clash.length - 1])}. Two packs in one colour read as one block.`) : '';
+    const told = {}; rev.forEach(r => { if (clash.length > 1 && clash.includes(r)) { r = { ...r, bad: r.all.filter(x => !/too close|sits next/.test(x.t))[0] }; if (!r.bad) return; } const t = r.bad ? r.bad.t + ' ' + r.bad.fix : r.good; if (told[t]) return; told[t] = 1; notes += li(`<b>${SHOPS[r.i].name}.</b> ${t}`, !r.bad); });
+    notes += bc.same || bc.n - bc.mine < 4 ? li(`<b>Your colour was right for this street.</b> About ${bc.mine} in 100 strangers would spot it.`, true) : li(`<b>Try ${bc.col} on this street.</b> About ${bc.n} in 100 strangers would spot it. Yours gets ${bc.mine}.`, true);
     const dare = cfg.dare ? (score > cfg.dare.score ? 'You beat your friend. ' : score === cfg.dare.score ? 'Level with your friend. ' : `Your friend still leads with ${cfg.dare.score}. `) : '';
     put(`<div class="sg-end"><div><div class="sg-stars" role="img" aria-label="${st} of 3 stars">${[0, 1, 2].map(i => `<svg viewBox="0 0 40 40" class="${i < st ? 'y' : ''}" style="animation-delay:${0.5 + i * 0.42}s"><path d="M20 3l5 11 12 1.500-9 8 2.500 12L20 29.500 9.500 35.500 12 23.500 3 15.500 15 14Z"/></svg>`).join('')}</div><h2 tabindex="-1" data-f>${won ? ['', 'You stayed open', 'A proper brand', 'King of the street'][st] : `Shut in ${MONTHS[S.m - 1]}`}</h2><p>${dare}${why}</p><p class="sg-sc"><b>${score}</b> points <b>${sold}</b> crates <b>${nt}%</b> noticed you${missed ? ` <b>${missed}</b> found it empty` : ''}</p>${fresh.length ? `<p class="sg-dare">New pack ready: ${SHAPES[fresh[0]].name}</p>` : ''}
 <div class="sg-row"><button type="button" class="btn" data-again>Play again</button><button type="button" class="btn w" data-same>Same street</button><button type="button" class="btn w" data-copy>Copy dare</button><button type="button" class="btn w" data-img>Save picture</button></div><div class="sg-msg" role="status"></div></div><div><h3>Your pack, looked at by a designer</h3><ul>${notes}</ul></div></div>`, 'end');

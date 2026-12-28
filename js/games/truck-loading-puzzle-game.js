@@ -109,9 +109,10 @@
     x.fillStyle = col[0]; x.fillRect(X, Y, W, H); x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(X + W / 2 - c * 0.13, Y, c * 0.26, Math.min(H, c * 0.34)); x.fillStyle = 'rgba(0,0,0,.09)'; x.fillRect(X, Y + H - c * 0.13, W, c * 0.13); x.strokeRect(X, Y, W, H);
     /* marks: weight as one, two or three weights, then glass or arrows */
     var list = []; for (z = 0; z < b.k; z++) list.push('kg'); if (b.g) list = ['glass']; if (b.u) list.push('up');
-    var s = Math.min(c * 0.36, W * 0.84 / list.length, H * 0.5), cy = Y + H * (H > c * 1.2 ? 0.56 : 0.54), vert = W < c * 1.3 && H > c * 1.5; if (vert) s = Math.min(c * 0.4, H * 0.8 / list.length);
+    var s = Math.min(c * 0.44, W * 0.9 / list.length, H * 0.56), cy = Y + H * (H > c * 1.2 ? 0.56 : 0.54), vert = W < c * 1.3 && H > c * 1.5; if (vert) s = Math.min(c * 0.46, H * 0.8 / list.length);
     list.forEach(function (n, j) { x.save(); var o_ = (j - (list.length - 1) / 2) * s * 1.05; x.translate(X + W / 2 + (vert ? 0 : o_), cy + (vert ? o_ : 0)); sym(x, n, s * 0.86); x.restore(); });
-    if (b.s) { var f = Math.max(9, c * 0.3); x.fillStyle = b.s === 1 ? '#bef264' : '#c4b5fd'; x.fillRect(X + 1, Y + 1, f * 1.2, f * 1.2); x.lineWidth = 1.5; x.strokeRect(X + 1, Y + 1, f * 1.2, f * 1.2); word(String(b.s), X + 1 + f * 0.6, Y + 1.5 + f * 0.62, f, '#000', 'center'); }
+    if (w > 1 && h > 1) { x.globalAlpha = 0.6; word(P.NAMES[(w * 7 + h * 3 + b.k * 11 + (b.s || 0) * 5 + (b.g ? 4 : 0)) % 40], X + W - c * 0.12, Y + H - c * 0.24, c * 0.2, '#000', 'right'); x.globalAlpha = 1; }
+    if (b.s) { var f = Math.max(11, c * 0.3); x.fillStyle = b.s === 1 ? '#bef264' : '#c4b5fd'; x.fillRect(X + 1, Y + 1, f * 1.2, f * 1.2); x.lineWidth = 1.5; x.strokeRect(X + 1, Y + 1, f * 1.2, f * 1.2); word(String(b.s), X + 1 + f * 0.6, Y + 1.5 + f * 0.62, f, '#000', 'center'); }
     if (o.turn) { x.beginPath(); x.arc(X + W - 2, Y + 2, 10, 0, 7); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 2; x.stroke(); x.save(); x.translate(X + W - 2, Y + 2); sym(x, 'turn', 13); x.restore(); }
     if (o.ring) { x.lineWidth = 7; x.strokeStyle = '#000'; x.strokeRect(X - 3, Y - 3, W + 6, H + 6); x.lineWidth = 3.5; x.strokeStyle = '#f33fab'; x.strokeRect(X - 3, Y - 3, W + 6, H + 6); }
   }
@@ -142,7 +143,7 @@
     if (!L || !G || !bg) return; clock += dt; var W = S.w, V = G.V, i, D = G.drag; x.clearRect(0, 0, W, S.h); x.drawImage(bg, 0, 0, W, S.h);
     /* the springs: more on one side, more lean */
     var want = V.bal && G.pl.length ? K.clamp(lean() * 0.035, -0.045, 0.045) : 0; G.tilt += (want - G.tilt) * Math.min(1, dt * 6); G.bump = Math.max(0, (G.bump || 0) - dt * 5); G.idle += dt;
-    var r = Math.max(13, L.c * 0.36), dx = 0; if (G.st === 'drive') { G.drive += dt; G.door = Math.max(0, 1 - G.drive * 3); var u = Math.max(0, G.drive - 0.75); dx = u < 0.25 ? u * 24 : -(Math.pow(u - 0.25, 2) * W * 1.7) + 6; if (still) dx = 0; if (u > 0 && !G.vroom) { G.vroom = 1; K.noise(160, 1, 0.5, 0, 420); K.note(70, 1, 'sawtooth', 0.13, 0, 150); } if (G.drive > (still ? 0.9 : 1.85)) { G.st = 'won'; won(); } }
+    var r = Math.max(13, L.c * 0.36), dx = G.st === 'won' && !still ? -9999 : 0; if (G.st === 'drive') { G.drive += dt; G.door = Math.max(0, 1 - G.drive * 3); var u = Math.max(0, G.drive - 0.75); dx = u < 0.25 ? u * 24 : -(Math.pow(u - 0.25, 2) * W * 1.7) + 6; if (still) dx = 0; if (u > 0 && !G.vroom) { G.vroom = 1; K.noise(160, 1, 0.5, 0, 420); K.note(70, 1, 'sawtooth', 0.13, 0, 150); } if (G.drive > (still ? 0.9 : 1.85)) { G.st = 'won'; won(); } }
     x.save(); x.translate(dx, (still ? 0 : Math.sin(G.bump * 9) * G.bump * 5)); var px = L.x + V.W * L.c / 2, py = L.road; x.translate(px, py); x.rotate(G.tilt); x.translate(-px, -py); van(true);
     var lit = null; if (G.st === 'play' && (D || G.keys)) lit = ghost();
     G.pl.slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }).forEach(function (p) { if (D && D.i === p.i) return; box(p.i, dt); });

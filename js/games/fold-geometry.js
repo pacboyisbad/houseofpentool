@@ -1,6 +1,7 @@
 // Folding a flat net into a box, done with real 3D vectors so every answer can be checked.
 // x = right, y = down, z = towards you. The printed side faces you when flat, so panels fold away from you.
-export function foldKit() {
+window.FOLDKIT = function () {
+  'use strict';
   const add = (a, b, k) => a.map((x, i) => x + b[i] * k), neg = a => a.map(x => -x || 0), key = a => a.map(x => Math.round(x) || 0).join();
   // panels: [{id, w, h, p: parent id, s: side of the parent it hangs on (r l t b)}], parents first
   const fold = ps => { const o = {}; for (const q of ps) { if (q.p == null) { o[q.id] = { O: [0, 0, 0], U: [1, 0, 0], V: [0, 1, 0], N: [0, 0, 1], X: 0, Y: 0 }; } else { const P = o[q.p], z = ps.find(k => k.id === q.p);
@@ -38,4 +39,4 @@ export function foldKit() {
     return { kind, level, ps, o, art, show: mix(show), truth };
   };
   return { fold, puzzle, axes, all, sign, see, ROT };
-}
+};
