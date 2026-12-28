@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../css/shell.css?v=1">
 <link rel="stylesheet" href="../css/foot.css?v=1">
 <link rel="stylesheet" href="../css/site.css?v=3">
-<style>.tool.wide{padding-top:26px}.gm{padding:clamp(14px,2vw,26px)}.gm h2{font-size:clamp(23px,2.5vw,32px);outline-offset:4px}.gm h2:focus{outline:none}.gm p{max-width:64ch}
+<style>.tool.wide{padding-top:26px}.gm{padding:clamp(14px,2vw,26px)}.gm h2{font-size:clamp(23px,2.5vw,32px);outline-offset:4px}.gm h2:focus{outline:none}.gm h2+p{margin-top:10px}.gm p{max-width:64ch}
 .gm-start{display:grid;gap:24px;align-items:center}@media(min-width:900px){.gm-start{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px}}
 .gm-start ol{padding-left:22px;margin:14px 0 18px;font-weight:600}.gm-start li{margin-bottom:6px}
 .gm-opts{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}.gm-opts legend{background:none;border:0;padding:0;font-size:15px;margin-bottom:8px;float:left;width:100%}.gm-opts legend+*{clear:both}
@@ -72,13 +72,13 @@
 
 </div></div></section>
 <section class="sec lime"><div class="wrap"><h2>Want to be the pack they find first?</h2><p class="lead">We design food, drink and home packs around the shelf they’ll actually sit on.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
-<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a><a class="card" href="../tools/pack-colour-contrast-checker"><h3>Pack colour contrast checker</h3><p>Check if text will be readable on your pack colour, including plain brown kraft board.</p></a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a><a class="card" href="../tools/colour-memory-shelf"><h3>Colour memory game</h3><p>See a pack for five seconds, then mix its colour from memory. How far off is your eye?</p></a><a class="card" href="../tools/pack-colour-contrast-checker"><h3>Pack colour contrast checker</h3><p>Check if text will be readable on your pack colour, including plain brown kraft board.</p></a></div></div></section>
 
 </main>
 <footer class="foot"><div class="wrap"><div class="cols">
 <div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
 <div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
-<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 78 free tools</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 86 free tools</a></li></ul></div>
 <div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
 <div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
@@ -142,7 +142,7 @@ function packArt(o) {
     '<rect x="-12" y="-12" width="24" height="24" rx="3"/>', '<path d="M0-15 4-4 15 0 4 4 0 15-4 4-15 0-4-4Z"/>', '<path d="M-14-5h28v10h-28zM-5-14h10v28h-10z"/>',
   ][o.m || 0];
   const n = o.name || '', half = Math.ceil(n.length / 2), t = (s, y, f) => `<text x="50" y="${y}" font-size="${f}" text-anchor="middle" font-weight="800" font-family="Plus Jakarta Sans,Arial,sans-serif" fill="${ink}">${s}</text>`;
-  const fit = (s, mx) => Math.min(mx, W / (s.length * 0.7)).toFixed(1), py = tall ? 104 : 88;
+  const fit = (s, mx) => Math.min(mx, W / (s.length * 0.78)).toFixed(1), py = tall ? 104 : 88;
   const words = o.big ? (() => { const a = n.slice(0, half), b = n.slice(half), f = +fit(a.length >= b.length ? a : b, 34); return t(a, top + f * 0.55, f) + t(b, top + f * 1.5, f); })() : t(n, top + 8, fit(n, 13.5));
   return `<svg viewBox="0 0 100 130" aria-hidden="true" focusable="false"><path d="${sh[0]}" fill="${c}" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/><path d="${sh[1]}" fill="${o.cap || '#fff'}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>${n ? words : ''}${o.big && n.length ? '' : `<g transform="translate(50 ${py})" fill="${o.pc || '#fff'}" stroke="#000" stroke-width="2.5">${pic}</g>`}</svg>`;
 }

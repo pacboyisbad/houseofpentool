@@ -54,7 +54,7 @@ export default {
     if (amb) warn.push(amb + ' codes hold both a 0 or 1 and a letter O or I. Read those out carefully on the phone.');
     if (!out.length) return { headline: [{ label: 'Codes made', value: '0' }], verdict: { tone: 'mid', text: 'Type at least one product to start.' } };
     return {
-      headline: [{ label: 'Codes made', value: h.num(out.length) }, { label: 'Longest code', value: long + ' characters' }],
+      headline: [{ label: 'Codes made', value: h.num(out.length) }, { label: 'Characters in the longest', value: String(long) }],
       verdict: warn.length ? { tone: 'mid', text: warn.join(' ') } : { text: 'Every code is unique and short enough for Shopify and Amazon.' },
       html: '<div class="card"><h2>Your SKU list</h2><div class="acts" style="margin:12px 0"><button type="button" class="btn" id="csv">Download CSV</button><button type="button" class="btn w" id="cps">Copy codes</button><span class="note" id="cm" role="status"></span></div><div class="skus" tabindex="0" role="region" aria-label="SKU list"><table class="rows"><thead><tr><th scope="col">SKU</th><th scope="col">What it is</th></tr></thead><tbody>' + out.map(x => '<tr><td>' + h.esc(x[0]) + '</td><td>' + h.esc(x[1]) + '</td></tr>').join('') + '</tbody></table></div></div>',
       after(el, h) {

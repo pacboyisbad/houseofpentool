@@ -12,7 +12,7 @@ export default {
   slug: 'brand-name-generator', short: 'Brand name generator', card: 'Name ideas for food, drink, beauty and home brands, with checks for label fit and how they sound.',
   group: 'brand', region: ['any', 'in', 'us', 'uk', 'eu', 'gulf'], color: 'rose',
   title: 'Brand Name Generator for Food, Beauty and Home',
-  desc: 'Free brand and product name generator for food, drink, beauty and home. Mixes Indian and English words, checks label fit and sound, and links to trademark searches.',
+  desc: 'Free brand and product name generator for food, drink, beauty and home. Mixes Indian and English words, checks label fit and sound.',
   h1: ['Brand name', 'generator.'],
   intro: 'Choose what you sell and how the name should feel. You’ll get twelve ideas at a time, each checked for label fit, sound and spelling. Save the ones you like.',
   inputs: [
@@ -69,7 +69,7 @@ export default {
     if (K.key !== key) {
       K.key = key;
       var ok = function (k) { return !k || k === 'any' || k.split(' ').indexOf(v.cat) > -1; };
-      var W = get('.wl [data-w]').filter(function (e) { return ok(e.dataset.k) && (!v.lang || e.dataset.l === v.lang); }).map(function (e) { return e.dataset.w; });
+      var W = get('.wl:not(.al):not(.el) [data-w]').filter(function (e) { return ok(e.dataset.k) && (!v.lang || e.dataset.l === v.lang); }).map(function (e) { return e.dataset.w; });
       var A = get('.al [data-w]').filter(function (e) { return !v.lang || e.dataset.l === v.lang; }).map(function (e) { return e.dataset.w; });
       var E = get('.el [data-w]').map(function (e) { return [e.dataset.w, e.dataset.k]; }).filter(function (e) { return !(v.lang === 'en' && (e[0] === 'Wala' || e[0] === 'Ghar')); });
       var pairE = E.filter(function (e) { return e[1] === 'pair'; }).map(function (e) { return e[0]; }), coinE = E.filter(function (e) { return e[1] === 'coin'; }).map(function (e) { return e[0]; });
@@ -83,6 +83,7 @@ export default {
         if (type === 'pair') { var z = rnd(); n = z < .45 ? pick(A) + ' ' + a : z < .7 ? a + ' ' + pick(pairE) : z < .85 && own ? pick(W) + ' ' + a : a + ' ' + pick(W); }
         else if (type === 'join') { var b = pick(W); n = own && rnd() < .5 ? b + a.toLowerCase() : a + b.toLowerCase(); }
         else { var end = pick(coinE); n = (/^[aeiou]/.test(end) ? a.replace(/[aeiou]+$/i, '') : a) + end; }
+        if (low(n) === low(a)) continue;
         var parts = n.toLowerCase().split(' ');
         if (got[n] || n.length < 3 || n.replace(/\s/g, '').length > v.max || (parts[1] && parts[0] === parts[1]) || (f && low(n).charAt(0) !== f)) continue;
         if (check(n).bad > (i > 3000 ? 3 : 1)) continue;

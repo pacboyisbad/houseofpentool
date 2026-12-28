@@ -61,7 +61,7 @@ export default {
   group: 'kit', region: ['any', 'in', 'us', 'uk', 'eu', 'gulf'], color: 'sun', wide: true,
   title: 'Packaging and Food Trade Shows 2027: Dates Calendar',
   desc: `${S.length} packaging, food and beauty trade shows in 2027 across India, the Gulf, UK, Europe, US and Asia. Filter by region and month, then add dates to your calendar.`,
-  h1: ['Packaging and food', 'trade shows 2027.'],
+  h1: ['Packaging and food trade', 'shows 2027.'],
   intro: `Pick a region and a month. You’ll see what’s on, who it suits and where the date came from, and you can save any show to your phone’s calendar.`,
   inputs: [{ legend: 'Find a show', fields: [
     { id: 'region', label: 'Region', type: 'select', value: '', options: [['', 'Everywhere'], ['in', 'India'], ['gulf', 'Gulf'], ['uk', 'United Kingdom'], ['eu', 'Europe'], ['us', 'US and Mexico'], ['asia', 'Rest of Asia']] },

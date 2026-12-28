@@ -67,13 +67,13 @@ export function packArt(o) {
     '<rect x="-12" y="-12" width="24" height="24" rx="3"/>', '<path d="M0-15 4-4 15 0 4 4 0 15-4 4-15 0-4-4Z"/>', '<path d="M-14-5h28v10h-28zM-5-14h10v28h-10z"/>',
   ][o.m || 0];
   const n = o.name || '', half = Math.ceil(n.length / 2), t = (s, y, f) => `<text x="50" y="${y}" font-size="${f}" text-anchor="middle" font-weight="800" font-family="Plus Jakarta Sans,Arial,sans-serif" fill="${ink}">${s}</text>`;
-  const fit = (s, mx) => Math.min(mx, W / (s.length * 0.7)).toFixed(1), py = tall ? 104 : 88;
+  const fit = (s, mx) => Math.min(mx, W / (s.length * 0.78)).toFixed(1), py = tall ? 104 : 88;
   const words = o.big ? (() => { const a = n.slice(0, half), b = n.slice(half), f = +fit(a.length >= b.length ? a : b, 34); return t(a, top + f * 0.55, f) + t(b, top + f * 1.5, f); })() : t(n, top + 8, fit(n, 13.5));
   return `<svg viewBox="0 0 100 130" aria-hidden="true" focusable="false"><path d="${sh[0]}" fill="${c}" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/><path d="${sh[1]}" fill="${o.cap || '#fff'}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>${n ? words : ''}${o.big && n.length ? '' : `<g transform="translate(50 ${py})" fill="${o.pc || '#fff'}" stroke="#000" stroke-width="2.5">${pic}</g>`}</svg>`;
 }
 export const NAMES = ['ZUBBO', 'PLIMBO', 'WOTTLE', 'MUNJO', 'GRIBLY', 'NOMPA', 'ODDLO', 'YUBBLE', 'KROTI', 'DAPPU', 'VIMBLE', 'SNURF', 'TOZZO', 'HAPNU', 'LUMBI', 'RUKKO', 'CHIMLI', 'BEZZO', 'FRIBBO', 'GONDU', 'WIBBIT', 'DOONKI', 'PAKARU', 'ZIMPA', 'QUINDO', 'BLORPO', 'MIZZU', 'TUPLO', 'KEFTU', 'JARBO', 'SPONDO', 'OZZLE', 'FLUNZO', 'HUMBRI', 'VOOPA', 'TRINKU', 'BOOMLI', 'GLUMPO', 'RAZZU', 'EPPLO'];
 
-export const gameCss = `.tool.wide{padding-top:26px}.gm{padding:clamp(14px,2vw,26px)}.gm h2{font-size:clamp(23px,2.5vw,32px);outline-offset:4px}.gm h2:focus{outline:none}.gm p{max-width:64ch}
+export const gameCss = `.tool.wide{padding-top:26px}.gm{padding:clamp(14px,2vw,26px)}.gm h2{font-size:clamp(23px,2.5vw,32px);outline-offset:4px}.gm h2:focus{outline:none}.gm h2+p{margin-top:10px}.gm p{max-width:64ch}
 .gm-start{display:grid;gap:24px;align-items:center}@media(min-width:900px){.gm-start{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px}}
 .gm-start ol{padding-left:22px;margin:14px 0 18px;font-weight:600}.gm-start li{margin-bottom:6px}
 .gm-opts{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}.gm-opts legend{background:none;border:0;padding:0;font-size:15px;margin-bottom:8px;float:left;width:100%}.gm-opts legend+*{clear:both}

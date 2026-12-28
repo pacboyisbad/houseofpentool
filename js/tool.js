@@ -31,10 +31,13 @@ function draw(r){
   var m=$('mbar');if(m&&r.headline){m.innerHTML=r.headline.slice(0,2).map(function(o){return'<span><small>'+esc(o.label)+'</small><b>'+esc(o.value)+'</b></span>'}).join('')+'<b aria-hidden="true">↓</b>';m.classList.toggle('bad',!!r.headline[0].bad)}
 }
 var last;
-function run(){var v=read();T.fields.forEach(function(f){if(f.show){var w=$('w-'+f.id);if(w)w.hidden=!f.show(v)}});
+var seen;
+/* change fires after input with the same values: skip it, or a click on a button inside the result is lost */
+function changed(){var k=JSON.stringify(read());if(k!==seen||T.fields.some(function(f){return f.type==='file'}))run()}
+function run(){var v=read();seen=JSON.stringify(v);T.fields.forEach(function(f){if(f.show){var w=$('w-'+f.id);if(w)w.hidden=!f.show(v)}});
   try{last=T.compute?T.compute(v,h):null;draw(last)}catch(e){console.error(e);out.innerHTML='<div class="card"><p class="verdict mid">Check the numbers you typed. Something there can’t be worked out.</p></div>'}
   if(T.update)T.update(v,h)}
-if(form){form.addEventListener('input',run);form.addEventListener('change',run);form.addEventListener('submit',function(e){e.preventDefault()});form.addEventListener('reset',function(){setTimeout(run)})}
+if(form){form.addEventListener('input',run);form.addEventListener('change',changed);form.addEventListener('submit',function(e){e.preventDefault()});form.addEventListener('reset',function(){setTimeout(run)})}
 if(T.mount)T.mount(out,h,run);
 run();
 var c=$('copy');if(c)c.addEventListener('click',function(){var t=(out.innerText||'').trim()+'\n\n'+location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('copied').textContent='Copied'},function(){$('copied').textContent='Couldn’t copy. Select the text instead.'});setTimeout(function(){$('copied').textContent=''},2500)});

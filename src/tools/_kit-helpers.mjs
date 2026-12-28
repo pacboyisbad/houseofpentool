@@ -2,7 +2,7 @@
 export const DAY = '29 December 2026';
 export const ex = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export const LISTCSS = `[hidden]{display:none!important}.mbar{display:none!important}.tool.wide{gap:16px;padding-bottom:20px}.tool.wide fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 20px;margin:0 0 12px}.tool.wide legend{float:left;grid-column:1/-1;justify-self:start}.tool.wide .f{grid-template-columns:minmax(0,1fr);border:0;gap:4px;align-content:start}.tool.wide .f.chk{grid-template-columns:24px minmax(0,1fr);align-self:center}.out .cnt{font-weight:800;color:#000;margin:0}.prose{max-width:none}.prose>p,.prose>ul,.prose>ol,.prose>.warn,.prose>.note{max-width:72ch}.tool+.sec{border-top:4px solid #000}.out .acts{margin:0}`;
+export const LISTCSS = `[hidden]{display:none!important}.mbar{display:none!important}.tool.wide{gap:16px;padding-bottom:20px}.tool.wide fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 20px;margin:0 0 12px}.tool.wide legend{float:left;grid-column:1/-1;justify-self:start}.tool.wide .f{grid-template-columns:minmax(0,1fr);border:0;gap:4px;align-content:start}.tool.wide .f.chk{grid-template-columns:24px minmax(0,1fr);align-self:center}.out .cnt{font-weight:800;color:#000;margin:0}.prose{max-width:none}.prose>p,.prose>ul,.prose>ol,.prose>.warn,.prose>.note{max-width:72ch}.prose .np{margin-top:52px}@page{margin:14mm}.tool+.sec{border-top:4px solid #000}.out .acts{margin:0}`;
 
 // Filters every .it on the page: q searches the text, any other field must match the item's data-<id> list.
 export function filterUpdate(v, h) {
