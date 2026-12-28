@@ -595,7 +595,7 @@ function SnackGame(out) {
   const head = () => { const S = G.S; $('[data-mo]').textContent = MONTHS[Math.min(11, S.m)]; $('[data-bar]').style.width = '0'; };
   const go = v => { view = v; el.dataset.view = v; over.hidden = true; hint = null; resize(); };
   const full = on => { el.classList.toggle('full', on && innerWidth < 760); document.documentElement.style.overflow = el.classList.contains('full') ? 'hidden' : ''; if (on && innerWidth >= 760) { const y = el.getBoundingClientRect().top; if (y < 70 || y > 130) scrollTo({ top: Math.max(0, scrollY + y - 92), behavior: STILL ? 'auto' : 'smooth' }); } resize(); };
-  const save = () => { if (G && !G.S.over) store.set('run', { seed: G.seed, mode: G.mode, daily: cfg.daily || 0, dare: cfg.dare || null, S: G.S, name: cfg.name }); else store.set('run', null); };
+  const save = () => { if (G && (!G.S.over || (G.S.at === 'tally' && G.S.over === 'broke' && G.canLoan()))) store.set('run', { seed: G.seed, mode: G.mode, daily: cfg.daily || 0, dare: cfg.dare || null, S: G.S, name: cfg.name }); else store.set('run', null); };
   const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
   const link = () => { const m = /^#c=(\d{1,9})-(\d{1,7})-([enh])([0-3])$/.exec(location.hash); return m ? { seed: +m[1], score: +m[2], mode: { e: 'easy', n: 'normal', h: 'hard' }[m[3]], shape: Object.keys(SHAPES)[+m[4]] } : null; };
 
@@ -612,7 +612,7 @@ function SnackGame(out) {
     $('[data-day]').onclick = () => begin(() => { cfg.daily = today(); start(cfg.daily, 'normal', 'bag'); });
     if ($('[data-res]')) $('[data-res]').onclick = () => begin(() => { cfg.daily = run.daily; cfg.dare = run.dare; cfg.name = run.name; G = create({ seed: run.seed, mode: run.mode, state: run.S }); ready(); });
   }
-  function ready() { G.fmt = cash; hear(G); cashShown = G.S.cash; owedShown = G.owedAll(); stock = G.stock(); shutters = G.S.shops.map(s => s.open ? 0 : 1); full(true); head(); if (G.S.evDone) batch(); else month(); }
+  function ready() { G.fmt = cash; hear(G); cashShown = G.S.cash; owedShown = G.owedAll(); stock = G.stock(); shutters = G.S.shops.map(s => s.open ? 0 : 1); full(true); head(); if (G.S.at === 'tally') afterTally(); else if (G.S.at === 'move') move(); else if (G.S.evDone) batch(); else month(); }
   function start(seed, mode, shape) {
     // the first pack blends in on purpose: it takes the colour of a rival
     G = create({ seed, mode, design: { shape, col: 'red', size: 0, pic: 'food', fin: 'gloss', price: 1, name: cfg.name } }); G.S.design.col = G.S.shops[0].riv[0].col; G.fmt = cash; hear(G); cashShown = G.S.cash; owedShown = 0; stock = 0; shutters = [1, 1, 1, 1]; fx = []; full(true); head(); designer(() => month(), true);
@@ -635,7 +635,7 @@ function SnackGame(out) {
   }
   /* ---------- a month ---------- */
   function month() {
-    head(); go('plan'); const got = G.open(), S = G.S; S.evDone = false;
+    head(); go('plan'); const got = G.open(), S = G.S; S.evDone = false; S.at = null;
     if (got > 0) { const [tx, ty] = hudX('.cash'), [x] = hudX('.owed'); for (let i = 0; i < 9; i++) fx.push({ k: 'coin', t: -i * 0.12, d: 0.55, x, y: 14, tx, ty, end: () => { pulse('.cash'); snd.coin(); } }); setTimeout(() => toast(`${cash(got)} of old bills got paid`), 200); }
     const e = G.event(); if (!e) return batch();
     put(`<div class="sg-ev"><canvas width="150" height="150" data-face></canvas><div><h2 tabindex="-1" data-f>${esc(e.t)}</h2><p>${esc(e.d)}</p></div></div><div class="sg-op big">${e.a.map((a, i) => `<button type="button" data-a="${i}"${a.off ? ' disabled' : ''}><b>${esc(a.t)}</b><small>${esc(a.d)}</small></button>`).join('')}</div>`, 'event'); face($('[data-face]'), e.face); snd.till();
@@ -676,16 +676,18 @@ function SnackGame(out) {
     if (L.missed > 5) notes.push(G.stock() ? `<b>${L.missed} people found an empty shelf while crates sat in the factory.</b> Send the van before the last pack goes.` : `<b>${L.missed} people wanted your pack and there was none left.</b> Make a bigger batch.`);
     rv.forEach(x => x.all.forEach(y => notes.push([y.bad, `<b>${at(x.i)}: ${y.t[0].toLowerCase() === y.t[0] ? y.t : y.t}</b> ${y.fix}`]))); const lead = typeof notes[0] === 'string' ? notes.shift() : '', rest = notes.sort((a, b) => b[0] - a[0]).map(n => n[1]);
     const line = lead && L.m % 2 ? lead : rest.length ? rest[Math.floor(L.m / 2) % rest.length] : lead || (worst ? `<b>${at(worst.i)}: ${worst.good}</b>` : '');
-    if (L.cash >= 0) snd.till(); else snd.bad(); S.evDone = false; save();
+    if (L.cash >= 0) snd.till(); else snd.bad(); S.evDone = false; S.at = 'tally'; save();
     put(`<h2 tabindex="-1" data-f>${MONTHS[L.m]}: ${L.sold} crates sold</h2><div class="sg-tal"><dl><div><dt>Cash in</dt><dd class="g">${cash(L.got + L.inCash)}</dd></div>${L.makeCost ? `<div><dt>Making packs</dt><dd>${cash(-L.makeCost)}</dd></div>` : ''}<div><dt>Rent, wages, bills</dt><dd>${cash(-L.bills)}</dd></div>${L.iou ? `<div class="i"><dt>Still to be paid</dt><dd>${cash(L.iou)}</dd></div>` : ''}${L.stale ? `<div class="r"><dt>Went stale</dt><dd>${L.stale} crates</dd></div>` : ''}</dl>
 <div class="sg-look">${rv.map(r => { const k = Math.round(r.by.saw / r.by.n * 10); return `<div><span>${SHOPS[r.i].name}</span><em aria-label="${k} in 10 shoppers noticed your pack">${Array.from({ length: 10 }, (_, j) => `<i${j < k ? ' class="y"' : ''}></i>`).join('')}</em></div>`; }).join('')}<small>Shoppers who noticed your pack</small></div></div><p class="sg-why">${line}</p><button type="button" class="btn sg-next" data-n>Next</button>`, 'tally');
     say(`${MONTHS[L.m]}. ${L.sold} crates sold. Cash ${cash(S.cash)}.`);
-    $('[data-n]').onclick = () => { snd.tap(); if (S.over === 'broke') return G.canLoan() ? bank() : end(); if (L.act) return curtain(L.act); move(); };
+    $('[data-n]').onclick = () => { snd.tap(); afterTally(); };
   }
   function bank() {
     go('plan'); snd.bad(); put(`<div class="sg-ev"><canvas width="150" height="150" data-face></canvas><div><h2 tabindex="-1" data-f>You’re ${cash(-G.S.cash)} short</h2><p>The bank will lend ${cash(40000)} once. You pay back ${cash(8000)} a month for six months. ${G.owedAll() > -G.S.cash ? `Shops owe you ${cash(G.owedAll())}, but not today.` : ''}</p></div></div><div class="sg-op big"><button type="button" data-l="1"><b>Take the loan</b><small>One more chance</small></button><button type="button" data-l="0"><b>Close the shop</b><small>See what went wrong</small></button></div>`, 'event'); face($('[data-face]'), 'suit');
     $$('[data-l]').forEach(b => b.onclick = () => { snd.tap(); if (b.dataset.l === '1') { G.loan(); const a = G.S.m % 4 === 0 && G.S.m < 12; if (G.S.over) return end(); if (a && G.S.acts.length < G.S.m / 4) G.S.acts.push(false); move(); } else end(); });
   }
+  // what comes after the month-end screen; also where a saved game picks up if the page was closed there
+  function afterTally() { const S = G.S, L = S.log[S.log.length - 1]; if (S.over === 'broke') return G.canLoan() ? bank() : end(); if (L.act) return curtain(L.act); move(); }
   function curtain(a) {
     const last_ = a.a === 2; go('plan'); if (a.ok) { snd.fan(); for (let i = 0; i < 5; i++) setTimeout(() => bits(geo.uw * (0.15 + Math.random() * 0.7), geo.uh * 0.3, 16, ['#f33fab', '#bef264', '#fde047', '#38bdf8'], 130), i * 180); } const pk = a.ok && !last_ ? G.perks() : [], nx = ACTS[a.a + 1];
     if (last_) return end();
@@ -693,7 +695,7 @@ function SnackGame(out) {
     $$('[data-p]').forEach(b => b.onclick = () => { snd.till(); G.buy(b.dataset.p, true); move(); }); if ($('[data-n]')) $('[data-n]').onclick = () => { snd.tap(); move(); };
   }
   function move() {
-    const S = G.S; head(); go('plan'); S.evDone = false; const mv = G.moves(), a = Math.floor(S.m / 4), sold = S.log.slice(a * 4).reduce((x, l) => x + l.sold, 0); save();
+    const S = G.S; head(); go('plan'); S.evDone = false; S.at = 'move'; const mv = G.moves(), a = Math.floor(S.m / 4), sold = S.log.slice(a * 4).reduce((x, l) => x + l.sold, 0); save();
     put(`<h2 tabindex="-1" data-f>One move before ${MONTHS[S.m]}</h2><div class="sg-op moves">${mv.map((m, i) => `<button type="button" data-m="${m.id}"${m.cost > S.cash ? ' disabled' : ''} class="k-${m.kind}"><em>${cash(m.cost)}</em><b>${m.kind === 'shop' ? 'Sell at the ' + m.t.toLowerCase() : m.t}</b><small>${esc(m.id === 'machine' ? `Each pack costs ${small(1.4)} less to make.` : m.d)}</small></button>`).join('')}<button type="button" data-m="none"><em>${cash(0)}</em><b>Keep the cash</b><small>You have ${cash(S.cash)}. Bills are ${cash(G.bills())}.</small></button></div><p class="sg-goal"><span style="width:${clamp(sold / ACTS[a].goal) * 100}%"></span><b>Act ${a + 1} goal: ${sold} of ${ACTS[a].goal} crates</b></p>`, 'move');
     $$('[data-m]').forEach(b => b.onclick = () => { const id = b.dataset.m; snd.tap(); if (id !== 'none') { if (!G.buy(id)) return; snd.till(); } if (id === 'design') return designer(() => month()); if (/^shop/.test(id)) { snd.fan(); const i = +id[4]; go('plan'); toast(SHOPS[i].name + ' is open'); bits(geo.shops[i][0] + SW / 2, geo.shops[i][1] + 40, 24, ['#f33fab', '#bef264', '#fde047'], 120); put('<p></p>', 'wait'); return setTimeout(month, STILL ? 100 : 1100); } month(); });
   }
