@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-Even ROAS Calculator for Product Brands</title>
+<meta name="description" content="Work out the ROAS where your ads stop losing money, counting tax, returns, shipping, packaging and fees. See your top cost per order and cost per click.">
+<link rel="canonical" href="https://mrpentool.com/tools/roas-break-even-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Break-Even ROAS Calculator for Product Brands">
+<meta property="og:description" content="Work out the ROAS where your ads stop losing money, counting tax, returns, shipping, packaging and fees. See your top cost per order and cost per click.">
+<meta property="og:url" content="https://mrpentool.com/tools/roas-break-even-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.heads b{font-size:clamp(20px,2.2vw,32px)}@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Break-even ROAS calculator","url":"https://mrpentool.com/tools/roas-break-even-calculator","description":"Work out the ROAS where your ads stop losing money, counting tax, returns, shipping, packaging and fees. See your top cost per order and cost per click.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Break-even ROAS calculator","item":"https://mrpentool.com/tools/roas-break-even-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What’s the difference between ROAS and ROI?","acceptedAnswer":{"@type":"Answer","text":"ROAS is sales divided by ad spend. It ignores your costs. ROI looks at profit. An ad with a ROAS of 2 can still have a negative ROI, and that’s what this page shows."}},{"@type":"Question","name":"Should I count tax in ROAS?","acceptedAnswer":{"@type":"Answer","text":"Ad platforms often report sales with VAT or GST included, which flatters the number. We take the tax out, so compare like with like. If your dashboard includes tax, multiply your break-even by one plus the tax rate."}},{"@type":"Question","name":"Why is my ad account’s ROAS higher than what I see in the bank?","acceptedAnswer":{"@type":"Answer","text":"Each platform claims every sale it touched, so two of them can count the same order. Check total sales against total ad spend once a week. That blended number is the honest one."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero rose"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Brand and launch</p>
+<h1>Break-even ROAS <span class="box">calculator.</span></h1><p class="sub">Your ad account says 2.5 and looks happy. Whether that’s good depends on what’s left in each order. Find the number your ads have to beat.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>An average order</legend><div class="f full" id="w-cur"><label for="cur">Currency<small>This changes the symbol only, so type your own prices</small></label><select id="cur"><option value="INR">Indian rupee (₹)</option><option value="USD" selected>US dollar ($)</option><option value="GBP">British pound (£)</option><option value="EUR">Euro (€)</option><option value="AED">UAE dirham (AED)</option></select></div>
+<div class="f" id="w-aov"><label for="aov">What the customer pays</label><input type="number" inputmode="decimal" id="aov" value="48" min="0" step="any"></div>
+<div class="f" id="w-tax"><label for="tax">VAT or GST inside that (%)<small>Use 0 in the US, where sales tax is added on top</small></label><input type="number" inputmode="decimal" id="tax" value="0" min="0" max="50" step="any"></div>
+<div class="f" id="w-cogs"><label for="cogs">Product and packaging</label><input type="number" inputmode="decimal" id="cogs" value="14" min="0" step="any"></div>
+<div class="f" id="w-ship"><label for="ship">Shipping and packing you pay for</label><input type="number" inputmode="decimal" id="ship" value="7.5" min="0" step="any"></div>
+<div class="f" id="w-fee"><label for="fee">Payment and platform fees (%)</label><input type="number" inputmode="decimal" id="fee" value="3" min="0" max="60" step="any"></div>
+<div class="f" id="w-ret"><label for="ret">Orders refunded (%)</label><input type="number" inputmode="decimal" id="ret" value="4" min="0" max="100" step="any"></div>
+<div class="f" id="w-resell"><label for="resell">Returned goods you can sell again (%)<small>Usually 0 for food and beauty</small></label><input type="number" inputmode="decimal" id="resell" value="0" min="0" max="100" step="any"></div></fieldset>
+<fieldset><legend>Your ads</legend><div class="f" id="w-roas"><label for="roas">ROAS you get now<small>Sales from ads divided by ad spend</small></label><input type="number" inputmode="decimal" id="roas" value="2" min="0" step="any"></div>
+<div class="f" id="w-goal"><label for="goal">Profit you want from each order (%)</label><input type="number" inputmode="decimal" id="goal" value="10" min="0" max="100" step="any"></div>
+<div class="f" id="w-cvr"><label for="cvr">Visitors who buy (%)</label><input type="number" inputmode="decimal" id="cvr" value="2.5" min="0" max="100" step="any"></div>
+<div class="f" id="w-orders"><label for="orders">Orders per customer in a year</label><input type="number" inputmode="decimal" id="orders" value="1.6" min="1" max="100" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What’s a good ROAS?</h2>
+<p>There isn’t one that fits everyone. A brand that keeps 70 cents of each dollar does fine at 1.5. A brand that keeps 25 cents loses money at 3.5. What you need is your own break-even: the order value divided by what’s left after its costs.</p>
+<p>Take the $48 order above. Refunds take $1.92 on average, product and pack take $14, shipping takes $7.50 and fees take $1.44. That leaves $23.14. Divide 48 by 23.14 and you get 2.07. At a ROAS of 2, you spend $24 on ads to win that order and lose 86 cents.</p>
+<h2>From ROAS to a price per click</h2>
+<p>If 2.5% of visitors buy, you need 40 clicks for one order. $23.14 spread over 40 clicks is 58 cents. Bid more than that and you’re paying for the sale yourself. Work it out before you set a budget, not after.</p>
+<h2>Three ways to lower the bar</h2>
+<ol><li><strong>Bigger baskets.</strong> Shipping one pouch costs nearly the same as shipping two. A bundle raises the order value much faster than its cost.</li><li><strong>Repeat orders.</strong> If a customer comes back, the first order can lose a little. Be strict, though, and use the repeat rate you have, not the one you hope for.</li><li><strong>A better first picture.</strong> The pack is usually the ad. If more people click and buy, each order costs you less with the same spend.</li></ol>
+<div class="faq"><h2>Common questions</h2><details open><summary>What’s the difference between ROAS and ROI?</summary><p>ROAS is sales divided by ad spend. It ignores your costs. ROI looks at profit. An ad with a ROAS of 2 can still have a negative ROI, and that’s what this page shows.</p></details><details><summary>Should I count tax in ROAS?</summary><p>Ad platforms often report sales with VAT or GST included, which flatters the number. We take the tax out, so compare like with like. If your dashboard includes tax, multiply your break-even by one plus the tax rate.</p></details><details><summary>Why is my ad account’s ROAS higher than what I see in the bank?</summary><p>Each platform claims every sale it touched, so two of them can count the same order. Check total sales against total ad spend once a week. That blended number is the honest one.</p></details></div>
+
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>The pack is in every ad</h2><p class="lead">We design packs that stop the scroll, so more of the people you pay for end up buying.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/break-even-calculator"><h3>Break-even calculator for product brands</h3><p>How many packs you must sell each month to cover rent, wages and the rest.</p></a><a class="card" href="../tools/pack-size-price-calculator"><h3>Pack size and price calculator</h3><p>Compare a small pack, a large pack and a multipack for shopper savings and your profit.</p></a><a class="card" href="../tools/product-launch-budget-calculator"><h3>Product launch budget calculator</h3><p>Add up licences, design, packaging, stock and marketing, and see when you earn it back.</p></a><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"cur",type:"select"},{id:"aov",type:"number",min:0},{id:"tax",type:"number",min:0,max:50},{id:"cogs",type:"number",min:0},{id:"ship",type:"number",min:0},{id:"fee",type:"number",min:0,max:60},{id:"ret",type:"number",min:0,max:100},{id:"resell",type:"number",min:0,max:100},{id:"roas",type:"number",min:0},{id:"goal",type:"number",min:0,max:100},{id:"cvr",type:"number",min:0,max:100},{id:"orders",type:"number",min:1,max:100}],compute:function compute(v, h) {
+function cash(x, c, d) {
+  if (!isFinite(x)) return '–';
+  const a = Math.abs(x); if (d == null) d = a >= 1000 ? 0 : 2;
+  return (x < 0 && +a.toFixed(d) ? '−' : '') + a.toLocaleString({ INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE' }[c], { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d });
+}
+  const $ = (x, d) => cash(x, v.cur, d), ex = v.aov / (1 + v.tax / 100), cost = v.cogs + v.ship + ex * v.fee / 100, back = v.ret / 100, kept = ex * (1 - back), m = kept - cost + v.cogs * back * v.resell / 100, be = m > 0 ? ex / m : null, goal = ex * v.goal / 100, tg = m - goal > 0 ? ex / (m - goal) : null, cpa = Math.max(0, m), ltv = m * Math.max(1, v.orders);
+  const real = v.roas > 0 ? ex / v.roas : null, prof = real == null ? null : m - real, f = x => x == null ? 'None' : `${h.num(x, 2)}×`, cpc = cpa * v.cvr / 100;
+  return {
+    headline: [{ label: 'Break-even ROAS', value: be == null ? 'Never' : f(be), bad: be == null }, { label: 'Most you can pay for an order', value: $(cpa) }],
+    stats: [{ label: `ROAS for ${h.num(v.goal, 1)}% profit`, value: f(tg) }, { label: 'Left per order before adverts', value: $(m) }, { label: 'Most you can pay per click', value: $(cpc, 2) }, { label: `Most to win a customer, over ${h.num(v.orders, 1)} orders`, value: $(Math.max(0, ltv)) }],
+    verdict: m <= 0 ? { tone: 'bad', text: 'You lose money on each order before paying for a single advert. Raise the basket size or the price first.' } : prof == null ? { tone: 'mid', text: 'Type the ROAS your ads report now to see if they make money.' } : prof < 0 ? { tone: 'bad', text: `At ${f(v.roas)} you lose ${$(-prof)} on each order that comes from an ad. ${v.orders > 1 && ltv > real ? 'Repeat orders cover it later, if people do come back.' : 'Fix the ad, the page or the basket before you spend more.'}` } : { text: `At ${f(v.roas)} you keep ${$(prof)} on each order after paying for the ad.` },
+    bars: { title: 'Where one order’s money goes', items: [{ label: 'Refunds and returns', value: ex * back }, { label: 'Product and pack', value: Math.max(0, v.cogs - v.cogs * back * v.resell / 100) }, { label: 'Shipping', value: v.ship }, { label: 'Payment and platform fees', value: ex * v.fee / 100 }, { label: 'Left for adverts and profit', value: Math.max(0, m), keep: true }] },
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

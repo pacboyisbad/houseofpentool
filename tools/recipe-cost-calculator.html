@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipe Cost Calculator for Packaged Food Brands</title>
+<meta name="description" content="Paste your batch recipe and get the cost per pack. Counts cooking loss, labour, running costs and packaging, then gives the selling price for your margin.">
+<link rel="canonical" href="https://mrpentool.com/tools/recipe-cost-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Recipe Cost Calculator for Packaged Food Brands">
+<meta property="og:description" content="Paste your batch recipe and get the cost per pack. Counts cooking loss, labour, running costs and packaging, then gives the selling price for your margin.">
+<meta property="og:url" content="https://mrpentool.com/tools/recipe-cost-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.heads b{font-size:clamp(20px,2.2vw,32px)}@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}#list{min-height:170px;font-size:15px}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Recipe cost calculator","url":"https://mrpentool.com/tools/recipe-cost-calculator","description":"Paste your batch recipe and get the cost per pack. Counts cooking loss, labour, running costs and packaging, then gives the selling price for your margin.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Recipe cost calculator","item":"https://mrpentool.com/tools/recipe-cost-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find my weight loss?","acceptedAnswer":{"@type":"Answer","text":"Weigh everything going in and everything you pack at the end, for three batches. Loss % is the difference divided by what went in. Frying and drying lose far more than mixing."}},{"@type":"Question","name":"How do I enter eggs, water or anything not sold by the kilo?","acceptedAnswer":{"@type":"Answer","text":"Convert to grams and a price per kg. If an egg gives you 50 g and costs ₹7, that’s ₹140 per kg. Water has weight, so include it at a price of 0, because it counts in the batch weight before it boils off."}},{"@type":"Question","name":"Should I add wastage to the recipe or the pack?","acceptedAnswer":{"@type":"Answer","text":"Food lost in cooking goes in the loss box. Pouches spoiled while sealing go in the packaging cost. Keep them apart so you know which one to fix."}},{"@type":"Question","name":"Can I use litres?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you treat 1 ml as 1 g for watery liquids. Oil is a little lighter and honey a good bit heavier, so weigh those."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>Recipe cost <span class="box">calculator.</span></h1><p class="sub">Paste your recipe as it is on your sheet. You’ll see how many packs a batch really makes and what each one costs you.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>One batch</legend><div class="f full" id="w-cur"><label for="cur">Currency<small>This changes the symbol only, so type your own prices</small></label><select id="cur"><option value="INR" selected>Indian rupee (₹)</option><option value="USD">US dollar ($)</option><option value="GBP">British pound (£)</option><option value="EUR">Euro (€)</option><option value="AED">UAE dirham (AED)</option></select></div>
+<div class="f full" id="w-list"><label for="list">Ingredients<small>One per line: name, grams used, price per kg. You can paste three columns from Excel</small></label><textarea id="list">Rolled oats, 6000, 110
+Almonds, 1200, 850
+Jaggery, 1500, 80
+Cocoa powder, 300, 900
+Sunflower oil, 600, 150</textarea></div>
+<div class="f" id="w-loss"><label for="loss">Weight lost while making it (%)<small>Steam, trays, crumbs, tasting</small></label><input type="number" inputmode="decimal" id="loss" value="8" min="0" max="95" step="any"></div>
+<div class="f" id="w-labour"><label for="labour">Labour for this batch</label><input type="number" inputmode="decimal" id="labour" value="900" min="0" step="any"></div>
+<div class="f" id="w-over"><label for="over">Gas, power and rent for this batch</label><input type="number" inputmode="decimal" id="over" value="250" min="0" step="any"></div></fieldset>
+<fieldset><legend>One pack</legend><div class="f" id="w-net"><label for="net">Net weight (g)</label><input type="number" inputmode="decimal" id="net" value="250" min="1" step="any"></div>
+<div class="f" id="w-pack"><label for="pack">Packaging per pack<small>Pouch, label, share of the carton</small></label><input type="number" inputmode="decimal" id="pack" value="9" min="0" step="any"></div>
+<div class="f" id="w-goal"><label for="goal">Margin you want (%)<small>Before tax and before any shop’s cut</small></label><input type="number" inputmode="decimal" id="goal" value="50" min="0" max="95" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>How to cost a recipe for selling, step by step</h2>
+<p>The example is a batch of granola. The ingredients weigh 9,600 g and cost ₹2,160. In the oven you lose steam, and some sticks to the tray, so 8% disappears. That leaves 8,832 g, which fills 35 packs of 250 g with 82 g to spare.</p>
+<p>Divide by 35, not by the 38 packs the raw weight suggests. Ingredients come to ₹61.71 a pack. Labour and gas add ₹32.86, and the pouch adds ₹9. Each pack costs ₹103.57. For a 50% margin you’d need to be paid ₹207.14, before tax and before any shop takes its share.</p>
+<h2>Margin and mark-up get mixed up here all the time</h2>
+<p>If you add 50% to ₹103.57 you get ₹155.36. That isn’t a 50% margin, it’s 33%. To hit a margin, divide the cost by one minus the margin. For 50%, that means dividing by 0.5.</p>
+<h2>Costs people forget</h2>
+<ul><li>Your own time. Put a wage on it even if you don’t draw one yet, or you’ll never be able to hire someone.</li><li>Trial batches, tasting packs and the ones that seal badly.</li><li>Lab tests and licences, which belong in a launch budget and not in a batch.</li><li>Buying in small lots. Cost the recipe at the price you pay now, then again at the 25 kg bag price, and you’ll see how much growing helps.</li></ul>
+<div class="faq"><h2>Common questions</h2><details open><summary>How do I find my weight loss?</summary><p>Weigh everything going in and everything you pack at the end, for three batches. Loss % is the difference divided by what went in. Frying and drying lose far more than mixing.</p></details><details><summary>How do I enter eggs, water or anything not sold by the kilo?</summary><p>Convert to grams and a price per kg. If an egg gives you 50 g and costs ₹7, that’s ₹140 per kg. Water has weight, so include it at a price of 0, because it counts in the batch weight before it boils off.</p></details><details><summary>Should I add wastage to the recipe or the pack?</summary><p>Food lost in cooking goes in the loss box. Pouches spoiled while sealing go in the packaging cost. Keep them apart so you know which one to fix.</p></details><details><summary>Can I use litres?</summary><p>Yes, if you treat 1 ml as 1 g for watery liquids. Oil is a little lighter and honey a good bit heavier, so weigh those.</p></details></div>
+
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Great recipe, plain jar</h2><p class="lead">We turn kitchen-table food brands into packs that look right next to the big names.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/pack-size-price-calculator"><h3>Pack size and price calculator</h3><p>Compare a small pack, a large pack and a multipack for shopper savings and your profit.</p></a><a class="card" href="../tools/margin-chain-calculator"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p></a><a class="card" href="../tools/packaging-cost-per-unit-calculator"><h3>Packaging cost per unit calculator</h3><p>Add plates, dies, waste and freight to the printer’s quote and see the real cost of one pack.</p></a><a class="card" href="../tools/break-even-calculator"><h3>Break-even calculator for product brands</h3><p>How many packs you must sell each month to cover rent, wages and the rest.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"cur",type:"select"},{id:"list",type:"textarea"},{id:"loss",type:"number",min:0,max:95},{id:"labour",type:"number",min:0},{id:"over",type:"number",min:0},{id:"net",type:"number",min:1},{id:"pack",type:"number",min:0},{id:"goal",type:"number",min:0,max:95}],compute:function compute(v, h) {
+function cash(x, c, d) {
+  if (!isFinite(x)) return '–';
+  const a = Math.abs(x); if (d == null) d = a >= 1000 ? 0 : 2;
+  return (x < 0 && +a.toFixed(d) ? '−' : '') + a.toLocaleString({ INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE' }[c], { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d });
+}
+  const $ = (x, d) => cash(x, v.cur, d == null ? 2 : d), bad = [], items = [];
+  String(v.list || '').split(/\n/).forEach(l => {
+    if (!l.trim()) return; const p = l.includes('\t') ? l.split('\t') : l.split(','), num = s => parseFloat(String(s).replace(/[^\d.]/g, '')), c = num(p[p.length - 1]), g = num(p[p.length - 2]);
+    if (p.length < 3 || !isFinite(c) || !isFinite(g)) return bad.push(l.trim()); items.push({ n: p.slice(0, -2).join(',').trim() || 'Item', g, c, t: g / 1000 * c });
+  });
+  const G = items.reduce((s, i) => s + i.g, 0), mat = items.reduce((s, i) => s + i.t, 0), out = G * (1 - v.loss / 100), packs = v.net > 0 ? Math.floor(out / v.net + 1e-9) : 0, left = out - packs * v.net;
+  if (!packs) return { headline: [{ label: 'Cost per pack', value: '–' }], verdict: { tone: 'mid', text: bad.length ? `We couldn’t read this line: ${bad[0]}. Write it as name, grams, price per kg.` : 'This batch doesn’t fill one pack yet. Add ingredients or make the pack smaller.' } };
+  const one = mat / packs, mk = (v.labour + v.over) / packs, cost = one + mk + v.pack, price = v.goal < 100 ? cost / (1 - v.goal / 100) : 0, big = items.reduce((a, b) => b.t > a.t ? b : a), lossC = mat * v.loss / 100 / packs;
+  return {
+    headline: [{ label: 'Cost per pack', value: $(cost) }, { label: `Sell at, for ${h.num(v.goal, 1)}% margin`, value: $(price) }],
+    stats: [{ label: 'Packs from this batch', value: h.num(packs) }, { label: 'Ingredients per pack', value: $(one) }, { label: 'Batch weight after losses', value: `${h.num(out)} g` }, { label: 'Left over', value: `${h.num(left)} g` }],
+    verdict: bad.length ? { tone: 'mid', text: `Skipped ${bad.length} line${bad.length > 1 ? 's' : ''} we couldn’t read, starting with “${bad[0]}”. Write it as name, grams, price per kg.` } : { text: `Your biggest cost is ${big.n.toLowerCase()}, at ${h.num(big.t / mat * 100 || 0)}% of the ingredients. A 10% price rise there adds ${$(big.t * 0.1 / packs)} to every pack.` },
+    bars: { title: 'What one pack is made of', items: [{ label: 'Ingredients in the pack', value: one - lossC, keep: true }, { label: 'Lost in cooking and handling', value: lossC }, { label: 'Labour and running costs', value: mk }, { label: 'Packaging', value: v.pack }] },
+    rowsTitle: 'Ingredients in one batch', rows: items.map(i => [`${i.n}, ${h.num(i.g, 1)} g`, $(i.t)]).concat([[`Total, ${h.num(G, 1)} g`, $(mat), 1]]),
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

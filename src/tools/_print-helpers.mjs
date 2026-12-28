@@ -47,7 +47,7 @@ export function layout(L, W, l, w) {
   return out;
 }
 // The page engine makes .out sticky, which slides it over buttons placed below it: keep it still, or stick the whole column
-export const colCss = `@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}`;
+export const colCss = `.heads b{font-size:clamp(20px,2.2vw,32px)}@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}`;
 export const drawCss = `@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}`;
 // Download buttons that sit outside the redrawn result, so leaving a field and clicking one doesn't lose the click.
 // Each compute() sets window.DL = file => save(...) in its after().

@@ -12,7 +12,7 @@ function compute(v, h) {
   return {
     headline: [{ label: 'Cost per pack', value: $(cost) }, { label: `Sell at, for ${h.num(v.goal, 1)}% margin`, value: $(price) }],
     stats: [{ label: 'Packs from this batch', value: h.num(packs) }, { label: 'Ingredients per pack', value: $(one) }, { label: 'Batch weight after losses', value: `${h.num(out)} g` }, { label: 'Left over', value: `${h.num(left)} g` }],
-    verdict: bad.length ? { tone: 'mid', text: `Skipped ${bad.length} line${bad.length > 1 ? 's' : ''} we couldn’t read, starting with “${bad[0]}”. Write it as name, grams, price per kg.` } : { text: `${big.n} is your biggest cost at ${h.num(big.t / mat * 100 || 0)}% of the ingredients. A 10% price rise there adds ${$(big.t * 0.1 / packs)} to every pack.` },
+    verdict: bad.length ? { tone: 'mid', text: `Skipped ${bad.length} line${bad.length > 1 ? 's' : ''} we couldn’t read, starting with “${bad[0]}”. Write it as name, grams, price per kg.` } : { text: `Your biggest cost is ${big.n.toLowerCase()}, at ${h.num(big.t / mat * 100 || 0)}% of the ingredients. A 10% price rise there adds ${$(big.t * 0.1 / packs)} to every pack.` },
     bars: { title: 'What one pack is made of', items: [{ label: 'Ingredients in the pack', value: one - lossC, keep: true }, { label: 'Lost in cooking and handling', value: lossC }, { label: 'Labour and running costs', value: mk }, { label: 'Packaging', value: v.pack }] },
     rowsTitle: 'Ingredients in one batch', rows: items.map(i => [`${i.n}, ${h.num(i.g, 1)} g`, $(i.t)]).concat([[`Total, ${h.num(G, 1)} g`, $(mat), 1]]),
   };
@@ -42,11 +42,23 @@ export default {
   ],
   compute: inject(compute, cash),
   tests: [
-    { in: {}, has: ['₹106.71', '₹213.43', '"35"', '82 g', '₹64.', '8,832 g'] },
+    { in: {}, has: ['₹103.57', '₹207.14', '"35"', '82 g', '₹61.71', '8,832 g'] }, // 2160/35 + 1150/35 + 9; 9600×0.92 = 8832 = 35×250 + 82
     { in: { list: 'Sugar\t1,000\t50', loss: 0, net: 100, labour: 0, over: 0, pack: 1, goal: 0 }, has: ['₹6.00', '"10"'] }, // 1 kg at 50 = 10 packs of 5 + 1
     { in: { list: 'just words' }, has: ['couldn’t read'] },
   ],
-  learn: 'TBD', faqs: [],
+  learn: `<h2>How to cost a recipe for selling, step by step</h2>
+<p>The example is a batch of granola. The ingredients weigh 9,600 g and cost ₹2,160. In the oven you lose steam, and some sticks to the tray, so 8% disappears. That leaves 8,832 g, which fills 35 packs of 250 g with 82 g to spare.</p>
+<p>Divide by 35, not by the 38 packs the raw weight suggests. Ingredients come to ₹61.71 a pack. Labour and gas add ₹32.86, and the pouch adds ₹9. Each pack costs ₹103.57. For a 50% margin you’d need to be paid ₹207.14, before tax and before any shop takes its share.</p>
+<h2>Margin and mark-up get mixed up here all the time</h2>
+<p>If you add 50% to ₹103.57 you get ₹155.36. That isn’t a 50% margin, it’s 33%. To hit a margin, divide the cost by one minus the margin. For 50%, that means dividing by 0.5.</p>
+<h2>Costs people forget</h2>
+<ul><li>Your own time. Put a wage on it even if you don’t draw one yet, or you’ll never be able to hire someone.</li><li>Trial batches, tasting packs and the ones that seal badly.</li><li>Lab tests and licences, which belong in a launch budget and not in a batch.</li><li>Buying in small lots. Cost the recipe at the price you pay now, then again at the 25 kg bag price, and you’ll see how much growing helps.</li></ul>`,
+  faqs: [
+    ['How do I find my weight loss?', 'Weigh everything going in and everything you pack at the end, for three batches. Loss % is the difference divided by what went in. Frying and drying lose far more than mixing.'],
+    ['How do I enter eggs, water or anything not sold by the kilo?', 'Convert to grams and a price per kg. If an egg gives you 50 g and costs ₹7, that’s ₹140 per kg. Water has weight, so include it at a price of 0, because it counts in the batch weight before it boils off.'],
+    ['Should I add wastage to the recipe or the pack?', 'Food lost in cooking goes in the loss box. Pouches spoiled while sealing go in the packaging cost. Keep them apart so you know which one to fix.'],
+    ['Can I use litres?', 'Yes, if you treat 1 ml as 1 g for watery liquids. Oil is a little lighter and honey a good bit heavier, so weigh those.'],
+  ],
   sources: [], checked: '29 December 2026',
   related: ['pack-size-price-calculator', 'margin-chain-calculator', 'packaging-cost-per-unit-calculator', 'break-even-calculator'],
   cta: ['Great recipe, plain jar', 'We turn kitchen-table food brands into packs that look right next to the big names.'],

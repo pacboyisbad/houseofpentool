@@ -49,10 +49,21 @@ export default {
   ],
   compute: inject(compute, cash),
   tests: [
-    { in: {}, has: ['$3,790', '"76"', '4 week', '$3,222 to $4,738'] }, // see hours below
+    { in: {}, has: ['$3,800', '"76"', 'about 4 weeks', '$3,230 to $4,750', '$0.19'] }, // 10 + 20 + 12 + 11 + 8 + 10 + 5
     { in: { type: 'label', packs: 1, routes: 1, rounds: 0, mock: 0, rate: 100 }, has: ['$3,500', '"35"'] }, // 10+10+10+5
   ],
-  learn: 'TBD', faqs: [],
+  learn: `<h2>What are you paying for in packaging design?</h2>
+<p>Mostly time. Take a snack brand with four flavours in pouches. Ten hours go into research. Two design routes take twenty. Final artwork for the first pouch takes twelve and the other three flavours take eleven between them. Add two rounds of changes, four 3D pictures and the print files, and you’re at 76 hours. At $50 an hour that’s $3,800, or $950 a flavour. Spread over 20,000 packs in the first year, design adds 19 cents to each one.</p>
+<h2>Why quotes for the same job are so far apart</h2>
+<ul><li><strong>Hourly rate.</strong> It changes with city, experience and overheads. An office with ten people has to charge for all ten.</li><li><strong>Number of routes.</strong> One idea shown three ways isn’t three routes. Ask what you’ll actually see.</li><li><strong>Flavours.</strong> The first pack is the hard one. A designer who charges full price for each extra flavour isn’t passing on the time saved.</li><li><strong>What’s left out.</strong> Dielines, legal text layout, barcodes, 3D pictures and proof checks are often missing from the cheap quote.</li></ul>
+<h2>How to bring the number down honestly</h2>
+<ol><li>Write a one-page brief with your price, your rivals and three packs you like.</li><li>Have your ingredients, nutrition and legal text ready before artwork starts. Late text is the main reason for extra rounds.</li><li>Ask for a system that stretches across flavours, then launch with two.</li><li>Collect feedback from everyone, then send it once.</li></ol>`,
+  faqs: [
+    ['Is a $50 logo-and-label offer good enough?', 'It can be fine for a market stall test. Before you print thousands, check three things: you own the artwork, the images are licensed, and the file is set up for your printer with a real dieline.'],
+    ['Who should own the final files?', 'You should, once you’ve paid in full. Ask for the working files with layers as well as the PDFs. Fonts and stock photos may have licences of their own, so get a list.'],
+    ['Is it normal to pay upfront?', 'Part of it, yes. A common pattern is some money to start and the rest before final files are handed over. Agree what happens if the job stops halfway.'],
+    ['Does this include printing?', 'No. Use the packaging cost per unit calculator for that. Designers should talk to your printer, but the print bill is separate.'],
+  ],
   sources: [], checked: '29 December 2026',
   disclaimer: 'All hours and multipliers here are our own starting guesses and you can change them. They aren’t market data and they aren’t House of Pentool’s prices.',
   related: ['product-launch-budget-calculator', 'packaging-cost-per-unit-calculator', 'thumbnail-test', 'dieline-generator'],

@@ -10,7 +10,7 @@ function compute(v, h) {
   back.push(['Allergens', A.length ? `Make these stand out every time they appear, in bold for example: ${A.join('; ')}.` : 'None ticked. Check supplier specs before you rely on that.']);
   if (v.hero && !tiny) back.push(['Quantity of the star ingredient', 'If you name or picture an ingredient on the pack, give its percentage.']);
   back.push(['Date', v.fresh ? '“Use by”, because it spoils quickly.' : '“Best before”.']);
-  if (!tiny) { back.push(['Storage and use', 'Any special conditions, and instructions if people would need them.'], ['Company name and address', v.out ? 'The EU importer’s name and address, because your company is outside the EU.' : 'The business whose name the food is sold under.']);
+  if (!tiny) { back.push(['Storage and use', 'Any special conditions, and instructions if people would need them.'], ['Company name and address', v.noneu ? 'The EU importer’s name and address, because your company is outside the EU.' : 'The business whose name the food is sold under.']);
     if (v.origin) back.push(['Country of origin', 'Needed when leaving it out could mislead, for example an Italian flag on pasta made elsewhere. Some foods always need it.']);
     if (alc) back.push(['Ingredients and nutrition', 'This regulation doesn’t ask for them above 1.2% alcohol. Wine has separate rules, so check those.']); else back.push(['Nutrition table', area < 25 ? 'Not required, because your largest surface is under 25 cm².' : 'Energy, fat, saturates, carbohydrate, sugars, protein and salt per 100 g or 100 ml.']); }
   const list = (t, a) => `<div class="card ck"><h2>${t}</h2>${a.map(y => `<label><input type="checkbox"><span><b>${h.esc(y[0])}</b>${h.esc(y[1])}</span></label>`).join('')}</div>`;
@@ -33,7 +33,7 @@ const inputs = [
     { id: 'kind', label: 'Type', type: 'select', value: 'food', options: [['food', 'Food or soft drink'], ['alc', 'Drink over 1.2% alcohol']] },
   ] },
   { legend: 'Tick every allergen in the recipe', fields: [ck('a_gl', 'Cereals with gluten', true), ck('a_cr', 'Crustaceans'), ck('a_eg', 'Eggs'), ck('a_fi', 'Fish'), ck('a_pe', 'Peanuts'), ck('a_so', 'Soya'), ck('a_mi', 'Milk', true), ck('a_nu', 'Tree nuts'), ck('a_ce', 'Celery'), ck('a_mu', 'Mustard'), ck('a_se', 'Sesame'), ck('a_su', 'Sulphites over 10 mg/kg'), ck('a_lu', 'Lupin'), ck('a_mo', 'Molluscs')] },
-  { legend: 'About the product', fields: [ck('hero', 'The name or picture shows an ingredient', true), ck('fresh', 'It spoils quickly'), ck('out', 'My company is outside the EU', true), ck('origin', 'The pack hints at a country (flag, map, place name)'), ck('emark', 'It carries the ℮ mark')] },
+  { legend: 'About the product', fields: [ck('hero', 'The name or picture shows an ingredient', true), ck('fresh', 'It spoils quickly'), ck('noneu', 'My company is outside the EU', true), ck('origin', 'The pack hints at a country (flag, map, place name)'), ck('emark', 'It carries the ℮ mark')] },
 ];
 export default {
   slug: 'eu-food-label-checklist', short: 'EU food label checklist', card: 'Smallest legal type, the 14 allergens, language by country and what your pack must say.',

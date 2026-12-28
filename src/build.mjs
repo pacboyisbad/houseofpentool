@@ -53,11 +53,11 @@ for (const t of tools) {
   const body = `<header class="hero ${t.color || ''}"><div class="wrap"><p class="crumb"><a href="{{root}}tools">Free tools</a> / ${GROUPS[t.group]}</p>
 <h1>${t.h1[0]} <span class="box">${t.h1[1]}</span></h1><p class="sub">${t.intro}</p></div></header>
 <div class="wrap tool${t.wide ? ' wide' : ''}">
-<form class="card" id="form" autocomplete="off">
+${t.form === false ? '' : `<form class="card" id="form" autocomplete="off">
 ${t.inputs.map(g => `<fieldset><legend>${g.legend}</legend>${g.fields.map(field).join('\n')}</fieldset>`).join('\n')}
 <div class="acts"><button type="reset" class="btn w">Reset</button></div>
-</form>
-<div><div class="out" id="out" aria-live="polite"></div>${t.compute && t.copy !== false ? `<div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div>` : ''}</div>
+</form>`}
+<div><div class="out" id="out"${t.form === false ? '' : ' aria-live="polite"'}></div>${t.compute && t.copy !== false ? `<div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div>` : ''}</div>
 </div>
 <section class="sec"><div class="wrap"><div class="prose">
 ${t.learn}
@@ -67,9 +67,9 @@ ${t.disclaimer ? `<p class="note" style="margin-top:24px">${t.disclaimer}</p>` :
 </div></div></section>
 ${t.cta ? `<section class="sec lime"><div class="wrap"><h2>${t.cta[0]}</h2><p class="lead">${t.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></div></div></section>` : ''}
 ${rel.length ? `<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards">${rel.map(x => toolCard(x)).join('')}</div></div></section>` : ''}
-<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>`;
+${t.form === false ? '' : '<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>'}`; // form:false = a game that draws its own controls
   write(path_, shell({
-    path: path_, title: t.title, desc: t.desc, nav: 'tools', bodyClass: 'has-mbar', share: share(`${t.slug}.jpg`) || 'tools.jpg', lang: t.lang, style: t.style,
+    path: path_, title: t.title, desc: t.desc, nav: 'tools', bodyClass: t.form === false ? '' : 'has-mbar', share: share(`${t.slug}.jpg`) || 'tools.jpg', lang: t.lang, style: t.style,
     schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.short, url: `${SITE}/${path_}`, description: t.desc, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: t.currency || 'USD' }, publisher: ORG },
       crumbs([['Home', ''], ['Free tools', 'tools'], [t.short, path_]]), ...faqSchema(t.faqs)],
     script: `<script>window.TOOL=${cfg.replace(/<\/script/gi, '<\\/script')}</script>\n<script src="../js/tool.js?v=${V.tool}"></script>`,

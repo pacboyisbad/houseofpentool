@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Launch Budget Calculator for Food and FMCG</title>
+<meta name="description" content="Plan the full cost of launching a packaged product: licences, barcodes, design, packaging minimums, first batch and marketing, plus your break-even in packs.">
+<link rel="canonical" href="https://mrpentool.com/tools/product-launch-budget-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Product Launch Budget Calculator for Food and FMCG">
+<meta property="og:description" content="Plan the full cost of launching a packaged product: licences, barcodes, design, packaging minimums, first batch and marketing, plus your break-even in packs.">
+<meta property="og:url" content="https://mrpentool.com/tools/product-launch-budget-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.heads b{font-size:clamp(20px,2.2vw,32px)}@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Product launch budget calculator","url":"https://mrpentool.com/tools/product-launch-budget-calculator","description":"Plan the full cost of launching a packaged product: licences, barcodes, design, packaging minimums, first batch and marketing, plus your break-even in packs.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Product launch budget calculator","item":"https://mrpentool.com/tools/product-launch-budget-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much safety money should I keep?","acceptedAnswer":{"@type":"Answer","text":"We start at 15%. Go higher if you haven’t got written quotes yet, or if you’re importing packaging, since freight and duty move around."}},{"@type":"Question","name":"Should I count my own salary?","acceptedAnswer":{"@type":"Answer","text":"If you’re leaving a job for this, yes. Add your living costs for the months until break-even. It’s the number that decides whether you can hold on."}},{"@type":"Question","name":"Can I launch for less?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sell one flavour at a local market in a stock pouch with a good label. You’ll learn what people pay and what they ask, and that makes the bigger budget far safer."}},{"@type":"Question","name":"Why isn’t advertising a cost per pack here?","acceptedAnswer":{"@type":"Answer","text":"Launch marketing is money you spend once to get going. Adverts that run all year belong in “Delivery and selling cost”, divided by the packs they sell."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero rose"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Brand and launch</p>
+<h1>Product launch <span class="box">budget calculator.</span></h1><p class="sub">The recipe is the cheap part. Add up everything else before you order packaging, and see how many packs it takes to get your money back.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your range</legend><div class="f full" id="w-cur"><label for="cur">Currency<small>This changes the symbol only, so type your own prices</small></label><select id="cur"><option value="INR" selected>Indian rupee (₹)</option><option value="USD">US dollar ($)</option><option value="GBP">British pound (£)</option><option value="EUR">Euro (€)</option><option value="AED">UAE dirham (AED)</option></select></div>
+<div class="f" id="w-skus"><label for="skus">Products in the launch<small>Each flavour and size counts as one</small></label><input type="number" inputmode="decimal" id="skus" value="3" min="1" max="100" step="1"></div>
+<div class="f" id="w-units"><label for="units">First batch, packs per product</label><input type="number" inputmode="decimal" id="units" value="1000" min="0" step="any"></div>
+<div class="f" id="w-moq"><label for="moq">Smallest packaging order, per product<small>The printer’s minimum</small></label><input type="number" inputmode="decimal" id="moq" value="3000" min="0" step="any"></div></fieldset>
+<fieldset><legend>Per pack</legend><div class="f" id="w-price"><label for="price">You’re paid<small>After tax and the shop’s cut</small></label><input type="number" inputmode="decimal" id="price" value="130" min="0" step="any"></div>
+<div class="f" id="w-make"><label for="make">Making it<small>Ingredients and labour</small></label><input type="number" inputmode="decimal" id="make" value="48" min="0" step="any"></div>
+<div class="f" id="w-pack"><label for="pack">Packaging</label><input type="number" inputmode="decimal" id="pack" value="8" min="0" step="any"></div>
+<div class="f" id="w-sell"><label for="sell">Delivery and selling cost</label><input type="number" inputmode="decimal" id="sell" value="14" min="0" step="any"></div></fieldset>
+<fieldset><legend>Set up once</legend><div class="f" id="w-legal"><label for="legal">Licences, trademark, lab tests</label><input type="number" inputmode="decimal" id="legal" value="45000" min="0" step="any"></div>
+<div class="f" id="w-code"><label for="code">Barcode numbers</label><input type="number" inputmode="decimal" id="code" value="50200" min="0" step="any"></div>
+<div class="f" id="w-design"><label for="design">Brand and pack design</label><input type="number" inputmode="decimal" id="design" value="120000" min="0" step="any"></div>
+<div class="f" id="w-plates"><label for="plates">Plates, dies, samples, per product</label><input type="number" inputmode="decimal" id="plates" value="15000" min="0" step="any"></div>
+<div class="f" id="w-photo"><label for="photo">Photos, website, listings</label><input type="number" inputmode="decimal" id="photo" value="60000" min="0" step="any"></div></fieldset>
+<fieldset><legend>Getting it sold</legend><div class="f" id="w-freight"><label for="freight">Transport and storage</label><input type="number" inputmode="decimal" id="freight" value="20000" min="0" step="any"></div>
+<div class="f" id="w-ads"><label for="ads">Marketing for the launch</label><input type="number" inputmode="decimal" id="ads" value="100000" min="0" step="any"></div>
+<div class="f" id="w-free"><label for="free">Packs you’ll give away<small>These come out of your first batch</small></label><input type="number" inputmode="decimal" id="free" value="200" min="0" step="any"></div>
+<div class="f" id="w-buf"><label for="buf">Safety money (%)</label><input type="number" inputmode="decimal" id="buf" value="15" min="0" max="100" step="any"></div>
+<div class="f" id="w-month"><label for="month">Packs you expect to sell a month</label><input type="number" inputmode="decimal" id="month" value="900" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What does it cost to launch a packaged product?</h2>
+<p>More than the first batch, always. In the example, three flavours with 1,000 packs each cost ₹1,44,000 to make. The full bill is ₹7,54,630. Design, plates, barcodes, licences and photos take ₹3,20,200 of that, and you pay it before you’ve sold one pack.</p>
+<p>Each pack brings in ₹130 and costs ₹70 to make, pack and deliver, so you keep ₹60. You’d need to sell 9,164 packs to get everything back. At 900 a month that’s a little over ten months. The figures are made up, but the shape is typical: slow, then suddenly fine.</p>
+<h2>The packaging minimum is the sneaky one</h2>
+<p>You want 1,000 pouches of each flavour. The printer’s minimum is 3,000. So you pay for 6,000 extra pouches, ₹48,000 in the example, and they sit in a room while you find out if the design works. Three ways round it:</p>
+<ul><li>Print the first run digitally, even at a higher price per pouch.</li><li>Launch with two flavours instead of three.</li><li>Order one plain pouch in a shared design and put a printed label on it for each flavour.</li></ul>
+<h2>Plan for the second batch</h2>
+<p>Look at “Cash back if the first batch sells out”. If it’s less than what you spent, and it nearly always is, you’ll need money for batch two before batch one has paid for itself. Shops may also pay you 30 to 60 days late. Brands get stuck here with a product that’s selling well.</p>
+<h2>What to cut first, and what not to</h2>
+<p>Cut flavours, fancy finishes and office costs. Don’t cut the lab test, the legal check on the label or the time it takes to test the pack with real product inside. Those are the mistakes that cost a full reprint.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>How much safety money should I keep?</summary><p>We start at 15%. Go higher if you haven’t got written quotes yet, or if you’re importing packaging, since freight and duty move around.</p></details><details><summary>Should I count my own salary?</summary><p>If you’re leaving a job for this, yes. Add your living costs for the months until break-even. It’s the number that decides whether you can hold on.</p></details><details><summary>Can I launch for less?</summary><p>Yes. Sell one flavour at a local market in a stock pouch with a good label. You’ll learn what people pay and what they ask, and that makes the bigger budget far safer.</p></details><details><summary>Why isn’t advertising a cost per pack here?</summary><p>Launch marketing is money you spend once to get going. Adverts that run all year belong in “Delivery and selling cost”, divided by the packs they sell.</p></details></div>
+
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Launching this year</h2><p class="lead">We take new brands from name to printed pack, and tell you early where the money will go.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/gs1-barcode-cost-calculator"><h3>GS1 barcode cost calculator</h3><p>What official barcode numbers cost in India, the US and the UK, first year and after.</p></a><a class="card" href="../tools/packaging-design-cost-estimator"><h3>Packaging design cost estimator</h3><p>Build a packaging design budget from hours, flavours and rounds, with the working shown.</p></a><a class="card" href="../tools/break-even-calculator"><h3>Break-even calculator for product brands</h3><p>How many packs you must sell each month to cover rent, wages and the rest.</p></a><a class="card" href="../tools/recipe-cost-calculator"><h3>Recipe cost calculator</h3><p>Turn a batch recipe into the cost of one pack, with cooking loss, labour and packaging.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"cur",type:"select"},{id:"skus",type:"number",min:1,max:100},{id:"units",type:"number",min:0},{id:"moq",type:"number",min:0},{id:"price",type:"number",min:0},{id:"make",type:"number",min:0},{id:"pack",type:"number",min:0},{id:"sell",type:"number",min:0},{id:"legal",type:"number",min:0},{id:"code",type:"number",min:0},{id:"design",type:"number",min:0},{id:"plates",type:"number",min:0},{id:"photo",type:"number",min:0},{id:"freight",type:"number",min:0},{id:"ads",type:"number",min:0},{id:"free",type:"number",min:0},{id:"buf",type:"number",min:0,max:100},{id:"month",type:"number",min:0}],compute:function compute(v, h) {
+function cash(x, c, d) {
+  if (!isFinite(x)) return '–';
+  const a = Math.abs(x); if (d == null) d = a >= 1000 ? 0 : 2;
+  return (x < 0 && +a.toFixed(d) ? '−' : '') + a.toLocaleString({ INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE' }[c], { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d });
+}
+  const $ = (x, d) => cash(x, v.cur, d), s = Math.max(1, v.skus), once = [['Licences, trademark and lab tests', v.legal], ['Barcode numbers', v.code], [`Pack design for ${h.num(s)} product${s > 1 ? 's' : ''}`, v.design], ['Plates, dies and samples', v.plates * s], ['Photos, website and listings', v.photo]];
+  const stock = [['Packaging, minimum order', v.moq * v.pack * s], ['First batch of product', v.units * v.make * s], ['Transport and storage', v.freight]], mkt = [['Launch marketing', v.ads]];
+  const sum = a => a.reduce((t, x) => t + x[1], 0), O = sum(once), S = sum(stock), K = sum(mkt), base = O + S + K, buf = base * v.buf / 100, total = base + buf;
+  const unit = v.make + v.pack, m = v.price - unit - v.sell, sunk = O + K + buf + v.freight + v.free * unit, be = m > 0 ? Math.ceil(sunk / m - 1e-9) : null, made = v.units * s - v.free, months = be != null && v.month ? be / v.month : null, spare = Math.max(0, v.moq - v.units) * s * v.pack, soldout = made * v.price - made * v.sell;
+  return {
+    headline: [{ label: 'Money you need to launch', value: $(total) }, { label: 'Packs to sell to get it back', value: be == null ? 'Never' : h.num(be), bad: be == null }],
+    stats: [{ label: 'You earn per pack', value: $(m) }, { label: 'Time to get there', value: months == null ? '–' : `${h.num(months, 1)} months` }, { label: 'Cash back if the first batch sells out', value: $(Math.max(0, soldout)) }, { label: 'Packaging left over', value: $(spare) }],
+    verdict: m <= 0 ? { tone: 'bad', text: 'You lose money on every pack, so no launch budget will fix this. Raise the price or cut the cost first.' } : be > made ? { tone: 'mid', text: `Your first batch is ${h.num(made)} packs you can sell. You need ${h.num(be)} to break even, so plan the money for a second batch now.` } : { text: `Selling ${h.num(be / made * 100)}% of your first batch pays the launch back. That’s a sound plan.` },
+    bars: { title: 'Where the launch money goes', items: [{ label: 'Set up once', value: O }, { label: 'Stock and packaging', value: S, keep: true }, { label: 'Marketing', value: K }, { label: 'Safety money', value: buf }] },
+    rowsTitle: 'Your budget', rows: once.concat(stock, mkt).filter(r => r[1] > 0).map(r => [r[0], $(r[1])]).concat([[`Safety money at ${h.num(v.buf, 1)}%`, $(buf)], ['Total', $(total), 1]]),
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

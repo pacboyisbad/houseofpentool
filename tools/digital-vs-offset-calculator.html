@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital vs Offset Printing Cost Calculator: Break-Even</title>
+<meta name="description" content="Compare digital and offset or flexo printing for your packaging. See the break-even quantity, cost per pack, and what unsold leftover packs do to the answer.">
+<link rel="canonical" href="https://mrpentool.com/tools/digital-vs-offset-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Digital vs Offset Printing Cost Calculator: Break-Even">
+<meta property="og:description" content="Compare digital and offset or flexo printing for your packaging. See the break-even quantity, cost per pack, and what unsold leftover packs do to the answer.">
+<meta property="og:url" content="https://mrpentool.com/tools/digital-vs-offset-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Digital vs offset calculator","url":"https://mrpentool.com/tools/digital-vs-offset-calculator","description":"Compare digital and offset or flexo printing for your packaging. See the break-even quantity, cost per pack, and what unsold leftover packs do to the answer.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Digital vs offset calculator","item":"https://mrpentool.com/tools/digital-vs-offset-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this work for flexo and gravure too?","acceptedAnswer":{"@type":"Answer","text":"Yes. The sum is the same: setup once, then a price per pack. For gravure the setup figure will be much larger, so the break-even sits much further out."}},{"@type":"Question","name":"How do I make two quotes comparable?","acceptedAnswer":{"@type":"Answer","text":"Give both printers the same dieline, board, number of colours, finish and delivery place. Ask them to list setup on its own line. If one quote is a single lump sum, ask for the price at two quantities and work out the split."}},{"@type":"Question","name":"Can I start digital and move to offset later?","acceptedAnswer":{"@type":"Answer","text":"That’s a sensible route for a launch. Tell your designer on day one. They can choose colours that print well both ways, so the pack doesn’t change shade when you switch."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero "><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>Digital vs offset <span class="box">calculator.</span></h1><p class="sub">Digital has no plates but costs more per pack. Offset is the reverse. Put in your two quotes and see which side of the line you’re on.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your order</legend><div class="f full" id="w-cur"><label for="cur">Currency<small>This changes the symbol only, so type your own prices</small></label><select id="cur"><option value="INR" selected>Indian rupee (₹)</option><option value="USD">US dollar ($)</option><option value="GBP">British pound (£)</option><option value="EUR">Euro (€)</option><option value="AED">UAE dirham (AED)</option></select></div>
+<div class="f" id="w-q"><label for="q">Packs per design</label><input type="number" inputmode="decimal" id="q" value="4000" min="0" max="100000000" step="any"></div>
+<div class="f" id="w-n"><label for="n">Number of designs or flavours<small>Each one needs its own plates</small></label><input type="number" inputmode="decimal" id="n" value="3" min="1" max="500" step="1"></div>
+<div class="f" id="w-sell"><label for="sell">How much you’ll use before the design changes (%)</label><input type="number" inputmode="decimal" id="sell" value="100" min="1" max="100" step="any"></div></fieldset>
+<fieldset><legend>Digital quote</legend><div class="f" id="w-ds"><label for="ds">Setup per design</label><input type="number" inputmode="decimal" id="ds" value="1500" min="0" step="any"></div>
+<div class="f" id="w-du"><label for="du">Price per pack</label><input type="number" inputmode="decimal" id="du" value="9" min="0" step="any"></div></fieldset>
+<fieldset><legend>Offset or flexo quote</legend><div class="f" id="w-os"><label for="os">Plates and setup per design</label><input type="number" inputmode="decimal" id="os" value="28000" min="0" step="any"></div>
+<div class="f" id="w-ou"><label for="ou">Price per pack</label><input type="number" inputmode="decimal" id="ou" value="3.5" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>How to find your break-even run</h2>
+<p>Take the difference in setup and divide it by the difference in price per pack. In the example, offset costs ₹26,500 more to set up and ₹5.50 less per pack. Divide one by the other and you get 4,819 packs. Below that, digital is cheaper. Above it, offset is.</p>
+<p>The count is per design, and that’s where people slip. Three flavours of 4,000 each add up to 12,000 packs, which sounds like an offset job. But each flavour needs its own plates, so what matters is 4,000. Digital wins here by ₹13,500 across the three.</p>
+<h2>Leftover packs change the answer</h2>
+<p>Suppose you print 6,000 by offset for ₹49,000 because it’s cheaper than digital. Then the recipe changes, and you’ve only used 2,400. Printing just those 2,400 digitally would have cost ₹23,100. For a new product, the money you lose on dead stock is usually bigger than the money you save per pack. Lower the “how much you’ll use” figure and see if offset still makes sense.</p>
+<h2>Cost isn’t the only difference</h2>
+<ul><li><strong>Colour.</strong> Offset and flexo can run true Pantone inks. Most digital presses mix the closest match.</li><li><strong>Speed.</strong> Digital skips plate making, so it suits a test batch or a festive pack.</li><li><strong>Many versions.</strong> Digital can change the artwork from one pack to the next for almost nothing.</li><li><strong>Finishes.</strong> Foil, embossing and spot varnish need tools of their own either way, so ask for them in both quotes.</li></ul>
+<p>The prices filled in above are made-up examples. Use your own quotes for the same size, material and finish.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Does this work for flexo and gravure too?</summary><p>Yes. The sum is the same: setup once, then a price per pack. For gravure the setup figure will be much larger, so the break-even sits much further out.</p></details><details><summary>How do I make two quotes comparable?</summary><p>Give both printers the same dieline, board, number of colours, finish and delivery place. Ask them to list setup on its own line. If one quote is a single lump sum, ask for the price at two quantities and work out the split.</p></details><details><summary>Can I start digital and move to offset later?</summary><p>That’s a sensible route for a launch. Tell your designer on day one. They can choose colours that print well both ways, so the pack doesn’t change shade when you switch.</p></details></div>
+
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Not sure which printer to trust</h2><p class="lead">We prepare print-ready files for digital, offset, flexo and gravure, and check the proof with you.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/packaging-cost-per-unit-calculator"><h3>Packaging cost per unit calculator</h3><p>Add plates, dies, waste and freight to the printer’s quote and see the real cost of one pack.</p></a><a class="card" href="../tools/packaging-design-cost-estimator"><h3>Packaging design cost estimator</h3><p>Build a packaging design budget from hours, flavours and rounds, with the working shown.</p></a><a class="card" href="../tools/reorder-point-calculator"><h3>Packaging reorder point calculator</h3><p>Know when to order the next lot of pouches, boxes or stock before you run out.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"cur",type:"select"},{id:"q",type:"number",min:0,max:100000000},{id:"n",type:"number",min:1,max:500},{id:"sell",type:"number",min:1,max:100},{id:"ds",type:"number",min:0},{id:"du",type:"number",min:0},{id:"os",type:"number",min:0},{id:"ou",type:"number",min:0}],compute:function compute(v, h) {
+function cash(x, c, d) {
+  if (!isFinite(x)) return '–';
+  const a = Math.abs(x); if (d == null) d = a >= 1000 ? 0 : 2;
+  return (x < 0 && +a.toFixed(d) ? '−' : '') + a.toLocaleString({ INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE' }[c], { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d });
+}
+  const $ = (x, d) => cash(x, v.cur, d), n = Math.max(1, Math.round(v.n)), D = q => v.ds + v.du * q, O = q => v.os + v.ou * q, gap = v.du - v.ou, set = v.os - v.ds, be = gap > 0 ? Math.max(0, set / gap) : null, beq = be == null ? null : Math.ceil(be - 1e-9);
+  const d = D(v.q), o = O(v.q), win = d <= o ? 'Digital' : 'Offset', save = Math.abs(d - o) * n, sell = v.q * v.sell / 100 || 0, max = Math.max(be ? beq * 2 : 0, v.q * 1.3, 100), top = Math.max(D(max), O(max), 1);
+  const X = q => 62 + q / max * 510, Y = c => 268 - c / top * 235, f = x => x.toFixed(1), r = q => q >= 1e6 ? h.num(q / 1e6, 1) + 'm' : q >= 1e4 ? h.num(q / 1e3) + 'k' : h.num(q);
+  const mark = (q, l, y) => `<path d="M${f(X(q))} 28V268" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${f(Math.min(510, Math.max(100, X(q))))}" y="${y}" text-anchor="middle">${l}</text>`;
+  const yd = Y(D(max)), yo = Y(O(max)), lift = Math.abs(yd - yo) < 18 ? 9 - Math.abs(yd - yo) / 2 : 0, s = yd < yo ? -1 : 1;
+  const svg = `<svg viewBox="0 0 640 300" role="img" aria-label="Cost of digital and offset as quantity grows" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="13" font-weight="700" fill="#0f172a"><path d="M62 28V268H572" fill="none" stroke="#000" stroke-width="2"/>${[0.5, 1].map(k => `<path d="M62 ${f(Y(top * k))}H572" stroke="#e2e8f0"/><text x="56" y="${f(Y(top * k) + 4)}" text-anchor="end">${r(top * k)}</text><text x="${f(X(max * k))}" y="288" text-anchor="middle">${r(max * k)}</text>`).join('')}<text x="62" y="288">0 packs per design</text>${be && beq < max ? mark(be, 'Same cost', 20) : ''}<path d="M${X(0)} ${f(Y(D(0)))}L${f(X(max))} ${f(yd)}" stroke="#d61f8d" stroke-width="4" fill="none"/><path d="M${X(0)} ${f(Y(O(0)))}L${f(X(max))} ${f(yo)}" stroke="#0369a1" stroke-width="4" fill="none"/><circle cx="${f(X(v.q))}" cy="${f(Y(Math.min(d, o)))}" r="7" fill="#bef264" stroke="#000" stroke-width="3"/><text x="579" y="${f(yd + 4 + s * lift)}" fill="#a3125f">Digital</text><text x="579" y="${f(yo + 4 - s * lift)}" fill="#0369a1">Offset</text></svg>`;
+  const verdict = !v.q ? { tone: 'mid', text: 'Type how many packs you need per design.' } : be == null ? { text: v.ds + v.os && d <= o ? 'Digital is cheaper per pack here as well, so it wins at every quantity.' : 'These prices never cross. Check that you typed each one in the right box.' }
+    : win === 'Digital' ? { text: `Print digital. You’re ${h.num(Math.max(0, beq - v.q))} packs short of the point where offset pays off.` }
+    : v.sell < 100 && D(sell) < o ? { tone: 'mid', text: `Offset is cheaper on paper. But you expect to use only ${h.num(sell)}, and printing just those digitally would cost ${$(D(sell))} instead of ${$(o)}.` } : { text: `Print offset. You’re ${h.num(v.q - beq)} packs past the point where its setup pays for itself.` };
+  return {
+    headline: [{ label: 'Offset wins above', value: beq == null ? 'Never' : `${h.num(beq)} packs` }, { label: `${win} saves you`, value: $(save) }],
+    stats: [{ label: 'Digital, per pack', value: v.q ? $(d / v.q) : '–' }, { label: 'Offset, per pack', value: v.q ? $(o / v.q) : '–' }, { label: `Digital, ${n} design${n > 1 ? 's' : ''}`, value: $(d * n) }, { label: `Offset, ${n} design${n > 1 ? 's' : ''}`, value: $(o * n) }],
+    verdict, html: `<div class="card dg"><h2>Where the lines cross</h2><div>${svg}</div><p class="note" style="margin-top:10px">The green dot is your quantity.</p></div>`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

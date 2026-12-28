@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packaging Design Cost Estimator: Budget by Hours</title>
+<meta name="description" content="Estimate what packaging design costs from hours, hourly rate, flavours, design routes and changes. Every line is shown, so you can check any quote against it.">
+<link rel="canonical" href="https://mrpentool.com/tools/packaging-design-cost-estimator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Packaging Design Cost Estimator: Budget by Hours">
+<meta property="og:description" content="Estimate what packaging design costs from hours, hourly rate, flavours, design routes and changes. Every line is shown, so you can check any quote against it.">
+<meta property="og:url" content="https://mrpentool.com/tools/packaging-design-cost-estimator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.heads b{font-size:clamp(20px,2.2vw,32px)}@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Packaging design cost estimator","url":"https://mrpentool.com/tools/packaging-design-cost-estimator","description":"Estimate what packaging design costs from hours, hourly rate, flavours, design routes and changes. Every line is shown, so you can check any quote against it.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Packaging design cost estimator","item":"https://mrpentool.com/tools/packaging-design-cost-estimator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a $50 logo-and-label offer good enough?","acceptedAnswer":{"@type":"Answer","text":"It can be fine for a market stall test. Before you print thousands, check three things: you own the artwork, the images are licensed, and the file is set up for your printer with a real dieline."}},{"@type":"Question","name":"Who should own the final files?","acceptedAnswer":{"@type":"Answer","text":"You should, once you’ve paid in full. Ask for the working files with layers as well as the PDFs. Fonts and stock photos may have licences of their own, so get a list."}},{"@type":"Question","name":"Is it normal to pay upfront?","acceptedAnswer":{"@type":"Answer","text":"Part of it, yes. A common pattern is some money to start and the rest before final files are handed over. Agree what happens if the job stops halfway."}},{"@type":"Question","name":"Does this include printing?","acceptedAnswer":{"@type":"Answer","text":"No. Use the packaging cost per unit calculator for that. Designers should talk to your printer, but the print bill is separate."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero rose"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Brand and launch</p>
+<h1>Packaging design <span class="box">cost estimator.</span></h1><p class="sub">Design quotes run from the price of dinner to the price of a car. This breaks the job into hours so you can see what you’re paying for.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>The job</legend><div class="f full" id="w-cur"><label for="cur">Currency<small>This changes the symbol only, so set the rate too</small></label><select id="cur"><option value="INR">Indian rupee (₹)</option><option value="USD" selected>US dollar ($)</option><option value="GBP">British pound (£)</option><option value="EUR">Euro (€)</option><option value="AED">UAE dirham (AED)</option></select></div>
+<div class="f full" id="w-type"><label for="type">What’s being designed<small>More panels take more artwork time</small></label><select id="type"><option value="label">Label or sticker (time × 1)</option><option value="pouch" selected>Pouch, can or tube (time × 1.2)</option><option value="carton">Folding carton (time × 1.4)</option><option value="set">Jar label with carton, or gift box (time × 1.8)</option></select></div>
+<div class="f" id="w-packs"><label for="packs">Flavours and sizes in total</label><input type="number" inputmode="decimal" id="packs" value="4" min="1" max="200" step="1"></div>
+<div class="f" id="w-routes"><label for="routes">Design routes to pick from</label><input type="number" inputmode="decimal" id="routes" value="2" min="1" max="10" step="1"></div>
+<div class="f" id="w-rounds"><label for="rounds">Rounds of changes</label><input type="number" inputmode="decimal" id="rounds" value="2" min="0" max="20" step="1"></div>
+<div class="f" id="w-mock"><label for="mock">3D pictures for listings</label><input type="number" inputmode="decimal" id="mock" value="4" min="0" max="100" step="1"></div></fieldset>
+<fieldset><legend>Rate</legend><div class="f" id="w-rate"><label for="rate">Price per hour<small>Ask the designer. This is only a starting example</small></label><input type="number" inputmode="decimal" id="rate" value="50" min="0" step="any"></div>
+<div class="f" id="w-week"><label for="week">Hours they’ll give you each week</label><input type="number" inputmode="decimal" id="week" value="20" min="1" max="200" step="any"></div>
+<div class="f" id="w-units"><label for="units">Packs you expect to sell in year one</label><input type="number" inputmode="decimal" id="units" value="20000" min="0" step="any"></div></fieldset>
+<fieldset><legend>Hours (change any of these)</legend><div class="f" id="w-plan"><label for="plan">Research, shelf check, brief</label><input type="number" inputmode="decimal" id="plan" value="10" min="0" step="any"></div>
+<div class="f" id="w-rh"><label for="rh">Each design route</label><input type="number" inputmode="decimal" id="rh" value="10" min="0" step="any"></div>
+<div class="f" id="w-art"><label for="art">Final artwork, first pack</label><input type="number" inputmode="decimal" id="art" value="10" min="0" step="any"></div>
+<div class="f" id="w-adapt"><label for="adapt">Each extra flavour or size</label><input type="number" inputmode="decimal" id="adapt" value="3" min="0" step="any"></div>
+<div class="f" id="w-rr"><label for="rr">Each round of changes</label><input type="number" inputmode="decimal" id="rr" value="4" min="0" step="any"></div>
+<div class="f" id="w-mh"><label for="mh">Each 3D picture</label><input type="number" inputmode="decimal" id="mh" value="2.5" min="0" step="any"></div>
+<div class="f" id="w-print"><label for="print">Print files and proof checks</label><input type="number" inputmode="decimal" id="print" value="5" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What are you paying for in packaging design?</h2>
+<p>Mostly time. Take a snack brand with four flavours in pouches. Ten hours go into research. Two design routes take twenty. Final artwork for the first pouch takes twelve and the other three flavours take eleven between them. Add two rounds of changes, four 3D pictures and the print files, and you’re at 76 hours. At $50 an hour that’s $3,800, or $950 a flavour. Spread over 20,000 packs in the first year, design adds 19 cents to each one.</p>
+<h2>Why quotes for the same job are so far apart</h2>
+<ul><li><strong>Hourly rate.</strong> It changes with city, experience and overheads. An office with ten people has to charge for all ten.</li><li><strong>Number of routes.</strong> One idea shown three ways isn’t three routes. Ask what you’ll actually see.</li><li><strong>Flavours.</strong> The first pack is the hard one. A designer who charges full price for each extra flavour isn’t passing on the time saved.</li><li><strong>What’s left out.</strong> Dielines, legal text layout, barcodes, 3D pictures and proof checks are often missing from the cheap quote.</li></ul>
+<h2>How to bring the number down honestly</h2>
+<ol><li>Write a one-page brief with your price, your rivals and three packs you like.</li><li>Have your ingredients, nutrition and legal text ready before artwork starts. Late text is the main reason for extra rounds.</li><li>Ask for a system that stretches across flavours, then launch with two.</li><li>Collect feedback from everyone, then send it once.</li></ol>
+<div class="faq"><h2>Common questions</h2><details open><summary>Is a $50 logo-and-label offer good enough?</summary><p>It can be fine for a market stall test. Before you print thousands, check three things: you own the artwork, the images are licensed, and the file is set up for your printer with a real dieline.</p></details><details><summary>Who should own the final files?</summary><p>You should, once you’ve paid in full. Ask for the working files with layers as well as the PDFs. Fonts and stock photos may have licences of their own, so get a list.</p></details><details><summary>Is it normal to pay upfront?</summary><p>Part of it, yes. A common pattern is some money to start and the rest before final files are handed over. Agree what happens if the job stops halfway.</p></details><details><summary>Does this include printing?</summary><p>No. Use the packaging cost per unit calculator for that. Designers should talk to your printer, but the print bill is separate.</p></details></div>
+
+<p class="note" style="margin-top:24px">All hours and multipliers here are our own starting guesses and you can change them. They aren’t market data and they aren’t House of Pentool’s prices.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Want a real quote instead</h2><p class="lead">Tell us what you’re selling and how many packs you need. We’ll give you a fixed price and a plan.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/product-launch-budget-calculator"><h3>Product launch budget calculator</h3><p>Add up licences, design, packaging, stock and marketing, and see when you earn it back.</p></a><a class="card" href="../tools/packaging-cost-per-unit-calculator"><h3>Packaging cost per unit calculator</h3><p>Add plates, dies, waste and freight to the printer’s quote and see the real cost of one pack.</p></a><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"cur",type:"select"},{id:"type",type:"select"},{id:"packs",type:"number",min:1,max:200},{id:"routes",type:"number",min:1,max:10},{id:"rounds",type:"number",min:0,max:20},{id:"mock",type:"number",min:0,max:100},{id:"rate",type:"number",min:0},{id:"week",type:"number",min:1,max:200},{id:"units",type:"number",min:0},{id:"plan",type:"number",min:0},{id:"rh",type:"number",min:0},{id:"art",type:"number",min:0},{id:"adapt",type:"number",min:0},{id:"rr",type:"number",min:0},{id:"mh",type:"number",min:0},{id:"print",type:"number",min:0}],compute:function compute(v, h) {
+function cash(x, c, d) {
+  if (!isFinite(x)) return '–';
+  const a = Math.abs(x); if (d == null) d = a >= 1000 ? 0 : 2;
+  return (x < 0 && +a.toFixed(d) ? '−' : '') + a.toLocaleString({ INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE' }[c], { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d });
+}
+  const $ = (x, d) => cash(x, v.cur, d == null ? 0 : d), k = { label: 1, pouch: 1.2, carton: 1.4, set: 1.8 }[v.type], half = x => Math.round(x * 2) / 2;
+  const parts = [
+    ['Research and direction', v.plan], [`Design routes to choose from (${v.routes})`, v.routes * v.rh], ['Final artwork for the first pack', half(v.art * k)],
+    [`Other flavours and sizes (${Math.max(0, v.packs - 1)})`, half(Math.max(0, v.packs - 1) * v.adapt * k)], [`Rounds of changes (${v.rounds})`, v.rounds * v.rr], [`3D pictures (${v.mock})`, v.mock * v.mh], ['Print files and proof checks', v.print],
+  ];
+  const hrs = parts.reduce((s, p) => s + p[1], 0), mid = hrs * v.rate, lo = mid * 0.85, hi = mid * 1.25, packs = Math.max(1, v.packs), weeks = v.week ? hrs / v.week : 0, per = v.units ? mid / v.units : 0;
+  return {
+    headline: [{ label: 'Rough design cost', value: $(mid) }, { label: 'Hours of work', value: h.num(hrs, 1) }],
+    stats: [{ label: 'Likely range of quotes', value: `${$(lo)} to ${$(hi)}` }, { label: 'Per pack design', value: $(mid / packs) }, { label: 'Working time', value: weeks ? `about ${h.num(Math.ceil(weeks - 1e-9))} week${Math.ceil(weeks - 1e-9) > 1 ? 's' : ''}` : '–' }, { label: 'Added to each pack you sell in year one', value: v.units ? $(per, 2) : '–' }],
+    verdict: { tone: 'mid', text: 'This is a planning estimate from the hours and rate you typed. It isn’t a quote from us or anyone else.' },
+    rowsTitle: 'Hour by hour', rows: parts.filter(p => p[1] > 0).map(p => [p[0], `${h.num(p[1], 1)} h, ${$(p[1] * v.rate)}`]).concat([['Total', `${h.num(hrs, 1)} h, ${$(mid)}`, 1]]),
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

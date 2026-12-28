@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pack Size Price Calculator: Single, Large or Multipack</title>
+<meta name="description" content="Compare small, large and multipack prices side by side. See price per 100 g, what shoppers save, your margin, and which pack earns you the most per sale.">
+<link rel="canonical" href="https://mrpentool.com/tools/pack-size-price-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Pack Size Price Calculator: Single, Large or Multipack">
+<meta property="og:description" content="Compare small, large and multipack prices side by side. See price per 100 g, what shoppers save, your margin, and which pack earns you the most per sale.">
+<meta property="og:url" content="https://mrpentool.com/tools/pack-size-price-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.heads b{font-size:clamp(20px,2.2vw,32px)}@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}.lt{font-size:15px}.heads b{font-size:clamp(19px,2vw,28px)}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Pack size and price calculator","url":"https://mrpentool.com/tools/pack-size-price-calculator","description":"Compare small, large and multipack prices side by side. See price per 100 g, what shoppers save, your margin, and which pack earns you the most per sale.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Pack size and price calculator","item":"https://mrpentool.com/tools/pack-size-price-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why would a small pack cost more per gram?","acceptedAnswer":{"@type":"Answer","text":"The pouch, filling and handling cost nearly the same for 100 g as for 250 g. On a small pack that cost sits on fewer grams, so the price per gram has to be higher."}},{"@type":"Question","name":"When does a small trial pack make sense?","acceptedAnswer":{"@type":"Answer","text":"When people don’t know you yet. A low price on the shelf gets the first purchase, even with a thin margin. Just don’t let it become the pack your regulars live on."}},{"@type":"Question","name":"Is a multipack better than a large pack?","acceptedAnswer":{"@type":"Answer","text":"It suits food that goes stale after opening, lunch boxes and mixed flavours. It costs more to pack. If your product keeps well after opening, the large pack usually earns more per gram."}},{"@type":"Question","name":"Can I shrink the pack and keep the price?","acceptedAnswer":{"@type":"Answer","text":"You can, but the unit price goes up in plain sight, and people notice when a familiar pack feels lighter. If you must, say so on the pack and change the design at the same time."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>Pack size <span class="box">and price calculator.</span></h1><p class="sub">Bigger pack, lower price per gram, happier shopper. But who’s paying for that discount? Put your packs side by side and check.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Shared numbers</legend><div class="f full" id="w-cur"><label for="cur">Currency<small>This changes the symbol only, so type your own prices</small></label><select id="cur"><option value="INR" selected>Indian rupee (₹)</option><option value="USD">US dollar ($)</option><option value="GBP">British pound (£)</option><option value="EUR">Euro (€)</option><option value="AED">UAE dirham (AED)</option></select></div>
+<div class="f full" id="w-unit"><label for="unit">Sold by</label><select id="unit"><option value="g" selected>Weight (g)</option><option value="ml">Volume (ml)</option></select></div>
+<div class="f" id="w-prod"><label for="prod">Product cost per 100 g or ml<small>What’s inside, without the pack</small></label><input type="number" inputmode="decimal" id="prod" value="16" min="0" step="any"></div>
+<div class="f" id="w-tax"><label for="tax">Tax inside the shelf price (%)</label><input type="number" inputmode="decimal" id="tax" value="5" min="0" max="50" step="any"></div>
+<div class="f" id="w-trade"><label for="trade">Shop, distributor or platform takes (%)</label><input type="number" inputmode="decimal" id="trade" value="30" min="0" max="95" step="any"></div></fieldset>
+<fieldset><legend>Small pack</legend><div class="f" id="w-g1"><label for="g1">Contents (g or ml)</label><input type="number" inputmode="decimal" id="g1" value="100" min="0" step="any"></div>
+<div class="f" id="w-p1"><label for="p1">Shelf price</label><input type="number" inputmode="decimal" id="p1" value="60" min="0" step="any"></div>
+<div class="f" id="w-k1"><label for="k1">Packaging cost</label><input type="number" inputmode="decimal" id="k1" value="4" min="0" step="any"></div></fieldset>
+<fieldset><legend>Large pack</legend><div class="f" id="w-g2"><label for="g2">Contents (g or ml)</label><input type="number" inputmode="decimal" id="g2" value="250" min="0" step="any"></div>
+<div class="f" id="w-p2"><label for="p2">Shelf price</label><input type="number" inputmode="decimal" id="p2" value="135" min="0" step="any"></div>
+<div class="f" id="w-k2"><label for="k2">Packaging cost</label><input type="number" inputmode="decimal" id="k2" value="6.5" min="0" step="any"></div></fieldset>
+<fieldset><legend>Multipack</legend><div class="f" id="w-g3"><label for="g3">Size of each pack inside (g or ml)</label><input type="number" inputmode="decimal" id="g3" value="100" min="0" step="any"></div>
+<div class="f" id="w-n3"><label for="n3">Packs inside</label><input type="number" inputmode="decimal" id="n3" value="3" min="1" max="100" step="1"></div>
+<div class="f" id="w-p3"><label for="p3">Shelf price</label><input type="number" inputmode="decimal" id="p3" value="165" min="0" step="any"></div>
+<div class="f" id="w-k3"><label for="k3">Packaging cost<small>All the packs plus the outer sleeve</small></label><input type="number" inputmode="decimal" id="k3" value="15" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What the three packs are really telling you</h2>
+<p>In the example a 100 g pack sells for ₹60, a 250 g pack for ₹135 and a pack of three for ₹165. After 5% tax and a 30% trade cut, you’re paid ₹40, ₹90 and ₹110. Take off the product and the packaging, and you keep ₹20, ₹43.50 and ₹47.</p>
+<p>So the multipack makes the most money per sale. Yet its margin is the lowest of the three, 42.7% against 50%, because you’re paying for three pouches and a sleeve. Both things are true. If each order costs you the same to pick and ship, chase profit per sale. If your money is stuck in stock, chase margin.</p>
+<h2>How big should the discount be?</h2>
+<p>Shoppers need a reason to spend more today. The 250 g pack here is 10% cheaper per 100 g than the small one, which is easy to notice. Before you go deeper, look at the row called “Profit per 100 g”. That’s what each gram stops earning when a regular buyer moves up a size.</p>
+<h2>Watch the price per gram, because shoppers can see it</h2>
+<p>In India the pack itself has to carry a unit price: per gram below 1 kg, per kilogram above it, and per millilitre or litre for liquids. Many supermarkets elsewhere print it on the shelf label. If your large pack works out dearer per gram, someone will post a photo of it.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Why would a small pack cost more per gram?</summary><p>The pouch, filling and handling cost nearly the same for 100 g as for 250 g. On a small pack that cost sits on fewer grams, so the price per gram has to be higher.</p></details><details><summary>When does a small trial pack make sense?</summary><p>When people don’t know you yet. A low price on the shelf gets the first purchase, even with a thin margin. Just don’t let it become the pack your regulars live on.</p></details><details><summary>Is a multipack better than a large pack?</summary><p>It suits food that goes stale after opening, lunch boxes and mixed flavours. It costs more to pack. If your product keeps well after opening, the large pack usually earns more per gram.</p></details><details><summary>Can I shrink the pack and keep the price?</summary><p>You can, but the unit price goes up in plain sight, and people notice when a familiar pack feels lighter. If you must, say so on the pack and change the design at the same time.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf" rel="noopener" target="_blank">India: Legal Metrology (Packaged Commodities) Rules, unit sale price</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>One range, clear sizes</h2><p class="lead">We design pack families where shoppers can spot the size and flavour without reading a word.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/recipe-cost-calculator"><h3>Recipe cost calculator</h3><p>Turn a batch recipe into the cost of one pack, with cooking loss, labour and packaging.</p></a><a class="card" href="../tools/margin-chain-calculator"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p></a><a class="card" href="../tools/packaging-cost-per-unit-calculator"><h3>Packaging cost per unit calculator</h3><p>Add plates, dies, waste and freight to the printer’s quote and see the real cost of one pack.</p></a><a class="card" href="../tools/pouch-size-calculator"><h3>Stand-up pouch size calculator</h3><p>Turn grams of coffee, flour or snacks into a pouch width, height and gusset.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"cur",type:"select"},{id:"unit",type:"select"},{id:"prod",type:"number",min:0},{id:"tax",type:"number",min:0,max:50},{id:"trade",type:"number",min:0,max:95},{id:"g1",type:"number",min:0},{id:"p1",type:"number",min:0},{id:"k1",type:"number",min:0},{id:"g2",type:"number",min:0},{id:"p2",type:"number",min:0},{id:"k2",type:"number",min:0},{id:"g3",type:"number",min:0},{id:"n3",type:"number",min:1,max:100},{id:"p3",type:"number",min:0},{id:"k3",type:"number",min:0}],compute:function compute(v, h) {
+function cash(x, c, d) {
+  if (!isFinite(x)) return '–';
+  const a = Math.abs(x); if (d == null) d = a >= 1000 ? 0 : 2;
+  return (x < 0 && +a.toFixed(d) ? '−' : '') + a.toLocaleString({ INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE' }[c], { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function r2(x) { return Math.round(x * 100) / 100; }
+  const $ = (x, d) => cash(x, v.cur, d == null ? 2 : d), net = p => p / (1 + v.tax / 100) * (1 - v.trade / 100);
+  const mk = (n, g, p, k) => { const got = net(p), cost = g / 100 * v.prod + k, pr = got - cost; return { n, g, p, on: g > 0 && p > 0, per: g ? p / g * 100 : 0, got, cost, pr, m: got ? pr / got * 100 : 0, p100: g ? pr / g * 100 : 0 }; };
+  const L = [mk('Small', v.g1, v.p1, v.k1), mk('Large', v.g2, v.p2, v.k2), mk('Multipack', v.g3 * v.n3, v.p3, v.k3)].filter(x => x.on), a = L[0];
+  if (!a) return { headline: [{ label: 'Result', value: 'Type a pack' }], verdict: { tone: 'mid', text: 'Give at least one pack a size and a price.' } };
+  const save = x => a.per ? (1 - x.per / a.per) * 100 : 0, best = L.reduce((s, x) => x.pr > s.pr ? x : s, a), cheap = L.reduce((s, x) => x.per < s.per ? x : s, a), loss = L.find(x => x.pr < 0), worse = L.find(x => x !== a && x.per > a.per * 1.001), thin = L.find(x => x !== a && x.pr < a.pr), eq = x => a.pr > 0 ? r2(x.pr / a.pr) : 0;
+  const sp = s => { const n = s < -0.05 ? `${h.pct(-s, 0)} dearer` : s < 0.05 ? 'Same' : `${h.pct(s, 0)} cheaper`; return n; };
+  const nm = x => x.n === 'Multipack' ? 'multipack' : x.n.toLowerCase() + ' pack';
+  const verdict = loss ? { tone: 'bad', text: `You lose ${$(-loss.pr)} on every ${nm(loss)}. Raise its price or cut its cost before you launch it.` }
+    : worse ? { tone: 'mid', text: `Your ${nm(worse)} costs more per 100 ${v.unit} than the small one. Shoppers do check, and unit prices make it easy to spot.` }
+    : thin ? { tone: 'mid', text: `You make less money on the ${nm(thin)} than on one small pack. The discount is too deep.` }
+    : { text: `The ${nm(best)} earns you the most per sale${best !== a && a.pr > 0 ? `, as much as ${eq(best)} small packs` : ''}. ${cheap !== a ? `Shoppers save ${h.pct(save(cheap), 0)} per 100 ${v.unit} on the ${nm(cheap)}.` : ''}` };
+  return {
+    headline: [{ label: 'Best earner per sale', value: `${best.n}, ${$(best.pr)}` }, { label: 'Best deal for shoppers', value: `${cheap.n}, ${$(cheap.per)} per 100 ${v.unit}` }],
+    verdict,
+    html: `<div class="card"><h2>Pack against pack</h2><div class="scroll"><table class="lt" style="margin-bottom:0"><thead><tr><th></th>${L.map(x => `<th>${x.n}<br>${h.num(x.g)} ${v.unit}</th>`).join('')}</tr></thead><tbody>${[['Shelf price', x => $(x.p)], [`Price per 100 ${v.unit}`, x => $(x.per)], ['Against the small pack', x => x === a ? '–' : sp(save(x))], ['You’re paid', x => $(x.got)], ['Product and pack cost', x => $(x.cost)], ['Your profit per sale', x => $(x.pr)], ['Your margin', x => h.pct(x.m)], [`Profit per 100 ${v.unit}`, x => $(x.p100)]].map(([l, f]) => `<tr><th>${l}</th>${L.map(x => `<td>${f(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

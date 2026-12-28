@@ -2,7 +2,7 @@ import { inject, cash, curField, drawCss } from './_print-helpers.mjs';
 
 function compute(v, h) {
   const $ = (x, d) => cash(x, v.cur, d), n = Math.max(1, Math.round(v.n)), D = q => v.ds + v.du * q, O = q => v.os + v.ou * q, gap = v.du - v.ou, set = v.os - v.ds, be = gap > 0 ? Math.max(0, set / gap) : null, beq = be == null ? null : Math.ceil(be - 1e-9);
-  const d = D(v.q), o = O(v.q), win = d <= o ? 'Digital' : 'Offset', save = Math.abs(d - o) * n, sell = v.q * v.sell / 100 || 0, max = Math.max(be ? be * 2 : 0, v.q * 1.3, 100), top = Math.max(D(max), O(max), 1);
+  const d = D(v.q), o = O(v.q), win = d <= o ? 'Digital' : 'Offset', save = Math.abs(d - o) * n, sell = v.q * v.sell / 100 || 0, max = Math.max(be ? beq * 2 : 0, v.q * 1.3, 100), top = Math.max(D(max), O(max), 1);
   const X = q => 62 + q / max * 510, Y = c => 268 - c / top * 235, f = x => x.toFixed(1), r = q => q >= 1e6 ? h.num(q / 1e6, 1) + 'm' : q >= 1e4 ? h.num(q / 1e3) + 'k' : h.num(q);
   const mark = (q, l, y) => `<path d="M${f(X(q))} 28V268" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${f(Math.min(510, Math.max(100, X(q))))}" y="${y}" text-anchor="middle">${l}</text>`;
   const yd = Y(D(max)), yo = Y(O(max)), lift = Math.abs(yd - yo) < 18 ? 9 - Math.abs(yd - yo) / 2 : 0, s = yd < yo ? -1 : 1;

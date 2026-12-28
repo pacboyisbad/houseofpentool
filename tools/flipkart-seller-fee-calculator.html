@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flipkart Seller Fee Calculator 2026: FBF vs Self-Ship</title>
+<meta name="description" content="Work out Flipkart commission, fixed fee, collection fee, shipping and returns on one order. Compare FBF with shipping from your place, GST and profit included.">
+<link rel="canonical" href="https://mrpentool.com/tools/flipkart-seller-fee-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Flipkart Seller Fee Calculator 2026: FBF vs Self-Ship">
+<meta property="og:description" content="Work out Flipkart commission, fixed fee, collection fee, shipping and returns on one order. Compare FBF with shipping from your place, GST and profit included.">
+<meta property="og:url" content="https://mrpentool.com/tools/flipkart-seller-fee-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Flipkart seller fee calculator","url":"https://mrpentool.com/tools/flipkart-seller-fee-calculator","description":"Work out Flipkart commission, fixed fee, collection fee, shipping and returns on one order. Compare FBF with shipping from your place, GST and profit included.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Flipkart seller fee calculator","item":"https://mrpentool.com/tools/flipkart-seller-fee-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is footwear or jewellery covered by zero commission on fashion?","acceptedAnswer":{"@type":"Answer","text":"Flipkart’s July 2026 announcement says “all fashion products” at every price, and doesn’t list which ones. Check the category on your own listing in Seller Hub. A pair of shoes filed in the wrong category can bring commission back."}},{"@type":"Question","name":"Does FBF change my commission?","acceptedAnswer":{"@type":"Answer","text":"No. Commission is the same either way. FBF usually lowers the fixed fee by a few rupees and adds pick-and-pack and storage. It earns its place through faster delivery and less packing work for you."}},{"@type":"Question","name":"What do I pay when an order is returned?","acceptedAnswer":{"@type":"Answer","text":"The fixed fee applies to delivered orders, not returned ones, but you lose shipping, packing and a return fee. Guides disagree on that fee: one puts it at about ₹160 to ₹175 after Flipkart’s 2025 cut, another says that was the figure before a ₹35 cut. We start at ₹160."}},{"@type":"Question","name":"Are there penalties for shipping late?","acceptedAnswer":{"@type":"Answer","text":"Since 23 August 2026, reports say ₹30 for each late order, ₹60 for one you cancel, and ₹90 when both happen. New sellers get three months off. We leave these out, so add them if you often miss the cut-off."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Marketplace profit</p>
+<h1>Flipkart seller <span class="box">fee calculator.</span></h1><p class="sub">Zero commission under ₹1,000 doesn’t mean zero fees. Enter your product to see what Flipkart takes, and if FBF earns you more than packing it yourself.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your product</legend><div class="f" id="w-price"><label for="price">Selling price (₹)<small>GST included</small></label><input type="number" inputmode="decimal" id="price" value="799" min="0" step="any"></div>
+<div class="f full" id="w-gst"><label for="gst">GST on the product</label><select id="gst"><option value="0">0%</option><option value="5" selected>5%</option><option value="18">18%</option><option value="40">40%</option></select></div>
+<div class="f" id="w-cost"><label for="cost">Product cost (₹)<small>Before GST</small></label><input type="number" inputmode="decimal" id="cost" value="280" min="0" step="any"></div>
+<div class="f full" id="w-cat"><label for="cat">Category</label><select id="cat"><option value="fashion">Fashion</option><option value="beauty" selected>Beauty and personal care</option><option value="home">Home and kitchen</option><option value="grocery">Food and grocery</option><option value="sport">Sports and fitness</option><option value="book">Books</option><option value="elec">Consumer electronics</option><option value="lap">Laptops and accessories</option><option value="mob">Mobiles</option></select></div>
+<div class="f" id="w-own"><label for="own">Your commission at ₹1,000 and above (%)<small>Leave 0 to use the middle of the reported range</small></label><input type="number" inputmode="decimal" id="own" value="0" min="0" max="60" step="any"></div></fieldset>
+<fieldset><legend>The parcel</legend><div class="f" id="w-g"><label for="g">Packed weight (g)</label><input type="number" inputmode="decimal" id="g" value="450" min="0" step="any"></div>
+<div class="f" id="w-L"><label for="L">Box length (cm)</label><input type="number" inputmode="decimal" id="L" value="20" min="0" step="any"></div>
+<div class="f" id="w-W"><label for="W">Box width (cm)</label><input type="number" inputmode="decimal" id="W" value="14" min="0" step="any"></div>
+<div class="f" id="w-H"><label for="H">Box height (cm)</label><input type="number" inputmode="decimal" id="H" value="8" min="0" step="any"></div>
+<div class="f full" id="w-zone"><label for="zone">Usual delivery distance</label><select id="zone"><option value="0">Local, same city</option><option value="1">Zonal, same region</option><option value="2" selected>National</option></select></div>
+<div class="f" id="w-cod"><label for="cod">Orders paid by cash (%)</label><input type="number" inputmode="decimal" id="cod" value="40" min="0" max="100" step="any"></div></fieldset>
+<fieldset><legend>FBF</legend><div class="f" id="w-pick"><label for="pick">Pick and pack per unit (₹)<small>Reported at ₹12 to ₹50 by size</small></label><input type="number" inputmode="decimal" id="pick" value="25" min="0" step="any"></div>
+<div class="f" id="w-stor"><label for="stor">Storage per unit until it sells (₹)<small>An example. Flipkart doesn’t publish it</small></label><input type="number" inputmode="decimal" id="stor" value="4" min="0" step="any"></div></fieldset>
+<fieldset><legend>Shipping from your place</legend><div class="f" id="w-pack"><label for="pack">Box, tape and filler (₹)</label><input type="number" inputmode="decimal" id="pack" value="14" min="0" step="any"></div>
+<div class="f" id="w-lab"><label for="lab">Your packing time per order (₹)</label><input type="number" inputmode="decimal" id="lab" value="8" min="0" step="any"></div></fieldset>
+<fieldset><legend>Returns and ads</legend><div class="f" id="w-ret"><label for="ret">Orders that come back (%)</label><input type="number" inputmode="decimal" id="ret" value="10" min="0" max="90" step="any"></div>
+<div class="f" id="w-rev"><label for="rev">Return fee (₹)</label><input type="number" inputmode="decimal" id="rev" value="160" min="0" step="any"></div>
+<div class="f" id="w-bad"><label for="bad">Returned items you can’t resell (%)</label><input type="number" inputmode="decimal" id="bad" value="15" min="0" max="100" step="any"></div>
+<div class="f" id="w-ads"><label for="ads">Ads (% of price before GST)</label><input type="number" inputmode="decimal" id="ads" value="8" min="0" max="90" step="any"></div>
+<div class="f" id="w-units"><label for="units">Orders a month</label><input type="number" inputmode="decimal" id="units" value="500" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What fees does Flipkart charge sellers in 2026?</h2>
+<p>Commission is 0% on eligible products under ₹1,000, and on all fashion at any price since 8 July 2026. These charges stay:</p>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">Selling price</th><th scope="col">Fixed fee with FBF</th><th scope="col">Fixed fee, shipped by you</th></tr></thead><tbody><tr><th scope="row">Up to ₹250</th><td>₹8 to ₹10</td><td>₹10 to ₹12</td></tr><tr><th scope="row">₹250 to ₹500</th><td>₹12 to ₹16</td><td>₹15 to ₹20</td></tr><tr><th scope="row">₹500 to ₹1,000</th><td>₹20 to ₹28</td><td>₹25 to ₹35</td></tr><tr><th scope="row">Above ₹1,000</th><td>₹40 to ₹80</td><td>₹50 to ₹100</td></tr></tbody></table></div>
+<p>Add a collection fee of roughly 2% on prepaid orders and a little more on cash. Shipping under 500 g is reported as free for local and zonal orders, and about ₹35 to ₹45 nationally. Your seller tier changes these, so copy your own from Seller Hub.</p>
+<h2>₹999 or ₹1,000 and above?</h2>
+<p>For anything that isn’t fashion, ₹1,000 is a step. The same beauty product, with the starting costs above:</p>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">Price</th><th scope="col">Best profit per order</th></tr></thead><tbody><tr><th scope="row">₹799</th><td>₹247</td></tr><tr><th scope="row">₹999</th><td>₹400</td></tr><tr><th scope="row">₹1,000</th><td>₹288</td></tr><tr><th scope="row">₹1,099</th><td>₹318</td></tr><tr><th scope="row">₹1,199</th><td>₹383</td></tr><tr><th scope="row">₹1,299</th><td>₹448</td></tr></tbody></table></div>
+<h2>When FBF makes sense</h2>
+<p>On fees alone the two are usually close. FBF wins when your own packing is slow or costly, or when you sell enough that stock doesn’t sit. Shipping it yourself wins on slow sellers and on odd-shaped items with a high pick-and-pack slab.</p>
+<p>To see the same product against Amazon, use the <a href="../tools/amazon-flipkart-profit-calculator">Amazon vs Flipkart calculator</a>.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Is footwear or jewellery covered by zero commission on fashion?</summary><p>Flipkart’s July 2026 announcement says “all fashion products” at every price, and doesn’t list which ones. Check the category on your own listing in Seller Hub. A pair of shoes filed in the wrong category can bring commission back.</p></details><details><summary>Does FBF change my commission?</summary><p>No. Commission is the same either way. FBF usually lowers the fixed fee by a few rupees and adds pick-and-pack and storage. It earns its place through faster delivery and less packing work for you.</p></details><details><summary>What do I pay when an order is returned?</summary><p>The fixed fee applies to delivered orders, not returned ones, but you lose shipping, packing and a return fee. Guides disagree on that fee: one puts it at about ₹160 to ₹175 after Flipkart’s 2025 cut, another says that was the figure before a ₹35 cut. We start at ₹160.</p></details><details><summary>Are there penalties for shipping late?</summary><p>Since 23 August 2026, reports say ₹30 for each late order, ₹60 for one you cancel, and ₹90 when both happen. New sellers get three months off. We leave these out, so add them if you often miss the cut-off.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://stories.flipkart.com/announcement/flipkart-launches-zero-commission-model-for-products-below-rs-1-000-strengthens-seller-success-with-unmatched-supply-chain-reliability-and-technology" rel="noopener" target="_blank">Flipkart: zero commission below ₹1,000, November 2025</a></li><li><a href="https://stories.flipkart.com/announcement/flipkart-expands-zero-commission-across-fashion-empowering-sellers-and-accelerating-the-growth-of-india-s-fashion-ecosystem" rel="noopener" target="_blank">Flipkart: zero commission on all fashion, 8 July 2026</a></li><li><a href="https://myhq.in/blog/virtual-office/flipkart-seller-fees" rel="noopener" target="_blank">myHQ: approximate fixed fee, collection fee, shipping and pick-and-pack ranges</a></li><li><a href="https://globalwebsters.com/blog/flipkart-seller-fees-and-rate-card-2026-explained/" rel="noopener" target="_blank">Global Websters: commission ranges by category and return fee</a></li><li><a href="https://blooprint.in/blog/flipkart-seller-fees-explained/" rel="noopener" target="_blank">Blooprint: late and cancelled order penalties, FBF and rate card changes</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">Flipkart shows its rate card only inside Seller Hub. Commission, fixed fee, shipping and collection fees here are the middle of ranges published by third parties. We use the same shipping for FBF, and an example rate of ₹20 for each kg above 5 kg.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Smaller box, smaller fee</h2><p class="lead">A box that fits can drop you a whole shipping slab. We design mailers and cartons around the parcel weight.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/amazon-flipkart-profit-calculator"><h3>Amazon vs Flipkart calculator</h3><p>See which site leaves you more on each order.</p></a><a class="card" href="../tools/roas-acos-calculator"><h3>ROAS and ACOS calculator for India</h3><p>Find your break-even ROAS from your real margin, and the most you can bid for a click.</p></a><a class="card" href="../tools/myntra-seller-fee-calculator"><h3>Myntra seller fee calculator</h3><p>Fees, returns and discounts on one style, plus the deepest discount you can run without a loss.</p></a><a class="card" href="../tools/meesho-profit-calculator"><h3>Meesho profit calculator</h3><p>Zero commission, but returns cost you. See profit per order after returns and RTO.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"price",type:"number",min:0},{id:"gst",type:"select",numeric:true},{id:"cost",type:"number",min:0},{id:"cat",type:"select"},{id:"own",type:"number",min:0,max:60},{id:"g",type:"number",min:0},{id:"L",type:"number",min:0},{id:"W",type:"number",min:0},{id:"H",type:"number",min:0},{id:"zone",type:"select",numeric:true},{id:"cod",type:"number",min:0,max:100},{id:"pick",type:"number",min:0},{id:"stor",type:"number",min:0},{id:"pack",type:"number",min:0},{id:"lab",type:"number",min:0},{id:"ret",type:"number",min:0,max:90},{id:"rev",type:"number",min:0},{id:"bad",type:"number",min:0,max:100},{id:"ads",type:"number",min:0,max:90},{id:"units",type:"number",min:0}],compute:function compute(v, h) {
+    const C = { fashion: 0, beauty: 12.5, home: 11, grocery: 5.5, sport: 9.5, book: 10, elec: 7, lap: 6.5, mob: 3.5 }, m = x => h.money(x, 'INR');
+    const kg = Math.max(v.g / 1000, v.L * v.W * v.H / 5000), vol = v.L * v.W * v.H / 5000 > v.g / 1000;
+    const S = [[.5, 0, 0, 40], [1, 27.5, 40, 62.5], [2, 47.5, 62.5, 85], [5, 75, 97.5, 125]], sr = S.find(r => kg <= r[0]), ship = kg === 0 ? 0 : sr ? sr[1 + v.zone] : S[3][1 + v.zone] + Math.ceil(kg - 5) * 20;
+    const fix = (p, f) => p <= 250 ? (f ? 9 : 11) : p <= 500 ? (f ? 14 : 17.5) : p <= 1000 ? (f ? 24 : 30) : (f ? 60 : 75);
+    const run = (p, f) => {
+      const net = p / (1 + v.gst / 100), rate = p < 1000 || v.cat === 'fashion' ? 0 : v.own || C[v.cat], com = p * rate / 100, fx = p ? fix(p, f) : 0, col = p * (1.9 * (1 - v.cod / 100) + 2.5 * v.cod / 100) / 100, r = v.ret / 100, k = 1 - r, hand = f ? v.pick + v.stor : v.pack + v.lab, ads = net * v.ads / 100;
+      const back = r * (v.rev + v.cost * v.bad / 100), fees = k * (com + fx + col) + ship + r * v.rev + (f ? hand : 0);
+      return { net, rate, com, fx, col, hand, ads, back, fees, p: k * (net - com - fx - col - v.cost) - ship - hand - back - ads, lost: r * (net - com - fx - col - v.cost) };
+    };
+    const A = run(v.price, 1), B = run(v.price, 0), f = A.p >= B.p, best = f ? A : B, near = v.price >= 1000 && v.cat !== 'fashion', at = Math.max(run(999, 1).p, run(999, 0).p), trap = near && at > best.p;
+    let up = v.price; if (trap) while (up < 5000 && Math.max(run(up, 1).p, run(up, 0).p) < at) up += 5;
+    const tr = (l, a, b, t) => '<tr' + (t ? ' class="t"' : '') + '><td>' + l + '</td><td>' + m(a) + '</td><td style="text-align:right;white-space:nowrap">' + m(b) + '</td></tr>';
+    return {
+      raw: { fbf: A.p, own: B.p, fees: best.fees, up, best: best.p },
+      headline: [{ label: 'Profit with FBF', value: m(A.p), bad: A.p < 0 }, { label: 'Profit shipping it yourself', value: m(B.p), bad: B.p < 0 }],
+      stats: [{ label: 'Commission rate', value: h.pct(A.rate) }, { label: 'Flipkart’s fees, best option', value: m(best.fees) }, { label: 'Fees as % of price', value: h.pct(v.price ? best.fees / v.price * 100 : 0) }, { label: 'Charged weight', value: h.num(kg, 2) + ' kg' }, { label: 'What returns cost per order', value: m(best.back + best.lost) }, { label: 'Best profit a month', value: m(best.p * v.units) }],
+      verdict: trap ? { tone: 'mid', text: 'You’d make more at ₹999: ' + m(at) + ' an order. Commission comes back at ₹1,000, and you only catch up at about ' + m(up) + '.' } : best.p < 0 ? { tone: 'bad', text: 'Loses money both ways. Check the return rate and the box size first, since those move the most.' } : { text: (f ? 'FBF' : 'Shipping it yourself') + ' leaves you ' + m(Math.abs(A.p - B.p)) + ' more per order.' + (vol ? ' You’re being charged for the size of the box, not its weight.' : '') },
+      html: '<div class="card"><h2>Average order, line by line</h2><div class="scroll"><table class="rows"><tbody><tr class="t"><td></td><td>FBF</td><td>From you</td></tr>' + tr('Price before GST', A.net, B.net) + tr('Commission', -A.com, -B.com) + tr('Fixed fee', -A.fx, -B.fx) + tr('Collection fee', -A.col, -B.col) + tr('Shipping', -ship, -ship) + tr('Packing and storage', -A.hand, -B.hand) + tr('Product', -v.cost, -v.cost) + tr('Ads', -A.ads, -B.ads) + tr('Returns', -(A.back + A.lost), -(B.back + B.lost)) + tr('Profit', A.p, B.p, 1) + '</tbody></table></div><p class="note" style="margin-top:12px">Flipkart adds 18% GST to its fees. You claim it back, so it isn’t counted here.</p></div>',
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

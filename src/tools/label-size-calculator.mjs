@@ -44,7 +44,7 @@ export default {
     { legend: 'The container', fields: [
       { id: 'shape', label: 'Wall', type: 'select', value: 'straight', options: [['straight', 'Straight sides (most jars, bottles, cans)'], ['taper', 'Tapered sides (tubs, cups, buckets)']] },
       { id: 'measure', label: 'I measured', type: 'select', value: 'd', options: [['d', 'Diameter (straight across)'], ['c', 'Circumference (tape round the outside)']] },
-      { id: 'd1', label: 'That measurement, at the top of the wall (mm)', type: 'number', value: 75, min: 10, max: 2000 },
+      { id: 'd1', label: 'That measurement (mm)', help: 'If the sides taper, take it at the top of the wall', type: 'number', value: 75, min: 10, max: 2000 },
       { id: 'd2', label: 'Same measurement at the bottom (mm)', type: 'number', value: 65, min: 10, max: 2000, show: v => v.shape === 'taper' },
       { id: 'wall', label: 'Height of the flat wall (mm)', help: 'Between the curves at top and bottom. On a tapered tub, measure along the slope', type: 'number', value: 60, min: 5, max: 1000 },
     ] },

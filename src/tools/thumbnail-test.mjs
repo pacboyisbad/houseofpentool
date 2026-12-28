@@ -12,8 +12,9 @@ function compute(v, h) {
     pack('<rect x="30" y="6" width="40" height="88" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><path d="M30 34h40v30H30Z" fill="#f97316"/><path d="M37 44h26v4H37ZM41 52h18v4H41Z" fill="#fff"/>'),
     pack('<path d="M22 8h56l4 84q-32 6-64 0Z" fill="#a78bfa"/><path d="M22 8h56v7H22Z" fill="#e2e8f0"/><path d="M34 34h32v28H34Z" fill="#fff"/>'),
     pack('<path d="M28 6h44v88H28Z" fill="#fff" stroke="#94a3b8"/><path d="M34 20h32v8H34Z" fill="#334155"/><circle cx="50" cy="58" r="15" fill="#fda4af"/>'),
+    pack('<path d="M18 28h64v52H18Z" fill="#0f766e"/><path d="M18 28h64v10H18Z" fill="#fde047"/><path d="M30 50h40v7H30ZM38 62h24v4H38Z" fill="#fff"/>'),
   ];
-  const sample = pack('<path d="M20 6h60l5 86q-35 7-70 0Z" fill="#f33fab"/><path d="M20 6h60v8H20Z" fill="#0f172a"/><text x="50" y="44" font-size="22" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">OATS</text><text x="50" y="54" font-size="6" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">slow roasted, no added sugar</text><circle cx="50" cy="72" r="11" fill="#fde047"/>');
+  const sample = pack('<path d="M20 6h60l5 86q-35 7-70 0Z" fill="#f33fab"/><path d="M20 6h60v8H20Z" fill="#0f172a"/><text x="50" y="44" font-size="22" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">OATS</text><text x="50" y="54" font-size="4.6" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">slow roasted, no sugar</text><circle cx="50" cy="72" r="11" fill="#fde047"/>');
   const mine = P.a ? `<img src="${P.a.url}" alt="Your pack">` : sample, other = P.b ? `<img src="${P.b.url}" alt="Your second pack">` : '';
   const fx = `filter:${/blur|both/.test(v.look) ? `blur(${bl.toFixed(2)}px) ` : ''}${/grey|both/.test(v.look) ? 'grayscale(1)' : ''}${v.look === 'plain' ? 'none' : ''}`;
   const order = near.slice(), at = v.cols === 2 ? 1 : 4; order.splice(at, 0, mine); if (other) order.splice(at + 2, 0, other);
@@ -34,7 +35,7 @@ function compute(v, h) {
 function mount(out, h, run) {
   window.PK = {};
   const load = (id, key) => document.getElementById(id).addEventListener('change', e => {
-    const f = e.target.files[0]; if (window.PK[key]) URL.revokeObjectURL(window.PK[key].url); if (!f) { delete window.PK[key]; return run(); }
+    const f = e.target.files[0]; if (window.PK[key]) { URL.revokeObjectURL(window.PK[key].url); delete window.PK[key]; } if (!f) return run();
     const url = URL.createObjectURL(f), i = new Image();
     i.onerror = () => { delete window.PK[key]; run(); const p = document.createElement('p'); p.className = 'verdict bad'; p.textContent = 'That file didn’t open as a picture. Save it as JPG or PNG and try again.'; out.prepend(p); };
     i.onload = () => {

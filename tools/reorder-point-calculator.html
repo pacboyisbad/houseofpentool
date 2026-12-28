@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reorder Point Calculator for Packaging and Stock</title>
+<meta name="description" content="Find when to reorder pouches, boxes or finished stock. Uses monthly use, printer lead time and delays to set safety stock and show the days you have left.">
+<link rel="canonical" href="https://mrpentool.com/tools/reorder-point-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Reorder Point Calculator for Packaging and Stock">
+<meta property="og:description" content="Find when to reorder pouches, boxes or finished stock. Uses monthly use, printer lead time and delays to set safety stock and show the days you have left.">
+<meta property="og:url" content="https://mrpentool.com/tools/reorder-point-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Packaging reorder point calculator","url":"https://mrpentool.com/tools/reorder-point-calculator","description":"Find when to reorder pouches, boxes or finished stock. Uses monthly use, printer lead time and delays to set safety stock and show the days you have left.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Packaging reorder point calculator","item":"https://mrpentool.com/tools/reorder-point-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I work out how much my sales jump around?","acceptedAnswer":{"@type":"Answer","text":"Write down daily use for a month. If the average is 100 and most days fall between 60 and 140, that’s 40%. If you only sell to a few shops in big lots, use 80% or more."}},{"@type":"Question","name":"Does this work for finished goods too?","acceptedAnswer":{"@type":"Answer","text":"Yes. Put in your production lead time and the cost of a finished pack. For food, make sure one order doesn’t last longer than its shelf life allows."}},{"@type":"Question","name":"What about flavours?","acceptedAnswer":{"@type":"Answer","text":"Run each flavour on its own. The slow one is usually the problem, since the printer’s minimum could be a year of stock for it."}},{"@type":"Question","name":"I’m about to run out. What now?","acceptedAnswer":{"@type":"Answer","text":"Ask the printer to ship the first part of the run early. Or buy plain stock pouches and print labels locally for a few days. It’s not pretty, but an empty shelf spot is hard to win back."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Shipping and stock</p>
+<h1>Reorder point <span class="box">calculator.</span></h1><p class="sub">A brand can stop selling because it ran out of empty pouches. Put in how fast you use them and how long the printer takes, and you’ll know when to call.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>How fast it goes</legend><div class="f" id="w-month"><label for="month">Packs you use in a month</label><input type="number" inputmode="decimal" id="month" value="3000" min="0" step="any"></div>
+<div class="f" id="w-swing"><label for="swing">How much daily use jumps around (%)<small>20 for steady sales, 50 or more if you run offers</small></label><input type="number" inputmode="decimal" id="swing" value="40" min="0" max="300" step="any"></div></fieldset>
+<fieldset><legend>How long it takes</legend><div class="f" id="w-lead"><label for="lead">Days from order to delivery<small>Artwork check, printing and transport</small></label><input type="number" inputmode="decimal" id="lead" value="25" min="0" max="365" step="any"></div>
+<div class="f" id="w-late"><label for="late">Days late when it goes wrong</label><input type="number" inputmode="decimal" id="late" value="7" min="0" max="200" step="any"></div>
+<div class="f full" id="w-svc"><label for="svc">How sure do you want to be?</label><select id="svc"><option value="90">90% of the time</option><option value="95" selected>95% of the time</option><option value="98">98% of the time</option><option value="99">99% of the time</option></select></div></fieldset>
+<fieldset><legend>Where you are now</legend><div class="f" id="w-stock"><label for="stock">Packs in stock</label><input type="number" inputmode="decimal" id="stock" value="4200" min="0" step="any"></div>
+<div class="f" id="w-due"><label for="due">Already on order</label><input type="number" inputmode="decimal" id="due" value="0" min="0" step="any"></div>
+<div class="f" id="w-moq"><label for="moq">Packs you order each time</label><input type="number" inputmode="decimal" id="moq" value="10000" min="0" step="any"></div>
+<div class="f" id="w-cost"><label for="cost">Cost per pack</label><input type="number" inputmode="decimal" id="cost" value="6" min="0" step="any"></div>
+<div class="f full" id="w-cur"><label for="cur">Currency<small>This changes the symbol only, so type your own prices</small></label><select id="cur"><option value="INR" selected>Indian rupee (₹)</option><option value="USD">US dollar ($)</option><option value="GBP">British pound (£)</option><option value="EUR">Euro (€)</option><option value="AED">UAE dirham (AED)</option></select></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>The formula in plain words</h2>
+<p>Reorder point = what you’ll use while you wait + a cushion for bad luck.</p>
+<p>In the example you use 3,000 pouches a month, so 100 a day. The printer takes 25 days, and you’ll go through 2,500 in that time. The cushion comes to 664. Order again when 3,164 are left. With 4,200 in the room today, that’s about ten days away.</p>
+<h2>Where the cushion comes from</h2>
+<p>Two things can go wrong: you sell faster than usual, or the delivery is late. Safety stock covers both together. We treat your “days late” figure as a bad case that happens about one time in twenty, and combine it with how much your daily sales jump around. Asking for 99% certainty instead of 95% raises the cushion by roughly 40%, so pick it only for packs you truly can’t run short of.</p>
+<h2>Count the hidden days in printing</h2>
+<p>Printers quote press time. Your real wait is longer. Add the days for artwork checks, proof approval, plates, film or board delivery, finishing, curing and the truck. For a first order with a new printer, add a week and see how they do. A reprint with no changes goes faster, and that’s one more reason to stop fiddling with the artwork.</p>
+<h2>Before you order a year’s worth</h2>
+<p>A bigger run costs less per pouch, but look at how many months it lasts. Label rules change, prices change, and a pouch with last year’s address is scrap. Past about six months of stock, a cheaper unit price often isn’t cheaper.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>How do I work out how much my sales jump around?</summary><p>Write down daily use for a month. If the average is 100 and most days fall between 60 and 140, that’s 40%. If you only sell to a few shops in big lots, use 80% or more.</p></details><details><summary>Does this work for finished goods too?</summary><p>Yes. Put in your production lead time and the cost of a finished pack. For food, make sure one order doesn’t last longer than its shelf life allows.</p></details><details><summary>What about flavours?</summary><p>Run each flavour on its own. The slow one is usually the problem, since the printer’s minimum could be a year of stock for it.</p></details><details><summary>I’m about to run out. What now?</summary><p>Ask the printer to ship the first part of the run early. Or buy plain stock pouches and print labels locally for a few days. It’s not pretty, but an empty shelf spot is hard to win back.</p></details></div>
+
+<p class="note" style="margin-top:24px">Safety stock uses the usual textbook formula and assumes ups and downs are roughly even. Festivals and big listings aren’t, so add those by hand.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Changing the pack soon</h2><p class="lead">Tell us before you reorder. We’ll plan the new design around the stock you still have to use up.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/digital-vs-offset-calculator"><h3>Digital vs offset calculator</h3><p>Find the quantity where offset printing gets cheaper than digital for your packs.</p></a><a class="card" href="../tools/packaging-cost-per-unit-calculator"><h3>Packaging cost per unit calculator</h3><p>Add plates, dies, waste and freight to the printer’s quote and see the real cost of one pack.</p></a><a class="card" href="../tools/best-before-date-calculator"><h3>Best before date calculator</h3><p>Work out the date, the right format for each country and a batch code for your pack.</p></a><a class="card" href="../tools/carton-and-pallet-calculator"><h3>Carton and pallet calculator</h3><p>Case size, cases per layer and packs per pallet, drawn for Euro, US and 1200 × 1000 pallets.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 71 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"month",type:"number",min:0},{id:"swing",type:"number",min:0,max:300},{id:"lead",type:"number",min:0,max:365},{id:"late",type:"number",min:0,max:200},{id:"svc",type:"select",numeric:true},{id:"stock",type:"number",min:0},{id:"due",type:"number",min:0},{id:"moq",type:"number",min:0},{id:"cost",type:"number",min:0},{id:"cur",type:"select"}],compute:function compute(v, h) {
+function cash(x, c, d) {
+  if (!isFinite(x)) return '–';
+  const a = Math.abs(x); if (d == null) d = a >= 1000 ? 0 : 2;
+  return (x < 0 && +a.toFixed(d) ? '−' : '') + a.toLocaleString({ INR: 'en-IN', USD: 'en-US', GBP: 'en-GB', EUR: 'en-IE', AED: 'en-AE' }[c], { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d });
+}
+  const z = { 90: 1.2816, 95: 1.6449, 98: 2.0537, 99: 2.3263 }[v.svc], day = v.month / 30, sd = day * v.swing / 100, L = v.lead, sL = v.late / 2;
+  // demand and delivery both wobble
+  const safe = Math.ceil(z * Math.sqrt(L * sd * sd + day * day * sL * sL) - 1e-9), during = Math.ceil(day * L - 1e-9), rop = during + safe, have = v.stock + v.due, left = day ? v.stock / day : Infinity, wait = day ? (have - rop) / day : Infinity;
+  const q = Math.max(v.moq, 0), months = v.month ? q / v.month : 0, cash_ = q * v.cost, now = have <= rop, out = v.due <= 0 && left < L;
+  const T = Math.max(L * 2, 30), top = Math.max(rop + q, have, 1) * 1.08, X = d => 56 + d / T * 560, Y = s => 246 - Math.max(0, s) / top * 215, f = x => x.toFixed(1), at = Math.min(T, Math.max(0, isFinite(wait) ? wait : T)), lvl = Math.max(0, have - day * at), arr = Math.min(T, at + L), low = Math.max(0, lvl - day * (arr - at));
+  const svg = `<svg viewBox="0 0 640 280" role="img" aria-label="Stock falling, reorder point and delivery" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="13" font-weight="700" fill="#0f172a"><rect x="56" y="${f(Y(safe))}" width="560" height="${f(246 - Y(safe))}" fill="#fecdd3"/><path d="M56 20V246H616" fill="none" stroke="#000" stroke-width="2"/><path d="M56 ${f(Y(rop))}H616" stroke="#d61f8d" stroke-width="2" stroke-dasharray="6 4"/><path d="M${f(X(0))} ${f(Y(have))}L${f(X(arr))} ${f(Y(low))}${arr < T ? `V${f(Y(low + q))}L616 ${f(Y(low + q - day * (T - arr)))}` : ''}" fill="none" stroke="#0369a1" stroke-width="4"/><text x="610" y="${f(Y(rop) - 7)}" text-anchor="end" fill="#a3125f">Order again at ${h.num(rop)}</text>${safe ? `<text x="64" y="${f(Math.min(240, (Y(safe) + 246) / 2 + 5))}">Safety stock ${h.num(safe)}</text>` : ''}<text x="56" y="266">Today</text><text x="616" y="266" text-anchor="end">Day ${h.num(T)}</text></svg>`;
+  return {
+    headline: [{ label: 'Order again when you’re down to', value: `${h.num(rop)} packs` }, { label: 'That’s', value: !day ? '–' : now ? 'Now' : `in ${h.num(Math.floor(wait))} days`, bad: now && !!day }],
+    stats: [{ label: 'You use each day', value: h.num(day, 1) }, { label: 'Used while you wait', value: h.num(during) }, { label: 'Safety stock', value: h.num(safe) }, { label: 'Stock lasts', value: isFinite(left) ? `${h.num(Math.floor(left))} days` : '–' }, { label: 'One order lasts', value: months ? `${h.num(months, 1)} months` : '–' }, { label: 'Cash tied up in one order', value: cash(cash_, v.cur) }],
+    verdict: !day ? { tone: 'mid', text: 'Type how many you use in a month.' } : out ? { tone: 'bad', text: `You’ll run out about ${h.num(Math.ceil(L - left))} days before a new order lands. Order today and ask for a part delivery.` } : now ? { tone: 'mid', text: 'You’re at or below the reorder point. Place the order today.' } : months > 6 ? { tone: 'mid', text: `One order is ${h.num(months, 1)} months of packs. If your label, price or recipe might change before then, ask for a smaller run.` } : { text: 'You’ve got time. Put the reorder date in your calendar now.' },
+    html: `<div class="card dg"><h2>What happens to your stock</h2><div>${svg}</div></div>`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>
