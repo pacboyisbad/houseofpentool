@@ -9,7 +9,7 @@ export default {
   facts: [['Brand', 'Thums Up (Coca-Cola India)'], ['Country', 'India'], ['Category', 'Cola'], ['Design', 'In-house team with SUPERULTRARARE'], ['When', 'Announced 16 January 2026']],
   xray: {
     before: { shape: 'wide', note: 'An even outline runs all the way round.', blocks: [['info', 14, 8, 72, 84, ''], ['art', 20, 14, 26, 72, 'Thumb'], ['logo', 48, 34, 32, 36, 'Name'], ['info', 89, 76, 7, 12, '']] },
-    after: { shape: 'wide', note: 'Outline gone, shadow on one side.', blocks: [['info', 24, 18, 66, 76, ''], ['art', 14, 8, 30, 76, 'Thumb'], ['logo', 34, 30, 48, 40, 'Name']] },
+    after: { shape: 'wide', note: 'Outline gone, shadow on one side.', blocks: [['info', 24, 18, 66, 76, ''], ['art', 12, 8, 30, 76, 'Thumb'], ['logo', 42, 30, 42, 40, 'Name']] },
     see: ['afaqs', 'https://www.afaqs.com/news/mktg/thums-up-refreshes-its-logo-after-over-20-years-11003722'],
   },
   body: `<p>Everybody in India can draw this logo from memory. Badly, but they can. It’s a red thumb with the name running across the fist, and the missing B stopped bothering us a long time ago.</p>

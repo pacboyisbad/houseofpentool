@@ -14,7 +14,7 @@ export default {
 <p>I’ve reviewed them one by one, and after the fifth or sixth I noticed that I was asking the same question every time. What did they refuse to change? So here’s everyone in one table, with that question in the middle.</p>
 ${table('Seven changes, side by side', ['Brand', 'What they kept', 'What changed', 'My vote'], [
     [a('thums-up-new-logo-2026', 'Thums Up'), 'The red thumb', 'Outline out, shadow in, sharper letters', 'New'],
-    [a('mother-dairy-new-milk-packet-2026', 'Mother Dairy'), 'Pink for cow milk', 'Everything around them', 'New'],
+    [a('mother-dairy-new-milk-packet-2026', 'Mother Dairy'), 'Pink for cow milk', 'Everything around it', 'New'],
     [a('id-fresh-batter-new-packaging', 'iD Fresh'), 'Teal, half and half layout, pouch shape', 'The food photo and the claim strip', 'New'],
     [a('dinshaws-new-logo-packaging', 'Dinshaw’s'), 'The name in script, 1932', 'Logo out of its box, food made from a D', 'New'],
     [a('india-gate-basmati-new-packaging', 'India Gate'), 'Dark brown and gold for Classic', 'White bags became full colour', 'New, with a bowl'],
@@ -25,7 +25,7 @@ ${table('Seven changes, side by side', ['Brand', 'What they kept', 'What changed
 <h2>The ones that worked knew their one thing</h2>
 <p>Mother Dairy had pink. iD had teal. Thums Up had a thumb. These are very small things to own, one colour, one shape, and each of them protected it like the family gold. Because of that they could be quite brutal with everything else, and nobody got lost.</p>
 <p>iD went one step further and made a list of what the designers weren’t allowed to touch, and I think that list is the most useful idea of the whole year. I’d ask every founder to write one before spending a rupee on design.</p>
-<p>Now look at Bikaji. The packet has the same discipline, it stayed red and it kept the food. But the logo let go of the one shape that nobody else had. That’s my problem with it, and it’s the reason it’s in this table with a split vote.</p>
+<p>Now look at Bikaji. The packet has the same discipline, it stayed red and it kept the food. But the logo let go of the one shape that was only theirs. That’s my problem with it, and it’s the reason it’s in this table with a split vote.</p>
 <h2>What everybody seems to be doing</h2>
 <p>There are some habits running through most of them. Logos are getting simpler. The claims are being cut down to a few. The background is becoming one strong colour, which I’m sure has something to do with how small a pack becomes on a phone.</p>
 <p>And there’s more drawing. Folk squares on Bikaji, scenes on India Gate, little characters on Dinshaw’s milk. I’m really happy about that one. For a long time the Indian way of looking modern was to look like nowhere, and now the packs are getting their address back.</p>

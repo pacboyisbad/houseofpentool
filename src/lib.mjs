@@ -8,7 +8,7 @@ export const YEAR = 2026;
 export const esc = s => String(s ?? '').replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`;
-export const V = { css: 5, tool: 2, shell: 2, foot: 2, js: 2 };
+export const V = { css: 6, tool: 2, shell: 2, foot: 2, js: 2 };
 
 /* Pictures: when name-360.webp, name-700.webp, name-1000.webp or name.webp sits next to a picture, phones get the smaller
    file through srcset. dir = folder of the page the HTML belongs to, from the site root. Pictures with a srcset are left alone. */

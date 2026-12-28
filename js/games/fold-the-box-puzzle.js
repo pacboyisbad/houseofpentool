@@ -22,6 +22,14 @@
   /* ---------- the sheet itself: real nested panels turning on their creases ---------- */
   function mul(a, b) { var r = []; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) r.push(a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]); return r; }
   function rot(ax, d) { var c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180); return ax === 'X' ? [1, 0, 0, 0, c, -s, 0, s, c] : [c, 0, s, 0, 1, 0, -s, 0, c]; }
+  /* the turn that brings the finished box round to match the right answer, as an axis and an angle */
+  function match(P) {
+    var v = P.show.filter(function (z) { return z.ok; })[0].v.front, f = P.o[v.id], m = [], i, j; function n(q) { return [q.U[1] * q.V[2] - q.U[2] * q.V[1], q.U[2] * q.V[0] - q.U[0] * q.V[2], q.U[0] * q.V[1] - q.U[1] * q.V[0]]; } var a = [v.U, v.V, n(v)], b = [f.U, f.V, n(f)];
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) m.push(a[0][i] * b[0][j] + a[1][i] * b[1][j] + a[2][i] * b[2][j]);
+    var w = Math.acos(K.clamp((m[0] + m[4] + m[8] - 1) / 2, -1, 1)), x = [m[7] - m[5], m[2] - m[6], m[3] - m[1]]; if (w < 0.01) return [0, 1, 0, 0]; if (w > 3.1) { x = [0, 4, 8].map(function (k) { return Math.sqrt(Math.max(0, (m[k] + 1) / 2)); }); if (x[0] > 0.1) { x[1] *= m[1] < 0 ? -1 : 1; x[2] *= m[2] < 0 ? -1 : 1; } else if (x[1] > 0.1) x[2] *= m[5] < 0 ? -1 : 1; }
+    var l = Math.hypot(x[0], x[1], x[2]); return [x[0] / l, x[1] / l, x[2] / l, w * 180 / Math.PI];
+  }
+  function about(q, d) { var a = d * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), k = 1 - c, x = q[0], y = q[1], z = q[2]; return [c + x * x * k, x * y * k - z * s, x * z * k + y * s, y * x * k + z * s, c + y * y * k, y * z * k - x * s, z * x * k - y * s, z * y * k + x * s, c + z * z * k]; }
   function model(P) {
     view.innerHTML = '<div class="fg-g"></div><div class="fg-r"></div>'; var root = view.lastChild, ground = view.firstChild, b = bounds(P), W = view.clientWidth, H = view.clientHeight, s = Math.min(W * 0.9 / (b[2] - b[0]), (H - 16) * 0.92 / (b[3] - b[1])), all = [], dom = {};
     function mk(q, inner, flap) {
@@ -34,9 +42,9 @@
     (P.ps.flaps || []).forEach(function (q) { var n = mk(q, '<path d="' + cut(q) + '" fill="#e7d8c3" stroke="#000" stroke-width=".035"/>', true); n.up.d.appendChild(n.d); });
     var fc = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0], bc = [0, 1, 2].map(function (k) { return Object.keys(P.o).reduce(function (a, i) { var f = P.o[i]; return a + f.O[k] + f.U[k] * f.w / 2 + f.V[k] * f.h / 2; }, 0) / 6; });
     var grow = Math.min(P.kind === 'cube' ? 1.9 : 1.55, (H * 0.6) / (s * (P.kind === 'cube' ? 1.45 : 2.3)));
-    return { t: 0, yaw: 0, tip: 0, spin: 0, set: function () {
-      var t = this.t, rx = -26 * t + this.tip, ry = -38 * t + this.yaw + this.spin, R = mul(rot('X', rx), rot('Y', ry)), z = 1 + (grow - 1) * t;
-      root.style.transform = 'scale(' + z.toFixed(3) + ') rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translate3d(' + fc.map(function (c, k) { return (-(c + (bc[k] - c) * t) * s).toFixed(1) + 'px'; }).join() + ')';
+    return { t: 0, yaw: 0, tip: 0, ax: match(P), set: function () {
+      var t = this.t, rx = -26 * t + this.tip, ry = -38 * t + this.yaw, q = this.ax, tn = q[3] * K.ease((t - 0.5) * 2), R = mul(mul(rot('X', rx), rot('Y', ry)), about(q, tn)), z = 1 + (grow - 1) * t;
+      root.style.transform = 'scale(' + z.toFixed(3) + ') rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotate3d(' + q.slice(0, 3).map(function (n) { return n.toFixed(4); }).join() + ',' + tn.toFixed(2) + 'deg) translate3d(' + fc.map(function (c, k) { return (-(c + (bc[k] - c) * t) * s).toFixed(1) + 'px'; }).join() + ')';
       ground.style.transform = 'translate(-50%,-50%) translateY(' + (s * z * (P.kind === 'cube' ? 0.95 : 1.4)).toFixed(0) + 'px) scale(' + (0.4 + 0.6 * t).toFixed(2) + ')'; ground.style.opacity = t * 0.5;
       all.forEach(function (n) { var r = R; if (n.s && n.up) { var ax = n.s === 'r' || n.s === 'l' ? 'Y' : 'X', a = (n.s === 'r' || n.s === 't' ? 1 : -1) * n.a * t; n.d.style.transform = 'rotate' + ax + '(' + a.toFixed(2) + 'deg)'; r = mul(n.up.R, rot(ax, a)); } n.R = r; var l = r[2] * -0.35 + r[5] * -0.62 + r[8] * 0.7, lit = K.clamp(0.42 - l * 0.45, 0, 0.42) * t; n.sh[0].style.opacity = lit.toFixed(3); n.sh[1].style.opacity = (0.12 + 0.3 * t).toFixed(3); });
     } };
@@ -44,7 +52,7 @@
   function show() { if (M) M.set(); }
   /* move the fold to a point over time */
   var run = 0;
-  function foldTo(to, ms, spin, done) { var id = ++run, a = M.t, a0 = performance.now(), sp = spin && !still ? 360 : 0; if (still) { M.t = to; M.spin = 0; sl.value = to * 100; show(); if (done) done(); return; } (function f(n) { if (id !== run) return; var u = K.clamp((n - a0) / ms, 0, 1), e = K.ease(u); M.t = a + (to - a) * e; M.spin = sp * K.ease(K.clamp(u * 1.4 - 0.4, 0, 1)); sl.value = M.t * 100; show(); if (u < 1) requestAnimationFrame(f); else { M.spin = 0; if (done) done(); } })(a0); }
+  function foldTo(to, ms, done) { var id = ++run, a = M.t, a0 = performance.now(); if (still) { M.t = to; sl.value = to * 100; show(); if (done) done(); return; } (function f(n) { if (id !== run) return; var u = K.clamp((n - a0) / ms, 0, 1), e = K.ease(u); M.t = a + (to - a) * e; sl.value = M.t * 100; show(); if (u < 1) requestAnimationFrame(f); else if (done) done(); })(a0); }
 
   /* ---------- questions ---------- */
   function make(i) { var kind = G.set === 'mix' ? (i % 2 ? 'carton' : 'cube') : G.set, lv = G.mode === 'time' ? (i < 4 ? 0 : i < 9 ? 1 : 2) : i < 3 ? 0 : i < 6 ? 1 : 2; return F.puzzle(kind, lv, G.r); }
@@ -74,14 +82,14 @@
     if (G.st !== 'ask') return; var P = G.q[G.i], x = P.show[i], ok = x.ok; G.log.push({ i: i, ok: ok, t: G.t0, lv: P.level });
     if (G.mode === 'exam') { if (ok) G.ok++; K.snd.tap(); G.i++; if (G.i < 10) ask(); else finish(); return; }
     G.st = 'told'; mark(P, i); if (ok) { G.ok++; if (!G.peek) G.streak++; G.top = Math.max(G.top, G.streak); K.snd.good(G.streak); K.buzz(15); var b = K.$$('.fg-o button')[i].getBoundingClientRect(), z = K.root.getBoundingClientRect(); K.bits(14 + Math.min(20, G.streak * 3), b.left - z.left + b.width / 2, b.top - z.top + b.height / 2, 300); } else { G.streak = 0; K.snd.bad(); K.buzz([30, 30, 30]); view.classList.remove('sk'); void view.offsetWidth; view.classList.add('sk'); }
-    if (G.mode === 'time') { G.score += ok ? 100 * Math.min(5, G.streak) : 0; G.left = Math.min(60, G.left + (ok ? 3 : -4)); tip(ok ? '+' + 100 * Math.min(5, G.streak) + ' and 3 seconds' : 'Minus 4 seconds'); hud(); var n = G; foldTo(1, ok ? 420 : 900, false, function () { setTimeout(function () { if (G === n && G.st === 'told') { G.i++; ask(); } }, ok ? 200 : 650); }); return; }
+    if (G.mode === 'time') { G.score += ok ? 100 * Math.min(5, G.streak) : 0; G.left = Math.min(60, G.left + (ok ? 3 : -4)); tip(ok ? '+' + 100 * Math.min(5, G.streak) + ' and 3 seconds' : 'Minus 4 seconds'); hud(); var n = G; foldTo(1, ok ? 450 : 900, function () { setTimeout(function () { if (G === n && G.st === 'told') { G.i++; ask(); } }, ok ? 200 : 650); }); return; }
     explain(P, i, ok); if (G.ok > 0) K.best(G.set + '-run', G.top);
   }
   function explain(P, i, ok) {
     var right = 'ABCD'[P.show.findIndex(function (z) { return z.ok; })], t = ok ? 'It’s ' + right + '.' : i < 0 ? 'The answer is ' + right + '.' : why(P, P.show[i]) + ' It’s ' + right + '.', rest = P.show.map(function (z, j) { return z.ok || j === i ? '' : '<li><b>' + 'ABCD'[j] + '.</b> ' + why(P, z) + '</li>'; }).join('');
     K.$('[data-a]').innerHTML = '<div class="fg-w ' + (ok ? 'ok' : 'no') + '"><p><b>' + (ok ? 'Right.' : 'Not that one.') + '</b> ' + t + '</p><details><summary>Why not the others?</summary><ul>' + rest + '</ul></details></div><button type="button" class="btn go" data-next>' + (G.st === 'review' ? 'Results' : 'Next box') + '</button>';
     K.say((ok ? 'Right. ' : 'Not that one. ') + t); var n = K.$('[data-next]'); n.onclick = function () { if (G.st === 'review') { finish(); return; } G.i++; ask(); }; if (K.root.classList.contains('kb')) n.focus({ preventScroll: true });
-    K.$('.fg-f').hidden = false; sl.max = 100; K.$('[data-fl]').textContent = 'Fold and unfold it'; tip('Drag the box to turn it'); hud(); foldTo(1, 1050, ok);
+    K.$('.fg-f').hidden = false; sl.max = 100; K.$('[data-fl]').textContent = 'Fold and unfold it'; tip('Drag the box to turn it'); hud(); foldTo(1, 1200);
   }
   function finish() {
     G.st = 'done'; if (G.mode === 'exam') {
@@ -105,7 +113,7 @@
   function tabs() { return Object.keys(SET).map(function (k) { return '<button type="button" data-ps="' + k + '" aria-pressed="' + (k === G.set) + '">' + SET[k] + '</button>'; }).join(''); }
   function wire(mode, dare) { var set = G.set; hold = true; K.$$('[data-ps]').forEach(function (b) { b.onclick = function () { set = b.dataset.ps; K.$$('[data-ps]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); }; }); K.$('[data-go]').onclick = function () { hold = false; begin(mode, set, dare); }; K.$('[data-no]').onclick = function () { hold = false; K.close(); }; }
   var hold = false, drag = null;
-  sl.oninput = function () { run++; if (G.st === 'ask') G.peek = true; M.t = sl.value / 100; M.spin = 0; show(); };
+  sl.oninput = function () { run++; if (G.st === 'ask') G.peek = true; M.t = sl.value / 100; show(); };
   view.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: M.yaw, tip: M.tip }; try { view.setPointerCapture(e.pointerId); } catch (er) { /* fine */ } });
   view.addEventListener('pointermove', function (e) { if (!drag) return; var k = M.t > 0.02 ? 1 : 0.25; M.yaw = drag.yaw + (e.clientX - drag.x) * 0.7 * k; M.tip = K.clamp(drag.tip - (e.clientY - drag.y) * 0.5 * k, -50, 60); if (M.t < 0.02) { M.yaw = K.clamp(M.yaw, -35, 35); M.tip = K.clamp(M.tip, -30, 30); } show(); });
   function drop() { drag = null; } view.addEventListener('pointerup', drop); view.addEventListener('pointercancel', drop);

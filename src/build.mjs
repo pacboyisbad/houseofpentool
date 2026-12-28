@@ -6,7 +6,7 @@ import path from 'node:path'; import { byOrder } from './order.mjs';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { shell, crumbs, faqHtml, esc, strip, ORG, SITE, V } from './lib.mjs';
-import { articlePage, artCard } from './article.mjs';
+import { articlePage, artCard } from './article.mjs'; import { plan } from './match.mjs';
 import { LEGACY, GROUPS, REGIONS, FOOT } from './site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +35,8 @@ const faqSchema = f => f?.length ? [{ '@context': 'https://schema.org', '@type':
 export const toolCard = (t, r = '{{root}}') => `<a class="card" href="${r}tools/${t.slug}"><h3>${t.short}</h3><p>${t.card}</p></a>`;
 
 // ---------- tools ----------
+const MATCH = plan({ articles, tools, places });
+const readMore = (l, h) => l?.length ? `<section class="sec"><div class="wrap"><h2>${h}</h2><div class="cards">${l.map(a => artCard(a)).join('')}</div></div></section>` : '';
 const field = f => {
   const help = f.help ? `<small>${f.help}</small>` : '';
   if (f.type === 'check') return `<label class="f chk" id="w-${f.id}"><input type="checkbox" id="${f.id}"${f.value ? ' checked' : ''}><span>${f.label}${help}</span></label>`;
@@ -55,7 +57,7 @@ ${srcList(t.sources, t.checked)}
 ${t.disclaimer ? `<p class="note" style="margin-top:24px">${t.disclaimer}</p>` : ''}
 </div></div></section>
 ${t.cta ? `<section class="sec lime"><div class="wrap"><h2>${t.cta[0]}</h2><p class="lead">${t.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></div></div></section>` : ''}
-${rel.length ? `<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards">${rel.map(x => toolCard(x)).join('')}</div></div></section>` : ''}`;
+${rel.length ? `<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards">${rel.map(x => toolCard(x)).join('')}</div></div></section>` : ''}${readMore(MATCH.tool[t.slug], 'Read before you design')}`;
 for (const t of tools) {
   const fields = t.inputs.flatMap(g => g.fields);
   const rel = (t.related || []).map(s => allTools.find(x => x.slug === s)).filter(Boolean);
@@ -86,7 +88,7 @@ ${t.form === false ? '' : '<a href="#out" class="mbar hide" id="mbar" aria-label
 }
 
 // ---------- service pages, hubs, articles: body is ready HTML ----------
-const ctx = { articles, artCard, tools: allTools, pages, places, toolCard, GROUPS, REGIONS, faqHtml, srcList };
+const ctx = { articles, artCard, tools: allTools, pages, places, toolCard, GROUPS, REGIONS, faqHtml, srcList, readNext: MATCH.read };
 for (const p of pages) {
   const body = typeof p.body === 'function' ? p.body(ctx) : p.body;
   write(p.path, shell({ ...p, share: share(p.share || `${p.path.split('/').pop()}.jpg`), schema: [crumbs([['Home', ''], ...(p.trail || []), [p.short, p.path]]), ...(p.schema || []), ...faqSchema(p.faqs)] }, body + (p.faqs ? `\n<section class="sec tint"><div class="wrap">${faqHtml(p.faqs)}</div></section>` : ''), links));
@@ -107,7 +109,7 @@ for (const p of places) {
   }, `${p.body}
 <section class="sec tint"><div class="wrap">${faqHtml(p.faqs)}${srcList(p.sources, p.checked)}</div></section>
 <section class="sec lime"><div class="wrap"><h2>${p.cta[0]}</h2><p class="lead">${p.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}portfolio">See our work</a></div>${links.services.length ? `<p class="also">What we do: ${links.services.map(([h, t]) => `<a href="{{root}}${h}">${t}</a>`).join(', ')}</p>` : ''}</div></section>
-${(p.tools || []).length ? `<section class="sec"><div class="wrap"><h2>${p.toolsTitle || 'Free tools for this market'}</h2><div class="cards">${p.tools.map(s => allTools.find(t => t.slug === s)).filter(Boolean).map(t => toolCard(t)).join('')}</div></div></section>` : ''}`, links));
+${(p.tools || []).length ? `<section class="sec"><div class="wrap"><h2>${p.toolsTitle || 'Free tools for this market'}</h2><div class="cards">${p.tools.map(s => allTools.find(t => t.slug === s)).filter(Boolean).map(t => toolCard(t)).join('')}</div></div></section>` : ''}${readMore(MATCH.place[p.slug], 'Packs and guides worth a look')}`, links));
 }
 
 // ---------- shared footer and live numbers on the hand-written pages ----------

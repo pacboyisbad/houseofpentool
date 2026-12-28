@@ -5,15 +5,15 @@ export default {
   desc: 'Bikaji swapped its pointed red logo for a shield with sand dunes, and redesigned the bhujia pack. I like the packet a lot and disagree with the logo.',
   h1: 'Bikaji, I want the old window back', deck: 'The new bhujia packet is one of the nicest in the namkeen aisle. The new logo on it is the part I’d argue about.',
   date: '2026-12-29', checked: '29 December 2026',
-  verdict: 'New packet, old logo. That’s the version of Bikaji I’d buy, and it doesn’t exist.',
+  verdict: 'New packet, old logo. That’s the version of Bikaji I’d vote for, and it doesn’t exist.',
   facts: [['Brand', 'Bikaji'], ['Country', 'India (Bikaner)'], ['Category', 'Namkeen and snacks'], ['Design', 'Packaging by OPEN Strategy & Design'], ['When', 'Logo December 2025, packs in 2026']],
   xray: {
     before: { shape: 'pouch', note: 'An older pack. Photo on top, pointed logo.', blocks: [['food', 4, 4, 92, 44, 'Snack photo'], ['logo', 28, 34, 44, 24, 'Old logo'], ['name', 18, 62, 64, 11, 'Name'], ['name', 28, 75, 44, 8, 'Hindi'], ['info', 10, 88, 80, 7, '']] },
-    after: { shape: 'pouch', note: 'Folk drawings on top, bhujia below.', blocks: [['art', 0, 0, 100, 46, ''], ['logo', 28, 7, 44, 22, 'Shield'], ['name', 16, 32, 68, 13, 'Name'], ['claim', 70, 47, 25, 12, 'Bikaner'], ['food', 0, 60, 100, 36, 'Bhujia']] },
+    after: { shape: 'pouch', note: 'Folk drawings on top, bhujia below.', blocks: [['art', 0, 0, 100, 46, ''], ['logo', 28, 7, 44, 22, 'Shield'], ['name', 16, 32, 68, 13, 'Name'], ['claim', 70, 47, 25, 12, 'Mark'], ['food', 0, 60, 100, 36, 'Bhujia']] },
     see: ['afaqs', 'https://www.afaqs.com/news/mktg/bikaji-refreshes-brand-identity-with-a-new-logo-10939889'],
   },
   body: `<p>I disagree with this logo, and I’ll say it first so you can prepare your arguments.</p>
-<p>The old Bikaji logo was a red shape with a pointed top, a gold line running inside it and the name in plain white capitals. To my eye it was a jharokha, one of those carved windows you see on the old havelis of Rajasthan. Some people will see a dome, some will see an onion. Whatever it was, no other snack brand had it.</p>
+<p>The old Bikaji logo was a red shape with a pointed top, a gold line running inside it and the name in plain white capitals. To my eye it was a jharokha, one of those carved windows you see on the old havelis of Rajasthan. Some people will see a dome, some will see an onion. Whatever it was, I can’t think of another snack brand that had it.</p>
 <p>The new one is a shield. Six sides, a gold and white border, yellow and orange dunes on top, red below and the name in chunkier letters. <a href="https://www.marcamoney.com/bikaji-unveils-new-logo-as-part-of-brand-refresh-initiative/" target="_blank" rel="noopener">The company explains</a> that there’s a royal shield in it, the curve of a turban, and the dunes of the desert.</p>
 <h2>Why the shield bothers me</h2>
 <p>All of that thinking is respectable, and I can find each idea when I’m told about it. But a logo doesn’t come with a guide standing next to it. What I actually see is a badge. It could be on the bonnet of a car or on a highway sign. It’s strong and it’s well drawn, but it’s strong in a way that many companies are strong.</p>
