@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Print Size Checker: Pixels to mm at 300 dpi</title>
+<meta name="description" content="Drop in a photo or type its pixels to see the dpi at your print size, the largest size at 300 dpi in mm or inches, and the pixels you need. Nothing is uploaded.">
+<link rel="canonical" href="https://mrpentool.com/tools/image-print-size-checker">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Image Print Size Checker: Pixels to mm at 300 dpi">
+<meta property="og:description" content="Drop in a photo or type its pixels to see the dpi at your print size, the largest size at 300 dpi in mm or inches, and the pixels you need. Nothing is uploaded.">
+<meta property="og:url" content="https://mrpentool.com/tools/image-print-size-checker">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Image print size checker","url":"https://mrpentool.com/tools/image-print-size-checker","description":"Drop in a photo or type its pixels to see the dpi at your print size, the largest size at 300 dpi in mm or inches, and the pixels you need. Nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Image print size checker","item":"https://mrpentool.com/tools/image-print-size-checker"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this apply to my logo?","acceptedAnswer":{"@type":"Answer","text":"It shouldn’t have to. Logos and text belong in vector form, such as SVG, AI or a proper PDF, which prints sharp at any size. If all you have is a PNG logo, get it redrawn before you print."}},{"@type":"Question","name":"Is 300 dpi needed for a banner?","acceptedAnswer":{"@type":"Answer","text":"No. People stand further back, so 150 is a good target and very large prints go down to about 100. Text on the banner should still be vector."}},{"@type":"Question","name":"Can I just change 72 dpi to 300 dpi in the image settings?","acceptedAnswer":{"@type":"Answer","text":"If the pixel count stays the same, the picture simply prints smaller. If your software adds pixels to keep the size, it’s guessing what goes between them. Neither one adds real detail."}},{"@type":"Question","name":"What colour mode should the photo be in?","acceptedAnswer":{"@type":"Answer","text":"Keep the original in RGB and let the printer or designer convert it for their press and material. Bright oranges, greens and pinks shift the most, so ask to see a proof."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pack sizes and print</p>
+<h1>Image print <span class="box">size checker.</span></h1><p class="sub">Before you put that WhatsApp photo on 10,000 pouches, find out how big it can go. Choose the file and it’s measured in your browser.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your picture</legend><div class="f full" id="w-file"><label for="file">Choose a picture<small>It’s read on your device and never uploaded</small></label><input type="file" id="file" accept="image/*"></div>
+<div class="f" id="w-px"><label for="px">Width in pixels</label><input type="number" inputmode="decimal" id="px" value="1600" min="1" max="100000" step="any"></div>
+<div class="f" id="w-py"><label for="py">Height in pixels</label><input type="number" inputmode="decimal" id="py" value="1200" min="1" max="100000" step="any"></div></fieldset>
+<fieldset><legend>Printed size</legend><div class="f full" id="w-unit"><label for="unit">Units</label><select id="unit"><option value="mm" selected>Millimetres</option><option value="in">Inches</option></select></div>
+<div class="f" id="w-w"><label for="w">Width</label><input type="number" inputmode="decimal" id="w" value="160" min="0.1" max="20000" step="any"></div>
+<div class="f" id="w-h"><label for="h">Height</label><input type="number" inputmode="decimal" id="h" value="120" min="0.1" max="20000" step="any"></div>
+<div class="f" id="w-goal"><label for="goal">Quality you need (dpi)<small>300 for packs and labels</small></label><input type="number" inputmode="decimal" id="goal" value="300" min="30" max="2400" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>How many pixels do you need for packaging?</h2>
+<p>For anything held in the hand, plan on 300 dots per inch at the final printed size. Divide the millimetres by 25.4 and multiply by 300. A photo that’s 160 mm wide on the pack needs 1,890 pixels across.</p>
+<p>The default above is a common phone-forwarded size, 1600 × 1200 pixels. At 160 × 120 mm it works out to 254 dpi. That’s borderline. It would be fully sharp only up to about 135 × 102 mm.</p>
+<h2>The number in Photoshop can fool you</h2>
+<p>A file can say “300 dpi” and still be useless. That label is only a note inside the file. What counts is the number of pixels spread over the real size on the pack. Place a small logo photo, pull the corner until it fills the front, and the true figure drops with every tug. Design programs call it “effective” resolution. Check that one.</p>
+<h2>If your picture is too small</h2>
+<ol><li>Ask for the original. WhatsApp and social apps shrink photos, so get it by email or a drive link.</li><li>Use it smaller. A sharp 80 mm photo beats a soft 200 mm one.</li><li>Shoot it again. A recent phone in good light gives you plenty of pixels for a pouch front.</li><li>AI upscaling can help with food texture and backgrounds. It invents detail, though, so check faces, labels and hands closely.</li></ol>
+<div class="faq"><h2>Common questions</h2><details open><summary>Does this apply to my logo?</summary><p>It shouldn’t have to. Logos and text belong in vector form, such as SVG, AI or a proper PDF, which prints sharp at any size. If all you have is a PNG logo, get it redrawn before you print.</p></details><details><summary>Is 300 dpi needed for a banner?</summary><p>No. People stand further back, so 150 is a good target and very large prints go down to about 100. Text on the banner should still be vector.</p></details><details><summary>Can I just change 72 dpi to 300 dpi in the image settings?</summary><p>If the pixel count stays the same, the picture simply prints smaller. If your software adds pixels to keep the size, it’s guessing what goes between them. Neither one adds real detail.</p></details><details><summary>What colour mode should the photo be in?</summary><p>Keep the original in RGB and let the printer or designer convert it for their press and material. Bright oranges, greens and pinks shift the most, so ask to see a proof.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.instantprint.co.uk/printspiration/print-design-tips/understanding-dpi-and-image-resolution" rel="noopener" target="_blank">instantprint: understanding dpi and image resolution</a></li><li><a href="https://www.instantprint.co.uk/printspiration/print-design-tips/resolution-guide-for-large-format-products" rel="noopener" target="_blank">instantprint: resolution for large format</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>No good photo? No problem</h2><p class="lead">We plan, shoot or illustrate the main picture for your pack at the size the printer needs.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a><a class="card" href="../tools/packaging-type-size-calculator"><h3>Label font size calculator</h3><p>Points to millimetres, plus the smallest legal text size for your pack in India, the EU, UK and US.</p></a><a class="card" href="../tools/label-size-calculator"><h3>Label size calculator</h3><p>Wrap label size for jars, bottles and cans, including the curved shape a tapered tub needs.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"file",type:"file"},{id:"px",type:"number",min:1,max:100000},{id:"py",type:"number",min:1,max:100000},{id:"unit",type:"select"},{id:"w",type:"number",min:0.1,max:20000},{id:"h",type:"number",min:0.1,max:20000},{id:"goal",type:"number",min:30,max:2400}],compute:function compute(v, h) {
+function r2(x) { return Math.round(x * 100) / 100; }
+  const U = v.unit === 'in' ? 25.4 : 1, w = v.w * U, t = v.h * U, need = Math.round(v.goal), ppm = Math.min(v.px / w, v.py / t), dpi = ppm * 25.4, k = 25.4 / need;
+  const s = x => v.unit === 'in' ? r2(x / 25.4) : Math.round(x), u = v.unit, mw = v.px * k, mt = v.py * k, wx = Math.ceil(w / k - 1e-9), wy = Math.ceil(t / k - 1e-9);
+  // what gets cut off when the picture fills the space
+  const crop = 1 - (w * ppm) * (t * ppm) / Math.max(1, v.px * v.py), ok = dpi >= need * 0.995;
+  const verdict = !v.px || !v.py ? { tone: 'mid', text: 'Type the picture’s pixel size, or choose the file above.' } : ok ? { text: `Sharp enough. You could print it up to ${s(mw)} × ${s(mt)} ${u} at ${need} dpi.` } : dpi >= need * 0.75 ? { tone: 'mid', text: 'Borderline. A soft background photo will get away with it. Text, logos and hair won’t.' } : { tone: 'bad', text: `It will look soft or blocky. Print it at ${s(mw)} × ${s(mt)} ${u} or smaller, or get a file that’s at least ${h.num(wx)} × ${h.num(wy)} px.` };
+  const bar = (l, x, m) => `<tr><th>${l}</th><td>${s(v.px / m * 25.4)} × ${s(v.py / m * 25.4)} ${u}</td><td>${x}</td></tr>`;
+  return {
+    headline: [{ label: 'Resolution at your size', value: `${h.num(dpi)} dpi`, bad: !ok && dpi < need * 0.75 }, { label: `Biggest size at ${need} dpi`, value: `${s(mw)} × ${s(mt)} ${u}` }],
+    stats: [{ label: 'Pixels needed for your size', value: `${h.num(wx)} × ${h.num(wy)}` }, { label: 'Picture has', value: `${h.num(v.px * v.py / 1e6, 1)} megapixels` }, { label: 'Cropped off to fill the space', value: h.pct(crop * 100, 0) }],
+    verdict,
+    html: `<div class="card"><h2>How far this picture goes</h2><div class="scroll"><table class="lt" style="margin-bottom:0"><thead><tr><th>Used for</th><th>Print up to</th><th>At</th></tr></thead><tbody>${bar('Pack or label, seen up close', '300 dpi', 300)}${bar('Poster or shelf strip', '150 dpi', 150)}${bar('Banner seen from far away', '100 dpi', 100)}</tbody></table></div></div>`,
+  };
+},mount:function mount(out, h, run) {
+  document.getElementById('file').addEventListener('change', e => {
+    const f = e.target.files[0], help = document.querySelector('#w-file small'); if (!f) return;
+    const i = new Image(), url = URL.createObjectURL(f);
+    i.onload = () => { document.getElementById('px').value = i.naturalWidth; document.getElementById('py').value = i.naturalHeight; if (help) help.textContent = `${f.name.slice(0, 40)}: ${i.naturalWidth} × ${i.naturalHeight} px`; URL.revokeObjectURL(url); run(); };
+    i.onerror = () => { if (help) help.textContent = 'That file didn’t open here. Save it as JPG or PNG, or type the pixel size below.'; URL.revokeObjectURL(url); };
+    i.src = url;
+  });
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

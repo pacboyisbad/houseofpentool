@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Sale Price Calculator: USP on MRP Labels in India</title>
+<meta name="description" content="Get the unit sale price for your label under Legal Metrology rules: per g or kg, ml or litre, cm or metre, or per piece. Shows rounding and who is exempt.">
+<link rel="canonical" href="https://mrpentool.com/tools/unit-sale-price-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Unit Sale Price Calculator: USP on MRP Labels in India">
+<meta property="og:description" content="Get the unit sale price for your label under Legal Metrology rules: per g or kg, ml or litre, cm or metre, or per piece. Shows rounding and who is exempt.">
+<meta property="og:url" content="https://mrpentool.com/tools/unit-sale-price-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Unit sale price (USP) calculator","url":"https://mrpentool.com/tools/unit-sale-price-calculator","description":"Get the unit sale price for your label under Legal Metrology rules: per g or kg, ml or litre, cm or metre, or per piece. Shows rounding and who is exempt.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Unit sale price (USP) calculator","item":"https://mrpentool.com/tools/unit-sale-price-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My 1 kg pack costs ₹300. What do I print?","acceptedAnswer":{"@type":"Answer","text":"Nothing extra. ₹300 per kg is the same as the MRP, and the rule drops the unit price when the two match. The same goes for a pack with one piece in it."}},{"@type":"Question","name":"Does “20% extra free” change the unit price?","acceptedAnswer":{"@type":"Answer","text":"The free grams don’t count. A ₹60 pack with 250 g plus 50 g free is worked out on 250 g, so it’s ₹0.24 per g. Printing ₹0.20 would make it look cheaper than the rules allow."}},{"@type":"Question","name":"Do I need the unit price on my website too?","acceptedAnswer":{"@type":"Answer","text":"The Consumer Affairs FAQs say it isn’t required on e-commerce listings or in advertisements. The other pack declarations are a separate matter."}},{"@type":"Question","name":"Can I write per 100 g instead?","acceptedAnswer":{"@type":"Answer","text":"The rule names grams for packs under 1 kg and kilograms above that. It has no per 100 g option, even though per 100 g is easier to compare."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Labels and rules</p>
+<h1>Unit sale price <span class="box">calculator for labels.</span></h1><p class="sub">Enter your MRP and net quantity. You’ll get the line to print beside the MRP, in the unit the rules ask for.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your pack</legend><div class="f" id="w-mrp"><label for="mrp">MRP (₹)<small>All taxes included</small></label><input type="number" inputmode="decimal" id="mrp" value="120" min="0" step="any"></div>
+<div class="f" id="w-qty"><label for="qty">Net quantity</label><input type="number" inputmode="decimal" id="qty" value="250" min="0" step="any"></div>
+<div class="f full" id="w-u"><label for="u">Unit on your pack</label><select id="u"><option value="g" selected>Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="ml">Millilitres (ml)</option><option value="l">Litres (l)</option><option value="cm">Centimetres (cm)</option><option value="m">Metres (m)</option><option value="n">Pieces (N or U)</option></select></div>
+<div class="f" id="w-free"><label for="free">Extra free quantity inside, same unit<small>Say 50 for “50 g extra free”. Net quantity above should include it</small></label><input type="number" inputmode="decimal" id="free" value="0" min="0" step="any"></div>
+<div class="f full" id="w-kind"><label for="kind">Type of pack</label><select id="kind"><option value="one" selected>One product, one pack</option><option value="multi">Combo, group or multi-piece pack</option><option value="whole">Wholesale carton</option><option value="alc">Alcoholic drink</option></select></div></fieldset>
+<fieldset><legend>Compare with another size (optional)</legend><div class="f" id="w-mrp2"><label for="mrp2">Other pack’s MRP (₹)</label><input type="number" inputmode="decimal" id="mrp2" value="225" min="0" step="any"></div>
+<div class="f" id="w-qty2"><label for="qty2">Other pack’s quantity, same unit</label><input type="number" inputmode="decimal" id="qty2" value="500" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What is unit sale price on a label?</h2>
+<p>It’s the price per gram, millilitre, centimetre or piece, tax included, printed on the main panel so shoppers can compare sizes. The formula is MRP divided by net quantity. A ₹120 pack of 250 g works out to ₹0.48 per g.</p>
+<h2>Which unit do you use?</h2>
+<ul class="dots"><li>Under 1 kg, use per g. Over 1 kg, use per kg.</li><li>Under 1 litre, use per ml. Over 1 litre, use per litre.</li><li>Under 1 metre, use per cm. Over 1 metre, use per metre.</li><li>Sold by count, use per piece.</li></ul>
+<p>Round to two decimals. If it comes to a whole number, print it without the zeros.</p>
+<h2>Worked examples</h2>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">Pack</th><th scope="col">What goes on the label</th></tr></thead><tbody><tr><th scope="row">₹10, 32 g chips</th><td>₹0.31 per g</td></tr><tr><th scope="row">₹85, 200 ml shampoo</th><td>₹0.43 per ml</td></tr><tr><th scope="row">₹1,150, 5 kg atta</th><td>₹230 per kg</td></tr><tr><th scope="row">₹150, 25 tea bags</th><td>₹6 per piece</td></tr><tr><th scope="row">₹300, 1 kg dal</th><td>Not needed</td></tr><tr><th scope="row">₹5, 8 g masala sachet</th><td>Not needed</td></tr></tbody></table></div>
+<h2>Who can skip it</h2>
+<p>Packs of 10 g or 10 ml and under, wholesale cartons, alcohol, combos and multi-piece packs, and any pack where the unit price equals the MRP.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>My 1 kg pack costs ₹300. What do I print?</summary><p>Nothing extra. ₹300 per kg is the same as the MRP, and the rule drops the unit price when the two match. The same goes for a pack with one piece in it.</p></details><details><summary>Does “20% extra free” change the unit price?</summary><p>The free grams don’t count. A ₹60 pack with 250 g plus 50 g free is worked out on 250 g, so it’s ₹0.24 per g. Printing ₹0.20 would make it look cheaper than the rules allow.</p></details><details><summary>Do I need the unit price on my website too?</summary><p>The Consumer Affairs FAQs say it isn’t required on e-commerce listings or in advertisements. The other pack declarations are a separate matter.</p></details><details><summary>Can I write per 100 g instead?</summary><p>The rule names grams for packs under 1 kg and kilograms above that. It has no per 100 g option, even though per 100 g is easier to compare.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf" rel="noopener" target="_blank">Legal Metrology (Packaged Commodities) Rules 2011, amended to February 2026 (Khaitan &amp; Co copy)</a></li><li><a href="https://taxguru.in/corporate-law/faqs-legal-metrology-packaged-commodities-rules-2011.html" rel="noopener" target="_blank">Consumer Affairs FAQs on the rules, reproduced by TaxGuru</a></li><li><a href="https://www.legal500.com/intelligence/india/consumer-protection/the-fine-print-explained-legal-metrology-faqs-and-what-they-mean-for-you" rel="noopener" target="_blank">Legal 500: what the November 2025 FAQs say about combo and multi-piece packs</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">The rule says under 1 kg and over 1 kg, and doesn’t name exactly 1 kg. This is a design aid, not legal advice.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Get the back panel right first time</h2><p class="lead">MRP, unit price, dates and batch all need a clean spot your coder can hit. We plan that into the artwork.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/legal-metrology-font-size-calculator"><h3>Label font size calculator (India)</h3><p>Minimum text height for MRP, net quantity and dates, in mm and in points you can type into Illustrator.</p></a><a class="card" href="../tools/mrp-calculator"><h3>MRP calculator for FMCG</h3><p>Start from what a pack costs you and build up to a printable MRP, GST and trade margins included.</p></a><a class="card" href="../tools/label-requirement-checker"><h3>FSSAI label checker</h3><p>Everything an Indian pack must say, as a checklist.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 57 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"mrp",type:"number",min:0},{id:"qty",type:"number",min:0},{id:"u",type:"select"},{id:"free",type:"number",min:0},{id:"kind",type:"select"},{id:"mrp2",type:"number",min:0},{id:"qty2",type:"number",min:0}],compute:function compute(v, h) {
+    const F = { g: [1000, 'g', 'kg', 1], kg: [1000, 'g', 'kg', 1000], ml: [1000, 'ml', 'l', 1], l: [1000, 'ml', 'l', 1000], cm: [100, 'cm', 'm', 1], m: [100, 'cm', 'm', 100], n: [Infinity, 'piece', 'piece', 1] }[v.u];
+    const paid = Math.max(0, v.qty - v.free) * F[3], all = v.qty * F[3], big = all >= F[0]; // size of pack in small units decides the unit
+    const unit = big ? F[2] : F[1], per = q => q ? (big ? q / F[0] : q) : 0, raw = per(paid) ? v.mrp / per(paid) : 0, two = Math.round((raw + 1e-9) * 100) / 100;
+    const f = x => '₹' + (Number.isInteger(x) ? x.toLocaleString('en-IN') : x.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    const line = 'USP ' + f(two) + ' per ' + unit, tiny = (v.u === 'g' || v.u === 'ml' || v.u === 'kg' || v.u === 'l') && all <= 10;
+    const why = !paid || !v.mrp ? 'Enter an MRP and a quantity.' : tiny ? 'Packs of 10 g or 10 ml and under are exempt.' : v.kind === 'multi' ? 'Combo, group and multi-piece packs don’t need one, going by the Consumer Affairs FAQs of November 2025.' : v.kind === 'whole' ? 'Wholesale packages don’t need one.' : v.kind === 'alc' ? 'Alcohol follows your state’s excise law instead.' : Math.abs(raw - v.mrp) < .005 ? 'The unit price is the same as the MRP, so you can leave it out.' : '';
+    const p2 = v.qty2 ? v.mrp2 / per(v.qty2 * F[3]) : 0, gap = raw && p2 ? (1 - p2 / raw) * 100 : 0;
+    return {
+      raw: { two, unit, need: !why },
+      headline: [{ label: why ? 'Do you need it?' : 'Print beside the MRP', value: why ? 'Not needed' : f(two) + ' per ' + unit }, { label: 'Exact figure', value: raw ? '₹' + raw.toFixed(4) : '₹0' }],
+      stats: [{ label: 'Quantity it’s worked out on', value: h.num(per(paid), 3) + ' ' + unit + (per(paid) === 1 || unit !== 'piece' ? '' : 's') }, { label: 'Other pack, same unit', value: p2 ? f(Math.round(p2 * 100) / 100) + ' per ' + unit : 'None entered' }, { label: 'Other pack is', value: p2 && raw ? h.pct(Math.abs(gap)) + (gap >= 0 ? ' cheaper' : ' dearer') : 'n/a' }],
+      verdict: why ? { tone: !paid || !v.mrp ? 'mid' : '', text: why } : { text: v.u === 'n' ? 'Sold by number, so the price goes per piece.' : 'This pack is ' + (big ? 'at or over' : 'under') + ' 1 ' + F[2] + ', so the price goes per ' + unit + '.' },
+      html: why ? '' : '<div class="card"><h2>How the line looks on the pack</h2><div style="border:3px solid #000;padding:16px 18px;margin-top:12px;background:#fff;color:#000;font-weight:700;line-height:1.5">MRP ' + f(v.mrp) + ' (incl. of all taxes)<br>' + h.esc(line) + '<br>Net qty: ' + h.num(v.qty, 3) + ' ' + ({ n: 'N' }[v.u] || v.u) + '</div><p class="note" style="margin-top:12px">Text size has its own minimum. Use the font size calculator linked below.</p></div>',
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

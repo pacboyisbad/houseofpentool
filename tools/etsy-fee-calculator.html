@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Fee Calculator for US, UK and EU Sellers</title>
+<meta name="description" content="See every Etsy fee on an order: listing, 6.5% transaction, payment processing, Offsite Ads and the regulatory fee for the UK, France, Italy and Spain.">
+<link rel="canonical" href="https://mrpentool.com/tools/etsy-fee-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Etsy Fee Calculator for US, UK and EU Sellers">
+<meta property="og:description" content="See every Etsy fee on an order: listing, 6.5% transaction, payment processing, Offsite Ads and the regulatory fee for the UK, France, Italy and Spain.">
+<meta property="og:url" content="https://mrpentool.com/tools/etsy-fee-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Etsy fee calculator (US, UK and EU)","url":"https://mrpentool.com/tools/etsy-fee-calculator","description":"See every Etsy fee on an order: listing, 6.5% transaction, payment processing, Offsite Ads and the regulatory fee for the UK, France, Italy and Spain.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Etsy fee calculator (US, UK and EU)","item":"https://mrpentool.com/tools/etsy-fee-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I pay the listing fee again when an item sells?","acceptedAnswer":{"@type":"Answer","text":"A listing lasts four months or until it sells. If you have more stock and it renews, that’s another $0.20. This calculator counts one listing fee for each item in the order."}},{"@type":"Question","name":"Why is VAT added to my Etsy fees?","acceptedAnswer":{"@type":"Answer","text":"Etsy’s published fees exclude VAT, and it adds VAT where the law asks for it. If you’re VAT registered and give Etsy your number, the treatment changes. If you aren’t, type your country’s rate in the VAT box."}},{"@type":"Question","name":"Does this take off the VAT I owe on my own sales?","acceptedAnswer":{"@type":"Answer","text":"No. If you’re VAT registered, type your price without VAT, then treat the profit as before income tax."}},{"@type":"Question","name":"What if I sell in dollars but bank in pounds?","acceptedAnswer":{"@type":"Answer","text":"Etsy converts the money and charges 2.5% of the sale. Listing in your own currency avoids it. Tick the last box to see what it costs you."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Marketplace profit</p>
+<h1>Etsy fee calculator for <span class="box">US, UK and EU shops.</span></h1><p class="sub">Pick your country and type one order. You’ll see each fee, your real profit, and the item price that gets you the margin you want.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>The order</legend><div class="f full" id="w-where"><label for="where">Where your bank account is</label><select id="where"><option value="us" selected>United States ($)</option><option value="uk">United Kingdom (£)</option><option value="de">Germany or most of the eurozone (€)</option><option value="fr">France (€)</option><option value="it">Italy (€)</option><option value="es">Spain (€)</option></select></div>
+<div class="f" id="w-price"><label for="price">Item price</label><input type="number" inputmode="decimal" id="price" value="28" min="0" step="any"></div>
+<div class="f" id="w-qty"><label for="qty">Items in the order</label><input type="number" inputmode="decimal" id="qty" value="1" min="1" step="any"></div>
+<div class="f" id="w-shipin"><label for="shipin">Postage the buyer pays</label><input type="number" inputmode="decimal" id="shipin" value="5" min="0" step="any"></div>
+<div class="f" id="w-tax"><label for="tax">Sales tax added at checkout (%)<small>US orders. You pay processing on it</small></label><input type="number" inputmode="decimal" id="tax" value="7" min="0" max="30" step="any"></div></fieldset>
+<fieldset><legend>Your costs</legend><div class="f" id="w-cost"><label for="cost">Cost to make one</label><input type="number" inputmode="decimal" id="cost" value="8" min="0" step="any"></div>
+<div class="f" id="w-shipout"><label for="shipout">Postage, box and packing</label><input type="number" inputmode="decimal" id="shipout" value="6" min="0" step="any"></div>
+<div class="f" id="w-goal"><label for="goal">Margin you want (%)</label><input type="number" inputmode="decimal" id="goal" value="35" min="0" max="90" step="any"></div></fieldset>
+<fieldset><legend>Fees that depend on you</legend><div class="f full" id="w-off"><label for="off">Did it come from an Offsite Ad?</label><select id="off"><option value="0" selected>No</option><option value="15">Yes, shop under $10,000 a year (15%)</option><option value="12">Yes, shop has passed $10,000 a year (12%)</option></select></div>
+<div class="f" id="w-cap"><label for="cap">Offsite Ads cap in your currency<small>Etsy’s cap is $100 an order</small></label><input type="number" inputmode="decimal" id="cap" value="100" min="0" step="any"></div>
+<div class="f" id="w-ads"><label for="ads">Etsy Ads cost per order</label><input type="number" inputmode="decimal" id="ads" value="0" min="0" step="any"></div>
+<div class="f" id="w-list"><label for="list">Listing fee per item<small>Etsy charges $0.20. Type what your bill shows in £ or €</small></label><input type="number" inputmode="decimal" id="list" value="0.2" min="0" step="any"></div>
+<div class="f" id="w-vat"><label for="vat">VAT added to Etsy’s fees (%)<small>Use 0 in the US, or if you give Etsy a VAT number</small></label><input type="number" inputmode="decimal" id="vat" value="0" min="0" max="30" step="any"></div>
+<label class="f chk" id="w-conv"><input type="checkbox" id="conv"><span>I list in a different currency from my bank account</span></label></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What Etsy takes from the same order in each country</h2>
+<div class="scroll"><table class="lt"><caption>One item at 30, with 5 postage paid by the buyer</caption><thead><tr><th scope="col">Bank account in</th><th scope="col" class="n">Total fees</th><th scope="col" class="n">Share of order</th><th scope="col" class="n">Fees if from an Offsite Ad</th></tr></thead><tbody><tr><th scope="row">United States</th><td class="n">$3.78</td><td class="n">10.8%</td><td class="n">$9.03</td></tr><tr><th scope="row">United Kingdom</th><td class="n">£4.24</td><td class="n">12.1%</td><td class="n">£9.49</td></tr><tr><th scope="row">Germany</th><td class="n">€4.18</td><td class="n">11.9%</td><td class="n">€9.43</td></tr><tr><th scope="row">France</th><td class="n">€4.57</td><td class="n">13.1%</td><td class="n">€9.82</td></tr><tr><th scope="row">Italy</th><td class="n">€4.46</td><td class="n">12.7%</td><td class="n">€9.71</td></tr><tr><th scope="row">Spain</th><td class="n">€4.48</td><td class="n">12.8%</td><td class="n">€9.73</td></tr></tbody></table></div>
+<p>The table leaves out sales tax and VAT on fees. France looks pricier than it did a year ago because its regulatory operating fee went from 0.47% to 1.14% in June 2026.</p>
+<h2>Fees apply to postage too</h2>
+<p>The 6.5% transaction fee is charged on the item price plus postage and gift wrap. Moving 5 from the item price into postage doesn’t save you a cent. Payment processing goes further and applies to the whole amount the buyer pays, sales tax included.</p>
+<h2>Offsite Ads is the one that surprises people</h2>
+<p>If a buyer clicks an ad Etsy runs on Google or social media and then orders, you pay 15% of the order, or 12% once your shop has sold $10,000 in a year. It’s capped at $100 an order. Price as if every fifth order comes that way, and it stops being a shock.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Do I pay the listing fee again when an item sells?</summary><p>A listing lasts four months or until it sells. If you have more stock and it renews, that’s another $0.20. This calculator counts one listing fee for each item in the order.</p></details><details><summary>Why is VAT added to my Etsy fees?</summary><p>Etsy’s published fees exclude VAT, and it adds VAT where the law asks for it. If you’re VAT registered and give Etsy your number, the treatment changes. If you aren’t, type your country’s rate in the VAT box.</p></details><details><summary>Does this take off the VAT I owe on my own sales?</summary><p>No. If you’re VAT registered, type your price without VAT, then treat the profit as before income tax.</p></details><details><summary>What if I sell in dollars but bank in pounds?</summary><p>Etsy converts the money and charges 2.5% of the sale. Listing in your own currency avoids it. Tick the last box to see what it costs you.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.etsy.com/legal/fees/" rel="noopener" target="_blank">Etsy: Fees and Payments Policy</a></li><li><a href="https://www.etsy.com/legal/etsy-payments/" rel="noopener" target="_blank">Etsy: Etsy Payments Policy, processing fees by country</a></li><li><a href="https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee" rel="noopener" target="_blank">Etsy Help: Regulatory Operating Fee</a></li><li><a href="https://themakerledger.com/guides/etsy-fees-by-country/" rel="noopener" target="_blank">The Maker Ledger: fee changes by country, June 2026</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Outgrowing kraft boxes and stickers</h2><p class="lead">When your Etsy shop turns into a real brand, we design the label, box and logo that go with it.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/tiktok-shop-fee-calculator"><h3>TikTok Shop fee calculator (US and UK)</h3><p>What’s left after TikTok’s cut, creator commission, postage and returns.</p></a><a class="card" href="../tools/faire-wholesale-calculator"><h3>Faire wholesale calculator</h3><p>What Faire takes on a first order, a reorder and a Faire Direct order.</p></a><a class="card" href="../tools/shopify-plan-calculator"><h3>Shopify plan calculator</h3><p>Basic, Grow, Advanced or Plus: which one costs you least at your sales.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[{id:"where",type:"select"},{id:"price",type:"number",min:0},{id:"qty",type:"number",min:1},{id:"shipin",type:"number",min:0},{id:"tax",type:"number",min:0,max:30},{id:"cost",type:"number",min:0},{id:"shipout",type:"number",min:0},{id:"goal",type:"number",min:0,max:90},{id:"off",type:"select"},{id:"cap",type:"number",min:0,show:v => v.where !== 'us' && v.off !== '0'},{id:"ads",type:"number",min:0},{id:"list",type:"number",min:0},{id:"vat",type:"number",min:0,max:30},{id:"conv",type:"check"}],compute:function compute(v, h) {
+  // currency, payment %, payment fixed, regulatory operating fee %
+  const T = { us: ['USD', 3, .25, 0], uk: ['GBP', 4, .20, .48], de: ['EUR', 4, .30, 0], fr: ['EUR', 4, .30, 1.14], it: ['EUR', 4, .30, .80], es: ['EUR', 4, .30, .88] }[v.where], M = (x, d) => h.money(x, T[0], d);
+  const calc = p => {
+    const sale = p * v.qty + v.shipin, tax = sale * v.tax / 100, list = v.list * v.qty, trans = sale * .065, reg = sale * T[3] / 100, pay = (sale + tax) * T[1] / 100 + (p > 0 ? T[2] : 0);
+    const cap = T[0] === 'USD' ? 100 : v.cap, off = v.off === '0' ? 0 : Math.min(cap, sale * +v.off / 100), conv = v.conv ? sale * .025 : 0, vat = (list + trans + reg + off + conv + v.ads) * v.vat / 100;
+    const fees = list + trans + reg + pay + off + conv + vat + v.ads;
+    return { sale, list, trans, reg, pay, off, conv, vat, fees, profit: sale - fees - v.cost * v.qty - v.shipout };
+  };
+  const x = calc(v.price), m = x.sale ? x.profit / x.sale * 100 : 0;
+  let need = 0; if (v.goal < 80) { let lo = 0, hi = 100000; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2, c = calc(mid); (c.sale && c.profit / c.sale * 100 >= v.goal) ? hi = mid : lo = mid; } need = hi < 99999 ? Math.ceil(hi * 100) / 100 : 0; }
+  return {
+    headline: [{ label: 'Profit on this order', value: M(x.profit), bad: x.profit < 0 }, { label: 'Etsy takes', value: h.pct(x.sale ? x.fees / x.sale * 100 : 0) }],
+    stats: [{ label: 'Margin', value: h.pct(m) }, { label: 'Total Etsy fees', value: M(x.fees) }, { label: `Price for a ${h.num(v.goal)}% margin`, value: need ? M(need) : 'Not possible' }],
+    verdict: x.profit < 0 ? { tone: 'bad', text: 'You’re paying to make this sale. Raise the price or bring the postage down.' } : v.off === '0' && x.profit - x.sale * .15 < 0 ? { tone: 'mid', text: `Fine as it stands, but an Offsite Ads order would cost another ${M(x.sale * .15)} and push you into a loss.` } : m < v.goal ? { tone: 'mid', text: `You’re under your ${h.num(v.goal)}% goal. ${need ? `${M(need)} an item gets you there.` : 'Cut your costs before you raise the price.'}` } : { text: 'You’re above your goal. Leave the price alone.' },
+    bars: { title: 'Where the order goes', items: [{ label: 'Etsy fees', value: x.fees - x.pay }, { label: 'Payment processing', value: x.pay }, { label: 'Making it', value: v.cost * v.qty }, { label: 'Postage and packing', value: v.shipout }, { label: 'You', value: Math.max(0, x.profit), keep: true }] },
+    rows: [['Items and postage paid by buyer', M(x.sale)], ['Listing fee', M(-x.list)], ['Transaction fee, 6.5%', M(-x.trans)], [`Payment processing, ${T[1]}% + ${M(T[2])}`, M(-x.pay)], ...(T[3] ? [[`Regulatory operating fee, ${T[3]}%`, M(-x.reg)]] : []), ['Offsite Ads', M(-x.off)], ['Etsy Ads', M(-v.ads)], ...(v.conv ? [['Currency conversion, 2.5%', M(-x.conv)]] : []), ...(v.vat ? [['VAT on Etsy’s fees', M(-x.vat)]] : []), ['Cost to make', M(-v.cost * v.qty)], ['Postage and packing', M(-v.shipout)], ['Profit', M(x.profit), 1]],
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

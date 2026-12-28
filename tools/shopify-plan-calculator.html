@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify Plan Calculator: Which Plan Is Cheapest?</title>
+<meta name="description" content="Compare Shopify Basic, Grow, Advanced and Plus at your real sales. Adds card fees and third-party charges, and shows the sales level where upgrading pays.">
+<link rel="canonical" href="https://mrpentool.com/tools/shopify-plan-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Shopify Plan Calculator: Which Plan Is Cheapest?">
+<meta property="og:description" content="Compare Shopify Basic, Grow, Advanced and Plus at your real sales. Adds card fees and third-party charges, and shows the sales level where upgrading pays.">
+<meta property="og:url" content="https://mrpentool.com/tools/shopify-plan-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.out .rows td+td,.out .rows th+th{padding-left:12px}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Shopify plan calculator","url":"https://mrpentool.com/tools/shopify-plan-calculator","description":"Compare Shopify Basic, Grow, Advanced and Plus at your real sales. Adds card fees and third-party charges, and shows the sales level where upgrading pays.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Shopify plan calculator","item":"https://mrpentool.com/tools/shopify-plan-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I move up exactly at the break-even?","acceptedAnswer":{"@type":"Answer","text":"Wait until you’ve been above it for two or three months. A single holiday month can fool you, and you’ve usually paid for the year."}},{"@type":"Question","name":"Is Shopify Plus worth it for the lower fee?","acceptedAnswer":{"@type":"Answer","text":"Rarely on fees alone. Against Advanced, the 0.25% saving has to cover about $2,000 a month, which needs roughly $800,000 in monthly sales. People buy Plus for its features and support."}},{"@type":"Question","name":"Why ask about premium cards?","acceptedAnswer":{"@type":"Answer","text":"Shopify’s pricing page lists a higher online rate for premium cards: 3.5% on Basic against 2.9% for standard ones. The gap between plans is still 0.2%, so your best plan rarely changes, but your bill does."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>Which Shopify plan <span class="box">is cheapest for you?</span></h1><p class="sub">The monthly price is only half the cost. Card fees drop as you go up, so there’s a sales level where the pricier plan becomes the cheap one.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your sales</legend><div class="f" id="w-sales"><label for="sales">Sales a month ($)</label><input type="number" inputmode="decimal" id="sales" value="40000" min="0" step="any"></div>
+<div class="f" id="w-aov"><label for="aov">Average order ($)</label><input type="number" inputmode="decimal" id="aov" value="48" min="1" step="any"></div>
+<div class="f" id="w-pos"><label for="pos">Sold in person with Shopify POS (%)<small>Markets, pop-ups, your own shop</small></label><input type="number" inputmode="decimal" id="pos" value="0" min="0" max="100" step="any"></div>
+<div class="f" id="w-prem"><label for="prem">Online sales on premium cards (%)<small>Shopify charges a higher rate on these. Your payout report shows the mix</small></label><input type="number" inputmode="decimal" id="prem" value="20" min="0" max="100" step="any"></div></fieldset>
+<fieldset><legend>Your setup</legend><div class="f full" id="w-now"><label for="now">Plan you’re on or considering</label><select id="now"><option value="Basic" selected>Basic</option><option value="Grow">Grow</option><option value="Advanced">Advanced</option><option value="Plus">Plus</option></select></div>
+<div class="f full" id="w-bill"><label for="bill">How you pay for it</label><select id="bill"><option value="year" selected>Yearly (cheaper)</option><option value="month">Month by month</option></select></div>
+<div class="f full" id="w-gate"><label for="gate">Who processes online payments</label><select id="gate"><option value="shop" selected>Shopify Payments</option><option value="own">Another provider</option></select></div>
+<div class="f" id="w-gw"><label for="gw">Your provider’s rate (%)</label><input type="number" inputmode="decimal" id="gw" value="2.9" min="0" max="10" step="any"></div>
+<div class="f" id="w-gwf"><label for="gwf">Your provider’s fee per order ($)</label><input type="number" inputmode="decimal" id="gwf" value="0.3" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>The sales level where each upgrade pays</h2>
+<p>Each step up cuts the online card rate by 0.2 of a percent. On yearly billing Grow costs $50 a month more than Basic, and $50 divided by 0.2% is $25,000. Below that, Basic is cheaper. Above it, Grow is.</p>
+<div class="scroll"><table class="lt"><caption>Total monthly cost on yearly billing, $48 orders, standard cards</caption><thead><tr><th scope="col">Sales a month</th><th scope="col" class="n">Basic</th><th scope="col" class="n">Grow</th><th scope="col" class="n">Advanced</th></tr></thead><tbody><tr><th scope="row">$10,000</th><td class="n">$382</td><td class="n">$412</td><td class="n">$612</td></tr><tr><th scope="row">$25,000</th><td class="n">$910</td><td class="n">$910</td><td class="n">$1,080</td></tr><tr><th scope="row">$60,000</th><td class="n">$2,144</td><td class="n">$2,074</td><td class="n">$2,174</td></tr><tr><th scope="row">$150,000</th><td class="n">$5,317</td><td class="n">$5,067</td><td class="n">$4,987</td></tr></tbody></table></div>
+<p>If you pay month by month, the switch points move up to $33,000 and $147,000.</p>
+<h2>Using another payment provider changes everything</h2>
+<p>Shopify adds its own fee when you don’t use Shopify Payments: 2% on Basic, 1% on Grow, 0.6% on Advanced. That’s on top of what your provider charges. The gap between Basic and Grow is then a full 1%, so upgrading pays from just $5,000 a month.</p>
+<h2>What this leaves out</h2>
+<p>Apps, themes and email tools often cost more than the plan. They’re the same whichever plan you pick, so they don’t change the answer. Staff accounts, reports and shipping discounts can, so check those before you move down.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Should I move up exactly at the break-even?</summary><p>Wait until you’ve been above it for two or three months. A single holiday month can fool you, and you’ve usually paid for the year.</p></details><details><summary>Is Shopify Plus worth it for the lower fee?</summary><p>Rarely on fees alone. Against Advanced, the 0.25% saving has to cover about $2,000 a month, which needs roughly $800,000 in monthly sales. People buy Plus for its features and support.</p></details><details><summary>Why ask about premium cards?</summary><p>Shopify’s pricing page lists a higher online rate for premium cards: 3.5% on Basic against 2.9% for standard ones. The gap between plans is still 0.2%, so your best plan rarely changes, but your bill does.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.shopify.com/pricing" rel="noopener" target="_blank">Shopify: US pricing and card rates</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">US prices in dollars, before tax. Plus is shown at its starting price. Other countries have their own rates.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Your store sells the pack first</h2><p class="lead">Good product pages start with a pack worth photographing. We design the pack, the renders and the brand around it.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/etsy-fee-calculator"><h3>Etsy fee calculator (US, UK and EU)</h3><p>Every Etsy fee on one order, by country, and the price that hits your margin.</p></a><a class="card" href="../tools/tiktok-shop-fee-calculator"><h3>TikTok Shop fee calculator (US and UK)</h3><p>What’s left after TikTok’s cut, creator commission, postage and returns.</p></a><a class="card" href="../tools/faire-wholesale-calculator"><h3>Faire wholesale calculator</h3><p>What Faire takes on a first order, a reorder and a Faire Direct order.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[{id:"sales",type:"number",min:0},{id:"aov",type:"number",min:1},{id:"pos",type:"number",min:0,max:100},{id:"prem",type:"number",min:0,max:100,show:v => v.gate === 'shop'},{id:"now",type:"select"},{id:"bill",type:"select"},{id:"gate",type:"select"},{id:"gw",type:"number",min:0,max:10,show:v => v.gate === 'own'},{id:"gwf",type:"number",min:0,show:v => v.gate === 'own'}],compute:function compute(v, h) {
+  // name, monthly price, price per month on a yearly bill, online %, premium card %, in person %, third-party fee %
+  const P = [['Basic', 39, 29, 2.9, 3.5, 2.6, 2], ['Grow', 105, 79, 2.7, 3.3, 2.5, 1], ['Advanced', 399, 299, 2.5, 3.1, 2.4, .6], ['Plus', 2300, 2300, 2.25, 2.95, 2.3, .2]];
+  const pos = v.sales * v.pos / 100, web = v.sales - pos, prem = web * v.prem / 100, std = web - prem, nw = v.aov ? web / v.aov : 0, np = v.aov ? pos / v.aov : 0;
+  const cost = (p, s) => { const k = v.sales ? s / v.sales : 0; const fee = v.gate === 'own' ? web * k * (p[6] + v.gw) / 100 + nw * k * v.gwf + pos * k * p[5] / 100 + np * k * .1 : (std * p[3] + prem * p[4] + pos * p[5]) * k / 100 + nw * k * .3 + np * k * .1; return { plan: p[v.bill === 'year' ? 2 : 1], fee, total: p[v.bill === 'year' ? 2 : 1] + fee }; };
+  const R = P.map(p => ({ n: p[0], ...cost(p, v.sales) })), best = R.reduce((a, b) => b.total < a.total ? b : a), mine = R.find(r => r.n === v.now), save = (mine.total - best.total) * 12;
+  // sales level where the next plan starts to pay
+  const per = i => v.sales ? (cost(P[i], v.sales).fee - cost(P[i + 1], v.sales).fee) / v.sales : 0, step = i => { const d = per(i); return d > 1e-9 ? (P[i + 1][v.bill === 'year' ? 2 : 1] - P[i][v.bill === 'year' ? 2 : 1]) / d : 0; };
+  const next = step(0), up = [0, 1, 2].map(i => [`${P[i][0]} to ${P[i + 1][0]}`, step(i)]);
+  return {
+    headline: [{ label: 'Cheapest plan for you', value: best.n }, { label: 'Total cost a month', value: h.money(best.total) }],
+    stats: [{ label: 'Share of your sales', value: h.pct(v.sales ? best.total / v.sales * 100 : 0, 2) }, { label: 'Card fees a month', value: h.money(best.fee) }, { label: `Saved a year against ${v.now}`, value: h.money(save, null, 0) }],
+    verdict: best.n === v.now ? { text: `You’re on the right plan for ${h.money(v.sales, null, 0)} a month.` } : { tone: 'mid', text: P.findIndex(p => p[0] === best.n) > P.findIndex(p => p[0] === v.now) ? `${best.n} costs more on paper, but lower card fees more than cover it.` : `You’re paying for more plan than your sales can use. ${best.n} would save you ${h.money(save, null, 0)} a year on fees.` },
+    html: `<div class="card"><h2>All four plans at your sales</h2><table class="rows"><thead><tr><th>Plan</th><th>Plan fee</th><th>Fees</th><th style="text-align:right">Total a month</th></tr></thead><tbody>${R.map(r => `<tr${r.n === best.n ? ' style="background:#bef264"' : ''}><td>${r.n}</td><td>${h.money(r.plan, null, 0)}</td><td>${h.money(r.fee, null, 0)}</td><td>${h.money(r.total, null, 0)}</td></tr>`).join('')}</tbody></table></div><div class="card"><h2>When moving up pays off</h2><table class="rows"><tbody>${up.map(u => `<tr><td>${u[0]}</td><td>${u[1] ? 'above ' + h.money(u[1], null, 0) + ' a month' : '–'}</td></tr>`).join('')}</tbody></table></div>`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

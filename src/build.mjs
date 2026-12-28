@@ -91,19 +91,24 @@ for (const p of places) {
       { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Packaging design and branding', name: strip(p.h1.join(' ')), areaServed: p.area, provider: ORG, url: `${SITE}/${path_}` }, ...faqSchema(p.faqs)],
   }, `${p.body}
 <section class="sec tint"><div class="wrap">${faqHtml(p.faqs)}${srcList(p.sources, p.checked)}</div></section>
-<section class="sec lime"><div class="wrap"><h2>${p.cta[0]}</h2><p class="lead">${p.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}portfolio">See our work</a></div></div></section>
+<section class="sec lime"><div class="wrap"><h2>${p.cta[0]}</h2><p class="lead">${p.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}portfolio">See our work</a></div>${links.services.length ? `<p class="also">What we do: ${links.services.map(([h, t]) => `<a href="{{root}}${h}">${t}</a>`).join(', ')}</p>` : ''}</div></section>
 ${(p.tools || []).length ? `<section class="sec"><div class="wrap"><h2>${p.toolsTitle || 'Free tools for this market'}</h2><div class="cards">${p.tools.map(s => allTools.find(t => t.slug === s)).filter(Boolean).map(t => toolCard(t)).join('')}</div></div></section>` : ''}`, links));
 }
 
-// ---------- shared footer on the hand-written pages ----------
+// ---------- shared footer and live numbers on the hand-written pages ----------
 if (!only) {
   const { footer } = await import('./lib.mjs');
+  // numbers written as <!--n:tools-->0<!--/n--> in hand-written pages: live tools, and markets with at least one label-rules tool
+  const counts = { tools: allTools.length, rules: new Set(allTools.filter(t => t.group === 'law').flatMap(t => [].concat(t.region || [])).filter(k => k !== 'any')).size };
   const walk = d => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => /^(node_modules|\.git|src|tailwind|email-signature)$/.test(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   for (const f of walk('.')) {
     const s = fs.readFileSync(path.join(root, f), 'utf8');
     if (!s.includes('<!--foot-->')) continue;
     const r = '../'.repeat(f.split(path.sep).length - 1) || './';
-    fs.writeFileSync(path.join(root, f), s.replace(/<!--foot-->[\s\S]*?<!--\/foot-->/, () => `<!--foot-->${footer(r, links)}<!--/foot-->`));
+    fs.writeFileSync(path.join(root, f), s.replace(/<!--foot-->[\s\S]*?<!--\/foot-->/, () => `<!--foot-->${footer(r, links)}<!--/foot-->`)
+      // <!--t:slug other-slug--> card <!--/t--> becomes a link to the first of those tools that exists
+      .replace(/<!--t:([\w -]+)-->[\s\S]*?<!--\/t-->/g, (m, l) => { const t = l.split(' ').map(x => allTools.find(y => y.slug === x)).find(Boolean); return `<!--t:${l}-->${t ? `<a href="${r}tools/${t.slug}" style="--c:var(--pink)"><small>${t.group === 'play' ? 'Game' : [].concat(t.region || 'any').map(k => REGIONS[k]).join(', ')}</small><h3>${t.short}</h3><p>${t.card}</p></a>` : ''}<!--/t-->`; })
+      .replace(/<!--n:(\w+)-->[^<]*<!--\/n-->/g, (m, k) => k in counts ? `<!--n:${k}-->${counts[k]}<!--/n-->` : m));
   }
   // sitemap: hand-written pages listed in site.mjs keep their dates, built pages use their "checked"/"updated" date
   const { SITEMAP } = await import('./site.mjs');

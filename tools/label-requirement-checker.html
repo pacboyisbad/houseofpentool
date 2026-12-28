@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://mrpentool.com/tools/label-requirement-checker"/>
@@ -24,33 +24,25 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
 <style>
-:root{color-scheme:light;--bg:#f8f5f7;--ink:#0f172a;--blk:#000;--pink:#f33fab;--sky:#5fb8f0;--lime:#bef264;--rose:#fb7185;--white:#fff;--mute:#475569;--sh:6px 6px 0 #000}
+:root{color-scheme:light;--bg:#f8f5f7;--ink:#0f172a;--blk:#000;--pink:#f33fab;--sky:#38bdf8;--lime:#bef264;--rose:#fb7185;--white:#fff;--mute:#475569;--sh:6px 6px 0 #000}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2{margin:0;line-height:1.02;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#000}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{margin:0;line-height:1.02;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:#000}
+.wrap{margin:0 auto;padding:0 20px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* top bar */
-.topbar{background:#fff;border-bottom:4px solid #000}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
-.topbar{position:sticky;top:0;z-index:50}
-.brand{display:flex;flex:none}.brand img{height:56px;width:auto;display:block}
-.topbar nav{display:flex;gap:32px}
-.topbar nav a{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#000;text-decoration:none;padding:8px 0}
-.topbar nav a:hover,.topbar nav a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
-@media(max-width:767px){.brand img{height:32px}.topbar nav{gap:8px}.topbar nav a{font-size:10px;letter-spacing:0}.topbar .btn{white-space:nowrap;font-size:10px;padding:6px 8px;min-height:34px;box-shadow:2px 2px 0 #000;border-width:2px}.topbar .wrap{min-height:56px;gap:8px;padding:0 12px}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:3px solid #000;box-shadow:5px 5px 0 #000;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:#000;background:var(--lime);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:3px solid #000;box-shadow:5px 5px 0 #000;font:800 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:#000;background:var(--lime);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
 .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
 .btn:focus-visible{outline:3px solid #000;outline-offset:3px}
-.btn.w{background:#fff}.btn.p{background:var(--pink);color:#fff}
+.btn.w{background:#fff}.btn.p{background:var(--pink)}
 /* hero */
 header.hero{background:var(--sky);border-bottom:4px solid #000}
 header.hero .wrap{padding-top:36px;padding-bottom:30px}
-.chip{display:inline-block;background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-weight:900;text-transform:uppercase;font-size:14px;transform:rotate(-2deg);margin-bottom:18px}
+.chip{display:inline-block;background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-weight:800;text-transform:uppercase;font-size:14px;transform:rotate(-2deg);margin-bottom:18px}
 header.hero h1{font-size:clamp(36px,6vw,64px)}
 header.hero h1 span{display:inline-block;background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:0 12px;transform:rotate(-1.5deg);margin-top:6px}
 header.hero p{max-width:62ch;margin:16px 0 0;font-weight:700;font-size:18px;color:#000}
@@ -59,7 +51,7 @@ main.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:
 @media(max-width:860px){main.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:#fff;border:4px solid #000;box-shadow:var(--sh);padding:22px}
 fieldset{border:0;padding:0;margin:0 0 20px}
-legend{display:inline-block;font-weight:900;text-transform:uppercase;background:var(--lime);border:3px solid #000;padding:3px 10px;margin-bottom:10px;font-size:14px;color:#000}
+legend{display:inline-block;font-weight:800;text-transform:uppercase;background:var(--lime);border:3px solid #000;padding:3px 10px;margin-bottom:10px;font-size:14px;color:#000}
 .f{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed #000}
 .f:last-child{border-bottom:0}
 .f label{font-size:15px;font-weight:700;color:#000}
@@ -75,14 +67,14 @@ input:focus-visible,select:focus-visible{outline:none;box-shadow:4px 4px 0 var(-
 .hero2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .hero2>div{border:4px solid #000;padding:14px 16px;background:var(--lime)}
 .hero2>div+div{background:var(--sky)}
-.big{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.05;color:#000}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05;color:#000}
 .lbl{color:#000;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .neg{color:#d1006f!important}
 .hero2>div.bad{background:var(--rose)}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kp div{border-top:3px solid #000;padding-top:8px}
-.kp b{display:block;font-size:22px;font-weight:900;color:#000}
+.kp b{display:block;font-size:22px;font-weight:800;color:#000}
 .verdict{border:3px solid #000;padding:12px 16px;background:var(--lime);font-size:15px;font-weight:700;color:#000;box-shadow:4px 4px 0 #000}
 .verdict.bad{background:var(--rose)}
 .card h2{font-size:22px}
@@ -92,41 +84,33 @@ input:focus-visible,select:focus-visible{outline:none;box-shadow:4px 4px 0 var(-
 .leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:14px;font-size:14px;font-weight:700}
 .leg div{display:flex;gap:8px;align-items:center}
 .leg i{width:14px;height:14px;border:2px solid #000;flex:none}
-.leg em{margin-left:auto;font-style:normal;font-weight:900}
+.leg em{margin-left:auto;font-style:normal;font-weight:800}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td{padding:8px 0;border-bottom:2px solid #000;font-weight:600}
 td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
-tr.t td{font-weight:900;border-bottom:0;background:var(--lime);padding:8px 6px;text-transform:uppercase}
+tr.t td{font-weight:800;border-bottom:0;background:var(--lime);padding:8px 6px;text-transform:uppercase}
 .note{font-size:13px;color:var(--mute);margin:0;font-weight:500}
-.copy{background:var(--pink);color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font:900 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;min-height:44px;cursor:pointer}
+.copy{background:var(--pink);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 18px;font:800 14px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;min-height:44px;cursor:pointer}
 .copy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 /* optimiser */
 .opt{background:var(--pink);border-top:4px solid #000;border-bottom:4px solid #000;padding:40px 0}
 .opt>.wrap>h2{font-size:clamp(30px,4.5vw,48px);color:#fff;text-shadow:3px 3px 0 #000}
-.opt .intro{color:#fff;max-width:72ch;margin:12px 0 24px;font-weight:700}
+.opt .intro{color:#000;max-width:72ch;margin:12px 0 24px;font-weight:700}
 .og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px}
 @media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}}
 .best{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.2;margin:6px 0 16px;color:#000}
-.best b{background:var(--lime);border:3px solid #000;padding:0 8px;font-weight:900;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.best b{background:var(--lime);border:3px solid #000;padding:0 8px;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .pbar{display:grid;grid-template-columns:76px minmax(0,1fr) 170px;gap:10px;align-items:center;font-size:14px;font-weight:800;padding:5px 0}
 .pbar div{height:24px;border:2px solid #000;background:#fff}
 .pbar div span{display:block;height:100%;background:var(--sky)}
 .pbar.on div span{background:var(--pink)}
 .pbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .top td:first-child{width:28px}
-.top tr:first-child td{font-weight:900;text-transform:uppercase;font-size:12px}
-/* footer */
-footer{background:#000;color:#fff;padding:28px 0 44px}
-footer .note{color:#cbd5e1;max-width:90ch}
-footer .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
-footer .row strong{font-weight:900;text-transform:uppercase;font-size:20px}
-
-
-.pbar em small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+.top tr:first-child td{font-weight:800;text-transform:uppercase;font-size:12px}
+.pbar em small{display:block;font-size:12.5px;font-weight:700;color:var(--mute)}
 .mbar{display:none}
-html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html{scroll-padding-top:66px}}
+html{scroll-behavior:smooth}
 @media(max-width:600px){
-  .wrap{padding:0 14px}
   main.grid{gap:22px;padding-top:22px;padding-bottom:28px}
   .card{padding:16px;box-shadow:4px 4px 0 #000;border-width:3px}
   header.hero .wrap{padding-top:22px;padding-bottom:22px}
@@ -138,7 +122,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html
   input[type=number],select{padding:8px;border-width:2px}
   .hero2{gap:10px}.hero2>div{padding:10px 12px;border-width:3px}
   .hero2 .big{font-size:28px}
-  .kp{gap:10px}.kp b{font-size:19px}.lbl{font-size:11px}
+  .kp{gap:10px}.kp b{font-size:19px}.lbl{font-size:12.5px}
   .verdict{font-size:14px;padding:10px 12px}
   .card h2{font-size:19px}
   .opt{padding:28px 0}.opt>.wrap>h2{font-size:28px}.opt .intro{font-size:14px}
@@ -147,40 +131,39 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}@media(max-width:767px){html
   .top .pi{display:none}
   .top td{font-size:13px;white-space:nowrap;padding:8px 4px}
   .top td:first-child{padding-left:0}
-  footer{padding-bottom:110px}
   .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:center;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--lime);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 10px;text-decoration:none;transition:transform .2s,opacity .2s}
   .mbar.bad{background:var(--rose)}
   .mbar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
-  .mbar small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;line-height:1.2}
-  .mbar b{display:block;font-size:17px;font-weight:900;line-height:1.2;white-space:nowrap}
-  .mbar .go{width:36px;height:36px;display:grid;place-items:center;background:#000;color:#fff;font-weight:900;font-size:18px}
+  .mbar small{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;line-height:1.2}
+  .mbar b{display:block;font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap}
+  .mbar .go{width:36px;height:36px;display:grid;place-items:center;background:#000;color:#fff;font-weight:800;font-size:18px}
 }
 @media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}.hero2 .big{font-size:30px}.f{grid-template-columns:minmax(0,1fr) 116px}.pbar{grid-template-columns:62px minmax(0,1fr) 100px;font-size:12px}}
 
 [hidden]{display:none!important}
 main.grid>form{align-self:start}
-@media(min-width:861px){.lcform{position:sticky;top:100px}}
+@media(min-width:861px){.lcform{position:sticky;top:112px}}
 .pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
 .pc{border:4px solid #000;background:#fff;padding:16px;position:relative}
 .pc.win{background:var(--lime);box-shadow:var(--sh)}
 .pc.off{opacity:.45}
-.pc h3{margin:0 0 6px;font-size:20px;font-weight:900;text-transform:uppercase;color:#000}
-.pc .rank{position:absolute;top:-14px;right:12px;background:#000;color:#fff;font-weight:900;font-size:12px;padding:3px 8px;text-transform:uppercase}
+.pc h3{margin:0 0 6px;font-size:20px;font-weight:800;text-transform:uppercase;color:#000}
+.pc .rank{position:absolute;top:-14px;right:12px;background:#000;color:#fff;font-weight:800;font-size:12px;padding:3px 8px;text-transform:uppercase}
 .pc .big{font-size:34px}
 .pc dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:14px}
-.pc dt{font-weight:600}.pc dd{margin:0;font-weight:900;text-align:right}
+.pc dt{font-weight:600}.pc dd{margin:0;font-weight:800;text-align:right}
 details.acc{border:3px solid #000;margin:0 0 12px;background:#fff}
-details.acc summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:900;text-transform:uppercase;display:flex;align-items:center;gap:10px;min-height:44px}
+details.acc summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px;min-height:44px}
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}
 details.acc[open] summary::after{content:"−"}
 details.acc summary input{width:22px;height:22px;accent-color:#000}
 details.acc .in{padding:0 12px 10px}
-.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
-.cmp th{text-align:right;font-weight:900;text-transform:uppercase;font-size:12px;padding:8px 6px;border-bottom:3px solid #000}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}.cmp td:first-child{white-space:normal!important}
+.cmp th{text-align:right;font-weight:800;text-transform:uppercase;font-size:12px;padding:8px 6px;border-bottom:3px solid #000}
 .cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:0}
 .cmp td{padding:7px 6px;border-bottom:2px solid #000;text-align:right;font-weight:700;white-space:nowrap}
-.cmp tr.t td{background:var(--lime);font-weight:900;text-transform:uppercase}
+.cmp tr.t td{background:var(--lime);font-weight:800;text-transform:uppercase}
 .hint{border:3px dashed #000;padding:10px 12px;font-size:14px;font-weight:700;background:#fff}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg label{display:flex;align-items:center;gap:8px;border:3px solid #000;padding:8px 12px;font-weight:800;cursor:pointer;background:#fff;min-height:44px;font-size:14px;text-transform:uppercase}
@@ -194,9 +177,9 @@ details.acc .in{padding:0 12px 10px}
 .ck li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:2px dashed #000}
 .ck li:last-child{border-bottom:0}
 .ck input{width:24px;height:24px;accent-color:#000;margin-top:2px}
-.ck b{display:block;font-size:16px;font-weight:900;color:#000}
+.ck b{display:block;font-size:16px;font-weight:800;color:#000}
 .ck p{margin:3px 0 0;font-size:14px;color:#334155;font-weight:500}
-.ck .src{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;text-transform:uppercase;background:var(--sky);border:2px solid #000;padding:1px 6px}
+.ck .src{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;text-transform:uppercase;background:var(--sky);border:2px solid #000;padding:1px 6px}
 .ck li.done b{text-decoration:line-through;text-decoration-thickness:2px}
 .ck .cond{background:var(--rose)}
 .prog{height:22px;border:3px solid #000;background:#fff;margin-top:8px}
@@ -206,19 +189,29 @@ details.acc .in{padding:0 12px 10px}
 .soon b{color:var(--lime)}
 @media(max-width:600px){.pc .big{font-size:28px}.cmp{font-size:13px}}
 /* same left edge as the rest of the site */
-@media(min-width:1024px){.wrap{max-width:1440px;padding-left:80px;padding-right:80px}}
+@media(min-width:768px){.wrap{max-width:1440px;padding-left:40px;padding-right:40px}}
+@media(min-width:1024px){.wrap{padding-left:80px;padding-right:80px}}
+/* results: two figures side by side only when both fit, so long rupee amounts never leave their box */
+.hero2{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.hero2>div{overflow:hidden}
+main input[type=checkbox]{width:22px;height:22px;flex:none}
+@media(max-width:1000px){main.grid{grid-template-columns:minmax(0,1fr)}.lcform{position:static!important}}
+@media(min-width:1001px) and (max-width:1240px){main.grid{gap:22px;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}.card{padding:18px}.cmp{font-size:13.5px}.cmp th,.cmp td{padding-left:3px!important;padding-right:3px!important}}
+.hero2 .big{font-size:clamp(28px,3.2vw,46px);overflow-wrap:anywhere}
+.kp b{overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.src{border-top:4px solid #000;background:var(--bg);padding:24px 0 30px}.src .note{max-width:100ch;font-size:14px}
 </style>
 <style id="learn-css">
 .learn{background:#fff;border-top:4px solid #000;padding:clamp(40px,6vw,72px) 0}
 .learn .wrap{display:grid;gap:clamp(36px,5vw,56px)}
 .learn h2{font-size:clamp(26px,3.4vw,40px);margin:0 0 14px;text-wrap:balance}
-.learn h3{font-size:18px;font-weight:900;color:#000;margin:22px 0 4px}
+.learn h3{font-size:18px;font-weight:800;color:#000;margin:22px 0 4px}
 .learn p,.learn ul,.learn ol{max-width:72ch;margin:0 0 12px;color:#1e293b}.learn ul,.learn ol{padding-left:22px}.learn li{margin:0 0 8px}
 .learn a:not(.btn):not(.tl){color:#000;font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--pink)}
 .lt{max-width:900px;margin:18px 0 12px;border:4px solid #000;font-variant-numeric:tabular-nums}
 .lt caption{text-align:left;font-weight:800;color:#000;padding:0 0 10px}
 .lt th,.lt td{padding:11px 14px;text-align:right;border-bottom:2px solid #000;vertical-align:top}
-.lt th:first-child{text-align:left}.lt tr>*:first-child{font-weight:800;color:#000}.lt thead th{background:var(--lime);font-size:13px;font-weight:900;text-transform:uppercase;color:#000}
+.lt th:first-child{text-align:left}.lt tr>*:first-child{font-weight:800;color:#000}.lt thead th{background:var(--lime);font-size:13px;font-weight:800;text-transform:uppercase;color:#000}
 table.lt td,table.lt tr td:last-child{font-weight:500}
 .lt.txt td,.lt.txt th{text-align:left}
 .faq details{border:3px solid #000;background:var(--bg);margin:0 0 12px;max-width:900px}
@@ -226,25 +219,28 @@ table.lt td,table.lt tr td:last-child{font-weight:500}
 .faq details[open] summary{border-bottom:3px solid #000;background:var(--lime)}.faq details p{padding:14px 16px 4px;margin:0 0 10px}
 .tls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .tl{display:block;border:4px solid #000;box-shadow:var(--sh);background:var(--sky);padding:18px;color:#000;text-decoration:none;transition:transform .15s}.tl:hover{transform:translate(-2px,-3px)}
-.tl:nth-child(2){background:var(--lime)}.tl:nth-child(3){background:var(--rose)}.tl b{display:block;font-weight:900;text-transform:uppercase;line-height:1.1;font-size:19px}.tl span{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.tl:nth-child(2){background:var(--lime)}.tl:nth-child(3){background:var(--rose)}.tl b{display:block;font-weight:800;text-transform:uppercase;line-height:1.1;font-size:19px}.tl span{display:block;margin-top:8px;font-weight:600;font-size:15px}
 .upd{font-size:14px;font-weight:700;color:var(--mute)}
 .mbar.past{transform:translateY(140%);opacity:0;pointer-events:none}
-@media(max-width:860px){.tls{grid-template-columns:1fr}.lt{font-size:12.5px}.lt th,.lt td{padding:9px 6px}.lt thead th{font-size:10px;letter-spacing:-.01em}}
+@media(max-width:860px){.tls{grid-template-columns:1fr}.lt{font-size:12.5px}.lt th,.lt td{padding:9px 6px}.lt thead th{font-size:12.5px;letter-spacing:-.01em}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "FSSAI and Product Label Checker", "url": "https://mrpentool.com/tools/label-requirement-checker", "description": "Free label checklist for India. See what FSSAI, Legal Metrology and the Cosmetics Rules require on your food, supplement or cosmetic pack before you print.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "House of Pentool", "url": "https://mrpentool.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mrpentool.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://mrpentool.com/tools"}, {"@type": "ListItem", "position": 3, "name": "FSSAI and Product Label Checker", "item": "https://mrpentool.com/tools/label-requirement-checker"}]}]</script>
 </head>
-<body>
+<body class="has-mbar">
 
-<div class="topbar"><div class="wrap"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool"></a>
-<nav><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a></nav>
-<a class="btn" href="../booking#book">Get started</a></div></div>
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
 <header class="hero"><div class="wrap">
   <a class="chip" href="../tools" style="color:#000;text-decoration:none">← Free tools for founders</a>
   <h1>FSSAI &amp; product<br><span>label checker.</span></h1>
   <p>Pick what you sell and get everything FSSAI, Legal Metrology and the Cosmetics Rules require on your pack, before you send it to print.</p>
 </div></header>
 
-<main class="wrap grid">
+<main class="wrap grid" id="main">
 <form class="card lcform" id="form" autocomplete="off">
   <fieldset><legend>What are you selling?</legend>
     <div class="seg" role="radiogroup" aria-label="Product type">
@@ -316,11 +312,14 @@ table.lt td,table.lt tr td:last-child{font-weight:500}
 </div></section><!--/learn-->
 <a href="#results" class="mbar" id="mbar" aria-label="Jump to checklist"><span><small>On your label</small><b id="mDone"></b></span><span><small>Still to add</small><b id="mLeft"></b></span><span><small>Type</small><b id="mCat"></b></span><span class="go">↓</span></a>
 
-<footer><div class="wrap">
-  <a href="../" style="display:inline-block;margin-bottom:20px"><img src="../logo-full-white.svg" alt="House of Pentool" style="height:56px;width:auto;display:block"></a>
-  <div class="row"><strong>Labels that pass the rules and still sell.</strong><a class="btn p" href="../booking#book">Start a project</a></div>
-  <p class="note">Based on the FSSAI (Labelling and Display) Regulations 2020 as amended, the FSSAI Nutraceutical Regulations 2022, the Legal Metrology (Packaged Commodities) Rules 2011 as amended to 2026, and the Cosmetics Rules 2020, as of December 2026. Some categories have extra rules (infant food, alcohol, fortified foods, organic claims, products under a BIS Quality Control Order) that aren't covered here. This is a checklist, not legal advice.</p>
-</div></footer>
+<section class="src" aria-label="About these figures"><div class="wrap"><p class="note">Based on the FSSAI (Labelling and Display) Regulations 2020 as amended, the FSSAI Nutraceutical Regulations 2022, the Legal Metrology (Packaged Commodities) Rules 2011 as amended to 2026, and the Cosmetics Rules 2020, as of December 2026. Some categories have extra rules (infant food, alcohol, fortified foods, organic claims, products under a BIS Quality Control Order) that aren't covered here. This is a checklist, not legal advice.</p></div></section>
+<!--foot--><footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer><!--/foot-->
 
 <script>
 
@@ -390,5 +389,6 @@ draw();
 
 </script>
 <script id="learn-js">new IntersectionObserver(e=>document.getElementById("mbar").classList.toggle("past",e[0].isIntersecting),{rootMargin:"0px 0px -40% 0px"}).observe(document.getElementById("guide"))</script>
+<script src="../js/shell.js?v=1" defer></script>
 </body>
 </html>

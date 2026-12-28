@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Shop Fee Calculator: US 6% and UK 9% Fees</title>
+<meta name="description" content="Work out your TikTok Shop profit in the US or UK. Covers the 6% or 9% commission, creator commission, VAT, postage, returns and the most you can pay creators.">
+<link rel="canonical" href="https://mrpentool.com/tools/tiktok-shop-fee-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="TikTok Shop Fee Calculator: US 6% and UK 9% Fees">
+<meta property="og:description" content="Work out your TikTok Shop profit in the US or UK. Covers the 6% or 9% commission, creator commission, VAT, postage, returns and the most you can pay creators.">
+<meta property="og:url" content="https://mrpentool.com/tools/tiktok-shop-fee-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"TikTok Shop fee calculator (US and UK)","url":"https://mrpentool.com/tools/tiktok-shop-fee-calculator","description":"Work out your TikTok Shop profit in the US or UK. Covers the 6% or 9% commission, creator commission, VAT, postage, returns and the most you can pay creators.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"TikTok Shop fee calculator (US and UK)","item":"https://mrpentool.com/tools/tiktok-shop-fee-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a separate payment processing fee?","acceptedAnswer":{"@type":"Answer","text":"We found none on the published US and UK fee tables beyond the commission. If your statement shows another charge, add it to the postage and packing box so the profit stays right."}},{"@type":"Question","name":"What about the new seller rate?","acceptedAnswer":{"@type":"Answer","text":"TikTok runs offers for new accounts, and in the US a 3% referral fee for 30 days has been reported. The terms move around, so check Seller Center. If you have an offer, tick the box and type your rate."}},{"@type":"Question","name":"Do I pay creators on the full price?","acceptedAnswer":{"@type":"Answer","text":"Here we take commission on the price after your own discount. Shipping isn’t included. If your creators earn on something else, adjust the percentage."}},{"@type":"Question","name":"Can I use Fulfilled by TikTok costs here?","acceptedAnswer":{"@type":"Answer","text":"Yes. Put your FBT fee per order in the postage box. The rate card changed on November 1, 2026, so take the number from Seller Center."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero rose"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Marketplace profit</p>
+<h1>TikTok Shop <span class="box">fee calculator.</span></h1><p class="sub">TikTok’s own fee is the small part. Add creator commission, postage and returns, then see the highest commission you can offer before an order loses money.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your order</legend><div class="f full" id="w-region"><label for="region">Where you sell</label><select id="region"><option value="us" selected>United States ($)</option><option value="uk">United Kingdom (£)</option></select></div>
+<div class="f" id="w-price"><label for="price">Product price</label><input type="number" inputmode="decimal" id="price" value="24" min="0" step="any"></div>
+<div class="f" id="w-coupon"><label for="coupon">Discount you pay for</label><input type="number" inputmode="decimal" id="coupon" value="2" min="0" step="any"></div>
+<div class="f" id="w-platform"><label for="platform">Discount TikTok pays for<small>TikTok credits this back to you</small></label><input type="number" inputmode="decimal" id="platform" value="0" min="0" step="any"></div>
+<div class="f" id="w-shipin"><label for="shipin">Shipping the buyer pays</label><input type="number" inputmode="decimal" id="shipin" value="0" min="0" step="any"></div>
+<div class="f" id="w-vat"><label for="vat">VAT in your price (%)<small>Use 0 for most plain food, or if you aren’t registered</small></label><input type="number" inputmode="decimal" id="vat" value="20" min="0" max="30" step="any"></div></fieldset>
+<fieldset><legend>TikTok and creators</legend><div class="f full" id="w-cat"><label for="cat">What you sell</label><select id="cat"><option value="std" selected>Food, beauty, home and most things (6%)</option><option value="five">Fine jewelry or pre-owned (5%)</option></select></div>
+<label class="f chk" id="w-offer"><input type="checkbox" id="offer"><span>My account has a reduced rate</span></label>
+<div class="f" id="w-newrate"><label for="newrate">Reduced rate (%)<small>See Seller Center for your offer</small></label><input type="number" inputmode="decimal" id="newrate" value="3" min="0" max="20" step="any"></div>
+<div class="f" id="w-aff"><label for="aff">Creator commission (%)</label><input type="number" inputmode="decimal" id="aff" value="20" min="0" max="80" step="any"></div>
+<div class="f" id="w-affshare"><label for="affshare">Orders that come from creators (%)</label><input type="number" inputmode="decimal" id="affshare" value="60" min="0" max="100" step="any"></div>
+<div class="f" id="w-ads"><label for="ads">Ad spend (% of sales)</label><input type="number" inputmode="decimal" id="ads" value="5" min="0" max="100" step="any"></div></fieldset>
+<fieldset><legend>Your costs</legend><div class="f" id="w-cost"><label for="cost">Cost to make one</label><input type="number" inputmode="decimal" id="cost" value="5" min="0" step="any"></div>
+<div class="f" id="w-shipout"><label for="shipout">Postage, box and packing</label><input type="number" inputmode="decimal" id="shipout" value="5" min="0" step="any"></div>
+<div class="f" id="w-ret"><label for="ret">Orders returned (%)</label><input type="number" inputmode="decimal" id="ret" value="4" min="0" max="100" step="any"></div>
+<div class="f" id="w-orders"><label for="orders">Orders a month</label><input type="number" inputmode="decimal" id="orders" value="300" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>How much TikTok Shop takes</h2>
+<p>In the US it’s 6% for most categories and 5% for some fine jewelry and pre-owned goods. In the UK it’s 9%, VAT included. In the US the fee is worked out on what the buyer pays plus any discount TikTok funds, less sales tax. Shipping the buyer pays is in there too.</p>
+<div class="scroll"><table class="lt"><caption>The same product in both countries</caption><thead><tr><th scope="col"></th><th scope="col" class="n">United States</th><th scope="col" class="n">United Kingdom</th></tr></thead><tbody><tr><th scope="row">Price after a 2 discount</th><td class="n">$22.00</td><td class="n">£22.00</td></tr><tr><th scope="row">VAT inside the price</th><td class="n">None</td><td class="n">£3.67</td></tr><tr><th scope="row">TikTok commission</th><td class="n">$1.32</td><td class="n">£1.98</td></tr><tr><th scope="row">Creator commission, averaged</th><td class="n">$2.64</td><td class="n">£2.64</td></tr><tr><th scope="row">Profit per order</th><td class="n">$6.21</td><td class="n">£2.06</td></tr></tbody></table></div>
+<p>Same number on the price tag, very different result. A UK price includes VAT, so a straight dollar-to-pound copy of your US pricing usually leaves you short.</p>
+<h2>Set creator commission from your margin</h2>
+<p>Most brands pick a round number like 20% because everyone else does. Work it out instead. The “highest creator rate” box shows where profit hits zero with your current mix of creator orders. Offer something comfortably below it, then raise it for the two or three creators who actually sell.</p>
+<h2>What a return costs you</h2>
+<p>We assume a returned order can’t be resold, so you lose the product and the postage. In the US, TikTok also keeps 20% of the referral fee as a refund administration fee, up to $5 per SKU. Food and beauty returns nearly always go in the bin, so this is close to real life.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Is there a separate payment processing fee?</summary><p>We found none on the published US and UK fee tables beyond the commission. If your statement shows another charge, add it to the postage and packing box so the profit stays right.</p></details><details><summary>What about the new seller rate?</summary><p>TikTok runs offers for new accounts, and in the US a 3% referral fee for 30 days has been reported. The terms move around, so check Seller Center. If you have an offer, tick the box and type your rate.</p></details><details><summary>Do I pay creators on the full price?</summary><p>Here we take commission on the price after your own discount. Shipping isn’t included. If your creators earn on something else, adjust the percentage.</p></details><details><summary>Can I use Fulfilled by TikTok costs here?</summary><p>Yes. Put your FBT fee per order in the postage box. The rate card changed on November 1, 2026, so take the number from Seller Center.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.z.media/insights/tiktok-shop-commission-rates-2026" rel="noopener" target="_blank">Z.Media: US and UK commission policies, checked against TikTok’s tables in November 2026</a></li><li><a href="https://channelx.world/2024/08/uk-tiktok-shop-fees-rise-to-9-from-september/" rel="noopener" target="_blank">ChannelX: UK commission set at 9%</a></li><li><a href="https://feefact.com/tiktok-shop-fees/" rel="noopener" target="_blank">FeeFact: US, UK and EU fees with new seller offer</a></li><li><a href="https://www.dropified.com/blog/tiktok-shop-fees/" rel="noopener" target="_blank">Dropified: US referral fee and holiday changes</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">TikTok’s own policy pages need a seller login, so these rates come from sites that checked them. Confirm yours in Seller Center before you set prices.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Packs that look good in someone’s hand</h2><p class="lead">Creators hold your product up to a phone. We design packs that read in the first second of that shot.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/amazon-fba-calculator-us"><h3>Amazon FBA calculator (US)</h3><p>Real profit per unit on Amazon.com with the 2027 FBA rate card and the price traps shown.</p></a><a class="card" href="../tools/etsy-fee-calculator"><h3>Etsy fee calculator (US, UK and EU)</h3><p>Every Etsy fee on one order, by country, and the price that hits your margin.</p></a><a class="card" href="../tools/shopify-plan-calculator"><h3>Shopify plan calculator</h3><p>Basic, Grow, Advanced or Plus: which one costs you least at your sales.</p></a><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[{id:"region",type:"select"},{id:"price",type:"number",min:0},{id:"coupon",type:"number",min:0},{id:"platform",type:"number",min:0},{id:"shipin",type:"number",min:0},{id:"vat",type:"number",min:0,max:30,show:v => v.region === 'uk'},{id:"cat",type:"select",show:v => v.region === 'us'},{id:"offer",type:"check"},{id:"newrate",type:"number",min:0,max:20,show:v => v.offer},{id:"aff",type:"number",min:0,max:80},{id:"affshare",type:"number",min:0,max:100},{id:"ads",type:"number",min:0,max:100},{id:"cost",type:"number",min:0},{id:"shipout",type:"number",min:0},{id:"ret",type:"number",min:0,max:100},{id:"orders",type:"number",min:0}],compute:function compute(v, h) {
+  const us = v.region === 'us', C = us ? 'USD' : 'GBP', M = (x, d) => h.money(x, C, d);
+  const paid = v.price - v.coupon + v.shipin, base = paid + (us ? v.platform : 0), got = paid + v.platform;
+  const rate = v.offer ? v.newrate : us ? (v.cat === 'five' ? 5 : 6) : 9;
+  const vat = us ? 0 : got - got / (1 + v.vat / 100), ref = base * rate / 100, aff = (v.price - v.coupon) * v.aff * v.affshare / 10000, ads = got * v.ads / 100;
+  const ship = v.shipout + v.cost, kept = got - vat - ref - aff - ads - ship;
+  // a returned order: money goes back, product and postage are gone, US keeps 20% of the referral fee (max $5)
+  const admin = us ? Math.min(5, ref * .2) : 0, r = v.ret / 100, back = r * (ship + admin + ads), profit = (1 - r) * kept - back, m = got ? profit / got * 100 : 0;
+  const room = (v.price - v.coupon) * v.affshare / 100 * (1 - r), breakAff = room ? v.aff + profit / room * 100 : 0;
+  return {
+    headline: [{ label: 'Profit per order', value: M(profit), bad: profit < 0 }, { label: 'Margin', value: h.pct(m) }],
+    stats: [{ label: 'TikTok’s fee', value: M(ref) }, { label: 'Paid to creators', value: M(aff) }, { label: 'Highest creator rate you can pay', value: v.affshare > 0 ? h.pct(Math.max(0, Math.min(100, breakAff)), 0) : '–' }, { label: 'Profit per month', value: M(profit * v.orders, 0) }],
+    verdict: profit < 0 ? { tone: 'bad', text: 'Every order loses money. Creator commission and postage are usually the two to fix first.' } : aff > ref * 1.5 ? { tone: 'mid', text: `Creators cost you ${M(aff)} an order and TikTok only ${M(ref)}. The commission you offer matters more than the platform fee.` } : m < 15 ? { tone: 'mid', text: 'You’re in profit, but one more point of returns or commission hurts.' } : { text: 'There’s room to raise creator commission when a video starts working.' },
+    bars: { title: 'Where the order value goes', items: [{ label: 'VAT', value: vat }, { label: 'TikTok fee', value: ref }, { label: 'Creators', value: aff }, { label: 'Ads', value: ads }, { label: 'Postage and packing', value: v.shipout }, { label: 'Product', value: v.cost }, { label: 'Returns', value: Math.max(0, kept - profit) }, { label: 'You', value: Math.max(0, profit), keep: true }] },
+    rows: [['Order value you’re credited', M(got)], ...(us ? [] : [['VAT in that price', M(-vat)]]), [`TikTok commission, ${h.pct(rate, 1)}`, M(-ref)], ['Creator commission, averaged', M(-aff)], ['Ads', M(-ads)], ['Postage and packing', M(-v.shipout)], ['Product cost', M(-v.cost)], ['Profit on an order that sticks', M(kept)], [`Cost of ${h.num(v.ret, 1)}% returns`, M(profit - kept)], ['Profit per order', M(profit), 1]],
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

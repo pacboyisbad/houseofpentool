@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset=utf8>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://mrpentool.com/Funtrip%20Mayo%20Range/"/><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,8 +8,11 @@
 <link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96"/>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any"/>
 <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../project-details.css?v=3"/>
-</head><body>
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@media(max-width:360px){.fan{grid-template-columns:minmax(0,1fr)}.vs,.vs>div{min-width:0;overflow-wrap:anywhere}.head h3,.head h2,h2 .hl,h3 .hl{font-size:27px}}
+</style><link rel="stylesheet" href="../project-details.css?v=4"/>
 <title>Funtrip Mayo Range Packaging Redesign | House of Pentool</title>
 <meta name="description" content="Packaging redesign for Funtrip’s 1 kg food-service mayo pouches: three kitchens, three needs, one range that belongs together."/>
 <meta property="og:type" content="website"/>
@@ -21,9 +24,6 @@
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap">
 <style>
 :root{
   color-scheme: light;
@@ -37,7 +37,7 @@
   --b:4px solid #000;
   --sh:12px 12px 0 0 #000;
   --sh-sm:6px 6px 0 0 #000;
-  --gut:clamp(16px,5vw,80px);
+  --gut:20px;
   --max:1280px;
 }
 *{box-sizing:border-box}
@@ -62,20 +62,6 @@ a{color:inherit}
 .body{max-width:60ch;font-weight:500}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#fff;border-bottom:var(--b)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo img{height:36px;width:auto}
-.logo span{font-weight:800;font-size:14px;text-transform:uppercase;word-spacing:.35em;letter-spacing:.04em}
-.top nav{display:flex;gap:clamp(14px,2.5vw,36px);flex-wrap:wrap}
-.top nav a{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.14em;text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.btn{display:inline-block;background:var(--lime);border:3px solid #000;box-shadow:var(--sh-sm);padding:9px 20px;font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none;transition:transform .3s}
-.btn:hover{transform:translateY(-3px) rotate(2deg) scale(1.05)}
-.btn:focus-visible,.top nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (max-width:760px){.top nav{display:none}}
-
 /* hero */
 .hero{border-bottom:var(--b);background:var(--blue)}
 .hero-copy{max-width:var(--max);margin-inline:auto;padding:clamp(36px,5vw,72px) var(--gut);display:grid;gap:clamp(24px,3vw,40px)}
@@ -91,7 +77,7 @@ a{color:inherit}
 .metas{display:grid;grid-template-columns:repeat(5,1fr);background:#000;color:#fff;border-bottom:var(--b)}
 .metas div{padding:18px clamp(12px,2vw,28px);display:grid;gap:4px;border-right:2px solid #333}
 .metas div:last-child{border-right:0}
-.metas .eyebrow{color:var(--volt);font-size:11px}
+.metas .eyebrow{color:var(--volt);font-size:12.5px}
 .metas b{font-weight:700;font-size:15px}
 @media (max-width:900px){.metas{grid-template-columns:1fr 1fr}.metas div{border-bottom:2px solid #333}}
 
@@ -173,9 +159,9 @@ a{color:inherit}
 .legend .n{width:30px;height:30px;background:#000;color:var(--volt);display:grid;place-items:center;font-weight:800;font-size:14px}
 .legend b{font-weight:800;text-transform:uppercase;display:block;font-size:15.5px;letter-spacing:.02em}
 .legend small{font-size:14px;font-weight:500;display:block;margin-top:2px;color:var(--muted)}
-.tag{font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:2px solid #000}
+.tag{font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border:2px solid #000}
 .tag.fixed{background:#000;color:#fff}
-.tag.flex{background:var(--pink);color:#fff}
+.tag.flex{background:var(--pink);color:#000}
 .crowns{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px);margin-top:clamp(48px,6vw,88px)}
 .crowns img{width:100%;aspect-ratio:5/2;object-fit:cover}
 .rule{display:flex;gap:16px;align-items:flex-start;margin-top:32px;flex-wrap:wrap}
@@ -209,7 +195,7 @@ a{color:inherit}
 .facts div{padding:12px 16px;display:grid;gap:3px;border-bottom:3px solid #000}
 .facts div:nth-child(odd){border-right:3px solid #000}
 .facts div:nth-last-child(-n+2){border-bottom:0}
-.facts .k{font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts .k{font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .facts .v{font-weight:700;font-size:15px;line-height:1.3}
 .ch-scene{border-bottom:var(--b);overflow:hidden}
 .ch-scene img{width:100%;transition:transform .8s}
@@ -268,42 +254,28 @@ a{color:inherit}
 .macros img{width:100%;aspect-ratio:3/4;object-fit:cover}
 @media (max-width:700px){.lines div{grid-template-columns:1fr}.lines span{justify-self:start}.macros{grid-template-columns:1fr 1fr}.macros img:last-child{display:none}}
 
-/* footer */
 .cta{background:#000;color:#fff;text-align:center;padding-block:clamp(64px,9vw,130px);border-bottom:var(--b)}
 .cta h2{font-size:clamp(48px,9vw,140px);color:#fff}
 .cta h2 .swap .new{background:var(--volt);color:#000;border-color:#000}
 .cta p{margin-top:28px;font-weight:800;text-transform:uppercase;font-size:clamp(16px,1.8vw,22px);color:var(--volt)}
-footer.foot{background:#fff}
-.foot .wrap{padding-block:clamp(36px,5vw,56px);display:grid;gap:32px}
-.foot .brandrow{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.foot .brandrow .logo img{height:44px}
-.foot .brandrow .logo span{font-size:clamp(22px,3vw,36px);word-spacing:.1em}
-.foot .grid{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b)}
-.foot .grid div{padding:16px 18px;border-right:var(--b);display:grid;gap:4px;align-content:start}
-.foot .grid div:last-child{border-right:0}
-.foot .grid .eyebrow{font-size:11px;color:var(--muted)}
-.foot .grid b{font-weight:800;text-transform:uppercase;font-size:14.5px;line-height:1.3}
-.foot .copy{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-@media (max-width:860px){.foot .grid{grid-template-columns:1fr 1fr}.foot .grid div:nth-child(2){border-right:0}.foot .grid div:nth-child(-n+2){border-bottom:var(--b)}}
 
-.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;background:#000;color:var(--volt);border:var(--b);box-shadow:6px 6px 0 0 var(--pink);padding:14px 22px;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.05em;text-decoration:none;transition:transform .2s, background .2s, color .2s}
-.fab:hover{transform:translateY(-4px) scale(1.04);background:var(--pink);color:#fff;box-shadow:6px 6px 0 0 #000}
-@media (max-width:520px){.fab{display:none}}
 /* same left edge as the rest of the site */
+@media(min-width:768px){:root{--gut:40px}}
 @media(min-width:1024px){:root{--max:1440px;--gut:80px}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://mrpentool.com/Funtrip%20Mayo%20Range/#work", "name": "Funtrip Mayo Range", "url": "https://mrpentool.com/Funtrip%20Mayo%20Range/", "image": "https://mrpentool.com/images/share/funtrip-mayo-range.jpg", "description": "Packaging redesign for Funtrip’s 1 kg food-service mayo pouches: three kitchens, three needs, one range that belongs together.", "genre": "Food-service packaging", "creator": {"@id": "https://mrpentool.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mrpentool.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://mrpentool.com/portfolio"}, {"@type": "ListItem", "position": 3, "name": "Funtrip Mayo Range", "item": "https://mrpentool.com/Funtrip%20Mayo%20Range/"}]}]}</script>
+</head>
+<body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#top"><img src="../logo-full.svg" alt="House of Pentool" style="height:46px;width:auto"></a>
-    <nav aria-label="Case study sections">
-      <a href="../portfolio">All work</a><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#system">System</a><a href="#variants">Variants</a><a href="#compare">Before/After</a>
-    </nav>
-    <a class="btn" href="#compare">Compare ↗</a>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio" aria-current="page">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<div class="pd-nav"><a class="all" href="../portfolio">← All work</a><nav aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#system">System</a><a href="#variants">Variants</a><a href="#compare">Before/After</a></nav></div>
 
-<main id="top">
+<main id="main">
 <!-- HERO -->
 <!-- Project details: same layout on every project -->
 <section class="pd pd-page" id="overview" style="--c:var(--blue)">
@@ -325,9 +297,9 @@ footer.foot{background:#fff}
       <p class="body">Funtrip sells three eggless mayonnaises to kitchens across India. Each pack had been designed on its own, at a different time, in a different style. Nothing on the shelf said they were a family, and nothing said who each one was for.</p>
     </div>
     <div class="old-grid">
-      <div class="old-card neo wob"><div class="ph"><img src="img/premium_old.webp" alt="Previous Eggless Mayonnaise pack in dark purple with script lettering" loading="lazy"></div><div class="cap"><b>Eggless Mayonnaise</b><span>Purple, script type, burger in a milk splash</span></div></div>
-      <div class="old-card neo wob"><div class="ph"><img src="img/veg_old.webp" alt="Previous Veg Mayo pack in flat yellow with a bowl of mayo" loading="lazy"></div><div class="cap"><b>Veg Mayo</b><span>Flat yellow, condensed type, bowl and lettuce</span></div></div>
-      <div class="old-card neo wob"><div class="ph"><img src="img/lite_old.webp" alt="Previous Eggless Mayonnaise Lite pack in pale green with a heart and bowl" loading="lazy"></div><div class="cap"><b>Mayonnaise Lite</b><span>Pale green, script type, heart and bowl</span></div></div>
+      <div class="old-card neo wob"><div class="ph"><img width="804" height="1100" src="img/premium_old.webp" alt="Previous Eggless Mayonnaise pack in dark purple with script lettering" loading="lazy"></div><div class="cap"><b>Eggless Mayonnaise</b><span>Purple, script type, burger in a milk splash</span></div></div>
+      <div class="old-card neo wob"><div class="ph"><img width="888" height="1100" src="img/veg_old.webp" alt="Previous Veg Mayo pack in flat yellow with a bowl of mayo" loading="lazy"></div><div class="cap"><b>Veg Mayo</b><span>Flat yellow, condensed type, bowl and lettuce</span></div></div>
+      <div class="old-card neo wob"><div class="ph"><img width="804" height="1100" src="img/lite_old.webp" alt="Previous Eggless Mayonnaise Lite pack in pale green with a heart and bowl" loading="lazy"></div><div class="cap"><b>Mayonnaise Lite</b><span>Pale green, script type, heart and bowl</span></div></div>
     </div>
     <div class="issues neo">
       <div><span class="eyebrow">No system</span><h3>Three layouts, three type styles</h3><p>The logo moved, the product name changed form on every pack and the colours had no relationship.</p></div>
@@ -373,19 +345,19 @@ footer.foot{background:#fff}
     </div>
     <div class="journey neo">
       <div class="stop" style="--c:var(--p-out)">
-        <div class="food neo-sm"><img src="img/premium_food.webp" alt="Burger with mayonnaise, from the Premium Mayo pack" loading="lazy"></div>
+        <div class="food neo-sm"><img width="720" height="580" src="img/premium_food.webp" alt="Burger with mayonnaise, from the Premium Mayo pack" loading="lazy"></div>
         <span class="who">Restaurants · premium cafés</span>
         <h3>Premium Mayo</h3>
         <p>Elevate the plate. A well-built burger stands for kitchens where every ingredient and every presentation detail matters.</p>
       </div>
       <div class="stop" style="--c:var(--v-out)">
-        <div class="food neo-sm"><img src="img/veg_food.webp" alt="Open vegetable sandwich with mayonnaise, from the Veg Mayo pack" loading="lazy"></div>
+        <div class="food neo-sm"><img width="950" height="415" src="img/veg_food.webp" alt="Open vegetable sandwich with mayonnaise, from the Veg Mayo pack" loading="lazy"></div>
         <span class="who">QSRs · casual cafés</span>
         <h3>Veg Mayo</h3>
         <p>Make everyday favourites better. The open sandwich shows mayo inside the food, used as an ingredient, not a garnish.</p>
       </div>
       <div class="stop" style="--c:var(--l-out)">
-        <div class="food neo-sm"><img src="img/lite_food.webp" alt="Plate of momos with mayonnaise, from the Mayo Lite pack" loading="lazy"></div>
+        <div class="food neo-sm"><img width="910" height="360" src="img/lite_food.webp" alt="Plate of momos with mayonnaise, from the Mayo Lite pack" loading="lazy"></div>
         <span class="who">Momo carts · food stalls</span>
         <h3>Mayo Lite</h3>
         <p>Keep the hustle moving. Momos belong to a world where speed, volume and value decide the sale.</p>
@@ -396,7 +368,7 @@ footer.foot{background:#fff}
     <div class="feel" aria-label="What each buyer should feel">
       <article class="neo wob" style="--c:var(--p-in);--t:#fff"><span class="who">Premium · Restaurant owner</span><p class="said">This belongs in my kitchen.</p><div class="tags"><span>Rich</span><span>Premium</span><span>Indulgent</span><span>Professional</span></div></article>
       <article class="neo wob" style="--c:var(--v-in)"><span class="who">Veg · Café owner</span><p class="said">This works for everything I make.</p><div class="tags"><span>Versatile</span><span>Familiar</span><span>Reliable</span><span>Everyday</span></div></article>
-      <article class="neo wob" style="--c:var(--l-in);--t:#fff"><span class="who">Lite · Street vendor</span><p class="said">This gives me the value I need to serve more.</p><div class="tags"><span>Practical</span><span>Accessible</span><span>Value</span><span>High-volume</span></div></article>
+      <article class="neo wob" style="--c:var(--l-in);--t:#000"><span class="who">Lite · Street vendor</span><p class="said">This gives me the value I need to serve more.</p><div class="tags"><span>Practical</span><span>Accessible</span><span>Value</span><span>High-volume</span></div></article>
     </div>
   </div>
 </section>
@@ -412,7 +384,7 @@ footer.foot{background:#fff}
     <div class="anat">
       <div class="anat-card neo">
         <div class="anat-fig">
-          <img src="img/premium_new.webp" alt="Premium Mayo pack with numbered markers on each element of the layout" loading="lazy">
+          <img width="756" height="1100" src="img/premium_new.webp" alt="Premium Mayo pack with numbered markers on each element of the layout" loading="lazy">
           <span class="pin" style="--x:72%;--y:16%">1</span>
           <span class="pin" style="--x:12%;--y:33%">2</span>
           <span class="pin" style="--x:91%;--y:36%">3</span>
@@ -435,9 +407,9 @@ footer.foot{background:#fff}
       </ol>
     </div>
     <div class="crowns" aria-label="Funtrip logo on all three packs">
-      <img class="neo wob" src="img/premium_logo.webp" alt="Funtrip logo on Premium Mayo" loading="lazy">
-      <img class="neo wob" src="img/veg_logo.webp" alt="Funtrip logo on Veg Mayo" loading="lazy">
-      <img class="neo wob" src="img/lite_logo.webp" alt="Funtrip logo on Mayo Lite" loading="lazy">
+      <img width="620" height="240" class="neo wob" src="img/premium_logo.webp" alt="Funtrip logo on Premium Mayo" loading="lazy">
+      <img width="600" height="240" class="neo wob" src="img/veg_logo.webp" alt="Funtrip logo on Veg Mayo" loading="lazy">
+      <img width="550" height="210" class="neo wob" src="img/lite_logo.webp" alt="Funtrip logo on Mayo Lite" loading="lazy">
     </div>
     <div class="rule"><span class="sticker">Rule 01</span><p>The logo never moves. It sits on the seam between the outer field and the window, so the brand is read first and the variant second.</p></div>
   </div>
@@ -453,7 +425,7 @@ footer.foot{background:#fff}
     </div>
     <div class="swatches">
       <div class="sw neo wob" style="--o:var(--p-out);--i:var(--p-in)"><div class="inner"><h3>Premium</h3></div><div class="hex"><span>Outer<b>#3CC3CC</b></span><span>Window<b>#2F4757</b></span></div></div>
-      <div class="sw neo wob" style="--o:var(--v-out);--i:var(--v-in)"><div class="inner"><h3>Veg</h3></div><div class="hex"><span>Outer<b>#EBB924</b></span><span>Window<b>#48A2EC</b></span></div></div>
+      <div class="sw neo wob" style="--o:var(--v-out);--i:var(--v-in)"><div class="inner"><h3 style="color:#000">Veg</h3></div><div class="hex"><span>Outer<b>#EBB924</b></span><span>Window<b>#48A2EC</b></span></div></div>
       <div class="sw neo wob" style="--o:var(--l-out);--i:var(--l-in)"><div class="inner"><h3>Lite</h3></div><div class="hex"><span>Outer<b>#A9D14A</b></span><span>Window<b>#3FA23A</b></span></div></div>
     </div>
   </div>
@@ -464,7 +436,7 @@ footer.foot{background:#fff}
 <section class="chapter" aria-labelledby="h-premium" style="--o:var(--p-in);--o2:var(--p-out);--t:#fff">
   <div class="ch-band">
     <div class="wrap ch-grid">
-      <div class="ch-pack" style="--r:-4deg"><img src="img/premium_new.webp" alt="Premium Mayo pack" loading="lazy"></div>
+      <div class="ch-pack" style="--r:-4deg"><img width="756" height="1100" src="img/premium_new.webp" alt="Premium Mayo pack" loading="lazy"></div>
       <div class="ch-copy">
         <span class="sticker">Variant 01 / 03</span>
         <h2 id="h-premium">Premium Mayo</h2>
@@ -479,9 +451,9 @@ footer.foot{background:#fff}
       </div>
     </div>
   </div>
-  <figure class="ch-scene"><img src="img/scene_premium.webp" alt="Premium Mayo pack on a slate counter in a restaurant kitchen next to a burger with mayo layered inside, chef in the background" loading="lazy"></figure>
+  <figure class="ch-scene"><img width="2200" height="1228" src="img/scene_premium.webp" alt="Premium Mayo pack on a slate counter in a restaurant kitchen next to a burger with mayo layered inside, chef in the background" loading="lazy"></figure>
   <div class="ch-duo">
-    <figure><img src="img/hands_premium.webp" alt="Chef piping mayonnaise inside an open burger, top bun set aside" loading="lazy"></figure>
+    <figure><img width="1200" height="1490" src="img/hands_premium.webp" alt="Chef piping mayonnaise inside an open burger, top bun set aside" loading="lazy"></figure>
     <div class="panel"><span class="sticker">In the kitchen</span><p class="big">Elevate the plate.</p><p class="why">For Premium Mayo, the food itself shows the quality. A well-crafted burger stands for restaurants and cafés where every ingredient, texture and detail is chosen.</p></div>
   </div>
 </section>
@@ -490,7 +462,7 @@ footer.foot{background:#fff}
 <section class="chapter" aria-labelledby="h-veg" style="--o:var(--v-in);--o2:var(--v-out);--t:#000">
   <div class="ch-band">
     <div class="wrap ch-grid">
-      <div class="ch-pack" style="--r:3deg"><img src="img/veg_new.webp" alt="Veg Mayo pack" loading="lazy"></div>
+      <div class="ch-pack" style="--r:3deg"><img width="756" height="1100" src="img/veg_new.webp" alt="Veg Mayo pack" loading="lazy"></div>
       <div class="ch-copy">
         <span class="sticker">Variant 02 / 03</span>
         <h2 id="h-veg">Veg Mayo</h2>
@@ -505,10 +477,10 @@ footer.foot{background:#fff}
       </div>
     </div>
   </div>
-  <figure class="ch-scene"><img src="img/scene_veg.webp" alt="Veg Mayo pack on a bright café counter next to a grilled vegetable sandwich" loading="lazy"></figure>
+  <figure class="ch-scene"><img width="2200" height="1228" src="img/scene_veg.webp" alt="Veg Mayo pack on a bright café counter next to a grilled vegetable sandwich" loading="lazy"></figure>
   <div class="ch-duo">
     <div class="panel"><span class="sticker">On the counter</span><p class="big">Make everyday favourites better.</p><p class="why">Veg Mayo moves from the premium burger to something more familiar: the sandwich that sells all day. Here mayo is part of the recipe, spread on every slice before it hits the press.</p></div>
-    <figure><img src="img/hands_veg.webp" alt="Café worker spreading mayonnaise on a row of toasted bread slices" loading="lazy"></figure>
+    <figure><img width="1200" height="1490" src="img/hands_veg.webp" alt="Café worker spreading mayonnaise on a row of toasted bread slices" loading="lazy"></figure>
   </div>
 </section>
 
@@ -516,7 +488,7 @@ footer.foot{background:#fff}
 <section class="chapter" aria-labelledby="h-lite" style="--o:var(--l-in);--o2:var(--l-out);--t:#000">
   <div class="ch-band">
     <div class="wrap ch-grid">
-      <div class="ch-pack" style="--r:-3deg"><img src="img/lite_new.webp" alt="Mayo Lite pack" loading="lazy"></div>
+      <div class="ch-pack" style="--r:-3deg"><img width="764" height="1100" src="img/lite_new.webp" alt="Mayo Lite pack" loading="lazy"></div>
       <div class="ch-copy">
         <span class="sticker">Variant 03 / 03</span>
         <h2 id="h-lite">Mayo Lite</h2>
@@ -531,9 +503,9 @@ footer.foot{background:#fff}
       </div>
     </div>
   </div>
-  <figure class="ch-scene"><img src="img/scene_lite.webp" alt="Mayo Lite pack on a steel momo cart at night with a steamer and a plate of momos" loading="lazy"></figure>
+  <figure class="ch-scene"><img width="2200" height="1228" src="img/scene_lite.webp" alt="Mayo Lite pack on a steel momo cart at night with a steamer and a plate of momos" loading="lazy"></figure>
   <div class="ch-duo">
-    <figure><img src="img/hands_lite.webp" alt="Street vendor drizzling mayonnaise over a plate of momos at night" loading="lazy"></figure>
+    <figure><img width="1200" height="1490" src="img/hands_lite.webp" alt="Street vendor drizzling mayonnaise over a plate of momos at night" loading="lazy"></figure>
     <div class="panel"><span class="sticker">At the cart</span><p class="big">Keep the hustle moving.</p><p class="why">For Mayo Lite we moved into street food, where speed, volume and value matter. Momos were chosen because they are instantly tied to this world and naturally paired with mayo.</p></div>
   </div>
 </section>
@@ -549,8 +521,8 @@ footer.foot{background:#fff}
     <div class="ba-grid">
       <div class="ba-item neo">
         <div class="ba" style="--o:var(--p-out)">
-          <div class="layer after"><img src="img/ba_premium_new.webp" alt="New Premium Mayo pack" loading="lazy"></div>
-          <div class="layer before"><img src="img/ba_premium_old.webp" alt="Old Eggless Mayonnaise pack" loading="lazy"></div>
+          <div class="layer after"><img width="1000" height="1150" src="img/ba_premium_new.webp" alt="New Premium Mayo pack" loading="lazy"></div>
+          <div class="layer before"><img width="1000" height="1150" src="img/ba_premium_old.webp" alt="Old Eggless Mayonnaise pack" loading="lazy"></div>
           <span class="tl">Before</span><span class="tr">After</span>
           <input type="range" id="ba-premium" min="0" max="100" value="50" step="0.5" aria-label="Compare old and new Premium Mayo pack">
           <span class="line"></span>
@@ -560,8 +532,8 @@ footer.foot{background:#fff}
       </div>
       <div class="ba-item neo">
         <div class="ba" style="--o:var(--v-out)">
-          <div class="layer after"><img src="img/ba_veg_new.webp" alt="New Veg Mayo pack" loading="lazy"></div>
-          <div class="layer before"><img src="img/ba_veg_old.webp" alt="Old Veg Mayo pack" loading="lazy"></div>
+          <div class="layer after"><img width="1000" height="1150" src="img/ba_veg_new.webp" alt="New Veg Mayo pack" loading="lazy"></div>
+          <div class="layer before"><img width="1000" height="1150" src="img/ba_veg_old.webp" alt="Old Veg Mayo pack" loading="lazy"></div>
           <span class="tl">Before</span><span class="tr">After</span>
           <input type="range" id="ba-veg" min="0" max="100" value="50" step="0.5" aria-label="Compare old and new Veg Mayo pack">
           <span class="line"></span>
@@ -571,8 +543,8 @@ footer.foot{background:#fff}
       </div>
       <div class="ba-item neo">
         <div class="ba" style="--o:var(--l-out)">
-          <div class="layer after"><img src="img/ba_lite_new.webp" alt="New Mayo Lite pack" loading="lazy"></div>
-          <div class="layer before"><img src="img/ba_lite_old.webp" alt="Old Eggless Mayonnaise Lite pack" loading="lazy"></div>
+          <div class="layer after"><img width="1000" height="1150" src="img/ba_lite_new.webp" alt="New Mayo Lite pack" loading="lazy"></div>
+          <div class="layer before"><img width="1000" height="1150" src="img/ba_lite_old.webp" alt="Old Eggless Mayonnaise Lite pack" loading="lazy"></div>
           <span class="tl">Before</span><span class="tr">After</span>
           <input type="range" id="ba-lite" min="0" max="100" value="50" step="0.5" aria-label="Compare old and new Mayo Lite pack">
           <span class="line"></span>
@@ -594,9 +566,9 @@ footer.foot{background:#fff}
       <div style="--c:var(--l-out)"><p><i>Lite</i> made for the hustle.</p><span>Street food</span></div>
     </div>
     <div class="macros">
-      <img class="neo wob" src="img/macro1.webp" alt="Mayonnaise folding off a silver spoon" loading="lazy">
-      <img class="neo wob" src="img/macro2.webp" alt="Thick mayonnaise pouring from a spoon into a pool" loading="lazy">
-      <img class="neo wob" src="img/macro3.webp" alt="Glossy ribbon of mayonnaise falling from a spoon" loading="lazy">
+      <img width="1200" height="1607" class="neo wob" src="img/macro1.webp" alt="Mayonnaise folding off a silver spoon" loading="lazy">
+      <img width="1200" height="1607" class="neo wob" src="img/macro2.webp" alt="Thick mayonnaise pouring from a spoon into a pool" loading="lazy">
+      <img width="1200" height="1607" class="neo wob" src="img/macro3.webp" alt="Glossy ribbon of mayonnaise falling from a spoon" loading="lazy">
     </div>
   </div>
 </section>
@@ -609,22 +581,14 @@ footer.foot{background:#fff}
 </section>
 </main>
 
-<div class="pd" style="--c:var(--blue)"><section class="pd-end"><p>Got a product like this?</p><a href="../booking#book">Start a project →</a></section>
-</div><footer class="foot">
-  <div class="wrap">
-    <div class="brandrow">
-      <a class="logo" href="#top"><img src="../logo-full.svg" alt="House of Pentool" style="height:72px;width:auto"></a>
-      <a class="btn" href="#top">Back to top ↑</a>
-    </div>
-    <div class="grid">
-      <div><span class="eyebrow">Client</span><b>Funtrip®</b></div>
-      <div><span class="eyebrow">Studio</span><b>House of Pentool</b></div>
-      <div><span class="eyebrow">Campaign imagery</span><b>Photoshop</b></div>
-      <div><span class="eyebrow">Range</span><b>Premium · Veg · Lite, 1 kg</b></div>
-    </div>
-    <p class="copy">© 2026 House of Pentool. All rights unboxed.</p>
-  </div>
-</footer>
+<div class="pd" style="--c:var(--blue)"><section class="pd-end"><p>Got a product like this?</p><div class="pd-go"><a href="../booking#book">Start a project →</a><a class="nx" href="../Funtrip Mayonnaise/">Next: Funtrip: Mayonnaise Jars →</a></div></section>
+</div><!--foot--><footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer><!--/foot-->
 
 
 <script>
@@ -656,4 +620,5 @@ footer.foot{background:#fff}
 })();
 </script>
 
+<script src="../js/shell.js?v=1" defer></script>
 </body></html>

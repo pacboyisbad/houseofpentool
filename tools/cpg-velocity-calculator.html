@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPG Velocity Calculator: Units per Store per Week</title>
+<meta name="description" content="Calculate units per store per week, compare it with your buyer’s hurdle, and see how many weeks slotting fees and free fill take to pay back in each store.">
+<link rel="canonical" href="https://mrpentool.com/tools/cpg-velocity-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="CPG Velocity Calculator: Units per Store per Week">
+<meta property="og:description" content="Calculate units per store per week, compare it with your buyer’s hurdle, and see how many weeks slotting fees and free fill take to pay back in each store.">
+<meta property="og:url" content="https://mrpentool.com/tools/cpg-velocity-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"CPG velocity calculator","url":"https://mrpentool.com/tools/cpg-velocity-calculator","description":"Calculate units per store per week, compare it with your buyer’s hurdle, and see how many weeks slotting fees and free fill take to pay back in each store.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"CPG velocity calculator","item":"https://mrpentool.com/tools/cpg-velocity-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What’s a good velocity?","acceptedAnswer":{"@type":"Answer","text":"There isn’t one number. A $4 drink has to move far more units than a $15 olive oil. Ask your buyer for the category average and the level at which items get cut, then aim for the top half."}},{"@type":"Question","name":"Why not use the units I shipped?","acceptedAnswer":{"@type":"Answer","text":"Shipments include warehouse stock and the first shelf fill, so a launch always looks great for eight weeks. Scan data shows whether shoppers came back."}},{"@type":"Question","name":"Can packaging change velocity?","acceptedAnswer":{"@type":"Answer","text":"It changes whether someone picks you up the first time. The product decides whether they buy again. If trial is low and repeat is good, look at the front of the pack. If trial is fine and repeat is weak, a redesign won’t help."}},{"@type":"Question","name":"Should I count promo weeks?","acceptedAnswer":{"@type":"Answer","text":"Run it twice. Total velocity is what the buyer sees. Velocity without promo weeks tells you what happens when the discount stops."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero rose"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>CPG velocity <span class="box">calculator.</span></h1><p class="sub">Velocity decides if you stay on shelf. Type your scan sales to get units per store per week, then see if the slotting money ever comes back.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>What sold</legend><div class="f" id="w-sold"><label for="sold">Units sold at the register<small>Use scan data, not what you shipped</small></label><input type="number" inputmode="decimal" id="sold" value="5760" min="0" step="any"></div>
+<div class="f" id="w-stores"><label for="stores">Stores selling it</label><input type="number" inputmode="decimal" id="stores" value="120" min="1" step="any"></div>
+<div class="f" id="w-weeks"><label for="weeks">Weeks</label><input type="number" inputmode="decimal" id="weeks" value="12" min="1" step="any"></div>
+<div class="f" id="w-srp"><label for="srp">Shelf price ($)</label><input type="number" inputmode="decimal" id="srp" value="5.99" min="0" step="any"></div>
+<div class="f" id="w-hurdle"><label for="hurdle">Velocity the buyer wants<small>Ask your buyer. It varies by category</small></label><input type="number" inputmode="decimal" id="hurdle" value="5" min="0" step="any"></div></fieldset>
+<fieldset><legend>Your money</legend><div class="f" id="w-sell"><label for="sell">What you’re paid per unit ($)<small>After distributor and promo deductions</small></label><input type="number" inputmode="decimal" id="sell" value="3.1" min="0" step="any"></div>
+<div class="f" id="w-cost"><label for="cost">Cost to make one ($)</label><input type="number" inputmode="decimal" id="cost" value="1.75" min="0" step="any"></div></fieldset>
+<fieldset><legend>Cost of getting on shelf</legend><div class="f" id="w-slot"><label for="slot">Slotting per item per store ($)</label><input type="number" inputmode="decimal" id="slot" value="70" min="0" step="any"></div>
+<div class="f" id="w-free"><label for="free">Free units per store<small>Free fill, usually one case</small></label><input type="number" inputmode="decimal" id="free" value="12" min="0" step="any"></div>
+<div class="f" id="w-payin"><label for="payin">You want it back within (weeks)</label><input type="number" inputmode="decimal" id="payin" value="26" min="1" step="any"></div>
+<div class="f" id="w-demo"><label for="demo">Cost of one demo day ($)</label><input type="number" inputmode="decimal" id="demo" value="150" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>The formula</h2>
+<p>Units sold, divided by stores, divided by weeks. If 120 stores sold 5,760 units in 12 weeks, that’s 5,760 ÷ 1,440 store-weeks, or 4 units per store per week. Buyers write it as U/S/W or UPSPW.</p>
+<p>Count only stores that really had you on shelf. If you’re authorized in 200 stores and 120 have the product out, divide by 120 when you’re judging the product and by 200 when you’re judging your sales team.</p>
+<h2>What velocity does to payback</h2>
+<div class="scroll"><table class="lt"><caption>Weeks to earn back $70 slotting and 12 free units, with $1.35 gross profit a unit</caption><thead><tr><th scope="col">Units per store per week</th><th scope="col" class="n">Weeks to break even</th></tr></thead><tbody><tr><th scope="row">2</th><td class="n">33.7</td></tr><tr><th scope="row">4</th><td class="n">16.9</td></tr><tr><th scope="row">6</th><td class="n">11.2</td></tr><tr><th scope="row">10</th><td class="n">6.7</td></tr></tbody></table></div>
+<p>Going from 2 to 4 a week halves the wait. Going from 6 to 10 saves only a few weeks. So the money is in rescuing slow stores, not in polishing your best ones.</p>
+<h2>Where the $70 comes from</h2>
+<p>An early-2000s FTC staff study, as reported by consultancy Eightx, put average slotting near $69 per item per store, with ice cream higher and pasta lower. It’s old and it’s an average. The same source lists current conventional grocery at roughly $250 to $1,000 per item per store. Some natural chains ask for free fill and no cash. Use the number in your own new-item form.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>What’s a good velocity?</summary><p>There isn’t one number. A $4 drink has to move far more units than a $15 olive oil. Ask your buyer for the category average and the level at which items get cut, then aim for the top half.</p></details><details><summary>Why not use the units I shipped?</summary><p>Shipments include warehouse stock and the first shelf fill, so a launch always looks great for eight weeks. Scan data shows whether shoppers came back.</p></details><details><summary>Can packaging change velocity?</summary><p>It changes whether someone picks you up the first time. The product decides whether they buy again. If trial is low and repeat is good, look at the front of the pack. If trial is fine and repeat is weak, a redesign won’t help.</p></details><details><summary>Should I count promo weeks?</summary><p>Run it twice. Total velocity is what the buyer sees. Velocity without promo weeks tells you what happens when the discount stops.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://eightx.co/blog/cpg-slotting-fees-cost" rel="noopener" target="_blank">Eightx: slotting fee ranges and the FTC study averages</a></li><li><a href="https://www.ftc.gov/news-events/news/press-releases/2003/11/ftc-releases-grocery-industry-slotting-allowance-report" rel="noopener" target="_blank">FTC: grocery slotting allowance report (2003)</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">The buyer hurdle, slotting and demo costs in the form are examples. Replace them with yours.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Slow in some stores? Start with the front</h2><p class="lead">Send a photo of your pack on a real shelf. We’ll tell you what a shopper sees from six feet away.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/cpg-trade-spend-calculator"><h3>CPG trade spend calculator</h3><p>From shelf price to what you keep, after retailer, distributor, promos and deductions.</p></a><a class="card" href="../tools/faire-wholesale-calculator"><h3>Faire wholesale calculator</h3><p>What Faire takes on a first order, a reorder and a Faire Direct order.</p></a><a class="card" href="../tools/margin-chain-calculator"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p></a><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[{id:"sold",type:"number",min:0},{id:"stores",type:"number",min:1},{id:"weeks",type:"number",min:1},{id:"srp",type:"number",min:0},{id:"hurdle",type:"number",min:0},{id:"sell",type:"number",min:0},{id:"cost",type:"number",min:0},{id:"slot",type:"number",min:0},{id:"free",type:"number",min:0},{id:"payin",type:"number",min:1},{id:"demo",type:"number",min:0}],compute:function compute(v, h) {
+  const sw = v.stores * v.weeks, usw = sw ? v.sold / sw : 0, gap = v.hurdle - usw, gp = v.sell - v.cost, week = usw * gp, free = v.free * v.cost, entry = v.slot + free, pay = week > 0 ? entry / week : 0;
+  const need = gp > 0 && v.payin > 0 ? entry / gp / v.payin : 0, total = entry * v.stores, extra = Math.max(0, gap) * v.stores * v.weeks;
+  const demo = v.demo > 0 && gp > 0 ? v.demo / gp : 0;
+  return {
+    headline: [{ label: 'Units per store per week', value: h.num(usw, 2), bad: usw < v.hurdle }, { label: 'Weeks to earn back entry cost', value: gp <= 0 ? 'Never' : pay ? h.num(pay, 1) : '0' , bad: gp <= 0 || pay > v.payin }],
+    stats: [{ label: 'Sales per store per week', value: h.money(usw * v.srp) }, { label: 'Your gross profit per store per week', value: h.money(week) }, { label: 'Velocity you need to pay back in time', value: h.num(need, 2) }, { label: 'Cash tied up at launch', value: h.money(total, null, 0) }],
+    verdict: gp <= 0 ? { tone: 'bad', text: 'You make nothing on a unit, so no velocity will save this. Fix the price or the cost first.' } : usw < v.hurdle ? { tone: 'mid', text: `You’re ${h.num(gap, 2)} short of the buyer’s number. That was ${h.num(Math.ceil(extra - 1e-9))} more units over these ${h.num(v.weeks)} weeks.` } : pay > v.payin ? { tone: 'mid', text: `The buyer is happy, but you aren’t paid back in ${h.num(v.payin)} weeks. Ask for lower slotting or fewer free units.` } : { text: 'You beat the buyer’s number and get your entry cost back in time. That’s a pitch for more stores.' },
+    rows: [['Store-weeks', h.num(sw)], ['Gross profit per unit', h.money(gp)], ['Slotting per store', h.money(v.slot)], ['Free fill per store, at cost', h.money(free)], ['Entry cost per store', h.money(entry)], ['Units one store must sell to pay that back', gp > 0 ? h.num(Math.ceil(entry / gp - 1e-9)) : '–'], ...(demo ? [['Extra units a demo day must sell', h.num(Math.ceil(demo - 1e-9))]] : []), ['Yearly run rate, all stores', h.money(usw * 52 * v.stores * v.srp, null, 0), 1]],
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutri-Score Calculator (Updated 2023 Algorithm)</title>
+<meta name="description" content="Work out your Nutri-Score with the updated algorithm for food, cheese, red meat, oils, nuts and drinks. See the points and the change that moves you up a grade.">
+<link rel="canonical" href="https://mrpentool.com/tools/nutri-score-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Nutri-Score Calculator (Updated 2023 Algorithm)">
+<meta property="og:description" content="Work out your Nutri-Score with the updated algorithm for food, cheese, red meat, oils, nuts and drinks. See the points and the change that moves you up a grade.">
+<meta property="og:url" content="https://mrpentool.com/tools/nutri-score-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.ns{display:flex;gap:6px;margin:12px 0 18px}.ns i{flex:1;display:grid;place-items:center;height:56px;border:3px solid #000;font:800 22px "Plus Jakarta Sans",sans-serif;opacity:.35}.ns .on{opacity:1;flex:1.5;height:72px;font-size:34px;box-shadow:4px 4px 0 #000}.ns{align-items:center}.out .card h2+ul{margin-top:10px}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Nutri-Score calculator","url":"https://mrpentool.com/tools/nutri-score-calculator","description":"Work out your Nutri-Score with the updated algorithm for food, cheese, red meat, oils, nuts and drinks. See the points and the change that moves you up a grade.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Nutri-Score calculator","item":"https://mrpentool.com/tools/nutri-score-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which countries use Nutri-Score?","acceptedAnswer":{"@type":"Answer","text":"France, Belgium, Spain, Germany, the Netherlands, Luxembourg and Switzerland. The updated algorithm took effect on 1 January 2024 in Germany, Belgium, the Netherlands and Switzerland, and in Luxembourg that March. It’s voluntary, though some retailers push suppliers for it."}},{"@type":"Question","name":"Why did my product drop from A to C?","acceptedAnswer":{"@type":"Answer","text":"Usually it’s sugar or salt, because those scales got stricter. If it’s a milk or yoghurt drink, it also moved to the drinks table, which is much harder on sugar."}},{"@type":"Question","name":"Do I use values as sold or as eaten?","acceptedAnswer":{"@type":"Answer","text":"As sold. The exception is a product you make up from detailed instructions on the pack, such as powdered soup, which is scored as prepared."}},{"@type":"Question","name":"Can I use it on packs for the UK?","acceptedAnswer":{"@type":"Answer","text":"The UK has its own traffic light scheme. Shoppers there won’t recognise the letters, so make a separate front for that market."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Labels and rules</p>
+<h1>Nutri-Score <span class="box">calculator.</span></h1><p class="sub">Plenty of online calculators still use the old points. This one uses the updated tables, shows how each number scored, and tells you what would move you up a letter.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your product</legend><div class="f full" id="w-type"><label for="type">Which group is it in?</label><select id="type"><option value="gen" selected>Food (most products)</option><option value="cheese">Cheese</option><option value="meat">Red meat and products made from it</option><option value="fat">Oils, butter, cream, nuts and seeds</option><option value="drink">Drinks, including milk and plant drinks</option><option value="water">Plain water</option></select></div>
+<label class="f chk" id="w-sweet"><input type="checkbox" id="sweet"><span>Contains a sweetener such as sucralose or stevia</span></label></fieldset>
+<fieldset><legend>Values per 100 g or 100 ml</legend><div class="f" id="w-kj"><label for="kj">Energy (kJ)</label><input type="number" inputmode="decimal" id="kj" value="1850" min="0" step="any"></div>
+<div class="f" id="w-fat"><label for="fat">Total fat (g)</label><input type="number" inputmode="decimal" id="fat" value="15" min="0" step="any"></div>
+<div class="f" id="w-sat"><label for="sat">Saturates (g)</label><input type="number" inputmode="decimal" id="sat" value="2.1" min="0" step="any"></div>
+<div class="f" id="w-sug"><label for="sug">Sugars (g)</label><input type="number" inputmode="decimal" id="sug" value="21" min="0" step="any"></div>
+<div class="f" id="w-salt"><label for="salt">Salt (g)</label><input type="number" inputmode="decimal" id="salt" value="0.35" min="0" step="any"></div>
+<div class="f" id="w-fib"><label for="fib">Fibre (g)</label><input type="number" inputmode="decimal" id="fib" value="7.2" min="0" step="any"></div>
+<div class="f" id="w-pro"><label for="pro">Protein (g)</label><input type="number" inputmode="decimal" id="pro" value="9" min="0" step="any"></div>
+<div class="f" id="w-fvl"><label for="fvl">Fruit, vegetables and pulses (%)<small>Nuts don’t count here any more. For oils, count olive, avocado and similar</small></label><input type="number" inputmode="decimal" id="fvl" value="10" min="0" max="100" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>How the points turn into a letter</h2>
+<div class="scroll"><table class="lt"><caption>Score needed for each grade</caption><thead><tr><th scope="col">Grade</th><th scope="col">Food, cheese, meat</th><th scope="col">Oils, nuts and seeds</th><th scope="col">Drinks</th></tr></thead><tbody><tr><th scope="row">A</th><td>0 or less</td><td>−6 or less</td><td>Water only</td></tr><tr><th scope="row">B</th><td>1 to 2</td><td>−5 to 2</td><td>2 or less</td></tr><tr><th scope="row">C</th><td>3 to 10</td><td>3 to 10</td><td>3 to 6</td></tr><tr><th scope="row">D</th><td>11 to 18</td><td>11 to 18</td><td>7 to 9</td></tr><tr><th scope="row">E</th><td>19 or more</td><td>19 or more</td><td>10 or more</td></tr></tbody></table></div>
+<p>Energy, sugars, saturates and salt add points. Fruit, vegetables, pulses, fibre and protein take them away. Lower is better.</p>
+<h2>A worked example: granola</h2>
+<p>The starting numbers are an ordinary honey granola. Energy of 1,850 kJ gives 5 points, 21 g of sugar gives 6, 2.1 g of saturates gives 2 and 0.35 g of salt gives 1. That’s 14. Fibre takes off 4. Protein would take off 3, but at 11 or more negative points it stops counting. The total is 10, which is a C.</p>
+<h2>What the update changed</h2>
+<ul><li>Sugar and salt scales are stricter and go up to 15 and 20 points.</li><li>Red meat can only earn 2 points for protein.</li><li>Nuts and seeds moved in with oils, and are judged on the quality of their fat.</li><li>Milk and plant drinks are scored as drinks now, not as food.</li><li>Any non-nutritive sweetener adds 4 points to a drink.</li></ul>
+<h2>Can you print it on your pack?</h2>
+<p>The letters are a registered logo with usage rules, so you need to register with the authority in the country where you sell and use its artwork. The coloured blocks on this page are only a preview.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Which countries use Nutri-Score?</summary><p>France, Belgium, Spain, Germany, the Netherlands, Luxembourg and Switzerland. The updated algorithm took effect on 1 January 2024 in Germany, Belgium, the Netherlands and Switzerland, and in Luxembourg that March. It’s voluntary, though some retailers push suppliers for it.</p></details><details><summary>Why did my product drop from A to C?</summary><p>Usually it’s sugar or salt, because those scales got stricter. If it’s a milk or yoghurt drink, it also moved to the drinks table, which is much harder on sugar.</p></details><details><summary>Do I use values as sold or as eaten?</summary><p>As sold. The exception is a product you make up from detailed instructions on the pack, such as powdered soup, which is scored as prepared.</p></details><details><summary>Can I use it on packs for the UK?</summary><p>The UK has its own traffic light scheme. Shoppers there won’t recognise the letters, so make a separate front for that market.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.blv.admin.ch/dam/fr/sd-web/xemdwgNevqQT/faq-nutri-score-en.pdf" rel="noopener" target="_blank">Swiss Federal Food Safety Office: Nutri-Score questions and answers with full point tables (PDF)</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10975142/" rel="noopener" target="_blank">Nutrients (2024): updated grade limits for food and drinks</a></li><li><a href="https://www.eclarion.com/nutriscore-calculator/methodology/" rel="noopener" target="_blank">eClarion: reference for the 2023 calculation, including fats</a></li><li><a href="https://www.santepubliquefrance.fr/en/nutri-score" rel="noopener" target="_blank">Santé publique France: Nutri-Score</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">You’re responsible for the nutrition values and for registering before you use the logo.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>One letter can decide the front of your pack</h2><p class="lead">If you’re reformulating, talk to us early. We’ll plan the design around the grade you’re heading for.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/eu-food-label-checklist"><h3>EU food label checklist</h3><p>Smallest legal type, the 14 allergens, language by country and what your pack must say.</p></a><a class="card" href="../tools/uk-front-of-pack-label-generator"><h3>UK traffic light label maker</h3><p>Make the red, amber and green front-of-pack label from your nutrition table. SVG and PNG.</p></a><a class="card" href="../tools/uk-hfss-calculator"><h3>HFSS calculator (UK)</h3><p>Score your product, see if it’s HFSS, what that restricts and the cut that would pass it.</p></a><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"EUR",locale:"en-IE",fields:[{id:"type",type:"select"},{id:"sweet",type:"check",show:v => v.type === 'drink'},{id:"kj",type:"number",min:0,show:v => v.type !== 'water' && v.type !== 'fat'},{id:"fat",type:"number",min:0,show:v => v.type === 'fat'},{id:"sat",type:"number",min:0,show:v => v.type !== 'water'},{id:"sug",type:"number",min:0,show:v => v.type !== 'water'},{id:"salt",type:"number",min:0,show:v => v.type !== 'water'},{id:"fib",type:"number",min:0,show:v => v.type !== 'water'},{id:"pro",type:"number",min:0,show:v => v.type !== 'water'},{id:"fvl",type:"number",min:0,max:100,show:v => v.type !== 'water'}],compute:function compute(v, h) {
+  const over = (x, L) => L.filter(t => x > t + 1e-9).length, steps = (a, n) => Array.from({ length: n }, (_, i) => +(a * (i + 1)).toFixed(4)), SUG = [3.4, 6.8, 10, 14, 17, 20, 24, 27, 31, 34, 37, 41, 44, 48, 51];
+  const S = o => {
+    const x = { kj: v.kj, fat: v.fat, sat: v.sat, sug: v.sug, salt: v.salt, fib: v.fib, pro: v.pro, fvl: v.fvl, ...o }, T = v.type;
+    if (T === 'water') return { N: 0, P: 0, s: 0, g: 'A', parts: [] };
+    const salt = over(x.salt, steps(.2, 20)), fib = over(x.fib, [3, 4.1, 5.2, 6.3, 7.4]); let e, su, sa, pro, f, sw = 0, g;
+    if (T === 'drink') { e = over(x.kj, [30, 90, 150, 210, 240, 270, 300, 330, 360, 390]); su = over(x.sug, [.5, 2, 3.5, 5, 6, 7, 8, 9, 10, 11]); sa = over(x.sat, steps(1, 10)); pro = over(x.pro, [1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3]); f = x.fvl > 80 ? 6 : x.fvl > 60 ? 4 : x.fvl > 40 ? 2 : 0; sw = v.sweet ? 4 : 0; }
+    else { f = x.fvl > 80 ? 5 : x.fvl > 60 ? 2 : x.fvl > 40 ? 1 : 0; pro = over(x.pro, [2.4, 4.8, 7.2, 9.6, 12, 14, 17]); su = over(x.sug, SUG);
+      if (T === 'fat') { const r = x.fat > 0 ? x.sat / x.fat * 100 : 0; e = over(x.sat * 37, steps(120, 10)); sa = [10, 16, 22, 28, 34, 40, 46, 52, 58, 64].filter(t => r >= t - 1e-9).length; } else { e = over(x.kj, steps(335, 10)); sa = over(x.sat, steps(1, 10)); } }
+    if (T === 'meat') pro = Math.min(2, pro);
+    const N = e + su + sa + salt + sw, block = T !== 'drink' && T !== 'cheese' && N >= (T === 'fat' ? 7 : 11), P = f + fib + (block ? 0 : pro), s = N - P;
+    if (T === 'drink') g = s <= 2 ? 'B' : s <= 6 ? 'C' : s <= 9 ? 'D' : 'E'; else g = s <= (T === 'fat' ? -6 : 0) ? 'A' : s <= 2 ? 'B' : s <= 10 ? 'C' : s <= 18 ? 'D' : 'E';
+    return { N, P, s, g, block: block && pro > 0, parts: [[T === 'fat' ? 'Energy from saturates' : 'Energy', e], [T === 'fat' ? 'Saturates as a share of fat' : 'Saturates', sa], ['Sugars', su], ['Salt', salt], ...(T === 'drink' ? [['Sweeteners', sw]] : []), ['Fruit, veg and pulses', -f], ['Fibre', -fib], ['Protein' + (block && pro ? ' (blocked)' : ''), block ? 0 : -pro]] };
+  };
+  const r = S({}), L = 'ABCDE', col = { A: '#038141', B: '#85bb2f', C: '#fecb02', D: '#ee8100', E: '#e63e11' }, fix = [];
+  if (r.g > 'A' && v.type !== 'water' && !(v.type === 'drink' && r.g === 'B')) [['sug', 'sugars', .1], ['salt', 'salt', .01], ['sat', 'saturates', .1]].forEach(([id, n, st]) => { for (let i = Math.floor(v[id] / st); i >= 0; i--) { const q = S({ [id]: i * st }); if (q.g < r.g) { if (i * st < v[id]) fix.push([v[id] ? 1 - i * st / v[id] : 1, `Cut ${n} from ${h.num(v[id], 2)} g to ${h.num(i * st, 2)} g for a ${q.g}`]); break; } } });
+  if (r.g > 'A' && !(v.type === 'drink' && r.g === 'B') && v.type !== 'water') for (let i = 1; i <= 100; i++) { const q = S({ fib: v.fib + i / 10 }); if (q.g < r.g) { fix.push([.5, `Raise fibre from ${h.num(v.fib, 1)} g to ${h.num(v.fib + i / 10, 1)} g for a ${q.g}`]); break; } }
+  fix.sort((a, b) => a[0] - b[0]);
+  return {
+    headline: [{ label: 'Nutri-Score', value: r.g, bad: r.g > 'C' }, { label: 'Points', value: h.num(r.s) }],
+    verdict: v.type === 'water' ? { text: 'Plain water is the only drink that can get an A.' } : r.g === 'A' || v.type === 'drink' && r.g === 'B' ? { text: v.type === 'drink' ? 'B is the best grade a drink can get. Only water gets an A.' : 'You’ve got the top grade.' } : r.g < 'D' ? { tone: 'mid', text: fix.length ? fix[0][1] + '.' : 'No single change moves you up a grade.' } : { tone: 'bad', text: fix.length ? 'Fastest way up a grade: ' + fix[0][1][0].toLowerCase() + fix[0][1].slice(1) + '.' : 'No single change moves you up a grade. You’d need to alter two or more together.' },
+    html: `<div class="card"><h2>Where you land</h2><div class="ns" role="img" aria-label="Grade ${r.g} on a scale from A to E">${[...L].map(x => `<i class="${x === r.g ? 'on' : ''}" style="background:${col[x]};color:${x === 'C' || x === 'B' ? '#000' : '#fff'}">${x}</i>`).join('')}</div>${r.block ? '<p>Protein earned points but they don’t count, because the negative points are too high.</p>' : ''}${fix.length ? `<h2>Ways to move up a grade</h2><ul class="dots">${fix.map(x => `<li>${x[1]}</li>`).join('')}</ul><p class="note">One change at a time, per 100 ${v.type === 'drink' ? 'ml' : 'g'}, with the rest unchanged.</p>` : ''}</div>`,
+    ...(r.parts.length ? { rowsTitle: 'Points', rows: [...r.parts.map(p => [p[0], h.num(p[1])]), ['Total', h.num(r.s), 1]] } : {}),
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

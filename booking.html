@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://assets.calendly.com; connect-src 'self' https://calendly.com; frame-src https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://assets.calendly.com; font-src 'self'; img-src 'self' data: https://assets.calendly.com; connect-src 'self' https://calendly.com; frame-src https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://mrpentool.com/booking"/>
@@ -11,142 +11,46 @@
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-<title>Book a Discovery Call | House of Pentool</title>
-<meta name="description" content="Book a free 30-minute call with House of Pentool. Talk through your product, packaging, timelines and what it takes to stand out on shelf."/>
+<title>Book a Free Packaging Call | House of Pentool</title>
+<meta name="description" content="Book a free 30-minute call about your packaging, branding or launch. Bring your product or current pack and leave knowing what to fix or do first."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="House of Pentool"/>
-<meta property="og:title" content="Book a Discovery Call"/>
-<meta property="og:description" content="Book a free 30-minute call with House of Pentool. Talk through your product, packaging, timelines and what it takes to stand out on shelf."/>
+<meta property="og:title" content="Book a Free Packaging Call"/>
+<meta property="og:description" content="Book a free 30-minute call about your packaging, branding or launch. Bring your product or current pack and leave knowing what to fix or do first."/>
 <meta property="og:url" content="https://mrpentool.com/booking"/>
 <meta property="og:image" content="https://mrpentool.com/images/share/booking.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<style>
-    .neo-brutalism { box-shadow: 12px 12px 0px 0px rgba(0,0,0,1); border: 4px solid black; }
-    .neo-brutalism-sm { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); border: 3px solid black; }
-</style>
-<link rel="stylesheet" href="screen-fit.css?v=3"/>
-<style id="phone-scale">
-/* Phones keep the desktop structure: scale the hard shadows and borders with it */
-@media (max-width: 767px) {
-  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
-  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
-  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
-  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
-  .bold-border { border-width: 2px !important; }
-  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
-  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
-  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
-}
-</style>
-<link rel="stylesheet" href="css/booking.css?v=4"/>
+<link rel="preload" href="./fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/shell.css?v=1">
+<link rel="stylesheet" href="./css/foot.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/main.css?v=1">
 </head>
-<body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
-<div class="relative flex min-h-screen w-full flex-col">
-
-<!-- Navigation -->
-<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-white px-2 py-2 md:py-4 md:px-20">
-<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-1.5 md:gap-2">
-<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="./"><img src="logo-full.svg" alt="House of Pentool" class="h-7 md:h-14 w-auto"></a>
-<nav class="flex flex-row items-center gap-[clamp(5px,1.8vw,12px)] md:gap-8">
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio">Work</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services">Services</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process">Process</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="tools">Tools</a>
-</nav>
-<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="#book">Get Started</a>
-</div>
-</header>
-
-<main class="flex-1">
-
-  <!-- Hero Banner -->
-  <section class="screen screen-center border-b-4 border-black bg-accent-lime px-6 md:px-20 py-14">
-    <div class="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-3 md:gap-8">
-      <div>
-        <div class="inline-block mb-2 md:mb-4 px-2 md:px-4 py-1 md:py-1 bg-black text-white font-black uppercase tracking-widest text-[10px] md:text-xs -rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]">Free · 30 Minutes</div>
-        <h1 class="text-[1.8rem] md:text-7xl font-black uppercase tracking-wide leading-none text-black">
-          Book Your<br/><span class="bg-primary text-white px-1 md:px-2 border-4 border-black inline-block rotate-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Discovery</span><br/>Call.
-        </h1>
-        <p class="mt-2.5 md:mt-6 text-sm md:text-xl font-bold text-black max-w-md">Tell us about your product. We'll talk packaging, timelines, and what it takes to make your brand unmissable on shelf.</p>
-      </div>
-      <div class="flex flex-col gap-2 md:gap-5">
-        <div class="flex items-center gap-2 md:gap-4">
-          <div class="w-8 md:w-12 h-8 md:h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
-            <span class="material-symbols-outlined text-accent-lime">schedule</span>
-          </div>
-          <p class="font-black uppercase text-xs md:text-sm">30 minute call · No commitment</p>
-        </div>
-        <div class="flex items-center gap-2 md:gap-4">
-          <div class="w-8 md:w-12 h-8 md:h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
-            <span class="material-symbols-outlined text-accent-lime">package_2</span>
-          </div>
-          <p class="font-black uppercase text-xs md:text-sm">Packaging · Branding · Ecommerce Images</p>
-        </div>
-        <div class="flex items-center gap-2 md:gap-4">
-          <div class="w-8 md:w-12 h-8 md:h-12 bg-black flex items-center justify-center neo-brutalism-sm flex-shrink-0">
-            <span class="material-symbols-outlined text-accent-lime">bolt</span>
-          </div>
-          <p class="font-black uppercase text-xs md:text-sm">Fast turnaround · Bold results</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Calendly Embed -->
-  <section id="book" class="screen screen-center fit-book-cal scroll-mt-20 px-6 md:px-20 py-5 md:py-16 bg-background-light">
-    <div class="mx-auto max-w-5xl">
-      <div class="neo-brutalism bg-white overflow-hidden">
-        <div class="bg-black px-3 md:px-8 py-2 md:py-4 border-b-4 border-black flex items-center gap-1.5 md:gap-3">
-          <span class="material-symbols-outlined text-accent-lime">calendar_month</span>
-          <span class="text-white font-black uppercase tracking-widest text-xs md:text-sm">Pick a Time That Works for You</span>
-        </div>
-        <!-- Calendly inline widget begin -->
-        <div class="calendly-inline-widget" data-url="https://calendly.com/mrpentool/30min" style="min-width:320px;height:700px;"></div>
-        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-        <!-- Calendly inline widget end -->
-      </div>
-      <p class="mt-6 text-center font-bold text-sm md:text-base">Can’t find a time, or prefer to write? <a class="underline underline-offset-4 font-black" href="contact">Send your project details</a></p>
-    </div>
-  </section>
-
+<body data-no-start>
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="./"><img src="./logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="./portfolio">Work</a><a href="./services">Services</a><a href="./process">Process</a><a href="./tools">Tools</a><a class="m" href="./contact">Contact</a></nav>
+<a class="tb-go" href="./booking#book">Get started</a></div></header>
+<main id="main">
+<section class="hero lime two"><div class="wrap"><div><p class="pill">Free · 30 Minutes</p><h1>Book Your <span class="box pink">Free</span> Call.</h1>
+<p class="sub">Show us the product, or the pack you’re stuck with. We’ll talk about what’s working, what isn’t, how long it takes and what it could cost.</p></div>
+<ul class="pts"><li><i><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="m616-283 62-60-154-155.23V-689h-82v224.56L616-283ZM480.14-55Q392-55 314.62-88.37q-77.37-33.36-135.11-91.06-57.73-57.7-91.12-135.03Q55-391.78 55-479.89q0-88.11 33.58-165.6 33.59-77.48 91.02-134.91 57.43-57.43 134.82-91.52Q391.81-906 480-906q88.19 0 165.58 34.08 77.39 34.09 134.82 91.52 57.43 57.43 91.52 134.82Q906-568.19 906-480q0 88.19-34.08 165.58-34.09 77.39-91.52 134.82-57.43 57.43-134.77 91.02Q568.28-55 480.14-55ZM480-480Zm-.51 331Q616-149 713.5-245.5t97.5-234Q811-617 713.63-714t-233.62-97Q343-811 246-714.12 149-617.25 149-480q0 138 96.99 234.5t233.5 96.5Z"/></svg></i>30 minutes, no commitment</li><li><i><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M437-172v-283.62L189-599v283.62L437-172Zm87 0 247-143.38V-600L524-455.62V-172ZM433-66 142-233q-23-13-35-35.21-12-22.2-12-46.79v-330q0-24.59 12-46.79Q119-714 142-727l291-168q22-12 47-12t47 12l291 168q23 13 35.5 35.21Q866-669.59 866-645v330q0 24.59-12.5 46.79Q841-246 818-233L527-66q-22 13-47 13t-47-13Zm209-558 82-48-244-141-81 47 243 142Zm-162 94 84-49-245-140-83 47 244 142Z"/></svg></i>Packaging, branding, strategy, listing images</li><li><i><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M479.26-261q75.74 0 126.24-50.26 50.5-50.27 50.5-125.5 0-75.24-50.26-125.74-50.27-50.5-125.5-50.5-75.24 0-125.74 50.18T304-437.74q0 75.74 50.18 126.24T479.26-261Zm.24-80q-41.5 0-68.5-27.5t-27-69q0-41.5 27-69t68.5-27.5q41.5 0 69.5 27.5t28 69q0 41.5-28 69T479.5-341ZM149-95q-39.05 0-66.53-27.47Q55-149.95 55-189v-495q0-38.46 27.47-66.73Q109.95-779 149-779h125l83-87h246l84 87h124q38.46 0 66.73 28.27Q906-722.46 906-684v495q0 39.05-28.27 66.53Q849.46-95 811-95H149Zm0-94h662v-495H647l-81-87H396l-85 87H149v495Zm331-248Z"/></svg></i>Bring a photo of your current pack</li></ul></div></section>
+<section class="sec tint" id="book"><div class="wrap"><div class="cal frame"><h2><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M189-55q-39.05 0-66.53-27.47Q95-109.95 95-149v-602q0-39.46 27.47-67.23Q149.95-846 189-846h56v-60h82v60h306v-60h82v60h56q39.46 0 67.23 27.77Q866-790.46 866-751v602q0 39.05-27.77 66.53Q810.46-55 771-55H189Zm0-94h582v-421H189v421Zm0-481h582v-121H189v121Zm0 0v-121 121Zm291.11 236q-19.51 0-32.81-13.39-13.3-13.4-13.3-32.5 0-19.11 13.19-32.61 13.2-13.5 32.7-13.5 19.51 0 32.81 13.39 13.3 13.4 13.3 32.5 0 19.11-13.19 32.61-13.2 13.5-32.7 13.5ZM287.5-407.39q-13.5-13.4-13.5-32.5 0-19.11 13.39-32.61 13.4-13.5 32.5-13.5 19.11 0 32.61 13.39 13.5 13.4 13.5 32.5 0 19.11-13.39 32.61-13.4 13.5-32.5 13.5-19.11 0-32.61-13.39ZM640.11-394Q622-394 608-407.39q-14-13.4-14-32.5 0-19.11 13.89-32.61 13.9-13.5 32.5-13.5 18.61 0 32.11 13.39 13.5 13.4 13.5 32.5 0 19.11-13.19 32.61-13.2 13.5-32.7 13.5Zm-160 160q-19.51 0-32.81-13.89-13.3-13.9-13.3-32.5 0-18.61 13.19-32.11 13.2-13.5 32.7-13.5 19.51 0 32.81 13.19 13.3 13.2 13.3 32.7Q526-262 512.81-248q-13.2 14-32.7 14ZM287.5-247.89q-13.5-13.9-13.5-32.5 0-18.61 13.39-32.11 13.4-13.5 32.5-13.5 19.11 0 32.61 13.19 13.5 13.2 13.5 32.7Q366-262 352.61-248q-13.4 14-32.5 14-19.11 0-32.61-13.89ZM640.11-234Q622-234 608-247.89q-14-13.9-14-32.5 0-18.61 13.89-32.11 13.9-13.5 32.5-13.5 18.61 0 32.11 13.19 13.5 13.2 13.5 32.7Q686-262 672.81-248q-13.2 14-32.7 14Z"/></svg>Pick a Time That Works for You</h2>
+<div class="calendly-inline-widget" data-url="https://calendly.com/mrpentool/30min"></div>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script></div>
+<p style="margin:26px 0 0">Can’t find a time, or prefer to write? <a href="contact">Send your project details</a></p></div></section>
 </main>
-
-<!-- Footer -->
-<footer class="bg-white px-6 py-4 md:py-12 md:px-20 border-t-4 border-black">
-<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
-  <a href="./" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
-    <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
-  </a>
-  <div class="flex gap-2.5 md:gap-6">
-    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener" aria-label="House of Pentool on Instagram"><svg viewBox="0 0 24 24" class="w-4 h-4 md:w-6 md:h-6" fill="none" stroke="#000" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#000" stroke="none"/></svg></a>
-    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener" aria-label="Udbhav Midha on LinkedIn"><svg viewBox="0 0 24 24" class="w-4 h-4 md:w-6 md:h-6" fill="#000" aria-hidden="true"><circle cx="5" cy="4.6" r="2.4"/><path d="M3 9h4v12H3zM9.5 9h3.8v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.4 1.9 4.4 5.2V21h-4v-6.4c0-1.6-.5-2.5-1.8-2.5-1.4 0-2.2 1-2.2 2.7V21h-4z"/></svg></a>
-  </div>
-  <p class="text-xs md:text-sm font-black uppercase tracking-widest opacity-60">© 2024 House of Pentool. All Rights Unboxed.</p>
-</div>
-</footer>
-
-</div>
-<!-- Sticky CTA Button -->
-<style>
-  .sticky-cta-container {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 9999;
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-    opacity: 0;
-    transform: translateY(20px);
-    pointer-events: none;
-  }
-  .sticky-cta-container.visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-</style>
-
-</body></html>
+<!--foot--><footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="./logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="./brand-strategy-agency">Brand strategy</a></li><li><a href="./cpg-branding-agency">CPG branding</a></li><li><a href="./fmcg-branding-agency">FMCG branding</a></li><li><a href="./packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="./tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="./tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="./tools/dieline-generator">Dieline generator</a></li><li><a href="./tools/barcode-generator">Barcode generator</a></li><li><a href="./tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="./tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="./locations/dubai">Dubai</a></li><li><a href="./locations/new-york">New York</a></li><li><a href="./locations/london">London</a></li><li><a href="./locations/toronto">Toronto</a></li><li><a href="./locations/chandigarh">Chandigarh</a></li><li><a href="./locations/mumbai">Mumbai</a></li><li><a href="./locations/indore">Indore</a></li><li><a href="./locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="./booking#book">Book a free call</a></li><li><a href="./contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="./client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer><!--/foot-->
+<script src="./js/shell.js?v=1" defer></script>
+</body>
+</html>

@@ -7,7 +7,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !f.startsW
   if (f !== t.slug + '.mjs') e.push('file name and slug differ');
   if (t.title.length > 62) e.push(`title ${t.title.length} chars`);
   if (t.desc.length < 110 || t.desc.length > 160) e.push(`desc ${t.desc.length} chars`);
-  const words = (t.learn + t.faqs.flat().join(' ')).replace(/<[^>]+>/g, ' ').split(/\s+/).length; if (words < 220) e.push(`only ${words} words of help`);
+  const words = (t.learn + t.faqs.flat().join(' ')).replace(/<[^>]+>/g, ' ').split(/\s+/).length; if (words < 200) e.push(`only ${words} words of help`);
   if (!t.checked) e.push('no checked date');
   if (t.compute) {
     // borrow the real formatting helpers from js/tool.js

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modern Trade Margin Calculator: Supermarket Listing Cost</title>
+<meta name="description" content="See if a supermarket listing pays. Enter store margin, back margin, listing fee, promoters, returns and credit days to get first-year profit and break-even.">
+<link rel="canonical" href="https://mrpentool.com/tools/modern-trade-margin-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Modern Trade Margin Calculator: Supermarket Listing Cost">
+<meta property="og:description" content="See if a supermarket listing pays. Enter store margin, back margin, listing fee, promoters, returns and credit days to get first-year profit and break-even.">
+<meta property="og:url" content="https://mrpentool.com/tools/modern-trade-margin-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Modern trade margin calculator","url":"https://mrpentool.com/tools/modern-trade-margin-calculator","description":"See if a supermarket listing pays. Enter store margin, back margin, listing fee, promoters, returns and credit days to get first-year profit and break-even.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Modern trade margin calculator","item":"https://mrpentool.com/tools/modern-trade-margin-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why count returned packs at full price?","acceptedAnswer":{"@type":"Answer","text":"The chain credits itself what you billed and usually sends back stock too close to expiry to sell. We write it off fully. If you can resell some of it, lower the returns figure."}},{"@type":"Question","name":"What should I ask for in place of a listing fee waiver?","acceptedAnswer":{"@type":"Answer","text":"Fewer stores. A fee spread across 40 shops where 15 do the selling is money lost. Offer to start with the 15 that suit you and link the rest to sales."}},{"@type":"Question","name":"Is a promoter worth it?","acceptedAnswer":{"@type":"Answer","text":"Work out the packs they must add. At ₹18,000 a month and ₹26 kept per pack, one promoter has to bring in about 690 extra packs a month. That’s 26 or 27 a day over 26 working days. Weekends-only often does better."}},{"@type":"Question","name":"Does selling direct beat using a distributor?","acceptedAnswer":{"@type":"Answer","text":"You save their margin, but then you handle deliveries, appointments and collection yourself. In the example above their cut is about ₹2.8 lakh a year. Compare that with what you’d pay the person who does the job."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero "><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>Modern trade <span class="box">margin calculator.</span></h1><p class="sub">A supermarket offer is never only the margin. Add the listing fee, promoters, returns and the wait for payment, and see how many packs each store has to sell.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your product</legend><div class="f" id="w-mrp"><label for="mrp">MRP (₹)</label><input type="number" inputmode="decimal" id="mrp" value="150" min="0" step="any"></div>
+<div class="f" id="w-gst"><label for="gst">GST in the MRP (%)</label><input type="number" inputmode="decimal" id="gst" value="5" min="0" max="50" step="any"></div>
+<div class="f" id="w-cost"><label for="cost">Cost per pack, delivered (₹)<small>Before GST</small></label><input type="number" inputmode="decimal" id="cost" value="58" min="0" step="any"></div>
+<div class="f" id="w-skus"><label for="skus">Products listed</label><input type="number" inputmode="decimal" id="skus" value="3" min="1" step="any"></div></fieldset>
+<fieldset><legend>The chain’s terms</legend><div class="f" id="w-front"><label for="front">Store margin (% of MRP before GST)</label><input type="number" inputmode="decimal" id="front" value="25" min="0" max="80" step="any"></div>
+<div class="f" id="w-back"><label for="back">Back margin and rebates (% of your bill)<small>Targets, display, data, anything they deduct later</small></label><input type="number" inputmode="decimal" id="back" value="4" min="0" max="60" step="any"></div>
+<div class="f" id="w-dist"><label for="dist">Distributor margin (% of your bill)<small>0 if you supply direct</small></label><input type="number" inputmode="decimal" id="dist" value="6" min="0" max="60" step="any"></div>
+<div class="f" id="w-fee"><label for="fee">Listing fee per product, whole chain (₹)</label><input type="number" inputmode="decimal" id="fee" value="50000" min="0" step="any"></div>
+<div class="f" id="w-days"><label for="days">Days until they pay</label><input type="number" inputmode="decimal" id="days" value="60" min="0" max="365" step="any"></div>
+<div class="f" id="w-intr"><label for="intr">Your cost of money (% a year)</label><input type="number" inputmode="decimal" id="intr" value="14" min="0" max="60" step="any"></div></fieldset>
+<fieldset><legend>In the stores</legend><div class="f" id="w-stores"><label for="stores">Stores</label><input type="number" inputmode="decimal" id="stores" value="40" min="1" step="any"></div>
+<div class="f" id="w-rate"><label for="rate">Packs per product, per store, per month</label><input type="number" inputmode="decimal" id="rate" value="30" min="0" step="any"></div>
+<div class="f" id="w-ret"><label for="ret">Returned or expired (% of packs)</label><input type="number" inputmode="decimal" id="ret" value="4" min="0" max="90" step="any"></div>
+<div class="f" id="w-prom"><label for="prom">Promoters in how many stores</label><input type="number" inputmode="decimal" id="prom" value="5" min="0" step="any"></div>
+<div class="f" id="w-sal"><label for="sal">Cost per promoter a month (₹)</label><input type="number" inputmode="decimal" id="sal" value="18000" min="0" step="any"></div>
+<div class="f" id="w-off"><label for="off">Offers you fund (% of your bill)</label><input type="number" inputmode="decimal" id="off" value="5" min="0" max="80" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What margin do supermarkets take in India?</h2>
+<p>Guides put the store margin at 20% to 35%, with another 3% to 5% taken later as rebates, display charges and targets. Once you add offers, returns and the distributor, the full cut in the example above is 41.0% of the shelf price before GST. The buyer will only talk about the first 25%.</p>
+<h2>Sales per store decide everything</h2>
+<p>Listing fees and promoters cost the same whether a store sells 10 packs or 100. Here’s the example at different speeds:</p>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">Packs per product, per store, per month</th><th scope="col">Year one</th><th scope="col">Year two</th></tr></thead><tbody><tr><th scope="row">15</th><td>−₹6,61,489</td><td>−₹5,11,489</td></tr><tr><th scope="row">30</th><td>−₹92,978</td><td>₹57,022</td></tr><tr><th scope="row">45</th><td>₹4,75,533</td><td>₹6,25,533</td></tr><tr><th scope="row">60</th><td>₹10,44,045</td><td>₹11,94,045</td></tr></tbody></table></div>
+<h2>Before you sign</h2>
+<ol><li>Get every deduction in writing, including the ones settled at year end.</li><li>Ask when the payment clock starts: on delivery, on the invoice, or when they enter it in their system.</li><li>Set a limit on returns and a cut-off date for near-expiry stock.</li><li>Ask what a similar brand sells per store. A buyer who won’t say is telling you something.</li></ol>
+<div class="faq"><h2>Common questions</h2><details open><summary>Why count returned packs at full price?</summary><p>The chain credits itself what you billed and usually sends back stock too close to expiry to sell. We write it off fully. If you can resell some of it, lower the returns figure.</p></details><details><summary>What should I ask for in place of a listing fee waiver?</summary><p>Fewer stores. A fee spread across 40 shops where 15 do the selling is money lost. Offer to start with the 15 that suit you and link the rest to sales.</p></details><details><summary>Is a promoter worth it?</summary><p>Work out the packs they must add. At ₹18,000 a month and ₹26 kept per pack, one promoter has to bring in about 690 extra packs a month. That’s 26 or 27 a day over 26 working days. Weekends-only often does better.</p></details><details><summary>Does selling direct beat using a distributor?</summary><p>You save their margin, but then you handle deliveries, appointments and collection yourself. In the example above their cut is about ₹2.8 lakh a year. Compare that with what you’d pay the person who does the job.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://base.com/en-IN/blog/offline-retail-economics-for-d2c-brands/" rel="noopener" target="_blank">Base: modern trade margins of 20% to 35%, plus 3% to 5% behind the scenes</a></li><li><a href="https://fmcgmath.in/blog/distributor-margins-india" rel="noopener" target="_blank">FMCG Math: listing fees, 30 to 60 days credit and near-expiry returns</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">Chains don’t publish their terms. The margins and credit days start from public guides, and one of them puts listing fees anywhere from ₹10,000 to several lakh. Promoter pay, sales per store and offers are examples.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Win the shelf before you rent it</h2><p class="lead">If a store has to sell 30 packs a month, the pack does most of that work. We design for the shelf you’re paying for.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/margin-chain-calculator"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p></a><a class="card" href="../tools/mrp-calculator"><h3>MRP calculator for FMCG</h3><p>Start from what a pack costs you and build up to a printable MRP, GST and trade margins included.</p></a><a class="card" href="../tools/fmcg-scheme-calculator"><h3>FMCG trade scheme calculator</h3><p>What “buy 10 get 1 free” really costs you, and how much more you must sell to break even.</p></a><a class="card" href="../tools/swiggy-instamart-profit-calculator"><h3>Swiggy Instamart profit calculator</h3><p>Compare selling your stock to Instamart with listing as a seller, ads and write-offs included.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 57 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"mrp",type:"number",min:0},{id:"gst",type:"number",min:0,max:50},{id:"cost",type:"number",min:0},{id:"skus",type:"number",min:1},{id:"front",type:"number",min:0,max:80},{id:"back",type:"number",min:0,max:60},{id:"dist",type:"number",min:0,max:60},{id:"fee",type:"number",min:0},{id:"days",type:"number",min:0,max:365},{id:"intr",type:"number",min:0,max:60},{id:"stores",type:"number",min:1},{id:"rate",type:"number",min:0},{id:"ret",type:"number",min:0,max:90},{id:"prom",type:"number",min:0},{id:"sal",type:"number",min:0},{id:"off",type:"number",min:0,max:80}],compute:function compute(v, h) {
+    const m = x => h.money(x, 'INR', 2), M = x => h.money(x, 'INR', 0), net = v.mrp / (1 + v.gst / 100), bill = net * (1 - v.front / 100);
+    const per = { back: bill * v.back / 100, dist: bill * v.dist / 100, off: bill * v.off / 100, ret: v.ret / 100 * bill, mon: bill * v.intr / 100 * v.days / 365 }; // returned packs: credited in full and written off
+    const con = bill - per.back - per.dist - per.off - per.ret - per.mon - v.cost, q = v.stores * v.skus * v.rate * 12, fixed = v.fee * v.skus, prom = v.prom * v.sal * 12;
+    const y1 = q * con - fixed - prom, y2 = q * con - prom, need = con > 0 ? (fixed + prom) / con / 12 / v.stores / v.skus : null, mon = (q * con - prom) / 12, back = mon > 0 ? fixed / mon : null;
+    const share = net ? (net - con - v.cost) / net * 100 : 0, cash = bill * q / 365 * v.days;
+    return {
+      raw: { con, y1, y2, need, back },
+      headline: [{ label: 'First-year profit', value: M(y1), bad: y1 < 0 }, { label: 'Packs needed per store', value: need == null ? 'Never pays' : h.num(Math.ceil(need)) + ' a month', bad: need == null || need > v.rate }],
+      stats: [{ label: 'You keep per pack', value: m(con) }, { label: 'Second-year profit', value: M(y2) }, { label: 'Listing fee earned back in', value: !fixed ? 'No fee' : back == null ? 'Never' : h.num(back, 1) + ' months' }, { label: 'True cut of the shelf price', value: h.pct(share) }, { label: 'Your bill per pack', value: m(bill) }, { label: 'Cash stuck with the chain', value: M(cash) }],
+      verdict: con <= 0 ? { tone: 'bad', text: 'You lose money on each pack before promoters or listing fees. Renegotiate the terms or walk away.' } : y1 < 0 ? { tone: y2 < 0 ? 'bad' : 'mid', text: (y2 < 0 ? 'It loses money in both years. ' : 'It loses money in year one and earns after that. ') + 'You need ' + h.num(Math.ceil(need)) + ' packs per product, per store each month to cover year one.' } : { text: 'It pays in year one, as long as each store sells at least ' + h.num(Math.ceil(need)) + ' packs of each product a month.' },
+      bars: { title: 'Shelf price before GST, per pack', items: [{ label: 'Store margin', value: net - bill }, { label: 'Back margin', value: per.back }, { label: 'Distributor', value: per.dist }, { label: 'Offers', value: per.off }, { label: 'Returns and waiting', value: per.ret + per.mon }, { label: 'Making it', value: v.cost }, { label: 'You, before fixed costs', value: Math.max(0, con), keep: true }] },
+      rowsTitle: 'Year one',
+      rows: [['Packs sold to the chain', h.num(q)], ['Billed', M(bill * q)], ['Back margin and rebates', M(-per.back * q)], ['Distributor', M(-per.dist * q)], ['Offers', M(-per.off * q)], ['Returns', M(-per.ret * q)], ['Cost of waiting ' + v.days + ' days', M(-per.mon * q)], ['Cost of goods', M(-v.cost * q)], ['Promoters', M(-prom)], ['Listing fees', M(-fixed)], ['Profit', M(y1), 1]],
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

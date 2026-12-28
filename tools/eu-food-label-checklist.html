@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU Food Label Checklist: Regulation 1169/2011</title>
+<meta name="description" content="Build an EU food label checklist for your pack: the 1.2 mm or 0.9 mm x-height rule in points, 14 allergens, language for each country and what goes where.">
+<link rel="canonical" href="https://mrpentool.com/tools/eu-food-label-checklist">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="EU Food Label Checklist: Regulation 1169/2011">
+<meta property="og:description" content="Build an EU food label checklist for your pack: the 1.2 mm or 0.9 mm x-height rule in points, 14 allergens, language for each country and what goes where.">
+<meta property="og:url" content="https://mrpentool.com/tools/eu-food-label-checklist">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.ck label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:2px solid #e2e8f0;cursor:pointer}.ck label:last-child{border:0;padding-bottom:0}.ck input{width:22px;height:22px;accent-color:#000;margin:2px 0 0}.ck b{display:block;color:#000}.ck span{font-size:15.5px;line-height:1.45}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"EU food label checklist","url":"https://mrpentool.com/tools/eu-food-label-checklist","description":"Build an EU food label checklist for your pack: the 1.2 mm or 0.9 mm x-height rule in points, 14 allergens, language for each country and what goes where.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"EU food label checklist","item":"https://mrpentool.com/tools/eu-food-label-checklist"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I put a sticker over my existing label?","acceptedAnswer":{"@type":"Answer","text":"Often yes, if it carries everything required, stays put and doesn’t hide other required text. Your importer has to be happy to stand behind it, since their name goes on."}},{"@type":"Question","name":"Do allergens have to be bold?","acceptedAnswer":{"@type":"Answer","text":"They have to stand out from the rest of the list. Bold is common, but a different style or background colour works too. Repeat it each time the allergen appears, so “wheat flour, barley malt” needs both picked out."}},{"@type":"Question","name":"Does a QR code replace any of this?","acceptedAnswer":{"@type":"Answer","text":"Not for normal food packs. The required details have to be on the pack or a label attached to it. A QR code is useful for recipes and stories, not for the legal text."}},{"@type":"Question","name":"Is this the same as the UK rules?","acceptedAnswer":{"@type":"Answer","text":"They share a root, so most of the list matches. A pack for Great Britain needs a UK address, or the importer’s, and English. Don’t assume one address works for both."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Labels and rules</p>
+<h1>EU food label <span class="box">checklist.</span></h1><p class="sub">Pick the country, type your pack size and tick your allergens. You’ll get the smallest type size in points for your font, the language you need and a list to tick off.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your pack</legend><div class="f full" id="w-land"><label for="land">Where you’ll sell it</label><select id="land"><option value="at">Austria</option><option value="be">Belgium</option><option value="bg">Bulgaria</option><option value="hr">Croatia</option><option value="cy">Cyprus</option><option value="cz">Czechia</option><option value="dk">Denmark</option><option value="ee">Estonia</option><option value="fi">Finland</option><option value="fr">France</option><option value="de" selected>Germany</option><option value="gr">Greece</option><option value="hu">Hungary</option><option value="ie">Ireland</option><option value="it">Italy</option><option value="lv">Latvia</option><option value="lt">Lithuania</option><option value="lu">Luxembourg</option><option value="mt">Malta</option><option value="nl">Netherlands</option><option value="pl">Poland</option><option value="pt">Portugal</option><option value="ro">Romania</option><option value="sk">Slovakia</option><option value="si">Slovenia</option><option value="es">Spain</option><option value="se">Sweden</option></select></div>
+<div class="f full" id="w-shape"><label for="shape">Largest side</label><select id="shape"><option value="flat" selected>Flat (box, pouch, sachet)</option><option value="round">Wraps around (jar, can, bottle)</option></select></div>
+<div class="f" id="w-wd"><label for="wd">Width, or diameter if round (cm)</label><input type="number" inputmode="decimal" id="wd" value="14" min="0.1" step="any"></div>
+<div class="f" id="w-ht"><label for="ht">Height (cm)</label><input type="number" inputmode="decimal" id="ht" value="20" min="0.1" step="any"></div>
+<div class="f" id="w-net"><label for="net">Net quantity</label><input type="number" inputmode="decimal" id="net" value="250" min="0" step="any"></div>
+<div class="f full" id="w-unit"><label for="unit">Unit</label><select id="unit"><option value="g" selected>g</option><option value="ml">ml</option></select></div>
+<div class="f" id="w-ratio"><label for="ratio">x-height of your font (% of type size)<small>About 52 for Helvetica or Arial. Serif fonts are often nearer 45</small></label><input type="number" inputmode="decimal" id="ratio" value="52" min="30" max="70" step="any"></div>
+<div class="f full" id="w-kind"><label for="kind">Type</label><select id="kind"><option value="food" selected>Food or soft drink</option><option value="alc">Drink over 1.2% alcohol</option></select></div></fieldset>
+<fieldset><legend>Tick every allergen in the recipe</legend><label class="f chk" id="w-a_gl"><input type="checkbox" id="a_gl" checked><span>Cereals with gluten</span></label>
+<label class="f chk" id="w-a_cr"><input type="checkbox" id="a_cr"><span>Crustaceans</span></label>
+<label class="f chk" id="w-a_eg"><input type="checkbox" id="a_eg"><span>Eggs</span></label>
+<label class="f chk" id="w-a_fi"><input type="checkbox" id="a_fi"><span>Fish</span></label>
+<label class="f chk" id="w-a_pe"><input type="checkbox" id="a_pe"><span>Peanuts</span></label>
+<label class="f chk" id="w-a_so"><input type="checkbox" id="a_so"><span>Soya</span></label>
+<label class="f chk" id="w-a_mi"><input type="checkbox" id="a_mi" checked><span>Milk</span></label>
+<label class="f chk" id="w-a_nu"><input type="checkbox" id="a_nu"><span>Tree nuts</span></label>
+<label class="f chk" id="w-a_ce"><input type="checkbox" id="a_ce"><span>Celery</span></label>
+<label class="f chk" id="w-a_mu"><input type="checkbox" id="a_mu"><span>Mustard</span></label>
+<label class="f chk" id="w-a_se"><input type="checkbox" id="a_se"><span>Sesame</span></label>
+<label class="f chk" id="w-a_su"><input type="checkbox" id="a_su"><span>Sulphites over 10 mg/kg</span></label>
+<label class="f chk" id="w-a_lu"><input type="checkbox" id="a_lu"><span>Lupin</span></label>
+<label class="f chk" id="w-a_mo"><input type="checkbox" id="a_mo"><span>Molluscs</span></label></fieldset>
+<fieldset><legend>About the product</legend><label class="f chk" id="w-hero"><input type="checkbox" id="hero" checked><span>The name or picture shows an ingredient</span></label>
+<label class="f chk" id="w-fresh"><input type="checkbox" id="fresh"><span>It spoils quickly</span></label>
+<label class="f chk" id="w-out"><input type="checkbox" id="out" checked><span>My company is outside the EU</span></label>
+<label class="f chk" id="w-origin"><input type="checkbox" id="origin"><span>The pack hints at a country (flag, map, place name)</span></label>
+<label class="f chk" id="w-emark"><input type="checkbox" id="emark"><span>It carries the ℮ mark</span></label></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What 1.2 mm really means in points</h2>
+<p>The law measures the x-height, which is the height of a small “x”. Capitals and the type size in your design file don’t matter. Fonts differ, so the same 6 pt can pass in one typeface and fail in another.</p>
+<div class="scroll"><table class="lt"><caption>Smallest type size for each x-height</caption><thead><tr><th scope="col">x-height of the font</th><th scope="col" class="n">1.2 mm rule</th><th scope="col" class="n">0.9 mm rule (largest side under 80 cm²)</th></tr></thead><tbody><tr><th scope="row">Many serifs, 45%</th><td class="n">7.6 pt</td><td class="n">5.7 pt</td></tr><tr><th scope="row">Compact sans, 48%</th><td class="n">7.1 pt</td><td class="n">5.4 pt</td></tr><tr><th scope="row">Helvetica style, 52%</th><td class="n">6.6 pt</td><td class="n">5.0 pt</td></tr><tr><th scope="row">Wide screen fonts, 55%</th><td class="n">6.2 pt</td><td class="n">4.7 pt</td></tr></tbody></table></div>
+<p>Condensed fonts save width, not height. They still have to reach the same x-height. To check yours, type a large “x” in your design software, outline it and measure it against the type size.</p>
+<h2>Net quantity has its own rule</h2>
+<div class="scroll"><table class="lt"><caption>Smallest height of the figures</caption><thead><tr><th scope="col">Net quantity</th><th scope="col" class="n">Height</th></tr></thead><tbody><tr><th scope="row">Up to 50 g or 50 ml</th><td class="n">2 mm</td></tr><tr><th scope="row">Over 50 to 200</th><td class="n">3 mm</td></tr><tr><th scope="row">Over 200 to 1,000</th><td class="n">4 mm</td></tr><tr><th scope="row">Over 1,000</th><td class="n">6 mm</td></tr></tbody></table></div>
+<h2>One pack for several countries</h2>
+<p>Each country decides which language its shoppers must get. Several languages on one pack are allowed. The trap is space: four languages mean four ingredient lists, each with its allergens picked out and each at full x-height. Three is usually the most a 250 g pouch can carry before it looks like a leaflet.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Can I put a sticker over my existing label?</summary><p>Often yes, if it carries everything required, stays put and doesn’t hide other required text. Your importer has to be happy to stand behind it, since their name goes on.</p></details><details><summary>Do allergens have to be bold?</summary><p>They have to stand out from the rest of the list. Bold is common, but a different style or background colour works too. Repeat it each time the allergen appears, so “wheat flour, barley malt” needs both picked out.</p></details><details><summary>Does a QR code replace any of this?</summary><p>Not for normal food packs. The required details have to be on the pack or a label attached to it. A QR code is useful for recipes and stories, not for the legal text.</p></details><details><summary>Is this the same as the UK rules?</summary><p>They share a root, so most of the list matches. A pack for Great Britain needs a UK address, or the importer’s, and English. Don’t assume one address works for both.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011R1169-20250401" rel="noopener" target="_blank">EUR-Lex: Regulation (EU) No 1169/2011, version of 1 April 2025</a></li><li><a href="https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation/language-and-presentation-food-information_en" rel="noopener" target="_blank">European Commission: language and presentation of food information</a></li><li><a href="https://legislation.gov.uk/eudr/1976/211/annexes/data.htm" rel="noopener" target="_blank">Directive 76/211/EEC annexes: size of quantity figures</a></li><li><a href="https://wineauthority.org/wp-content/uploads/2024/10/EU_allergens_labelling_languages.pdf" rel="noopener" target="_blank">Wine Origin Board: allergen label languages by EU country</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">The country language is the usual safe choice, not a legal ruling. Some countries accept others, so confirm with the national food authority or your importer. Meat, wine, organic and other products have extra rules.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Four languages, one good-looking pack</h2><p class="lead">We plan multi-language packs for brands selling into Europe, so the legal text fits and the front stays clean.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/nutri-score-calculator"><h3>Nutri-Score calculator</h3><p>Your A to E grade on the updated algorithm, plus the smallest change that lifts it.</p></a><a class="card" href="../tools/uk-front-of-pack-label-generator"><h3>UK traffic light label maker</h3><p>Make the red, amber and green front-of-pack label from your nutrition table. SVG and PNG.</p></a><a class="card" href="../tools/natashas-law-label-maker"><h3>Natasha’s Law label maker</h3><p>Paste your ingredients, get a PPDS label with the 14 allergens picked out. Print or download.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"EUR",locale:"en-IE",fields:[{id:"land",type:"select"},{id:"shape",type:"select"},{id:"wd",type:"number",min:0.1},{id:"ht",type:"number",min:0.1},{id:"net",type:"number",min:0},{id:"unit",type:"select"},{id:"ratio",type:"number",min:30,max:70},{id:"kind",type:"select"},{id:"a_gl",type:"check"},{id:"a_cr",type:"check"},{id:"a_eg",type:"check"},{id:"a_fi",type:"check"},{id:"a_pe",type:"check"},{id:"a_so",type:"check"},{id:"a_mi",type:"check"},{id:"a_nu",type:"check"},{id:"a_ce",type:"check"},{id:"a_mu",type:"check"},{id:"a_se",type:"check"},{id:"a_su",type:"check"},{id:"a_lu",type:"check"},{id:"a_mo",type:"check"},{id:"hero",type:"check"},{id:"fresh",type:"check"},{id:"out",type:"check"},{id:"origin",type:"check"},{id:"emark",type:"check"}],compute:function compute(v, h) {
+  const LG = { at: ['Austria', 'German'], be: ['Belgium', 'Dutch, French and German, depending on the region. Most national packs carry at least Dutch and French'], bg: ['Bulgaria', 'Bulgarian'], hr: ['Croatia', 'Croatian'], cy: ['Cyprus', 'Greek'], cz: ['Czechia', 'Czech'], dk: ['Denmark', 'Danish'], ee: ['Estonia', 'Estonian'], fi: ['Finland', 'Finnish and Swedish'], fr: ['France', 'French'], de: ['Germany', 'German'], gr: ['Greece', 'Greek'], hu: ['Hungary', 'Hungarian'], ie: ['Ireland', 'English'], it: ['Italy', 'Italian'], lv: ['Latvia', 'Latvian'], lt: ['Lithuania', 'Lithuanian'], lu: ['Luxembourg', 'French or German'], mt: ['Malta', 'English or Maltese'], nl: ['Netherlands', 'Dutch'], pl: ['Poland', 'Polish'], pt: ['Portugal', 'Portuguese'], ro: ['Romania', 'Romanian'], sk: ['Slovakia', 'Slovak'], si: ['Slovenia', 'Slovene'], es: ['Spain', 'Spanish'], se: ['Sweden', 'Swedish'] };
+  const area = v.shape === 'round' ? Math.PI * v.wd * v.ht : v.wd * v.ht, x = area < 80 ? .9 : 1.2, pt = x / (v.ratio / 100) / .352778, q = v.net <= 50 ? 2 : v.net <= 200 ? 3 : v.net <= 1000 ? 4 : 6, tiny = area < 10, alc = v.kind === 'alc', land = LG[v.land];
+  const A = [['gl', 'cereals with gluten (name them, such as wheat)'], ['cr', 'crustaceans'], ['eg', 'egg'], ['fi', 'fish'], ['pe', 'peanuts'], ['so', 'soya'], ['mi', 'milk'], ['nu', 'nuts (name them, such as almonds)'], ['ce', 'celery'], ['mu', 'mustard'], ['se', 'sesame'], ['su', 'sulphites'], ['lu', 'lupin'], ['mo', 'molluscs']].filter(a => v['a_' + a[0]]).map(a => a[1]);
+  const front = [['Name of the food', 'Say what it is. A brand or fancy name doesn’t count. Keep it in the same field of vision as the net quantity' + (alc ? ' and the alcohol strength' : '') + '.'], ['Net quantity', `Figures at least ${q} mm tall for ${h.num(v.net)} ${v.unit}.${v.emark ? ' The ℮ mark is at least 3 mm.' : ''}`]];
+  if (alc) front.push(['Alcohol by volume', 'Needed above 1.2%.']);
+  const back = [];
+  if (tiny) back.push(['Ingredients', 'Your pack is under 10 cm², so the list can sit elsewhere, such as online, or be given on request.']); else if (!alc) back.push(['Ingredients', 'Heaviest first, with a heading that includes the word “ingredients”.']);
+  back.push(['Allergens', A.length ? `Make these stand out every time they appear, in bold for example: ${A.join('; ')}.` : 'None ticked. Check supplier specs before you rely on that.']);
+  if (v.hero && !tiny) back.push(['Quantity of the star ingredient', 'If you name or picture an ingredient on the pack, give its percentage.']);
+  back.push(['Date', v.fresh ? '“Use by”, because it spoils quickly.' : '“Best before”.']);
+  if (!tiny) { back.push(['Storage and use', 'Any special conditions, and instructions if people would need them.'], ['Company name and address', v.out ? 'The EU importer’s name and address, because your company is outside the EU.' : 'The business whose name the food is sold under.']);
+    if (v.origin) back.push(['Country of origin', 'Needed when leaving it out could mislead, for example an Italian flag on pasta made elsewhere. Some foods always need it.']);
+    if (alc) back.push(['Ingredients and nutrition', 'This regulation doesn’t ask for them above 1.2% alcohol. Wine has separate rules, so check those.']); else back.push(['Nutrition table', area < 25 ? 'Not required, because your largest surface is under 25 cm².' : 'Energy, fat, saturates, carbohydrate, sugars, protein and salt per 100 g or 100 ml.']); }
+  const list = (t, a) => `<div class="card ck"><h2>${t}</h2>${a.map(y => `<label><input type="checkbox"><span><b>${h.esc(y[0])}</b>${h.esc(y[1])}</span></label>`).join('')}</div>`;
+  return {
+    headline: [{ label: 'Smallest x-height', value: x + ' mm' }, { label: 'About this size in your font', value: h.num(Math.ceil(pt * 10 - 1e-6) / 10, 1) + ' pt' }],
+    stats: [{ label: 'Largest surface', value: h.num(area) + ' cm²' }, { label: 'Net quantity figures', value: q + ' mm tall' }, { label: 'Language for ' + land[0], value: land[1].split(',')[0].split('.')[0] + (land[0] === 'Belgium' ? ' and French' : '') }],
+    verdict: tiny ? { tone: 'mid', text: 'Under 10 cm² you only need the name, allergens, net quantity and date on the pack itself.' } : area >= 80 && area < 90 ? { tone: 'mid', text: 'You’re just over 80 cm². A slightly smaller surface would let you use 0.9 mm type.' } : { text: `${front.length + back.length} things to check. Tick them off against your artwork.` },
+    html: list('Seen together', front) + list('Anywhere easy to find', back) + `<div class="card"><h2>Language in ${land[0]}</h2><p>${land[1]}. Extra languages are fine, as long as everything required appears in the one shoppers there understand.</p></div>`,
+  };
+},mount:function mount() { document.getElementById('form').addEventListener('change', e => { if (e.target.matches('input:not([type=checkbox]),textarea')) e.stopPropagation(); }, true); }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

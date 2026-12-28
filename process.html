@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://mrpentool.com/process"/>
@@ -11,244 +11,49 @@
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-<title>Our Design Process | House of Pentool</title>
-<meta name="description" content="How House of Pentool takes a brand from brief to launch: five clear stages, from discovery and strategy to visual identity and final files."/>
+<title>Packaging Design Process, Step by Step | House of Pentool</title>
+<meta name="description" content="How a pack gets made here: brief and shelf audit, strategy, dieline, design, then print files and a press check. What we do and what we need from you."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="House of Pentool"/>
-<meta property="og:title" content="Our Design Process"/>
-<meta property="og:description" content="How House of Pentool takes a brand from brief to launch: five clear stages, from discovery and strategy to visual identity and final files."/>
+<meta property="og:title" content="Packaging Design Process, Step by Step"/>
+<meta property="og:description" content="How a pack gets made here: brief and shelf audit, strategy, dieline, design, then print files and a press check. What we do and what we need from you."/>
 <meta property="og:url" content="https://mrpentool.com/process"/>
 <meta property="og:image" content="https://mrpentool.com/images/share/process.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<style>
-    .neo-brutalism { box-shadow: 12px 12px 0px 0px rgba(0,0,0,1); border: 4px solid black; }
-    .neo-brutalism-sm { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); border: 3px solid black; }
-</style>
-<link rel="stylesheet" href="screen-fit.css?v=3"/>
-<style id="phone-scale">
-/* Phones keep the desktop structure: scale the hard shadows and borders with it */
-@media (max-width: 767px) {
-  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
-  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
-  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
-  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
-  .bold-border { border-width: 2px !important; }
-  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
-  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
-  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
-}
-</style>
-<link rel="stylesheet" href="css/process.css?v=3"/>
+<link rel="preload" href="./fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/shell.css?v=1">
+<link rel="stylesheet" href="./css/foot.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/main.css?v=1">
 </head>
-<body class="bg-background-light font-display text-slate-900 overflow-x-hidden">
-<div class="relative flex min-h-screen w-full flex-col">
-
-<!-- Navigation -->
-<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-white px-2 py-2 md:py-4 md:px-20">
-<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-1.5 md:gap-2">
-<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="./"><img src="logo-full.svg" alt="House of Pentool" class="h-7 md:h-14 w-auto"></a>
-<nav class="flex flex-row items-center gap-[clamp(5px,1.8vw,12px)] md:gap-8">
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio">Work</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services">Services</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4 underline" href="process">Process</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="tools">Tools</a>
-</nav>
-<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="booking#book">Get Started</a>
-</div>
-</header>
-
-<main class="flex-1">
-
-  <!-- Hero -->
-  <section class="screen screen-center fit-proc-hero border-b-4 border-black bg-accent-blue px-6 md:px-20 py-6 md:py-20">
-    <div class="mx-auto max-w-7xl">
-      <div class="inline-block mb-2.5 md:mb-6 px-2 md:px-4 py-1 md:py-2 bg-white border-4 border-black font-black uppercase tracking-wide -rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">How We Work</div>
-      <h1 class="text-[2.5rem] md:text-9xl font-black leading-[0.9] tracking-wide text-black uppercase mb-3 md:mb-8">
-        OUR <br/><span class="bg-white px-1 md:px-2 border-4 border-black inline-block rotate-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">PROCESS.</span>
-      </h1>
-      <p class="max-w-2xl text-[15px] md:text-2xl font-bold text-black leading-tight md:leading-tight">
-        From brief to launch — five battle-tested stages that turn your vision into a brand that commands attention.
-      </p>
-    </div>
-  </section>
-
-  <!-- Steps -->
-  <section class="screen fit-steps px-6 md:px-20 py-6 md:py-20 max-w-7xl mx-auto flex flex-col gap-0 md:gap-0">
-
-    <!-- Step 01 -->
-    <div class="border-4 border-black bg-white neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-accent-lime md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
-        <span class="text-[1.8rem] md:text-7xl font-black text-black leading-none md:leading-none">01</span>
-        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-black mt-1 md:mt-2">search_insights</span>
-      </div>
-      <div class="p-4 md:p-12 flex-1">
-        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Discovery &amp; Strategy</h2>
-        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">We dive deep into your brand's core values, target audience, and market position. This phase sets the foundation for every creative decision moving forward.</p>
-        <div class="flex flex-wrap gap-1.5 md:gap-3">
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">User Research</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Market Analysis</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Brand Workshops</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 02 -->
-    <div class="border-4 border-black bg-white neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-primary md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
-        <span class="text-[1.8rem] md:text-7xl font-black text-white leading-none md:leading-none">02</span>
-        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-white mt-1 md:mt-2">architecture</span>
-      </div>
-      <div class="p-4 md:p-12 flex-1">
-        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Structural Engineering</h2>
-        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">Before aesthetics, we build the skeleton. This involves wireframing, information architecture, and defining the user journey with mathematical precision.</p>
-        <div class="flex flex-wrap gap-1.5 md:gap-3">
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Wireframing</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Information Architecture</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Logic Flow</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 03 (Active / Highlight) -->
-    <div class="border-4 border-black bg-black neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300 relative">
-      <div class="absolute top-0 md:top-0 right-0 md:right-0 bg-accent-lime text-black text-[9px] md:text-[10px] font-black px-2 md:px-4 py-1 md:py-2 border-l-4 border-b-4 border-black uppercase tracking-widest">★ Key Stage</div>
-      <div class="bg-accent-coral md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
-        <span class="text-[1.8rem] md:text-7xl font-black text-white leading-none md:leading-none">03</span>
-        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-white mt-1 md:mt-2">palette</span>
-      </div>
-      <div class="p-4 md:p-12 flex-1">
-        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4 text-white">Visual Identity</h2>
-        <p class="text-[13px] md:text-lg font-bold text-slate-300 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">Where the magic happens. We inject color, typography, and personality. This is the stage where House of Pentool truly leaves its vibrant mark on the world.</p>
-        <div class="flex flex-wrap gap-1.5 md:gap-3">
-          <span class="inline-block bg-accent-lime text-black text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-accent-lime uppercase tracking-widest">Color Systems</span>
-          <span class="inline-block bg-accent-lime text-black text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-accent-lime uppercase tracking-widest">Typography</span>
-          <span class="inline-block bg-accent-lime text-black text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-accent-lime uppercase tracking-widest">Asset Creation</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 04 -->
-    <div class="border-4 border-black bg-white neo-brutalism mb-4 md:mb-10 flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-accent-blue md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
-        <span class="text-[1.8rem] md:text-7xl font-black text-black leading-none md:leading-none">04</span>
-        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-black mt-1 md:mt-2">view_in_ar</span>
-      </div>
-      <div class="p-4 md:p-12 flex-1">
-        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Prototyping &amp; Testing</h2>
-        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">Interactive models that breathe life into the design. We test usability, responsiveness, and tactical feel to ensure a flawless final experience.</p>
-        <div class="flex flex-wrap gap-1.5 md:gap-3">
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Rapid Prototyping</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">User Testing</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Refinement</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 05 -->
-    <div class="border-4 border-black bg-white neo-brutalism flex flex-row md:flex-row overflow-hidden hover:-translate-y-1 transition-transform duration-300">
-      <div class="bg-accent-lime md:border-b-0 md:border-r-4 border-black flex flex-col items-center justify-center px-4 md:px-10 py-3 md:py-8 min-w-[64px] md:min-w-[160px] flex-shrink-0 border-r-4">
-        <span class="text-[1.8rem] md:text-7xl font-black text-black leading-none md:leading-none">05</span>
-        <span class="material-symbols-outlined text-[1.1rem] md:text-4xl text-black mt-1 md:mt-2">inventory_2</span>
-      </div>
-      <div class="p-4 md:p-12 flex-1">
-        <h2 class="text-[1.1rem] md:text-4xl font-black uppercase tracking-wide mb-2 md:mb-4">Final Unboxing</h2>
-        <p class="text-[13px] md:text-lg font-bold text-slate-700 leading-relaxed mb-2.5 md:mb-6 md:leading-relaxed">The grand reveal. We deliver a complete brand toolkit, documentation, and all assets needed to launch your vision into the world — ready to disrupt.</p>
-        <div class="flex flex-wrap gap-1.5 md:gap-3">
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Brand Guidelines</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Asset Handover</span>
-          <span class="inline-block bg-black text-white text-[10px] md:text-xs font-black px-1.5 md:px-3 py-1 md:py-1 border-2 border-black uppercase tracking-widest">Launch Support</span>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- CTA -->
-  <section class="screen screen-center fit-proc-cta border-t-4 border-black bg-black px-6 md:px-20 py-8 md:py-24">
-    <div class="mx-auto max-w-7xl text-center">
-      <h2 class="text-[2.1rem] md:text-8xl font-black uppercase tracking-wide text-white mb-3 md:mb-8 leading-none">
-        READY TO <span class="text-accent-lime">START?</span>
-      </h2>
-      <p class="text-sm md:text-xl font-bold text-slate-400 max-w-xl mx-auto mb-4 md:mb-10">Let's build something that stands out. Join the house and kick off your discovery session today.</p>
-      <div class="flex flex-wrap justify-center gap-2.5 md:gap-6">
-        <a href="booking#book" class="neo-brutalism-sm bg-accent-lime px-4 md:px-10 py-2 md:py-5 text-sm md:text-xl font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:scale-105 inline-block">Book Your Discovery Call</a>
-        <a href="portfolio" class="neo-brutalism-sm bg-white border-4 border-black px-4 md:px-10 py-2 md:py-5 text-sm md:text-xl font-black uppercase text-black transition-transform duration-300 hover:-translate-y-1 hover:scale-105 inline-block">View Portfolio</a>
-      </div>
-    </div>
-  </section>
-
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="./"><img src="./logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="./portfolio">Work</a><a href="./services">Services</a><a href="./process" aria-current="page">Process</a><a href="./tools">Tools</a><a class="m" href="./contact">Contact</a></nav>
+<a class="tb-go" href="./booking#book">Get started</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><p class="pill">How We Work</p><h1>Our <span class="box">Process.</span></h1>
+<p class="sub">Five steps from “we have a product” to a file the printer can run. The order matters: we check the shelf and the dieline before we design anything.</p></div></section>
+<section class="sec tint"><div class="wrap"><ol class="flow">
+<li style="--c:var(--lime)"><span class="no">01<svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M406.56-286q111.61 0 190.02-78.13Q675-442.25 675-553.5q0-110.42-78.54-187.96T407.06-819q-110.86 0-187.46 77.67Q143-663.67 143-554q0 111.75 76.6 189.87Q296.2-286 406.56-286ZM370-458v-259h79v259h-79Zm-150 0v-174h80v174h-80Zm299 0v-132h80v132h-80ZM840-55 623-273q-46 35-100.77 54.5Q467.46-199 406.77-199 259.99-199 158-302.72 56-406.44 56-553.43q0-146.98 102.01-249.77Q260.03-906 407.01-906 554-906 658-802.99 762-699.97 762-554q0 61.74-19 115.81-19 54.06-54 99.19l217 217-66 67Z"/></svg></span><h2>Brief &amp; Shelf Audit</h2><p>You tell us what it is, what it costs and where it’ll be sold. We look at the packs it will sit beside, in shops and on apps, and note what everyone does. That’s the stuff to avoid.</p><div class="tags"><span class="tag">Your Brief</span><span class="tag">Competitor Packs</span><span class="tag">Price &amp; Channel</span></div></li>
+<li style="--c:var(--pink)"><span class="no">02<svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M416.5-62.5Q390-91 390-133h180q0 42-26.54 70.5Q516.93-34 479.96-34 443-34 416.5-62.5ZM311-201v-72h338v72H311Zm5-139q-72-47-116.5-117.79Q155-528.59 155-618q0-131.75 96.21-228.38Q347.41-943 479.71-943 612-943 709-846.38q97 96.63 97 228.38 0 89-44 160T644-340H316Zm33.3-94H612q45.96-30.76 72.48-78.88Q711-561 711-617.78q0-95.22-68-162.72T480-848q-95 0-163 67.5t-68 162.72Q249-561 276-513t73.3 79Zm130.7 0Z"/></svg></span><h2>Strategy</h2><p>We agree on one page: who buys it, what they buy now, and the one thing your front must say. If you have several flavours or sizes, we plan how they’ll look like a family.</p><div class="tags"><span class="tag">One-Page Direction</span><span class="tag">Front-of-Pack Message</span><span class="tag">Range Plan</span></div></li>
+<li class="key" style="--c:var(--rose)"><span class="no">03<svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="m256-83-12-92 128-352q15 17 34.5 26.5T446-487L323-148l-67 65Zm449 0-68-65-125-338q20-4 40-13.5t35-26.5l129 351-11 92ZM383-543q-40-40-40-97 0-48 27-84t69-47v-91h82v91q42 11 69 47t27 84q0 57-40 97t-97 40q-57 0-97-40Zm135-59q16-16 16-38t-16-38q-16-16-38-16t-38 16q-16 16-16 38t16 38q16 16 38 16t38-16Z"/></svg></span><span class="badge">★ Most Skipped Step</span><h2>Dieline &amp; Structure</h2><p>We get the exact flat template from your printer or packer and mark the seals, folds, zip and no-print areas. Then the must-haves go in: nutrition table, ingredients, barcode, date panel. What’s left is the real design space.</p><div class="tags"><span class="tag">Printer’s Template</span><span class="tag">Legal Text Map</span><span class="tag">Seal &amp; Fold Zones</span></div></li>
+<li style="--c:var(--sky)"><span class="no">04<svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-55q-87.04 0-164.52-33.5T180-180q-58-58-91.5-135.46Q55-392.92 55-479.93 55-570 88.45-647.28q33.44-77.27 92.5-135Q240-840 318.77-873t168.61-33q83.62 0 159.41 28.46 75.79 28.45 133.5 79Q838-748 872-678.8q34 69.2 34 149.8 0 114-64 187t-178 73h-58q-16 0-28 13t-12 29q0 25 10 35t10 31q0 44-29.8 75T480-55Zm0-425Zm-189 11q15-15 15-35t-15-35q-15-15-35-15t-35 15q-15 15-15 35t15 35q15 15 35 15t35-15Zm121.8-163.2q15.2-15.2 15.2-35.5t-15.2-34.8Q397.6-717 377.3-717t-34.8 14.5Q328-688 328-667.7q0 20.3 14.5 35.5t34.8 15.2q20.3 0 35.5-15.2Zm205 0q15.2-15.2 15.2-35.5t-15.2-34.8Q602.6-717 582.3-717t-34.8 14.5Q533-688 533-667.7q0 20.3 14.5 35.5t34.8 15.2q20.3 0 35.5-15.2ZM742-469q15-15 15-35t-15-35q-15-15-35.5-15t-35 15Q657-524 657-504t14.5 35q14.5 15 35 15t35.5-15ZM476-149q7.75 0 11.88-3.55 4.12-3.54 4.12-12.01 0-14.44-15-23.69-15-9.25-15-47.75 0-49.17 32.98-88.09Q527.96-363 576.75-363H664q74 0 110.5-44T811-523q0-132-98.59-210-98.6-78-224.83-78-141.68 0-240.13 96.37Q149-618.26 149-479.52 149-342 244.96-245.5T476-149Z"/></svg></span><h2>Design</h2><p>You see different directions, not one idea in three colours. We put them on a 3D pack, shrink them to app size and print them at actual size. You pick one, we refine it, then it rolls out across the range.</p><div class="tags"><span class="tag">Design Directions</span><span class="tag">3D Mockups</span><span class="tag">Actual-Size Print</span></div></li>
+<li style="--c:var(--sun)"><span class="no">05<svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M649-674v-97H311v97h-94v-192h527v192h-95Zm-500 95h662-662Zm573.5 118q17.5 0 29.5-11.81 12-11.82 12-29.19 0-17-11.81-29.5T722.5-544q-17.5 0-29.5 12.5T681-502q0 17 12 29t29.5 12ZM649-171v-134H311v134h338Zm95 89H217v-193H55v-267q0-54.65 37.21-93.32Q129.42-674 184-674h592q55.25 0 92.63 38.68Q906-596.65 906-542v267H744v193Zm67-288v-174.21q0-15.12-10.06-24.95Q790.88-579 776-579H184q-14.18 0-24.59 10.72Q149-557.55 149-542v172h68v-30h527v30h67Z"/></svg></span><h2>Print Files &amp; Press Check</h2><p>You get print-ready PDFs with bleed, fonts outlined, spot colours named and finishes on their own layer. We go through your printer’s proof with you before you sign it, because after that it’s your money on the roll.</p><div class="tags"><span class="tag">Print-Ready PDF</span><span class="tag">Source Files</span><span class="tag">Proof Review</span></div></li>
+</ol></div></section>
+<section class="sec lime end-cta"><div class="wrap"><h2>Ready to <em>start?</em></h2><p class="lead">A product, a rough price and a photo of your current pack is plenty for a first chat.</p><div class="btns"><a class="btn k" href="booking#book">Book a Free Call</a><a class="btn w" href="portfolio">View Portfolio</a></div></div></section>
 </main>
-
-<!-- Footer -->
-<footer class="bg-white px-6 py-4 md:py-12 md:px-20 border-t-4 border-black">
-<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
-  <a href="./" class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity">
-    <img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
-  </a>
-  <div class="flex gap-2.5 md:gap-6">
-    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral hover:-translate-y-1 transition-transform" href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener" aria-label="House of Pentool on Instagram"><svg viewBox="0 0 24 24" class="w-4 h-4 md:w-6 md:h-6" fill="none" stroke="#000" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#000" stroke="none"/></svg></a>
-    <a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue hover:-translate-y-1 transition-transform" href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener" aria-label="Udbhav Midha on LinkedIn"><svg viewBox="0 0 24 24" class="w-4 h-4 md:w-6 md:h-6" fill="#000" aria-hidden="true"><circle cx="5" cy="4.6" r="2.4"/><path d="M3 9h4v12H3zM9.5 9h3.8v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.4 1.9 4.4 5.2V21h-4v-6.4c0-1.6-.5-2.5-1.8-2.5-1.4 0-2.2 1-2.2 2.7V21h-4z"/></svg></a>
-  </div>
-  <p class="text-xs md:text-sm font-black uppercase tracking-widest opacity-60">© 2024 HOUSE OF PENTOOL. ALL RIGHTS UNBOXED.</p>
-</div>
-</footer>
-
-</div>
-
-<!-- Sticky CTA Button -->
-<style>
-  .sticky-cta-container {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 9999;
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-    opacity: 0;
-    transform: translateY(20px);
-    pointer-events: none;
-  }
-  .sticky-cta-container.visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-</style>
-<div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking#book" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
-    background: #000;
-    color: #ccff00;
-    padding: 16px 28px;
-    font-weight: 900;
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    transition: transform 0.2s, background 0.2s, color 0.2s;
-  " onmouseover="this.style.transform='translateY(-6px) scale(1.05)'; this.style.background='#f33fab'; this.style.color='#fff';" onmouseout="this.style.transform='none'; this.style.background='#000'; this.style.color='#ccff00';">
-    <span class="material-symbols-outlined" style="font-size:24px;">electric_bolt</span> Start a Project
-  </a>
-</div>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const wrapper = document.getElementById('sticky-cta-wrapper');
-    if(wrapper) {
-      window.addEventListener('scroll', function() {
-        if (window.scrollY > 300) {
-          wrapper.classList.add('visible');
-        } else {
-          wrapper.classList.remove('visible');
-        }
-      });
-      // Fire once on load to check initial position
-      if (window.scrollY > 300) {
-        wrapper.classList.add('visible');
-      }
-    }
-  });
-</script>
-
-</body></html>
+<!--foot--><footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="./logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="./brand-strategy-agency">Brand strategy</a></li><li><a href="./cpg-branding-agency">CPG branding</a></li><li><a href="./fmcg-branding-agency">FMCG branding</a></li><li><a href="./packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="./tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="./tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="./tools/dieline-generator">Dieline generator</a></li><li><a href="./tools/barcode-generator">Barcode generator</a></li><li><a href="./tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="./tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="./locations/dubai">Dubai</a></li><li><a href="./locations/new-york">New York</a></li><li><a href="./locations/london">London</a></li><li><a href="./locations/toronto">Toronto</a></li><li><a href="./locations/chandigarh">Chandigarh</a></li><li><a href="./locations/mumbai">Mumbai</a></li><li><a href="./locations/indore">Indore</a></li><li><a href="./locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="./booking#book">Book a free call</a></li><li><a href="./contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="./client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer><!--/foot-->
+<script src="./js/shell.js?v=1" defer></script>
+</body>
+</html>

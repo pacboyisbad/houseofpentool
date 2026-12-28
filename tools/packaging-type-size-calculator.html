@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimum Font Size on Food Labels: pt to mm Calculator</title>
+<meta name="description" content="Convert points to x-height in mm and see the minimum legal font size for your food label by pack size, under FSSAI, Legal Metrology, EU, UK and US FDA rules.">
+<link rel="canonical" href="https://mrpentool.com/tools/packaging-type-size-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Minimum Font Size on Food Labels: pt to mm Calculator">
+<meta property="og:description" content="Convert points to x-height in mm and see the minimum legal font size for your food label by pack size, under FSSAI, Legal Metrology, EU, UK and US FDA rules.">
+<meta property="og:url" content="https://mrpentool.com/tools/packaging-type-size-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}.tool>div{position:sticky;top:104px}}.lt{font-size:15px}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Label font size calculator","url":"https://mrpentool.com/tools/packaging-type-size-calculator","description":"Convert points to x-height in mm and see the minimum legal font size for your food label by pack size, under FSSAI, Legal Metrology, EU, UK and US FDA rules.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Label font size calculator","item":"https://mrpentool.com/tools/packaging-type-size-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is x-height?","acceptedAnswer":{"@type":"Answer","text":"The height of a small “x”, without the parts that stick up or hang down on letters like “h” and “p”. EU law measures it because it’s what makes text feel big or small."}},{"@type":"Question","name":"Which area counts for the 80 cm² rule in the EU?","acceptedAnswer":{"@type":"Answer","text":"The largest single surface of the pack. The law doesn’t spell out how to treat a round jar, so we use the whole wrap, which is the strict reading. If you’re right on the line, use the bigger text."}},{"@type":"Question","name":"Do condensed fonts pass?","acceptedAnswer":{"@type":"Answer","text":"On height, often yes. India also says a letter must be at least a third as wide as it’s tall, and the US caps height at three times the width. Normal condensed fonts are fine, but squeezing a font to 50% by hand is asking for trouble."}},{"@type":"Question","name":"Does the UAE or Saudi Arabia set a minimum font size?","acceptedAnswer":{"@type":"Answer","text":"The Gulf labelling standard we checked, GSO 9:2013, asks for clear and easily readable text but gives no number. Arabic is required, and it needs more size than Latin text to read well, so allow for that in the layout."}},{"@type":"Question","name":"Should I design at the legal minimum?","acceptedAnswer":{"@type":"Answer","text":"Only as a last resort. The limit is on the printed letter, and flexo plates or rough board can cost you a tenth of a millimetre. Go half a point higher and your approval gets easier too."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Labels and rules</p>
+<h1>Label font size <span class="box">calculator.</span></h1><p class="sub">Label laws talk in millimetres. Design software talks in points. This turns one into the other and tells you the smallest size you’re allowed on your pack.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Where it’s sold</legend><div class="f full" id="w-market"><label for="market">Market</label><select id="market"><option value="eu" selected>European Union and UK</option><option value="in">India</option><option value="us">United States</option></select></div></fieldset>
+<fieldset><legend>Your pack</legend><div class="f full" id="w-shape"><label for="shape">Shape</label><select id="shape"><option value="flat" selected>Flat front (box, pouch, sachet)</option><option value="round">Round (jar, can, bottle)</option></select></div>
+<div class="f" id="w-w"><label for="w">Front width (mm)</label><input type="number" inputmode="decimal" id="w" value="90" min="5" max="2000" step="any"></div>
+<div class="f" id="w-d"><label for="d">Diameter (mm)</label><input type="number" inputmode="decimal" id="d" value="75" min="5" max="1000" step="any"></div>
+<div class="f" id="w-ht"><label for="ht">Height (mm)<small>Leave out lids, shoulders and necks</small></label><input type="number" inputmode="decimal" id="ht" value="140" min="5" max="2000" step="any"></div>
+<div class="f" id="w-net"><label for="net">Net weight or volume (g or ml)</label><input type="number" inputmode="decimal" id="net" value="250" min="1" max="100000" step="any"></div></fieldset>
+<fieldset><legend>Your text</legend><div class="f" id="w-pt"><label for="pt">Font size you want to use (pt)</label><input type="number" inputmode="decimal" id="pt" value="6" min="2" max="100" step="any"></div>
+<div class="f full" id="w-font"><label for="font">Font</label><select id="font"><option value="sans" selected>Like Arial or Helvetica</option><option value="serif">Like Times (small letters are shorter)</option><option value="own">I know its x-height</option></select></div>
+<div class="f" id="w-xr"><label for="xr">x-height as a share of the size<small>Set an “x” at 100 pt, outline it, divide its height in points by 100</small></label><input type="number" inputmode="decimal" id="xr" value="0.5" min="0.3" max="0.8" step="0.01"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>Minimum font sizes at a glance</h2>
+<div class="scroll"><table class="lt"><thead><tr><th>Market</th><th>General required text</th><th>Net quantity</th></tr></thead><tbody>
+<tr><th>EU and UK</th><td>1.2 mm x-height, or 0.9 mm if the largest side is under 80 cm²</td><td>2, 3, 4 or 6 mm by weight or volume</td></tr>
+<tr><th>India</th><td>1 mm up to 200 cm² of front, then 2, 3 and 6 mm</td><td>1, 1.5, 2.5, 4 or 6 mm by front area</td></tr>
+<tr><th>United States</th><td>1/16 inch (1.59 mm)</td><td>1/16 to 1/2 inch by front area</td></tr></tbody></table></div>
+<h2>Why 6 pt can fail on one pack and pass on another</h2>
+<p>A font’s point size measures the box around the letters, not the letters. In an Arial-style font the small “x” is about 52% of the point size. In a Times-style font it’s nearer 45%. So 6 pt Arial gives an x-height of 1.1 mm and 6 pt Times gives 0.95 mm.</p>
+<p>Now take a 90 × 140 mm pouch sold in Germany. The front is 126 cm², so the 1.2 mm rule applies and you need 6.6 pt in Arial. Shrink the pack to 60 × 100 mm and the area is 60 cm². The rule relaxes to 0.9 mm, and 5 pt is enough.</p>
+<h2>The formula</h2>
+<p>x-height in mm = point size × 0.3528 × the font’s x-height ratio. To go the other way, divide the millimetres you need by 0.3528 and then by the ratio. For 1.2 mm in Arial that’s 1.2 ÷ 0.3528 ÷ 0.52 = 6.54, which we round up to 6.6 pt.</p>
+<h2>India has two rulebooks on one label</h2>
+<p>FSSAI sets the size of general text. The Legal Metrology rules set the size of the price, net quantity, dates and consumer care details, and those come out bigger. On that same 126 cm² front, ingredients can be 1 mm tall but the MRP has to be 2.5 mm, about 10.3 pt in Arial. Plenty of packs get the first right and the second wrong.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>What is x-height?</summary><p>The height of a small “x”, without the parts that stick up or hang down on letters like “h” and “p”. EU law measures it because it’s what makes text feel big or small.</p></details><details><summary>Which area counts for the 80 cm² rule in the EU?</summary><p>The largest single surface of the pack. The law doesn’t spell out how to treat a round jar, so we use the whole wrap, which is the strict reading. If you’re right on the line, use the bigger text.</p></details><details><summary>Do condensed fonts pass?</summary><p>On height, often yes. India also says a letter must be at least a third as wide as it’s tall, and the US caps height at three times the width. Normal condensed fonts are fine, but squeezing a font to 50% by hand is asking for trouble.</p></details><details><summary>Does the UAE or Saudi Arabia set a minimum font size?</summary><p>The Gulf labelling standard we checked, GSO 9:2013, asks for clear and easily readable text but gives no number. Arabic is required, and it needs more size than Latin text to read well, so allow for that in the layout.</p></details><details><summary>Should I design at the legal minimum?</summary><p>Only as a last resort. The limit is on the printed letter, and flexo plates or rough board can cost you a tenth of a millimetre. Go half a point higher and your approval gets easier too.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.legislation.gov.uk/eur/2011/1169/article/13/data.html" rel="noopener" target="_blank">EU and UK: Regulation 1169/2011, Article 13</a></li><li><a href="https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation/language-and-presentation-food-information_en" rel="noopener" target="_blank">European Commission: language and presentation of food information</a></li><li><a href="https://legislation.gov.uk/eudr/1976/211/annexes/data.htm" rel="noopener" target="_blank">Directive 76/211/EEC annexes: height of quantity figures</a></li><li><a href="https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf" rel="noopener" target="_blank">FSSAI: Labelling and Display Regulations, version IX (December 2026)</a></li><li><a href="https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf" rel="noopener" target="_blank">India: Legal Metrology (Packaged Commodities) Rules 2011, Rule 7</a></li><li><a href="https://servicio.mapama.gob.es/cexgan/DocumentacionPublica/GSO-9-2013-E.pdf" rel="noopener" target="_blank">GSO 9:2013, Gulf labelling standard</a></li><li><a href="https://www.law.cornell.edu/cfr/text/21/101.2" rel="noopener" target="_blank">US: 21 CFR 101.2, information panel</a></li><li><a href="https://www.law.cornell.edu/cfr/text/21/101.7" rel="noopener" target="_blank">US: 21 CFR 101.7, net quantity</a></li><li><a href="https://www.law.cornell.edu/cfr/text/21/101.1" rel="noopener" target="_blank">US: 21 CFR 101.1, front panel area</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">This covers food label text sizes, not every rule. Text blown or moulded into the container needs bigger letters, nutrition tables have their own layout rules, and some products have extra ones. Get your final label checked by someone qualified in that market.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Legal text that doesn’t wreck the design</h2><p class="lead">We plan the back panel first, so the small print fits, passes and still leaves room for your story.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/label-requirement-checker"><h3>FSSAI label checker</h3><p>Everything an Indian pack must say, as a checklist.</p></a><a class="card" href="../tools/pack-colour-contrast-checker"><h3>Pack colour contrast checker</h3><p>Check if text will be readable on your pack colour, including plain brown kraft board.</p></a><a class="card" href="../tools/label-size-calculator"><h3>Label size calculator</h3><p>Wrap label size for jars, bottles and cans, including the curved shape a tapered tub needs.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"market",type:"select"},{id:"shape",type:"select"},{id:"w",type:"number",min:5,max:2000,show:v => v.shape === 'flat'},{id:"d",type:"number",min:5,max:1000,show:v => v.shape === 'round'},{id:"ht",type:"number",min:5,max:2000},{id:"net",type:"number",min:1,max:100000,show:v => v.market === 'eu'},{id:"pt",type:"number",min:2,max:100},{id:"font",type:"select"},{id:"xr",type:"number",min:0.3,max:0.8,show:v => v.font === 'own'}],compute:function compute(v, h) {
+function r2(x) { return Math.round(x * 100) / 100; }
+  const K = 25.4 / 72, [xr, cr] = { sans: [0.52, 0.69], serif: [0.45, 0.65], own: [v.xr, Math.max(v.xr, 0.69)] }[v.font];
+  const wrap = v.shape === 'round' ? Math.PI * v.d * v.ht / 100 : v.w * v.ht / 100, pdp = v.shape === 'round' ? wrap * 0.4 : wrap, inch = pdp / 6.4516;
+  const pick = (a, t) => t.find(r => a <= r[0])[1], xmm = v.pt * K * xr, cmm = v.pt * K * cr;
+  const up = (mm, ratio) => Math.ceil(mm / (K * ratio) * 10 - 1e-9) / 10, F = (n, d) => ({ 1: '1/16', 2: '1/8', 3: '3/16', 4: '1/4', 8: '1/2' })[n];
+  const rules = []; // [name, mm, 'x' or 'cap', note]
+  if (v.market === 'eu') {
+    rules.push(['Ingredients, allergens, dates and other required text', wrap < 80 ? 0.9 : 1.2, 'x']);
+    rules.push([`Net quantity figures (${h.num(v.net)} g or ml)`, v.net > 1000 ? 6 : v.net > 200 ? 4 : v.net > 50 ? 3 : 2, 'cap']);
+  } else if (v.market === 'in') {
+    rules.push(['Ingredients and general label text (FSSAI)', pick(pdp, [[200, 1], [500, 2], [2500, 3], [Infinity, 6]]), 'x']);
+    rules.push(['MRP, net quantity, dates, consumer care (Legal Metrology)', pick(pdp, [[50, 1], [100, 1.5], [500, 2.5], [2500, 4], [Infinity, 6]]), 'cap']);
+    rules.push(['Special warnings and declarations in Schedule II (FSSAI)', 3, 'cap']);
+  } else {
+    rules.push(['Ingredients and information panel text', 25.4 / 16, 'x']);
+    const n = pick(inch, [[5, 1], [25, 2], [100, 3], [400, 4], [Infinity, 8]]); rules.push([`Net quantity statement (${F(n)} inch)`, n * 25.4 / 16, 'cap']);
+  }
+  const main = rules[0], need = up(main[1], xr), ok = xmm + 1e-9 >= main[1];
+  const veg = v.market === 'in' ? pick(pdp, [[100, 6], [500, 8], [2500, 12], [Infinity, 16]]) : 0;
+  return {
+    headline: [{ label: `Smallest size for required text`, value: `${need} pt` }, { label: `Your ${v.pt} pt text`, value: ok ? 'Allowed' : 'Too small', bad: !ok }],
+    stats: [{ label: `Height of “x” at ${v.pt} pt`, value: `${r2(xmm)} mm` }, { label: 'Height of capitals and digits', value: `${r2(cmm)} mm` }, { label: v.shape === 'round' ? 'Front area (40% of the wrap)' : 'Front area', value: v.market === 'us' ? `${r2(inch)} sq in` : `${h.num(pdp, 1)} cm²` }],
+    verdict: ok ? { text: `Your text clears the ${r2(main[1])} mm rule${xmm < main[1] * 1.08 ? ', but only just. Printing can eat the difference, so go up half a point' : ''}.` } : { tone: 'bad', text: `The law asks for letters ${r2(main[1])} mm tall and yours are ${r2(xmm)} mm. Go to ${need} pt or pick a font with taller small letters.` },
+    html: `<div class="card"><h2>What each part of the label needs</h2><div class="scroll"><table class="lt" style="margin-bottom:0"><thead><tr><th>Text</th><th>Minimum height</th><th>In your font</th></tr></thead><tbody>${rules.map(r => `<tr><th>${r[0]}</th><td>${r2(r[1])} mm</td><td>${up(r[1], r[2] === 'x' ? xr : cr)} pt</td></tr>`).join('')}${veg ? `<tr><th>Veg or non-veg symbol, outer square</th><td>${veg} mm a side</td><td>Drawn</td></tr>` : ''}</tbody></table></div><p class="note" style="margin-top:12px">General text is measured on the small letter “x”, the strictest reading. Numbers and capital-only lines are measured on their full height.</p></div>`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

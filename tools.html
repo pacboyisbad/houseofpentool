@@ -1,202 +1,155 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
-<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
-<link rel="canonical" href="https://mrpentool.com/tools"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<link rel="icon" href="favicon.ico" sizes="48x48"/>
-<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192"/>
-<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96"/>
-<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any"/>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-<title>Free Seller Calculators &amp; FSSAI Label Checker | House of Pentool</title>
-<meta name="description" content="Free tools for Indian FMCG and D2C sellers: Blinkit profit calculator, quick commerce and Amazon vs Flipkart fee comparison, and an FSSAI label checker."/>
-<meta property="og:type" content="website"/>
-<meta property="og:site_name" content="House of Pentool"/>
-<meta property="og:title" content="Free Seller Calculators &amp; FSSAI Label Checker"/>
-<meta property="og:description" content="Free tools for Indian FMCG and D2C sellers: Blinkit profit calculator, quick commerce and Amazon vs Flipkart fee comparison, and an FSSAI label checker."/>
-<meta property="og:url" content="https://mrpentool.com/tools"/>
-<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta name="twitter:card" content="summary_large_image"/>
-
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<style>
-        body {
-            letter-spacing: 0.3px;
-        }
-        .neo-brutalism {
-            box-shadow: 12px 12px 0px 0px rgba(0,0,0,1);
-            border: 4px solid black;
-        }
-        .neo-brutalism-sm {
-            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
-            border: 3px solid black;
-        }
-    </style><link rel="stylesheet" href="screen-fit.css?v=3"/>
-<style id="phone-scale">
-/* Phones keep the desktop structure: scale the hard shadows and borders with it */
-@media (max-width: 767px) {
-  .neo-brutalism { box-shadow: 4px 4px 0 0 #000 !important; border-width: 3px !important; }
-  .neo-brutalism-sm { box-shadow: 2px 2px 0 0 #000 !important; border-width: 2px !important; }
-  .thick-shadow { box-shadow: 4px 4px 0 0 #0d161c !important; }
-  .thick-shadow-sm { box-shadow: 2px 2px 0 0 #0d161c !important; }
-  .bold-border { border-width: 2px !important; }
-  .sticky-cta-container { right: 12px !important; bottom: 12px !important; }
-  .sticky-cta { padding: 8px 12px !important; font-size: 11px !important; }
-  .sticky-cta .material-symbols-outlined { font-size: 16px !important; }
-}
-</style>
-<link rel="stylesheet" href="css/tools.css?v=3"/>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Seller Tools, Label Checkers &amp; Games | House of Pentool</title>
+<meta name="description" content="Free tools for FMCG, CPG and D2C sellers: marketplace profit calculators, pricing and margin tools, label checkers, pack sizes, templates and packaging games.">
+<link rel="canonical" href="https://mrpentool.com/tools">
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" href="./favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Free Seller Tools, Label Checkers &amp; Games | House of Pentool">
+<meta property="og:description" content="Free tools for FMCG, CPG and D2C sellers: marketplace profit calculators, pricing and margin tools, label checkers, pack sizes, templates and packaging games.">
+<meta property="og:url" content="https://mrpentool.com/tools">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/shell.css?v=1">
+<link rel="stylesheet" href="./css/foot.css?v=1">
+<link rel="stylesheet" href="./css/site.css?v=3">
+<style>.fbar{background:#fff;border-bottom:4px solid #000}.fbar .wrap{padding-top:28px;padding-bottom:24px}.finder{margin:0;gap:18px}.finder label,.finder legend{all:unset;display:block;font-weight:800;font-size:16px;color:#000;margin-bottom:8px}.finder fieldset{margin:0}
+.pills button small{font-size:13px;font-weight:600;margin-left:5px}.pills button:hover{background:var(--lime)}.pills button[aria-pressed=true]:hover{background:#000}
+.found{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0;font-weight:700;color:#000;min-height:44px}.found button{border:0;background:none;padding:10px 0;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;color:#000}
+.grp+.grp{margin-top:clamp(36px,4vw,56px)}.grp h2{margin-bottom:18px}.grp h2 small{font-size:.55em;font-weight:700;color:var(--mute);letter-spacing:0;text-transform:none;white-space:nowrap}.grp .cards{margin-top:0}
+.t{display:flex!important;flex-direction:column}.t .w{order:9;margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--mute)}.t p{margin-bottom:0}
+.grp[hidden],.t[hidden],.none[hidden],.band[hidden],.fbar[hidden]{display:none!important}.none{border:4px dashed #000;padding:24px;max-width:640px}.none p:last-child{margin:0}
+.play{background:var(--pink);background-image:radial-gradient(#0002 2px,transparent 2.5px);background-size:22px 22px}.play .lead,.kit .lead{margin:0 0 22px}.play h2 small{color:#000}
+.play .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.play .t{padding:26px 22px 20px;box-shadow:8px 8px 0 #000;border-top-width:14px;--c:var(--lime)}.play .t:nth-child(3n+2){--c:var(--sky)}.play .t:nth-child(3n){--c:var(--sun)}.play .t{background:var(--c)}.play .t:hover{transform:rotate(-1.2deg) translateY(-4px)}.play .t h3{font-size:24px}.play .t p{font-weight:600;color:#000}.play .t .w{color:#000}.play .t .w::before{content:"Play \2192";float:right;background:#000;color:#fff;padding:2px 10px;margin-top:-3px}
+.kit{background:#fff}.kit .t{border-style:dashed;box-shadow:none}.kit .t:hover{background:var(--sun)}
+@media(max-width:600px){.finder input{font-size:16px;box-shadow:4px 4px 0 #000;border-width:3px}.pills button{border-width:2px;padding:6px 11px}.grp .cards{gap:16px}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"}]}]</script>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
-<div class="relative flex min-h-screen w-full flex-col">
-<!-- Top Navigation -->
-<header class="sticky top-0 z-50 w-full border-b-4 border-black bg-white px-2 py-2 md:py-4 md:px-20">
-<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-1.5 md:gap-2">
-<a class="flex shrink-0 items-center hover:opacity-80 transition-opacity" href="./"><img src="logo-full.svg" alt="House of Pentool" class="h-7 md:h-14 w-auto"></a>
-<nav class="flex flex-row items-center gap-[clamp(5px,1.8vw,12px)] md:gap-8">
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="portfolio">Work</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="services">Services</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4" href="process">Process</a>
-<a class="text-[clamp(9px,2.5vw,11px)] md:text-sm font-black uppercase tracking-normal md:tracking-widest text-black py-2 md:py-0 hover:underline underline-offset-4 underline" href="tools">Tools</a>
-</nav>
-<a class="shrink-0 bg-accent-lime border-2 md:border-[3px] border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-2 py-1.5 md:px-6 md:py-2 text-[10px] md:text-sm font-black uppercase text-black whitespace-nowrap transition-transform duration-300 hover:-translate-y-1 hover:rotate-2 hover:scale-105 inline-block" href="booking#book">Get Started</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="./"><img src="./logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="./portfolio">Work</a><a href="./services">Services</a><a href="./process">Process</a><a href="./tools" aria-current="page">Tools</a><a class="m" href="./contact">Contact</a></nav>
+<a class="tb-go" href="./booking#book">Get started</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><h1>Seller tools that do <span class="box">the math.</span></h1>
+<p class="sub">54 free calculators and checkers for food, beauty and home brands. Work out your margins, your label and your pack before you spend on print. No sign-up.</p></div></section>
+<div class="fbar" id="fbar" hidden><div class="wrap"><form class="finder" id="finder" role="search">
+<div><label for="q">Search tools</label><input type="search" id="q" placeholder="Try Amazon, barcode or VAT" autocomplete="off" enterkeyhint="search"></div>
+<fieldset><legend>Where do you sell?</legend><div class="pills" id="by-r"><button type="button" data-k="" aria-pressed="true">All<small>54</small></button><button type="button" data-k="any" aria-pressed="false">Any country<small>14</small></button><button type="button" data-k="in" aria-pressed="false">India<small>31</small></button><button type="button" data-k="us" aria-pressed="false">United States<small>26</small></button><button type="button" data-k="uk" aria-pressed="false">United Kingdom<small>22</small></button><button type="button" data-k="eu" aria-pressed="false">Europe<small>17</small></button><button type="button" data-k="gulf" aria-pressed="false">UAE and Saudi<small>19</small></button></div></fieldset>
+<fieldset><legend>What do you need?</legend><div class="pills" id="by-g"><button type="button" data-k="" aria-pressed="true">All<small>54</small></button><button type="button" data-k="market" aria-pressed="false">Marketplace profit<small>14</small></button><button type="button" data-k="price" aria-pressed="false">Pricing and margins<small>7</small></button><button type="button" data-k="law" aria-pressed="false">Labels and rules<small>19</small></button><button type="button" data-k="pack" aria-pressed="false">Pack sizes and print<small>7</small></button><button type="button" data-k="ship" aria-pressed="false">Shipping and stock<small>6</small></button><button type="button" data-k="brand" aria-pressed="false">Brand and launch<small>1</small></button></div></fieldset>
+<p class="found"><span id="found" role="status">54 in total</span><button type="button" id="clear" hidden>Clear filters</button></p>
+</form></div></div>
+<div id="list">
+
+<section class="sec tint band"><div class="wrap"><div class="grp" id="market" data-g="market"><h2>Marketplace profit <small>14 tools</small></h2><div class="cards"><a class="card t" href="./tools/blinkit-profit-calculator" data-r="in" data-s="blinkit profit calculator blinkit’s fees, your bank payout and your real profit per unit. marketplace profit india"><h3>Blinkit profit calculator</h3><p>Blinkit’s fees, your bank payout and your real profit per unit.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/quick-commerce-fee-comparison" data-r="in" data-s="quick commerce fee comparison blinkit, zepto, instamart and bigbasket side by side for the same product. marketplace profit india"><h3>Quick commerce fee comparison</h3><p>Blinkit, Zepto, Instamart and BigBasket side by side for the same product.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/amazon-flipkart-profit-calculator" data-r="in" data-s="amazon vs flipkart calculator see which site leaves you more on each order. marketplace profit india"><h3>Amazon vs Flipkart calculator</h3><p>See which site leaves you more on each order.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/amazon-ae-profit-calculator" data-r="gulf" data-s="amazon.ae and amazon.sa profit calculator the same product on amazon in the uae and saudi arabia, with referral and fba fees. amazon.ae fee &amp; profit calculator: uae and saudi fba compare your profit on amazon.ae and amazon.sa. uses each site’s referral fees by category, fba fulfilment by weight, storage and vat, with your landed cost. marketplace profit uae and saudi"><h3>Amazon.ae and Amazon.sa profit calculator</h3><p>The same product on Amazon in the UAE and Saudi Arabia, with referral and FBA fees.</p><span class="w">UAE and Saudi</span></a>
+<a class="card t" href="./tools/amazon-fba-calculator-us" data-r="us" data-s="amazon fba calculator (us) real profit per unit on amazon.com with the 2027 fba rate card and the price traps shown. amazon fba calculator us: 2027 fees and real profit free amazon fba calculator for us sellers. uses the january 2027 rate card, finds your size tier and dimensional weight, and shows real profit per unit. marketplace profit united states"><h3>Amazon FBA calculator (US)</h3><p>Real profit per unit on Amazon.com with the 2027 FBA rate card and the price traps shown.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/amazon-uk-fba-calculator" data-r="uk" data-s="amazon uk fba calculator referral fee, low-price fba, vat and real profit per unit on amazon.co.uk. amazon fba calculator uk: fees, vat and profit work out amazon uk fba fees and real profit per unit. covers the £10 and £20 price steps, low-price fba, vat, the 2% digital services fee and 2027 changes. marketplace profit united kingdom"><h3>Amazon UK FBA calculator</h3><p>Referral fee, low-price FBA, VAT and real profit per unit on Amazon.co.uk.</p><span class="w">United Kingdom</span></a>
+<a class="card t" href="./tools/etsy-fee-calculator" data-r="us uk eu" data-s="etsy fee calculator (us, uk and eu) every etsy fee on one order, by country, and the price that hits your margin. etsy fee calculator for us, uk and eu sellers see every etsy fee on an order: listing, 6.5% transaction, payment processing, offsite ads and the regulatory fee for the uk, france, italy and spain. marketplace profit united states united kingdom europe"><h3>Etsy fee calculator (US, UK and EU)</h3><p>Every Etsy fee on one order, by country, and the price that hits your margin.</p><span class="w">United States, United Kingdom, Europe</span></a>
+<a class="card t" href="./tools/faire-wholesale-calculator" data-r="us" data-s="faire wholesale calculator what faire takes on a first order, a reorder and a faire direct order. faire fee calculator: first order, reorder, direct work out faire commission, the $10 new customer fee and payment processing on first orders, reorders and faire direct, plus your profit per shop over time. marketplace profit united states"><h3>Faire wholesale calculator</h3><p>What Faire takes on a first order, a reorder and a Faire Direct order.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/meesho-profit-calculator" data-r="in" data-s="meesho profit calculator zero commission, but returns cost you. see profit per order after returns and rto. meesho profit calculator with returns and rto (2026) meesho takes 0% commission, so returns decide your profit. enter price, cost, return rate and rto to see profit per order and your break-even return rate. marketplace profit india"><h3>Meesho profit calculator</h3><p>Zero commission, but returns cost you. See profit per order after returns and RTO.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/noon-profit-calculator-uae" data-r="gulf" data-s="noon profit calculator (uae) noon’s september 2026 fees for 23 categories, with fbn and ship-it-yourself side by side. noon profit calculator uae: fbn and fbp fees (2026) work out profit per unit on noon uae with the september 2026 fees. compare fulfilled by noon with directship, and see where a small price rise loses money. marketplace profit uae and saudi"><h3>Noon profit calculator (UAE)</h3><p>Noon’s September 2026 fees for 23 categories, with FBN and ship-it-yourself side by side.</p><span class="w">UAE and Saudi</span></a>
+<a class="card t" href="./tools/swiggy-instamart-profit-calculator" data-r="in" data-s="swiggy instamart profit calculator compare selling your stock to instamart with listing as a seller, ads and write-offs included. swiggy instamart profit calculator: margin &amp; fees 2026 see your profit on swiggy instamart when it buys your stock and when you sell as a marketplace seller. includes margin on mrp, ad clicks, returns and fees. marketplace profit india"><h3>Swiggy Instamart profit calculator</h3><p>Compare selling your stock to Instamart with listing as a seller, ads and write-offs included.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/tiktok-shop-fee-calculator" data-r="us uk" data-s="tiktok shop fee calculator (us and uk) what’s left after tiktok’s cut, creator commission, postage and returns. tiktok shop fee calculator: us 6% and uk 9% fees work out your tiktok shop profit in the us or uk. covers the 6% or 9% commission, creator commission, vat, postage, returns and the most you can pay creators. marketplace profit united states united kingdom"><h3>TikTok Shop fee calculator (US and UK)</h3><p>What’s left after TikTok’s cut, creator commission, postage and returns.</p><span class="w">United States, United Kingdom</span></a>
+<a class="card t" href="./tools/walmart-marketplace-fee-calculator" data-r="us" data-s="walmart marketplace fee calculator referral fee, wfs shipping, storage and what you keep on each walmart.com order. walmart marketplace fee calculator with wfs costs work out walmart marketplace referral fees, wfs fulfillment, storage and your profit per order. see the under-$10 surcharge and the $15 grocery fee step. marketplace profit united states"><h3>Walmart Marketplace fee calculator</h3><p>Referral fee, WFS shipping, storage and what you keep on each Walmart.com order.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/zepto-profit-calculator" data-r="in" data-s="zepto profit calculator commission by category, storage that gets dearer with age, and the day your profit runs out. zepto profit calculator: commission, fees &amp; margin (2026) work out your profit per unit on zepto after commission, fulfilment, inwarding, storage, ads and gst. see how many days stock can sit before you lose money. marketplace profit india"><h3>Zepto profit calculator</h3><p>Commission by category, storage that gets dearer with age, and the day your profit runs out.</p><span class="w">India</span></a></div></div>
+<div class="grp" id="price" data-g="price"><h2>Pricing and margins <small>7 tools</small></h2><div class="cards"><a class="card t" href="./tools/cpg-trade-spend-calculator" data-r="us" data-s="cpg trade spend calculator from shelf price to what you keep, after retailer, distributor, promos and deductions. cpg trade spend calculator: shelf price to net see what a us grocery brand keeps per unit after retailer and distributor margins, promotions, chargebacks, slotting and broker, and the shelf price you need. pricing and margins united states"><h3>CPG trade spend calculator</h3><p>From shelf price to what you keep, after retailer, distributor, promos and deductions.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/cpg-velocity-calculator" data-r="us" data-s="cpg velocity calculator units per store per week, and how long slotting and free fill take to pay back. cpg velocity calculator: units per store per week calculate units per store per week, compare it with your buyer’s hurdle, and see how many weeks slotting fees and free fill take to pay back in each store. pricing and margins united states"><h3>CPG velocity calculator</h3><p>Units per store per week, and how long slotting and free fill take to pay back.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/fmcg-scheme-calculator" data-r="any in" data-s="fmcg trade scheme calculator what “buy 10 get 1 free” really costs you, and how much more you must sell to break even. fmcg scheme calculator: buy x get y free, true discount work out the real discount in a buy x get y trade scheme, the shop’s new margin, your profit after it, and the extra sales you need to break even. pricing and margins any country india"><h3>FMCG trade scheme calculator</h3><p>What “buy 10 get 1 free” really costs you, and how much more you must sell to break even.</p><span class="w">Any country, India</span></a>
+<a class="card t" href="./tools/margin-chain-calculator" data-r="any in" data-s="distributor and retailer margin calculator work back from shelf price to see what each middleman takes and what reaches you. distributor &amp; retailer margin calculator for fmcg work out retailer, distributor and super stockist margins from your mrp or shelf price. see your ex-factory price, profit per unit and true margin. pricing and margins any country india"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p><span class="w">Any country, India</span></a>
+<a class="card t" href="./tools/modern-trade-margin-calculator" data-r="any in" data-s="modern trade margin calculator should you list in that supermarket? margin, listing fee, promoters, returns and payment days in one sum. modern trade margin calculator: supermarket listing cost see if a supermarket listing pays. enter store margin, back margin, listing fee, promoters, returns and credit days to get first-year profit and break-even. pricing and margins any country india"><h3>Modern trade margin calculator</h3><p>Should you list in that supermarket? Margin, listing fee, promoters, returns and payment days in one sum.</p><span class="w">Any country, India</span></a>
+<a class="card t" href="./tools/mrp-calculator" data-r="in" data-s="mrp calculator for fmcg start from what a pack costs you and build up to a printable mrp, gst and trade margins included. mrp calculator: cost to mrp with gst and trade margins build your mrp from cost: add your margin, super stockist, distributor and retailer margins, then gst at the current rate. rounds to a price you can print. pricing and margins india"><h3>MRP calculator for FMCG</h3><p>Start from what a pack costs you and build up to a printable MRP, GST and trade margins included.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/shopify-plan-calculator" data-r="us" data-s="shopify plan calculator basic, grow, advanced or plus: which one costs you least at your sales. shopify plan calculator: which plan is cheapest? compare shopify basic, grow, advanced and plus at your real sales. adds card fees and third-party charges, and shows the sales level where upgrading pays. pricing and margins united states"><h3>Shopify plan calculator</h3><p>Basic, Grow, Advanced or Plus: which one costs you least at your sales.</p><span class="w">United States</span></a></div></div>
+<div class="grp" id="law" data-g="law"><h2>Labels and rules <small>19 tools</small></h2><div class="cards"><a class="card t" href="./tools/label-requirement-checker" data-r="in" data-s="fssai label checker everything an indian pack must say, as a checklist. labels and rules india"><h3>FSSAI label checker</h3><p>Everything an Indian pack must say, as a checklist.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/epr-plastic-packaging-calculator-india" data-r="in" data-s="plastic epr calculator (india) turn packs sold into tonnes of plastic, then see your recycling, recycled content and reuse targets. plastic epr calculator india: targets by category, 2026-27 work out your plastic packaging epr target in india. covers categories i to iv, recycling and recycled content by year, reuse, and who has to register. labels and rules india"><h3>Plastic EPR calculator (India)</h3><p>Turn packs sold into tonnes of plastic, then see your recycling, recycled content and reuse targets.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/eu-food-label-checklist" data-r="eu" data-s="eu food label checklist smallest legal type, the 14 allergens, language by country and what your pack must say. eu food label checklist: regulation 1169/2011 build an eu food label checklist for your pack: the 1.2 mm or 0.9 mm x-height rule in points, 14 allergens, language for each country and what goes where. labels and rules europe"><h3>EU food label checklist</h3><p>Smallest legal type, the 14 allergens, language by country and what your pack must say.</p><span class="w">Europe</span></a>
+<a class="card t" href="./tools/fda-serving-size-calculator" data-r="us" data-s="fda serving size calculator serving size, servings per container and whether you need a dual-column label. fda serving size calculator with dual column check find the fda reference amount for your food, the right serving size and servings per container, and whether your pack needs a dual-column nutrition facts label. labels and rules united states"><h3>FDA serving size calculator</h3><p>Serving size, servings per container and whether you need a dual-column label.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/fssai-front-of-pack-label-planner" data-r="in" data-s="fssai front-of-pack warning planner would your food carry the red hexagons? test it against each proposed limit and see the space they’d take. fssai red hexagon label planner: front-of-pack warnings india’s red hexagon warning for sugar, salt and fat isn’t law yet. test your product against the limits proposed so far and plan the space on your pack. labels and rules india"><h3>FSSAI front-of-pack warning planner</h3><p>Would your food carry the red hexagons? Test it against each proposed limit and see the space they’d take.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/fssai-licence-finder" data-r="in" data-s="fssai licence finder registration, state or central: find which fssai licence you need under the april 2026 limits. which fssai licence do i need? 2026 limits and fees answer a few questions to see if you need fssai registration, a state licence or a central licence under the april 2026 turnover limits, with yearly fees. labels and rules india"><h3>FSSAI licence finder</h3><p>Registration, State or Central: find which FSSAI licence you need under the April 2026 limits.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/legal-metrology-font-size-calculator" data-r="in" data-s="label font size calculator (india) minimum text height for mrp, net quantity and dates, in mm and in points you can type into illustrator. legal metrology font size calculator for labels (mm, pt) find the minimum height for net quantity, mrp and dates on an indian pack from its panel size, in mm and points. covers fssai text and the veg logo too. labels and rules india"><h3>Label font size calculator (India)</h3><p>Minimum text height for MRP, net quantity and dates, in mm and in points you can type into Illustrator.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/natashas-law-label-maker" data-r="uk" data-s="natasha’s law label maker paste your ingredients, get a ppds label with the 14 allergens picked out. print or download. natasha’s law label maker: free ppds labels paste your ingredients and get a natasha’s law label with allergens in bold. made for cafés, bakeries and delis packing food on site. print or save as svg. labels and rules united kingdom"><h3>Natasha’s Law label maker</h3><p>Paste your ingredients, get a PPDS label with the 14 allergens picked out. Print or download.</p><span class="w">United Kingdom</span></a>
+<a class="card t" href="./tools/nutri-score-calculator" data-r="eu" data-s="nutri-score calculator your a to e grade on the updated algorithm, plus the smallest change that lifts it. nutri-score calculator (updated 2023 algorithm) work out your nutri-score with the updated algorithm for food, cheese, red meat, oils, nuts and drinks. see the points and the change that moves you up a grade. labels and rules europe"><h3>Nutri-Score calculator</h3><p>Your A to E grade on the updated algorithm, plus the smallest change that lifts it.</p><span class="w">Europe</span></a>
+<a class="card t" href="./tools/nutrition-facts-label-generator" data-r="us" data-s="nutrition facts label generator type your values, get an fda-style label with the rounding and %dv done. svg and png. nutrition facts label generator (free svg and png) make an fda-format nutrition facts label for free. it applies the rounding rules and % daily values for you, then downloads as print-ready svg or png. labels and rules united states"><h3>Nutrition Facts label generator</h3><p>Type your values, get an FDA-style label with the rounding and %DV done. SVG and PNG.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/packaging-type-size-calculator" data-r="any in us uk eu" data-s="label font size calculator points to millimetres, plus the smallest legal text size for your pack in india, the eu, uk and us. minimum font size on food labels: pt to mm calculator convert points to x-height in mm and see the minimum legal font size for your food label by pack size, under fssai, legal metrology, eu, uk and us fda rules. labels and rules any country india united states united kingdom europe"><h3>Label font size calculator</h3><p>Points to millimetres, plus the smallest legal text size for your pack in India, the EU, UK and US.</p><span class="w">Any country, India, United States, United Kingdom, Europe</span></a>
+<a class="card t" href="./tools/uae-food-label-checklist" data-r="gulf" data-s="uae food label checklist a tick-list for your exact product: arabic text, dates, stickers and dubai label approval. uae food label checklist: arabic, dates, dubai approval build a label checklist for selling food in the uae. covers arabic text, dates, stickers, halal and nutrition rules, plus dubai municipality label approval. labels and rules uae and saudi"><h3>UAE food label checklist</h3><p>A tick-list for your exact product: Arabic text, dates, stickers and Dubai label approval.</p><span class="w">UAE and Saudi</span></a>
+<a class="card t" href="./tools/uk-front-of-pack-label-generator" data-r="uk" data-s="uk traffic light label maker make the red, amber and green front-of-pack label from your nutrition table. svg and png. uk traffic light label generator (front of pack) make a uk front-of-pack traffic light label for free. works out the red, amber and green colours, portion values and %ri, then downloads as svg or png. labels and rules united kingdom"><h3>UK traffic light label maker</h3><p>Make the red, amber and green front-of-pack label from your nutrition table. SVG and PNG.</p><span class="w">United Kingdom</span></a>
+<a class="card t" href="./tools/uk-hfss-calculator" data-r="uk" data-s="hfss calculator (uk) score your product, see if it’s hfss, what that restricts and the cut that would pass it. hfss calculator uk: nutrient profile score check free hfss calculator using the uk nutrient profiling model. get your score, a pass or fail, what it restricts in shops and ads, and the change that would pass. labels and rules united kingdom"><h3>HFSS calculator (UK)</h3><p>Score your product, see if it’s HFSS, what that restricts and the cut that would pass it.</p><span class="w">United Kingdom</span></a>
+<a class="card t" href="./tools/uk-packaging-epr-calculator" data-r="uk" data-s="uk packaging epr calculator large, small or not covered, and your 2026 to 2027 pepr fee by material. packaging epr calculator uk: 2026 to 2027 pepr fees check if uk packaging epr covers you and estimate your fee. uses the confirmed 2026 to 2027 pepr rates per tonne for red, amber and green packaging. labels and rules united kingdom"><h3>UK packaging EPR calculator</h3><p>Large, small or not covered, and your 2026 to 2027 pEPR fee by material.</p><span class="w">United Kingdom</span></a>
+<a class="card t" href="./tools/uk-plastic-packaging-tax-calculator" data-r="uk" data-s="uk plastic packaging tax calculator is your pack taxed, do you need to register, and what would 30% recycled save? plastic packaging tax calculator uk (2026 and 2027) work out uk plastic packaging tax at £228.82 or £236.56 a tonne. checks the 30% recycled rule, the 10 tonne limit and whether you or your supplier pays. labels and rules united kingdom"><h3>UK Plastic Packaging Tax calculator</h3><p>Is your pack taxed, do you need to register, and what would 30% recycled save?</p><span class="w">United Kingdom</span></a>
+<a class="card t" href="./tools/unit-sale-price-calculator" data-r="in" data-s="unit sale price (usp) calculator type mrp and net quantity. get the exact usp line to print, or find out you don’t need one. unit sale price calculator: usp on mrp labels in india get the unit sale price for your label under legal metrology rules: per g or kg, ml or litre, cm or metre, or per piece. shows rounding and who is exempt. labels and rules india"><h3>Unit sale price (USP) calculator</h3><p>Type MRP and net quantity. Get the exact USP line to print, or find out you don’t need one.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/us-food-label-checklist" data-r="us" data-s="us food label checklist (fda) what your pack must say, the smallest legal net weight type and your allergen line. us food label checklist: fda rules for your pack get an fda food label checklist built for your pack: minimum net weight type size, dual ounce and gram statement, the nine allergens and what goes where. labels and rules united states"><h3>US food label checklist (FDA)</h3><p>What your pack must say, the smallest legal net weight type and your allergen line.</p><span class="w">United States</span></a>
+<a class="card t" href="./tools/us-packaging-epr-checker" data-r="us" data-s="us packaging epr checker which of the seven state packaging laws cover your brand, and what’s due. us packaging epr checker: which states cover you? check which us state packaging epr laws apply to your brand. compares your revenue and tonnage with limits in seven states and shows what’s due next. labels and rules united states"><h3>US packaging EPR checker</h3><p>Which of the seven state packaging laws cover your brand, and what’s due.</p><span class="w">United States</span></a></div></div>
+<div class="grp" id="pack" data-g="pack"><h2>Pack sizes and print <small>7 tools</small></h2><div class="cards"><a class="card t" href="./tools/barcode-generator" data-r="any" data-s="barcode generator ean-13, upc-a, ean-8 and itf-14 barcodes at true print size, with a colour check. free barcode generator: ean-13, upc, itf-14 in svg, eps make ean-13, upc-a, ean-8 and itf-14 barcodes at true print size. get the check digit, clear space, a colour warning, and svg, eps or png files. pack sizes and print any country"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p><span class="w">Any country</span></a>
+<a class="card t" href="./tools/dieline-generator" data-r="any" data-s="dieline generator type your box size and download a real-size carton dieline with cut, crease and bleed layers. free dieline generator: tuck boxes and sleeves in svg make a tuck end box or sleeve dieline from length, width, height and board thickness. download true-size svg or pdf with cut, crease and bleed layers. pack sizes and print any country"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p><span class="w">Any country</span></a>
+<a class="card t" href="./tools/image-print-size-checker" data-r="any" data-s="image print size checker check if a photo is sharp enough to print on your pack, and how big it can go. image print size checker: pixels to mm at 300 dpi drop in a photo or type its pixels to see the dpi at your print size, the largest size at 300 dpi in mm or inches, and the pixels you need. nothing is uploaded. pack sizes and print any country"><h3>Image print size checker</h3><p>Check if a photo is sharp enough to print on your pack, and how big it can go.</p><span class="w">Any country</span></a>
+<a class="card t" href="./tools/label-size-calculator" data-r="any" data-s="label size calculator wrap label size for jars, bottles and cans, including the curved shape a tapered tub needs. label size calculator for jars, bottles and cans work out wrap label size from diameter or circumference and height. adds overlap and bleed, draws the curve for tapered tubs, and gives a real-size svg. pack sizes and print any country"><h3>Label size calculator</h3><p>Wrap label size for jars, bottles and cans, including the curved shape a tapered tub needs.</p><span class="w">Any country</span></a>
+<a class="card t" href="./tools/pack-colour-contrast-checker" data-r="any" data-s="pack colour contrast checker check if text will be readable on your pack colour, including plain brown kraft board. packaging colour contrast checker for label text check text against your pack colour before you print. see the contrast ratio, a small-print preview, the kraft board effect and the nearest shade that passes. pack sizes and print any country"><h3>Pack colour contrast checker</h3><p>Check if text will be readable on your pack colour, including plain brown kraft board.</p><span class="w">Any country</span></a>
+<a class="card t" href="./tools/pouch-size-calculator" data-r="any" data-s="stand-up pouch size calculator turn grams of coffee, flour or snacks into a pouch width, height and gusset. stand-up pouch size calculator by product weight find the stand-up pouch size for 100 g, 250 g, 500 g or 1 kg from your product’s weight and density. get width, height, gusset and a flat film layout. pack sizes and print any country"><h3>Stand-up pouch size calculator</h3><p>Turn grams of coffee, flour or snacks into a pouch width, height and gusset.</p><span class="w">Any country</span></a>
+<a class="card t" href="./tools/thumbnail-test" data-r="any" data-s="pack thumbnail test see your pack at the tiny size shoppers see it, with a squint test and a grey test. packaging thumbnail test: see your pack at app size upload a pack photo and see it at real shopping app size beside other packs. includes a squint blur test and a grey test. your image stays in your browser. pack sizes and print any country"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p><span class="w">Any country</span></a></div></div>
+<div class="grp" id="ship" data-g="ship"><h2>Shipping and stock <small>6 tools</small></h2><div class="cards"><a class="card t" href="./tools/carton-and-pallet-calculator" data-r="any" data-s="carton and pallet calculator case size, cases per layer and packs per pallet, drawn for euro, us and 1200 × 1000 pallets. pallet calculator: cases per layer and units per pallet work out the case size for your packs, cases per layer, layers and units per pallet for euro, us 48 × 40 and 1200 × 1000 pallets, with a stacking drawing. shipping and stock any country"><h3>Carton and pallet calculator</h3><p>Case size, cases per layer and packs per pallet, drawn for Euro, US and 1200 × 1000 pallets.</p><span class="w">Any country</span></a>
+<a class="card t" href="./tools/cod-rto-calculator" data-r="in" data-s="cod and rto loss calculator what cash on delivery returns really cost your d2c brand, and what a prepaid discount is worth. cod rto calculator: what returns cost your d2c brand work out what each undelivered cod order costs, your monthly rto loss, and the largest prepaid discount you can offer before it stops paying for itself. shipping and stock india"><h3>COD and RTO loss calculator</h3><p>What cash on delivery returns really cost your D2C brand, and what a prepaid discount is worth.</p><span class="w">India</span></a>
+<a class="card t" href="./tools/container-load-calculator" data-r="any in us uk eu gulf" data-s="container load calculator how many cartons or pallets fit in a 20 ft, 40 ft or high cube container. container load calculator: cartons in 20 ft, 40 ft, 40 hc see how many cartons or pallets fit in a 20 ft, 40 ft or 40 ft high cube container by size and weight, with a floor plan and the containers you need. shipping and stock any country india united states united kingdom europe uae and saudi"><h3>Container load calculator</h3><p>How many cartons or pallets fit in a 20 ft, 40 ft or high cube container.</p><span class="w">Any country, India, United States, United Kingdom, Europe, UAE and Saudi</span></a>
+<a class="card t" href="./tools/dimensional-weight-calculator" data-r="any in us uk eu gulf" data-s="volumetric weight calculator see what dhl, fedex, ups, usps and indian couriers will really bill for your box. volumetric weight calculator: dhl, fedex, ups, delhivery work out volumetric or dimensional weight in cm or inches for dhl, fedex, ups, usps, delhivery, blue dart and dtdc, and see how small the box must get. shipping and stock any country india united states united kingdom europe uae and saudi"><h3>Volumetric weight calculator</h3><p>See what DHL, FedEx, UPS, USPS and Indian couriers will really bill for your box.</p><span class="w">Any country, India, United States, United Kingdom, Europe, UAE and Saudi</span></a>
+<a class="card t" href="./tools/food-export-price-calculator" data-r="in gulf" data-s="food export price calculator (exw, fob, cif) go from factory cost to exw, fob and cif, then see the price on a shelf in dubai. export price calculator: exw, fob, cif from india work out exw, fob and cif prices for food exports from india, per pack and per shipment, plus duty, vat and the likely shelf price in the uae. shipping and stock india uae and saudi"><h3>Food export price calculator (EXW, FOB, CIF)</h3><p>Go from factory cost to EXW, FOB and CIF, then see the price on a shelf in Dubai.</p><span class="w">India, UAE and Saudi</span></a>
+<a class="card t" href="./tools/gulf-shelf-life-checker" data-r="gulf in" data-s="gulf shelf life checker will your food still have enough life left when it lands in the gulf? get your last safe sailing date. gulf shelf life checker: uae, saudi and qatar imports check how much shelf life your food will have left when it reaches the uae, saudi arabia or qatar, and the last date you can ship. dates, rules and sources. shipping and stock uae and saudi india"><h3>Gulf shelf life checker</h3><p>Will your food still have enough life left when it lands in the Gulf? Get your last safe sailing date.</p><span class="w">UAE and Saudi, India</span></a></div></div>
+<div class="grp" id="brand" data-g="brand"><h2>Brand and launch <small>1 tool</small></h2><div class="cards"><a class="card t" href="./tools/trademark-class-finder-india" data-r="in" data-s="trademark class finder (india) type what you sell. get the trademark classes to file in and the government fee. trademark class finder india: classes and 2026 fees type your products to find the right trademark classes in india, from namkeen to skincare, with the government fee for startups, individuals and companies. brand and launch india"><h3>Trademark class finder (India)</h3><p>Type what you sell. Get the trademark classes to file in and the government fee.</p><span class="w">India</span></a></div></div></div></section>
+
+<section class="sec tint band" id="none" hidden><div class="wrap"><div class="none"><p><b>Nothing matches that yet.</b></p><p>Try a shorter word or clear the filters. If you need a tool we don’t have, <a href="./contact">tell us what it should do</a>.</p></div></div></section>
 </div>
-</header>
-<!-- Tools -->
-<main class="flex-1">
-<section class="border-b-4 border-black bg-accent-blue px-6 py-10 md:px-20 md:py-20">
-<div class="mx-auto max-w-7xl">
-<div class="inline-block mb-4 md:mb-6 px-2 md:px-4 py-1 md:py-2 text-[10px] md:text-base bg-white border-2 md:border-4 border-black font-black uppercase tracking-wide -rotate-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Free for founders</div>
-<h1 class="text-[2.1rem] md:text-7xl font-black leading-[0.9] tracking-wide text-black uppercase">Seller tools that do <span class="mt-1 md:mt-2 bg-white px-1 md:px-2 border-4 border-black inline-block rotate-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">the math.</span></h1>
-<p class="mt-5 md:mt-8 max-w-2xl text-base md:text-xl font-bold text-black">Free seller calculators and an FSSAI label checker for FMCG and D2C founders in India. Work out your real margins before you price, pack or launch.</p>
-</div>
-</section>
-<section class="bg-background-light px-6 py-10 md:px-20 md:py-20">
-<div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-<a href="tools/blinkit-profit-calculator" class="group flex flex-col bg-white neo-brutalism transition-transform duration-300 hover:-translate-y-2 hover:-rotate-1">
-<div class="flex items-center gap-3 border-b-4 border-black bg-accent-lime p-5 md:p-6">
-<span class="material-symbols-outlined text-4xl text-black">calculate</span>
-<span class="text-xs font-black uppercase tracking-widest text-black">Quick commerce</span>
-</div>
-<div class="flex flex-1 flex-col p-5 md:p-6">
-<h2 class="text-2xl md:text-3xl font-black uppercase leading-none text-black">Blinkit profit calculator</h2>
-<p class="mt-3 flex-1 text-sm md:text-base font-medium text-slate-700">See Blinkit's commission, fulfilment and storage fees, your bank payout and real margin per unit. Plus an optimiser that finds your most profitable pack size and price.</p>
-<span class="mt-6 inline-flex items-center gap-2 self-start border-[3px] border-black bg-primary px-4 py-2 text-sm font-black uppercase text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Open calculator <span class="material-symbols-outlined text-base">arrow_forward</span></span>
-</div>
-</a>
-<a href="tools/quick-commerce-fee-comparison" class="group flex flex-col bg-white neo-brutalism transition-transform duration-300 hover:-translate-y-2 hover:-rotate-1">
-<div class="flex items-center gap-3 border-b-4 border-black bg-accent-blue p-5 md:p-6">
-<span class="material-symbols-outlined text-4xl text-black">compare_arrows</span>
-<span class="text-xs font-black uppercase tracking-widest text-black">Quick commerce</span>
-</div>
-<div class="flex flex-1 flex-col p-5 md:p-6">
-<h2 class="text-2xl md:text-3xl font-black uppercase leading-none text-black">Quick commerce fee comparison</h2>
-<p class="mt-3 flex-1 text-sm md:text-base font-medium text-slate-700">Blinkit, Zepto, Swiggy Instamart and BigBasket side by side: fees, payout and profit per unit for the same product, so you know which app pays you most.</p>
-<span class="mt-6 inline-flex items-center gap-2 self-start border-[3px] border-black bg-primary px-4 py-2 text-sm font-black uppercase text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Compare apps <span class="material-symbols-outlined text-base">arrow_forward</span></span>
-</div>
-</a>
-<a href="tools/amazon-flipkart-profit-calculator" class="group flex flex-col bg-white neo-brutalism transition-transform duration-300 hover:-translate-y-2 hover:-rotate-1">
-<div class="flex items-center gap-3 border-b-4 border-black bg-accent-coral p-5 md:p-6">
-<span class="material-symbols-outlined text-4xl text-black">shopping_cart</span>
-<span class="text-xs font-black uppercase tracking-widest text-black">Marketplaces</span>
-</div>
-<div class="flex flex-1 flex-col p-5 md:p-6">
-<h2 class="text-2xl md:text-3xl font-black uppercase leading-none text-black">Amazon vs Flipkart profit calculator</h2>
-<p class="mt-3 flex-1 text-sm md:text-base font-medium text-slate-700">Referral and commission, closing fees, shipping by weight and box size, FBA pick and pack and storage. See which site makes you more per order.</p>
-<span class="mt-6 inline-flex items-center gap-2 self-start border-[3px] border-black bg-primary px-4 py-2 text-sm font-black uppercase text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Open calculator <span class="material-symbols-outlined text-base">arrow_forward</span></span>
-</div>
-</a>
-<a href="tools/label-requirement-checker" class="group flex flex-col bg-white neo-brutalism transition-transform duration-300 hover:-translate-y-2 hover:-rotate-1">
-<div class="flex items-center gap-3 border-b-4 border-black bg-white p-5 md:p-6">
-<span class="material-symbols-outlined text-4xl text-black">fact_check</span>
-<span class="text-xs font-black uppercase tracking-widest text-black">Packaging</span>
-</div>
-<div class="flex flex-1 flex-col p-5 md:p-6">
-<h2 class="text-2xl md:text-3xl font-black uppercase leading-none text-black">FSSAI label checker</h2>
-<p class="mt-3 flex-1 text-sm md:text-base font-medium text-slate-700">Everything FSSAI, Legal Metrology and the Cosmetics Rules require on your pack, front and back, as a checklist to tick off before you print.</p>
-<span class="mt-6 inline-flex items-center gap-2 self-start border-[3px] border-black bg-primary px-4 py-2 text-sm font-black uppercase text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Check your label <span class="material-symbols-outlined text-base">arrow_forward</span></span>
-</div>
-</a>
-<div class="flex flex-col justify-center border-4 border-dashed border-black p-6 md:p-8">
-<p class="text-xl md:text-2xl font-black uppercase leading-tight text-black">More tools coming soon.</p>
-<p class="mt-2 text-sm md:text-base font-medium text-slate-700">Need something specific for your launch? <a class="font-black underline underline-offset-4" href="contact">Tell us.</a></p>
-</div>
-</div>
-</section>
+<section class="sec lime"><div class="wrap"><h2>Numbers sorted? Now the pack.</h2><p class="lead">Show us the product and the price you landed on. We’ll talk through what the packaging needs to do.</p><div class="btns"><a class="btn k" href="./booking#book">Book a free call</a><a class="btn w" href="./portfolio">See our work</a></div></div></section>
 </main>
-<!-- Footer -->
-<footer class="bg-white px-6 py-4 md:py-12 md:px-20">
-<div class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 md:gap-12 md:flex-row">
-<a class="flex shrink-0 md:shrink items-center gap-2 md:gap-4 hover:opacity-80 transition-opacity" href="./">
-<img src="logo-full.svg" alt="House of Pentool" class="h-10 md:h-20 w-auto">
-</a>
-<div class="flex gap-2.5 md:gap-6">
-<a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-coral transition-transform duration-300 hover:-translate-y-1 hover:-rotate-12 hover:scale-110" href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener" aria-label="House of Pentool on Instagram"><svg viewBox="0 0 24 24" class="w-4 h-4 md:w-6 md:h-6" fill="none" stroke="#000" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#000" stroke="none"/></svg></a>
-<a class="h-8 md:h-12 w-8 md:w-12 flex items-center justify-center border-2 border-black neo-brutalism-sm bg-accent-blue transition-transform duration-300 hover:-translate-y-1 hover:rotate-12 hover:scale-110" href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener" aria-label="Udbhav Midha on LinkedIn"><svg viewBox="0 0 24 24" class="w-4 h-4 md:w-6 md:h-6" fill="#000" aria-hidden="true"><circle cx="5" cy="4.6" r="2.4"/><path d="M3 9h4v12H3zM9.5 9h3.8v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.4 1.9 4.4 5.2V21h-4v-6.4c0-1.6-.5-2.5-1.8-2.5-1.4 0-2.2 1-2.2 2.7V21h-4z"/></svg></a>
-</div>
-<p class="text-xs md:text-sm font-black uppercase tracking-widest opacity-60">© 2024 HOUSE OF PENTOOL. ALL RIGHTS UNBOXED.</p>
-</div>
-</footer>
-</div>
-
-<!-- Sticky CTA Button -->
-<style>
-  .sticky-cta-container {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 9999;
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-    opacity: 0;
-    transform: translateY(20px);
-    pointer-events: none;
-  }
-  .sticky-cta-container.visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-</style>
-<div id="sticky-cta-wrapper" class="sticky-cta-container">
-  <a href="booking#book" class="neo-brutalism sticky-cta group flex items-center gap-1 md:gap-2" style="
-    background: #000;
-    color: #ccff00;
-    padding: 16px 28px;
-    font-weight: 900;
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    transition: transform 0.2s, background 0.2s, color 0.2s;
-  " onmouseover="this.style.transform='translateY(-6px) scale(1.05)'; this.style.background='#f33fab'; this.style.color='#fff';" onmouseout="this.style.transform='none'; this.style.background='#000'; this.style.color='#ccff00';">
-    <span class="material-symbols-outlined" style="font-size:24px;">electric_bolt</span> Start a Project
-  </a>
-</div>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="./logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="./brand-strategy-agency">Brand strategy</a></li><li><a href="./cpg-branding-agency">CPG branding</a></li><li><a href="./fmcg-branding-agency">FMCG branding</a></li><li><a href="./packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="./tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="./tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="./tools/dieline-generator">Dieline generator</a></li><li><a href="./tools/barcode-generator">Barcode generator</a></li><li><a href="./tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="./tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="./locations/dubai">Dubai</a></li><li><a href="./locations/new-york">New York</a></li><li><a href="./locations/london">London</a></li><li><a href="./locations/toronto">Toronto</a></li><li><a href="./locations/chandigarh">Chandigarh</a></li><li><a href="./locations/mumbai">Mumbai</a></li><li><a href="./locations/indore">Indore</a></li><li><a href="./locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="./booking#book">Book a free call</a></li><li><a href="./contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="./client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="./js/shell.js?v=1" defer></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const wrapper = document.getElementById('sticky-cta-wrapper');
-    if(wrapper) {
-      window.addEventListener('scroll', function() {
-        if (window.scrollY > 300) {
-          wrapper.classList.add('visible');
-        } else {
-          wrapper.classList.remove('visible');
-        }
-      });
-      // Fire once on load to check initial position
-      if (window.scrollY > 300) {
-        wrapper.classList.add('visible');
-      }
-    }
-  });
+/* Filters keep their state in the address (#where=in&for=law&q=label), so a filtered list can be shared. */
+(function(){
+var $=function(i){return document.getElementById(i)},f=$('finder'),q=$('q'),all=[].slice.call(document.querySelectorAll('.t')),grp=[].slice.call(document.querySelectorAll('.grp')),st={r:'',g:''};
+$('fbar').hidden=false;
+function press(id,k){[].forEach.call($(id).children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)})}
+function show(save){
+  var words=q.value.toLowerCase().split(/\s+/).filter(Boolean),n=0;
+  grp.forEach(function(s){var m=0;[].forEach.call(s.querySelectorAll('.t'),function(c){
+    var r=c.dataset.r.split(' '),ok=(!st.g||s.dataset.g===st.g)&&(!st.r||r.indexOf(st.r)>=0||(st.r!=='any'&&r.indexOf('any')>=0))&&words.every(function(w){return c.dataset.s.indexOf(w)>=0});
+    c.hidden=!ok;if(ok)m++});
+    s.hidden=!m;n+=m;s.querySelector('h2 small').textContent=m+' '+(s.dataset.g==='play'?'game':s.dataset.g==='kit'?'template':'tool')+(m===1?'':'s')});
+  [].forEach.call(document.querySelectorAll('.band:not(#none)'),function(b){b.hidden=!b.querySelector('.grp:not([hidden])')});
+  press('by-r',st.r);press('by-g',st.g);
+  $('none').hidden=n>0;$('clear').hidden=!(st.r||st.g||words.length);
+  $('found').textContent=n===all.length?all.length+' in total':n+(n===1?' match':' matches');
+  if(save){var p=new URLSearchParams();if(st.r)p.set('where',st.r);if(st.g)p.set('for',st.g);if(q.value.trim())p.set('q',q.value.trim());history.replaceState(null,'',p.toString()?'#'+p:location.pathname+location.search)}
+}
+function load(){var h=location.hash.slice(1);if(h&&h.indexOf('=')<0)return show();var p=new URLSearchParams(h),has=function(id,k){return[].some.call($(id).children,function(b){return b.dataset.k===k})?k:''};
+  st.r=has('by-r',p.get('where')||'');st.g=has('by-g',p.get('for')||'');q.value=p.get('q')||'';show()}
+$('by-r').addEventListener('click',function(e){var b=e.target.closest('button');if(b){st.r=b.dataset.k;show(1)}});
+$('by-g').addEventListener('click',function(e){var b=e.target.closest('button');if(b){st.g=b.dataset.k;show(1)}});
+q.addEventListener('input',function(){show(1)});
+f.addEventListener('submit',function(e){e.preventDefault()});
+$('clear').addEventListener('click',function(){st.r=st.g=q.value='';show(1);q.focus()});
+addEventListener('hashchange',load);load();
+})();
 </script>
-
-</body></html>
+</body>
+</html>

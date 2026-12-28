@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export Price Calculator: EXW, FOB, CIF from India</title>
+<meta name="description" content="Work out EXW, FOB and CIF prices for food exports from India, per pack and per shipment, plus duty, VAT and the likely shelf price in the UAE.">
+<link rel="canonical" href="https://mrpentool.com/tools/food-export-price-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Export Price Calculator: EXW, FOB, CIF from India">
+<meta property="og:description" content="Work out EXW, FOB and CIF prices for food exports from India, per pack and per shipment, plus duty, VAT and the likely shelf price in the UAE.">
+<meta property="og:url" content="https://mrpentool.com/tools/food-export-price-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Food export price calculator (EXW, FOB, CIF)","url":"https://mrpentool.com/tools/food-export-price-calculator","description":"Work out EXW, FOB and CIF prices for food exports from India, per pack and per shipment, plus duty, VAT and the likely shelf price in the UAE.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Food export price calculator (EXW, FOB, CIF)","item":"https://mrpentool.com/tools/food-export-price-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which price should I quote a new buyer?","acceptedAnswer":{"@type":"Answer","text":"FOB is a good start. You control everything up to the port and the buyer picks the shipping. Small buyers often ask for CIF because it’s one number. If you quote CIF, add an expiry date, since you carry the risk of freight going up."}},{"@type":"Question","name":"Why is insurance worked out on 110%?","acceptedAnswer":{"@type":"Answer","text":"Under CIF the seller has to insure at least 110% of the invoice value, on basic cover known as Clauses C. The extra 10% covers the buyer’s costs if goods are lost. Glass jars usually need wider cover, so ask for it."}},{"@type":"Question","name":"Who takes the loss if the goods are damaged at sea under CIF?","acceptedAnswer":{"@type":"Answer","text":"The buyer. Risk passes when goods are loaded in India, even though you paid the freight. They claim on the policy you bought, so send them the certificate."}},{"@type":"Question","name":"Will the UAE charge duty on Indian food?","acceptedAnswer":{"@type":"Answer","text":"The standard duty is 5% of CIF. The India-UAE trade deal brings it down for most goods if they meet its origin rules and carry the right certificate. Ask your clearing agent for the rate on your HS code, then change the duty box."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Shipping and stock</p>
+<h1>Food export <span class="box">price calculator.</span></h1><p class="sub">Fill in one shipment. You’ll get the EXW, FOB and CIF price to quote per pack, and what your buyer’s shelf price could end up at.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your product</legend><div class="f" id="w-qty"><label for="qty">Packs in the shipment</label><input type="number" inputmode="decimal" id="qty" value="12000" min="1" step="any"></div>
+<div class="f" id="w-cost"><label for="cost">Cost per pack (₹)</label><input type="number" inputmode="decimal" id="cost" value="48" min="0" step="any"></div>
+<div class="f" id="w-pk"><label for="pk">Export carton and label cost per pack (₹)</label><input type="number" inputmode="decimal" id="pk" value="4" min="0" step="any"></div>
+<div class="f" id="w-mar"><label for="mar">Profit you want (% of EXW price)</label><input type="number" inputmode="decimal" id="mar" value="20" min="0" max="90" step="any"></div></fieldset>
+<fieldset><legend>Getting it on the ship (₹, whole shipment)</legend><div class="f" id="w-inl"><label for="inl">Truck to the port</label><input type="number" inputmode="decimal" id="inl" value="22000" min="0" step="any"></div>
+<div class="f" id="w-doc"><label for="doc">Customs clearance and paperwork</label><input type="number" inputmode="decimal" id="doc" value="9000" min="0" step="any"></div>
+<div class="f" id="w-port"><label for="port">Port handling and loading</label><input type="number" inputmode="decimal" id="port" value="14000" min="0" step="any"></div>
+<div class="f" id="w-cert"><label for="cert">Tests and certificates</label><input type="number" inputmode="decimal" id="cert" value="8000" min="0" step="any"></div>
+<div class="f" id="w-inc"><label for="inc">Export incentives you’ll pass on (₹)<small>Leave 0 to keep them as a cushion</small></label><input type="number" inputmode="decimal" id="inc" value="0" min="0" step="any"></div></fieldset>
+<fieldset><legend>Freight and insurance</legend><div class="f" id="w-usd"><label for="usd">₹ for 1 US dollar<small>Type today’s rate</small></label><input type="number" inputmode="decimal" id="usd" value="92" min="0" step="any"></div>
+<div class="f" id="w-fr"><label for="fr">Sea freight (US$)</label><input type="number" inputmode="decimal" id="fr" value="450" min="0" step="any"></div>
+<div class="f" id="w-ins"><label for="ins">Insurance rate (%)</label><input type="number" inputmode="decimal" id="ins" value="0.3" min="0" max="20" step="any"></div></fieldset>
+<fieldset><legend>On the shelf in the UAE</legend><div class="f" id="w-aed"><label for="aed">₹ for 1 dirham<small>Type today’s rate</small></label><input type="number" inputmode="decimal" id="aed" value="25" min="0" step="any"></div>
+<div class="f" id="w-duty"><label for="duty">Import duty (% of CIF)<small>Can be lower with an India-UAE trade deal certificate</small></label><input type="number" inputmode="decimal" id="duty" value="5" min="0" max="200" step="any"></div>
+<div class="f" id="w-land"><label for="land">Clearance and delivery there (AED)</label><input type="number" inputmode="decimal" id="land" value="1500" min="0" step="any"></div>
+<div class="f" id="w-imp"><label for="imp">Importer’s margin (% of their price)</label><input type="number" inputmode="decimal" id="imp" value="25" min="0" max="90" step="any"></div>
+<div class="f" id="w-ret"><label for="ret">Retailer’s margin (% of their price)</label><input type="number" inputmode="decimal" id="ret" value="30" min="0" max="90" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>EXW, FOB and CIF in plain words</h2>
+<ul class="dots"><li><b>EXW:</b> the buyer collects from your factory. Your cost, export carton and profit.</li><li><b>FOB:</b> EXW plus the truck, customs papers, tests and loading. The goods are on the ship.</li><li><b>CIF:</b> FOB plus sea freight and insurance to the buyer’s port.</li></ul>
+<h2>Working out the example</h2>
+<ol><li>₹48 to make and ₹4 for the export carton is ₹52. For a 20% profit on the selling price, divide by 0.80. EXW is ₹65.</li><li>12,000 packs share ₹53,000 of truck, papers, port and tests, which is ₹4.42 each. FOB is ₹69.42.</li><li>Freight of US$450 at ₹92 is ₹41,400, or ₹3.45 a pack.</li><li>Insurance is charged on 110% of CIF, so divide by 1 − (1.1 × 0.3%). CIF comes to ₹73.11, about $0.795.</li></ol>
+<h2>Shipment size changes your price</h2>
+<p>Same costs, same freight bill, different number of packs:</p>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">Packs shipped</th><th scope="col">FOB</th><th scope="col">CIF</th><th scope="col">UAE shelf price</th></tr></thead><tbody><tr><th scope="row">3,000</th><td>$0.899</td><td>$1.052</td><td>AED 9.13</td></tr><tr><th scope="row">6,000</th><td>$0.803</td><td>$0.880</td><td>AED 7.30</td></tr><tr><th scope="row">12,000</th><td>$0.755</td><td>$0.795</td><td>AED 6.39</td></tr><tr><th scope="row">24,000</th><td>$0.731</td><td>$0.752</td><td>AED 5.93</td></tr></tbody></table></div>
+<p>Buyers check the last column first. If your pack lands at AED 9 beside one at AED 6, no FOB discount will rescue it.</p>
+<h2>Export incentives</h2>
+<p>RoDTEP refunds a small share of export value, with the rate set by HS code. The last extension we found runs only to 31 December 2026, so check whether it’s been renewed. We leave it out unless you add it, and your quote shouldn’t rely on it.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Which price should I quote a new buyer?</summary><p>FOB is a good start. You control everything up to the port and the buyer picks the shipping. Small buyers often ask for CIF because it’s one number. If you quote CIF, add an expiry date, since you carry the risk of freight going up.</p></details><details><summary>Why is insurance worked out on 110%?</summary><p>Under CIF the seller has to insure at least 110% of the invoice value, on basic cover known as Clauses C. The extra 10% covers the buyer’s costs if goods are lost. Glass jars usually need wider cover, so ask for it.</p></details><details><summary>Who takes the loss if the goods are damaged at sea under CIF?</summary><p>The buyer. Risk passes when goods are loaded in India, even though you paid the freight. They claim on the policy you bought, so send them the certificate.</p></details><details><summary>Will the UAE charge duty on Indian food?</summary><p>The standard duty is 5% of CIF. The India-UAE trade deal brings it down for most goods if they meet its origin rules and carry the right certificate. Ask your clearing agent for the rate on your HS code, then change the duty box.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://u.ae/en/information-and-services/finance-and-investment/clearing-the-customs-and-paying-customs-duty/rate-of-customs-duty-" rel="noopener" target="_blank">UAE Government portal: 5% customs duty on CIF value</a></li><li><a href="https://www.nsez.gov.in/Resources/Trade/FAQs%20on%20CEPA.pdf" rel="noopener" target="_blank">NSEZ, Government of India: India-UAE CEPA questions and answers</a></li><li><a href="https://academy.iccwbo.org/incoterms/article/incoterms-2020-cip-or-cif/" rel="noopener" target="_blank">ICC Academy: insurance cover under CIF and CIP</a></li><li><a href="https://www.tradefinanceglobal.com/freight-forwarding/incoterms/cif-price-cost-insurance-and-freight/" rel="noopener" target="_blank">Trade Finance Global: CIF, 110% cover and where risk passes</a></li><li><a href="https://asiapro-distribution.com/supermarkets-in-dubai-and-the-uae-chains-buyers-and-how-imported-brands-get-listed/" rel="noopener" target="_blank">Asia Pro: importer margins of 20% to 35% and retailer margins of 25% to 40% in the UAE</a></li><li><a href="https://newsonair.gov.in/government-extends-rodtep-scheme-upto-31st-december-2026/" rel="noopener" target="_blank">News On AIR: RoDTEP extended to 31 December 2026</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">Freight, handling, insurance and exchange rates are examples, not live rates. Get quotes and type them in.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Export packs need their own artwork</h2><p class="lead">Arabic text, different claims, a new barcode panel. We’ll adapt your Indian pack so it’s ready before the buyer asks.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/gulf-shelf-life-checker"><h3>Gulf shelf life checker</h3><p>Will your food still have enough life left when it lands in the Gulf? Get your last safe sailing date.</p></a><a class="card" href="../tools/uae-food-label-checklist"><h3>UAE food label checklist</h3><p>A tick-list for your exact product: Arabic text, dates, stickers and Dubai label approval.</p></a><a class="card" href="../tools/noon-profit-calculator-uae"><h3>Noon profit calculator (UAE)</h3><p>Noon’s September 2026 fees for 23 categories, with FBN and ship-it-yourself side by side.</p></a><a class="card" href="../tools/amazon-ae-profit-calculator"><h3>Amazon.ae and Amazon.sa profit calculator</h3><p>The same product on Amazon in the UAE and Saudi Arabia, with referral and FBA fees.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 57 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"qty",type:"number",min:1},{id:"cost",type:"number",min:0},{id:"pk",type:"number",min:0},{id:"mar",type:"number",min:0,max:90},{id:"inl",type:"number",min:0},{id:"doc",type:"number",min:0},{id:"port",type:"number",min:0},{id:"cert",type:"number",min:0},{id:"inc",type:"number",min:0},{id:"usd",type:"number",min:0},{id:"fr",type:"number",min:0},{id:"ins",type:"number",min:0,max:20},{id:"aed",type:"number",min:0},{id:"duty",type:"number",min:0,max:200},{id:"land",type:"number",min:0},{id:"imp",type:"number",min:0,max:90},{id:"ret",type:"number",min:0,max:90}],compute:function compute(v, h) {
+    const R = (x, d) => h.money(x, 'INR', d == null ? 2 : d), D = x => h.money(x, 'USD', 3), A = x => h.money(x, 'AED', 2), q = v.qty, usd = v.usd || 1, aed = v.aed || 1;
+    const exw = (v.cost + v.pk) / (1 - v.mar / 100) * q, add = v.inl + v.doc + v.port + v.cert - v.inc, fob = exw + add, fr = v.fr * usd, cfr = fob + fr, cif = cfr / (1 - 1.1 * v.ins / 100), ins = cif - cfr;
+    const du = cif * v.duty / 100, landed = (cif + du) / aed + v.land, ip = landed / (1 - v.imp / 100), rp = ip / (1 - v.ret / 100), shelf = rp * 1.05, prof = (v.cost + v.pk) * q * (v.mar / (100 - v.mar));
+    const row = (l, x) => '<tr><td>' + l + '</td><td>' + R(x / q) + '</td><td style="text-align:right">' + D(x / usd / q) + '</td><td style="text-align:right">$' + h.num(x / usd) + '</td></tr>';
+    return {
+      raw: { exw, fob, cif, shelf: shelf / q, prof },
+      headline: [{ label: 'FOB price per pack', value: D(fob / usd / q) }, { label: 'CIF price per pack', value: D(cif / usd / q) }],
+      stats: [{ label: 'EXW per pack', value: D(exw / usd / q) }, { label: 'Your profit on the shipment', value: R(prof, 0) }, { label: 'UAE shelf price, VAT in', value: A(shelf / q) }, { label: 'Shelf price vs your EXW', value: (exw ? h.num(shelf * aed / exw, 1) : '0') + '×' }, { label: 'Insurance for the shipment', value: '$' + h.num(ins / usd) }, { label: 'Freight as % of CIF', value: h.pct(cif ? fr / cif * 100 : 0) }],
+      verdict: cif && fr / cif > .15 ? { tone: 'mid', text: 'Freight is ' + h.pct(fr / cif * 100, 0) + ' of your CIF price. A fuller load, or a lighter pack, will move your price more than haggling over your margin.' } : { text: 'Quote FOB and CIF side by side, name the port, and put a date on the freight rate. It’s the part that moves.' },
+      bars: { title: 'What makes up the UAE shelf price', items: [{ label: 'Your cost and profit (EXW)', value: exw / aed, keep: true }, { label: 'To the ship', value: Math.max(0, add) / aed }, { label: 'Freight and insurance', value: (cif - fob) / aed }, { label: 'Duty and clearance', value: landed - cif / aed }, { label: 'Importer', value: ip - landed }, { label: 'Retailer', value: rp - ip }, { label: 'VAT', value: shelf - rp }] },
+      html: '<div class="card"><h2>Your quote</h2><div class="scroll"><table class="rows"><tbody><tr class="t"><td></td><td>₹ a pack</td><td style="text-align:right">US$ a pack</td><td style="text-align:right">Shipment</td></tr>' + row('EXW (your factory)', exw) + row('FOB (on the ship)', fob) + row('CFR (freight paid)', cfr) + row('CIF (freight and insurance)', cif) + '</tbody></table></div></div>',
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

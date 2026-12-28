@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meesho Profit Calculator with Returns and RTO (2026)</title>
+<meta name="description" content="Meesho takes 0% commission, so returns decide your profit. Enter price, cost, return rate and RTO to see profit per order and your break-even return rate.">
+<link rel="canonical" href="https://mrpentool.com/tools/meesho-profit-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Meesho Profit Calculator with Returns and RTO (2026)">
+<meta property="og:description" content="Meesho takes 0% commission, so returns decide your profit. Enter price, cost, return rate and RTO to see profit per order and your break-even return rate.">
+<meta property="og:url" content="https://mrpentool.com/tools/meesho-profit-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Meesho profit calculator","url":"https://mrpentool.com/tools/meesho-profit-calculator","description":"Meesho takes 0% commission, so returns decide your profit. Enter price, cost, return rate and RTO to see profit per order and your break-even return rate.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Meesho profit calculator","item":"https://mrpentool.com/tools/meesho-profit-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I pay shipping when an order comes back as RTO?","acceptedAnswer":{"@type":"Answer","text":"Meesho’s pricing page says no return shipping fee applies to RTO. You still lose the packaging, the days the item was away, and anything that comes back damaged. Customer returns are different: those carry a return fee based on weight."}},{"@type":"Question","name":"What return rate should I type if I’m new?","acceptedAnswer":{"@type":"Answer","text":"Start with 15% for customer returns and 20% for RTO, then swap in your own after about 100 orders. For scale, Meesho’s prospectus figures put undelivered COD orders at 22.3% in FY25 against 2.72% for prepaid."}},{"@type":"Question","name":"Why does the weight of my pack matter so much?","acceptedAnswer":{"@type":"Answer","text":"Shipping goes by slab. A 490 g parcel that becomes 510 g with a heavier box moves up a slab going out and coming back. Weigh the finished parcel, not the product."}},{"@type":"Question","name":"When does Meesho pay?","acceptedAnswer":{"@type":"Answer","text":"Its pricing page says 7 days from delivery, cash orders included."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero "><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Marketplace profit</p>
+<h1>Meesho <span class="box">profit calculator.</span></h1><p class="sub">Commission is 0%, so the calculators that stop there look lovely. This one runs 100 orders through RTO and customer returns, then shows what’s left.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your listing</legend><div class="f full" id="w-basis"><label for="basis">The price you’ll enter is</label><select id="basis"><option value="supplier" selected>My supplier price (shipping is added on top)</option><option value="shopper">The price shoppers see (shipping is inside)</option></select></div>
+<div class="f" id="w-price"><label for="price">Price (₹)<small>GST included</small></label><input type="number" inputmode="decimal" id="price" value="349" min="0" step="any"></div>
+<label class="f chk" id="w-reg"><input type="checkbox" id="reg" checked><span>I’m GST registered (regular scheme)</span></label>
+<div class="f full" id="w-gst"><label for="gst">GST on the product</label><select id="gst"><option value="0">0%</option><option value="5" selected>5%</option><option value="18">18%</option><option value="40">40%</option></select></div>
+<div class="f" id="w-cost"><label for="cost">Product cost (₹)</label><input type="number" inputmode="decimal" id="cost" value="150" min="0" step="any"></div>
+<div class="f" id="w-pack"><label for="pack">Packaging per order (₹)<small>You lose it on every return</small></label><input type="number" inputmode="decimal" id="pack" value="12" min="0" step="any"></div>
+<div class="f" id="w-ads"><label for="ads">Ads per order shipped (₹)</label><input type="number" inputmode="decimal" id="ads" value="10" min="0" step="any"></div></fieldset>
+<fieldset><legend>Out of 100 orders shipped</legend><div class="f" id="w-rto"><label for="rto">RTO: never delivered (%)</label><input type="number" inputmode="decimal" id="rto" value="20" min="0" max="95" step="any"></div>
+<div class="f" id="w-ret"><label for="ret">Customer returns (% of delivered)</label><input type="number" inputmode="decimal" id="ret" value="15" min="0" max="95" step="any"></div>
+<div class="f" id="w-bad"><label for="bad">Returned items you can’t resell (%)</label><input type="number" inputmode="decimal" id="bad" value="20" min="0" max="100" step="any"></div></fieldset>
+<fieldset><legend>Shipping</legend><div class="f" id="w-fwd"><label for="fwd">Forward shipping (₹, before GST)<small>Seller blogs report ₹55 to ₹90 for 500 g across India</small></label><input type="number" inputmode="decimal" id="fwd" value="70" min="0" step="any"></div>
+<div class="f" id="w-back"><label for="back">Return shipping per customer return (₹, before GST)<small>Check the rate card in your Supplier Panel</small></label><input type="number" inputmode="decimal" id="back" value="130" min="0" step="any"></div>
+<div class="f" id="w-orders"><label for="orders">Orders shipped a month</label><input type="number" inputmode="decimal" id="orders" value="600" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>Meesho charges 0% commission. So where does the money go?</h2>
+<p>Into orders that come back. With the starting numbers, a clean sale earns ₹160. Now ship 100 of them. Twenty never get delivered, twelve of the rest get returned, and only 68 pay you. Spread over everything you shipped, you make ₹76.82 an order.</p>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">Customer returns</th><th scope="col">Orders paid for</th><th scope="col">Profit per order shipped</th></tr></thead><tbody><tr><th scope="row">5%</th><td>76 of 100</td><td>₹104</td></tr><tr><th scope="row">15%</th><td>68 of 100</td><td>₹76.82</td></tr><tr><th scope="row">25%</th><td>60 of 100</td><td>₹49.43</td></tr><tr><th scope="row">35%</th><td>52 of 100</td><td>₹22.04</td></tr><tr><th scope="row">45%</th><td>44 of 100</td><td>−₹5.35</td></tr></tbody></table></div>
+<h2>Supplier price or shopper price</h2>
+<p>This trips up new sellers. Your supplier price is what you quote Meesho, and shipping gets added before the shopper sees it. A Meesho help page says suppliers aren’t charged forward shipping, only the 18% GST on it, which a registered seller can claim. If you start from the price on the app instead, take the shipping out first. The first box in the calculator switches between the two.</p>
+<h2>Three ways to raise the number</h2>
+<ul class="dots"><li>Fix the size chart and photos on your most returned product before touching ads.</li><li>Pull any product that sits above its break-even return rate for a month.</li><li>Use a pack that survives a round trip, so a returned item can be sold again.</li></ul>
+<div class="faq"><h2>Common questions</h2><details open><summary>Do I pay shipping when an order comes back as RTO?</summary><p>Meesho’s pricing page says no return shipping fee applies to RTO. You still lose the packaging, the days the item was away, and anything that comes back damaged. Customer returns are different: those carry a return fee based on weight.</p></details><details><summary>What return rate should I type if I’m new?</summary><p>Start with 15% for customer returns and 20% for RTO, then swap in your own after about 100 orders. For scale, Meesho’s prospectus figures put undelivered COD orders at 22.3% in FY25 against 2.72% for prepaid.</p></details><details><summary>Why does the weight of my pack matter so much?</summary><p>Shipping goes by slab. A 490 g parcel that becomes 510 g with a heavier box moves up a slab going out and coming back. Weigh the finished parcel, not the product.</p></details><details><summary>When does Meesho pay?</summary><p>Its pricing page says 7 days from delivery, cash orders included.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://supplier.meesho.com/pricing" rel="noopener" target="_blank">Meesho Supplier: commission, collection fee, RTO and payment cycle</a></li><li><a href="https://supplier.meesho.com/shipping" rel="noopener" target="_blank">Meesho Supplier: return shipping and RTO</a></li><li><a href="https://www.shiprocket.in/blog/meesho-shipping-charges/" rel="noopener" target="_blank">Shiprocket: seller-reported Meesho shipping slabs</a></li><li><a href="https://sellermarginmeesho.vercel.app/blog/meesho-rto-return-charges" rel="noopener" target="_blank">Seller Margin Meesho: reported return shipping of ₹140 to ₹170 with tax</a></li><li><a href="https://www.clickpost.ai/blog/ecommerce-rto-statistics-india" rel="noopener" target="_blank">ClickPost: undelivered orders by payment type, including Meesho’s prospectus figures</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">Commission, RTO and payment terms are from Meesho. It doesn’t publish shipping amounts, so those are seller-reported and yours will depend on weight and distance.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Fewer “not as shown” returns</h2><p class="lead">Clear packs and honest listing images cut the returns that come from surprise. We design both.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/cod-rto-calculator"><h3>COD and RTO loss calculator</h3><p>What cash on delivery returns really cost your D2C brand, and what a prepaid discount is worth.</p></a><a class="card" href="../tools/amazon-flipkart-profit-calculator"><h3>Amazon vs Flipkart calculator</h3><p>See which site leaves you more on each order.</p></a><a class="card" href="../tools/blinkit-profit-calculator"><h3>Blinkit profit calculator</h3><p>Blinkit’s fees, your bank payout and your real profit per unit.</p></a><a class="card" href="../tools/mrp-calculator"><h3>MRP calculator for FMCG</h3><p>Start from what a pack costs you and build up to a printable MRP, GST and trade margins included.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 57 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"basis",type:"select"},{id:"price",type:"number",min:0},{id:"reg",type:"check"},{id:"gst",type:"select",numeric:true,show:v => v.reg},{id:"cost",type:"number",min:0},{id:"pack",type:"number",min:0},{id:"ads",type:"number",min:0},{id:"rto",type:"number",min:0,max:95},{id:"ret",type:"number",min:0,max:95},{id:"bad",type:"number",min:0,max:100},{id:"fwd",type:"number",min:0},{id:"back",type:"number",min:0},{id:"orders",type:"number",min:0}],compute:function compute(v, h) {
+    const m = x => h.money(x, 'INR'), g = v.reg ? v.gst / 100 : 0, tax = v.reg ? 1 : 1.18; // unregistered sellers can't claim GST on shipping
+    const inside = v.basis === 'shopper', keepEach = v.price / (1 + g) - (inside ? v.fwd * tax : 0) - (inside ? 0 : v.reg ? 0 : v.fwd * .18);
+    const run = ret => {
+      const D = 100 - v.rto, R = D * ret / 100, K = D - R, back = R + v.rto;
+      const sales = K * keepEach, goods = K * v.cost, dead = back * v.bad / 100 * v.cost, pk = 100 * v.pack, rs = R * v.back * tax, ad = 100 * v.ads;
+      return { D, R, K, back, sales, goods, dead, pk, rs, ad, p: sales - goods - dead - pk - rs - ad };
+    };
+    const a = run(v.ret), per = a.p / 100, kept = a.K ? a.p / a.K : 0, clean = keepEach - v.cost - v.pack - v.ads;
+    let be = 0; if (run(0).p > 0) { while (be < 95 && run(be + .5).p >= 0) be += .5; }
+    const slope = a.K / (1 + g), need = slope ? v.price + Math.max(0, -a.p) / slope : 0;
+    return {
+      raw: { per, be, kept, p: a.p, K: a.K },
+      headline: [{ label: 'Profit per order shipped', value: m(per), bad: per < 0 }, { label: 'Break-even return rate', value: run(0).p <= 0 ? 'None' : h.pct(be), bad: per < 0 }],
+      stats: [{ label: 'If nothing came back', value: m(clean) }, { label: 'Lost to returns and RTO', value: m(clean - per) }, { label: 'Orders you get paid for', value: h.num(a.K, 1) + ' of 100' }, { label: 'Profit per paid order', value: m(kept) }, { label: 'Profit a month', value: m(per * v.orders) }, { label: 'Lowest safe price', value: per >= 0 ? 'You’re above it' : m(need) }],
+      verdict: per < 0 ? { tone: 'bad', text: 'You lose money once returns are counted. Price at ' + m(need) + ' or more, or bring returns down.' } : v.ret > be * .7 ? { tone: 'mid', text: 'You’re close to the edge. Profit disappears at a ' + h.pct(be) + ' return rate and you’re at ' + h.pct(v.ret) + '.' } : { text: 'Returns can climb to ' + h.pct(be) + ' of delivered orders before this stops making money.' },
+      bars: { title: 'What happens to 100 orders', items: [{ label: 'RTO, never delivered', value: v.rto }, { label: 'Returned by the customer', value: a.R }, { label: 'Kept and paid', value: a.K, keep: true }] },
+      rowsTitle: 'Money for 100 orders shipped',
+      rows: [['Paid for ' + h.num(a.K, 1) + ' kept orders', m(a.sales)], ['Product in kept orders', m(-a.goods)], ['Returned items you can’t resell', m(-a.dead)], ['Packaging for all 100', m(-a.pk)], ['Return shipping on ' + h.num(a.R, 1) + ' returns', m(-a.rs)], ['Ads', m(-a.ad)], ['Commission', m(0)], ['Profit on 100 orders', m(a.p), 1]],
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

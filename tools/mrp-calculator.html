@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRP Calculator: Cost to MRP with GST and Trade Margins</title>
+<meta name="description" content="Build your MRP from cost: add your margin, super stockist, distributor and retailer margins, then GST at the current rate. Rounds to a price you can print.">
+<link rel="canonical" href="https://mrpentool.com/tools/mrp-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="MRP Calculator: Cost to MRP with GST and Trade Margins">
+<meta property="og:description" content="Build your MRP from cost: add your margin, super stockist, distributor and retailer margins, then GST at the current rate. Rounds to a price you can print.">
+<meta property="og:url" content="https://mrpentool.com/tools/mrp-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"MRP calculator for FMCG","url":"https://mrpentool.com/tools/mrp-calculator","description":"Build your MRP from cost: add your margin, super stockist, distributor and retailer margins, then GST at the current rate. Rounds to a price you can print.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"MRP calculator for FMCG","item":"https://mrpentool.com/tools/mrp-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a shop charge GST on top of MRP?","acceptedAnswer":{"@type":"Answer","text":"No. MRP already includes all taxes, and nobody may sell a packed product above it. Shops can sell below it."}},{"@type":"Question","name":"Did MRPs have to change after the GST cut?","acceptedAnswer":{"@type":"Answer","text":"The new rates started on 22 September 2025. If your pack moved from 12% to 5%, the same trade price now needs a lower MRP. The “old GST” box shows the gap. On a ₹110 pack it’s about ₹7."}},{"@type":"Question","name":"Why add the super stockist’s cut to MRP if big cities don’t use one?","acceptedAnswer":{"@type":"Answer","text":"You print one MRP for the whole country. If your price only works where you sell direct, the first small-town order loses money. Build the longest chain into the MRP and keep the extra where the chain is short."}},{"@type":"Question","name":"Should I launch at a round price like ₹10 or ₹20?","acceptedAnswer":{"@type":"Answer","text":"For small snack packs, yes, since coins and habit decide the sale. Then the sum runs the other way: fix the MRP and change the grams. Use the margin calculator linked below to see what cost a ₹10 pack can carry."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>MRP <span class="box">calculator.</span></h1><p class="sub">Enter what one pack costs you and what everyone in the chain wants. You’ll get the MRP to print and the price each person pays on the way.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your pack</legend><div class="f" id="w-cost"><label for="cost">Total cost per pack (₹)<small>Product, packaging, labour, factory overhead</small></label><input type="number" inputmode="decimal" id="cost" value="42" min="0" step="any"></div>
+<div class="f" id="w-own"><label for="own">Margin you want (% of your price)</label><input type="number" inputmode="decimal" id="own" value="35" min="0" max="90" step="any"></div>
+<div class="f" id="w-sch"><label for="sch">Schemes and offers (% of your price)<small>Free packs, seasonal discounts</small></label><input type="number" inputmode="decimal" id="sch" value="5" min="0" max="80" step="any"></div>
+<div class="f" id="w-frt"><label for="frt">Freight you pay per pack (₹)</label><input type="number" inputmode="decimal" id="frt" value="2" min="0" step="any"></div></fieldset>
+<fieldset><legend>Trade margins (% of their selling price)</legend><div class="f" id="w-ss"><label for="ss">Super stockist or C&F (%)<small>0 if you don’t use one</small></label><input type="number" inputmode="decimal" id="ss" value="4" min="0" max="60" step="any"></div>
+<div class="f" id="w-ds"><label for="ds">Distributor (%)</label><input type="number" inputmode="decimal" id="ds" value="8" min="0" max="60" step="any"></div>
+<div class="f" id="w-rt"><label for="rt">Retailer (%)</label><input type="number" inputmode="decimal" id="rt" value="20" min="0" max="80" step="any"></div></fieldset>
+<fieldset><legend>Tax and rounding</legend><div class="f full" id="w-gst"><label for="gst">GST rate now</label><select id="gst"><option value="0">0%: UHT milk, packed paneer, roti</option><option value="5" selected>5%: snacks, sweets, sauces, juice, soap, shampoo</option><option value="18">18%: standard rate</option><option value="40">40%: aerated and caffeinated drinks</option></select></div>
+<div class="f full" id="w-old"><label for="old">Rate before 22 September 2025</label><select id="old"><option value="0">0%</option><option value="5">5%</option><option value="12" selected>12%: namkeen, sauces, juice</option><option value="18">18%: biscuits, chocolate, soap</option><option value="28">28%: aerated drinks</option></select></div>
+<div class="f full" id="w-rnd"><label for="rnd">Round the MRP up to</label><select id="rnd"><option value="1">The next ₹1</option><option value="5" selected>The next ₹5</option><option value="10">The next ₹10</option><option value="9">A price ending in 9</option></select></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>How to calculate MRP from cost</h2>
+<p>Work outwards from your factory. Divide by what’s left after each margin, then add GST at the end.</p>
+<ol><li>₹42 to make plus ₹2 freight is ₹44. You want 35% margin and 5% for schemes, so divide by 0.60. You sell at ₹73.33.</li><li>Super stockist at 4%: ₹73.33 ÷ 0.96 = ₹76.39.</li><li>Distributor at 8%: ₹76.39 ÷ 0.92 = ₹83.03.</li><li>Retailer at 20%: ₹83.03 ÷ 0.80 = ₹103.79.</li><li>Add 5% GST and you’re at ₹108.98. Print ₹110.</li></ol>
+<p>The common mistake is adding 20% to the distributor’s price instead of dividing by 0.80. That gives the shop a 16.7% margin, and the shopkeeper will notice before you do.</p>
+<h2>What GST does to the same pack</h2>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">GST rate</th><th scope="col">Exact MRP</th><th scope="col">Printed MRP</th></tr></thead><tbody><tr><th scope="row">0%</th><td>₹103.79</td><td>₹105</td></tr><tr><th scope="row">5%</th><td>₹108.98</td><td>₹110</td></tr><tr><th scope="row">18%</th><td>₹122.47</td><td>₹125</td></tr><tr><th scope="row">40%</th><td>₹145.30</td><td>₹150</td></tr></tbody></table></div>
+<p>Your cost and everyone’s margin stay the same in all four rows. Since September 2025 most packaged food, soap and shampoo sit at 5%. Aerated and caffeinated drinks went up to 40%.</p>
+<h2>Check the unit price before you print</h2>
+<p>Most packs also need a unit sale price next to the MRP, such as ₹0.55 per g. Get it from the <a href="../tools/unit-sale-price-calculator">unit sale price calculator</a>.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Can a shop charge GST on top of MRP?</summary><p>No. MRP already includes all taxes, and nobody may sell a packed product above it. Shops can sell below it.</p></details><details><summary>Did MRPs have to change after the GST cut?</summary><p>The new rates started on 22 September 2025. If your pack moved from 12% to 5%, the same trade price now needs a lower MRP. The “old GST” box shows the gap. On a ₹110 pack it’s about ₹7.</p></details><details><summary>Why add the super stockist’s cut to MRP if big cities don’t use one?</summary><p>You print one MRP for the whole country. If your price only works where you sell direct, the first small-town order loses money. Build the longest chain into the MRP and keep the extra where the chain is short.</p></details><details><summary>Should I launch at a round price like ₹10 or ₹20?</summary><p>For small snack packs, yes, since coins and habit decide the sale. Then the sum runs the other way: fix the MRP and change the grams. Use the margin calculator linked below to see what cost a ₹10 pack can carry.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://pib.gov.in/FactsheetDetails.aspx?Id=149290" rel="noopener" target="_blank">Press Information Bureau: food items moved to nil and 5% GST</a></li><li><a href="https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf" rel="noopener" target="_blank">GST Council FAQ: 22 September 2025 start, soap, shampoo, toothpaste at 5%</a></li><li><a href="https://www.business-standard.com/economy/news/new-gst-rate-cut-what-gets-cheaper-expensive-5-18-percent-125092200215_1.html" rel="noopener" target="_blank">Business Standard: aerated and caffeinated drinks at 40%</a></li><li><a href="https://fmcgmath.in/blog/distributor-margins-india" rel="noopener" target="_blank">FMCG Math: typical distributor, retailer and super stockist margins</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">The GST box lists common examples, not every product. Confirm the HSN code and rate with your accountant. Trade margins here are starting points; published ranges are 8% to 12% for distributors and 15% to 22% for retailers.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>The pack has to earn that MRP</h2><p class="lead">If your MRP is ₹10 above the pack beside it, the design has to explain why. That’s our job.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/margin-chain-calculator"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p></a><a class="card" href="../tools/unit-sale-price-calculator"><h3>Unit sale price (USP) calculator</h3><p>Type MRP and net quantity. Get the exact USP line to print, or find out you don’t need one.</p></a><a class="card" href="../tools/fmcg-scheme-calculator"><h3>FMCG trade scheme calculator</h3><p>What “buy 10 get 1 free” really costs you, and how much more you must sell to break even.</p></a><a class="card" href="../tools/modern-trade-margin-calculator"><h3>Modern trade margin calculator</h3><p>Should you list in that supermarket? Margin, listing fee, promoters, returns and payment days in one sum.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 57 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"cost",type:"number",min:0},{id:"own",type:"number",min:0,max:90},{id:"sch",type:"number",min:0,max:80},{id:"frt",type:"number",min:0},{id:"ss",type:"number",min:0,max:60},{id:"ds",type:"number",min:0,max:60},{id:"rt",type:"number",min:0,max:80},{id:"gst",type:"select",numeric:true},{id:"old",type:"select",numeric:true},{id:"rnd",type:"select",numeric:true}],compute:function compute(v, h) {
+    const m = x => h.money(x, 'INR', 2), g = 1 + v.gst / 100, room = 1 - (v.own + v.sch) / 100;
+    if (room <= 0.01) return { verdict: { tone: 'bad', text: 'Your margin and schemes add up to the whole price. Bring one of them down.' } };
+    const chain = (1 - v.ss / 100) * (1 - v.ds / 100) * (1 - v.rt / 100), base = v.cost + v.frt, sell = base / room, shelf = sell / chain, exact = shelf * g;
+    const up = x => Math.ceil(+x.toFixed(6)), mrp = v.rnd === 9 ? up((exact + 1) / 10) * 10 - 1 : up(exact / v.rnd) * v.rnd, M = Math.max(0, mrp);
+    // walk back down from the printed MRP
+    const net = M / g, pr = net * (1 - v.rt / 100), pd = pr * (1 - v.ds / 100), ps = pd * (1 - v.ss / 100), profit = ps * (1 - v.sch / 100) - base, mar = ps ? profit / ps * 100 : 0;
+    const same = net * (1 + v.old / 100);
+    return {
+      raw: { exact, M, profit, mult: v.cost ? M / v.cost : 0 },
+      headline: [{ label: 'Print this MRP', value: h.money(M, 'INR', 0) }, { label: 'You keep per pack', value: m(profit), bad: profit < 0 }],
+      stats: [{ label: 'Before rounding', value: m(exact) }, { label: 'Your price to the trade', value: m(ps) }, { label: 'Your margin after rounding', value: h.pct(mar) }, { label: 'MRP is this many times cost', value: (v.cost ? h.num(M / v.cost, 1) : '0') + '×' }, { label: 'GST inside the MRP', value: m(M - net) }, { label: 'Same pack at the old GST', value: m(same) }],
+      verdict: v.cost && M / v.cost < 2 ? { tone: 'mid', text: 'The MRP is under twice your cost. That’s thin once you pay for sampling, sales staff and expiry.' } : { text: 'Rounding adds ' + m(profit - (sell * room - base) - sell * v.own / 100) + ' per pack for you. The shop buys at ' + m(pr * g) + ' with GST and sells at ' + h.money(M, 'INR', 0) + '.' },
+      bars: { title: 'What the MRP is made of', items: [{ label: 'GST', value: M - net }, { label: 'Retailer', value: net - pr }, { label: 'Distributor', value: pr - pd }, { label: 'Super stockist', value: pd - ps }, { label: 'Schemes', value: ps * v.sch / 100 }, { label: 'Your cost and freight', value: base }, { label: 'You', value: Math.max(0, profit), keep: true }] },
+      html: '<div class="card"><h2>Price list for your trade</h2><div class="scroll"><table class="rows"><tbody><tr class="t"><td></td><td>Before GST</td><td>With GST</td></tr>' + [['You sell at', ps], ['Super stockist sells at', pd], ['Distributor sells at', pr], ['Shopper pays (MRP)', net]].map((r, i) => '<tr' + (i === 3 ? ' class="t"' : '') + '><td>' + r[0] + '</td><td>' + m(r[1]) + '</td><td style="text-align:right">' + m(r[1] * g) + '</td></tr>').join('') + '</tbody></table></div></div>',
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faire Fee Calculator: First Order, Reorder, Direct</title>
+<meta name="description" content="Work out Faire commission, the $10 new customer fee and payment processing on first orders, reorders and Faire Direct, plus your profit per shop over time.">
+<link rel="canonical" href="https://mrpentool.com/tools/faire-wholesale-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Faire Fee Calculator: First Order, Reorder, Direct">
+<meta property="og:description" content="Work out Faire commission, the $10 new customer fee and payment processing on first orders, reorders and Faire Direct, plus your profit per shop over time.">
+<meta property="og:url" content="https://mrpentool.com/tools/faire-wholesale-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.out .rows td+td,.out .rows th+th{padding-left:12px}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Faire wholesale calculator","url":"https://mrpentool.com/tools/faire-wholesale-calculator","description":"Work out Faire commission, the $10 new customer fee and payment processing on first orders, reorders and Faire Direct, plus your profit per shop over time.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Faire wholesale calculator","item":"https://mrpentool.com/tools/faire-wholesale-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A shop I already sold to ordered through the marketplace. Can I get the 15% back?","acceptedAnswer":{"@type":"Answer","text":"You can ask Faire to move that shop to 0%. You’ll need something that shows the earlier relationship, such as an invoice or email thread, and Faire decides."}},{"@type":"Question","name":"Is next-day payout worth it?","acceptedAnswer":{"@type":"Answer","text":"It costs 1.1% more than waiting 30 days. On a $220 order that’s $2.42 to get paid about a month sooner. If you’re borrowing on a credit card to buy stock, that’s cheap money. If you aren’t, wait."}},{"@type":"Question","name":"Should I raise wholesale prices to cover Faire?","acceptedAnswer":{"@type":"Answer","text":"Shops compare your wholesale price with your own website’s retail price. If you push wholesale up, retail has to move too, or the shop can’t make its usual margin. Fixing the order minimum is normally easier."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero "><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Marketplace profit</p>
+<h1>Faire wholesale <span class="box">fee calculator.</span></h1><p class="sub">Faire’s 15% isn’t the whole story. Type a typical order to see what a new shop costs you, what a reorder earns, and how big a first order needs to be.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your wholesale orders</legend><div class="f full" id="w-base"><label for="base">Where your brand is based</label><select id="base"><option value="na" selected>United States or Canada</option><option value="out">Outside North America</option></select></div>
+<div class="f" id="w-order"><label for="order">Order value at wholesale ($)</label><input type="number" inputmode="decimal" id="order" value="220" min="1" step="any"></div>
+<div class="f" id="w-re"><label for="re">Reorders you expect per shop</label><input type="number" inputmode="decimal" id="re" value="3" min="0" step="1"></div>
+<div class="f" id="w-cogs"><label for="cogs">Cost to make it (% of wholesale)</label><input type="number" inputmode="decimal" id="cogs" value="45" min="0" max="100" step="any"></div>
+<div class="f" id="w-ship"><label for="ship">Shipping you cover per order ($)<small>Free shipping offers and packing</small></label><input type="number" inputmode="decimal" id="ship" value="12" min="0" step="any"></div></fieldset>
+<fieldset><legend>How you get paid</legend><div class="f full" id="w-pay"><label for="pay">Payout speed</label><select id="pay"><option value="1">Next day</option><option value="30" selected>30 days</option><option value="60">60 days (North America only)</option></select></div>
+<div class="f" id="w-shipchg"><label for="shipchg">Shipping billed to the shop ($)</label><input type="number" inputmode="decimal" id="shipchg" value="0" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What Faire charges in 2026</h2>
+<p>Orders from shops Faire introduces cost 15% of the order. A brand in the US or Canada also pays a one-time $10 on each new shop’s first order. Brands elsewhere are reported to pay 25% on that first order instead. Payment processing sits on top, and the faster you want your money, the more it costs.</p>
+<div class="scroll"><table class="lt"><caption>Share Faire keeps, 30-day payout, US brand</caption><thead><tr><th scope="col">Order value</th><th scope="col" class="n">First order</th><th scope="col" class="n">Reorder</th><th scope="col" class="n">Faire Direct</th></tr></thead><tbody><tr><th scope="row">$100.00</th><td class="n">27.7%</td><td class="n">17.7%</td><td class="n">2.7%</td></tr><tr><th scope="row">$150.00</th><td class="n">24.3%</td><td class="n">17.6%</td><td class="n">2.6%</td></tr><tr><th scope="row">$250.00</th><td class="n">21.5%</td><td class="n">17.5%</td><td class="n">2.5%</td></tr><tr><th scope="row">$500.00</th><td class="n">19.5%</td><td class="n">17.5%</td><td class="n">2.5%</td></tr></tbody></table></div>
+<h2>Set your opening minimum with this</h2>
+<p>The $10 fee is fixed, so it hurts small orders most. On a $100 opener it’s a tenth of the order. On $250 it’s 4%. With the starting numbers above, a first order breaks even at $59.31. Put your real costs in and use that as your floor for new shops, with some room above it.</p>
+<h2>Bring your own shops through Faire Direct</h2>
+<p>If a shop’s first order comes through your Faire Direct link, commission is 0% and you only pay processing. Put that link in your email footer, on your trade show card and inside every carton you ship.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>A shop I already sold to ordered through the marketplace. Can I get the 15% back?</summary><p>You can ask Faire to move that shop to 0%. You’ll need something that shows the earlier relationship, such as an invoice or email thread, and Faire decides.</p></details><details><summary>Is next-day payout worth it?</summary><p>It costs 1.1% more than waiting 30 days. On a $220 order that’s $2.42 to get paid about a month sooner. If you’re borrowing on a credit card to buy stock, that’s cheap money. If you aren’t, wait.</p></details><details><summary>Should I raise wholesale prices to cover Faire?</summary><p>Shops compare your wholesale price with your own website’s retail price. If you push wholesale up, retail has to move too, or the shop can’t make its usual margin. Fixing the order minimum is normally easier.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.faire.com/support/articles/360015893392" rel="noopener" target="_blank">Faire Help Center: fees for North American brands</a></li><li><a href="https://yclcpa.com/en/faire" rel="noopener" target="_blank">YCL CPA: Faire brand guide, including fees outside North America</a></li><li><a href="https://retailpresso.com/blog/faire-seller-fees" rel="noopener" target="_blank">Retailpresso: Faire commission change requests</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">The figures for brands outside North America come from an accountant’s guide, not from Faire’s own page. Check your brand portal.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Shop owners buy with their eyes first</h2><p class="lead">We design packs and shelf displays that make a small shop want to stock you, and restock you.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/cpg-velocity-calculator"><h3>CPG velocity calculator</h3><p>Units per store per week, and how long slotting and free fill take to pay back.</p></a><a class="card" href="../tools/cpg-trade-spend-calculator"><h3>CPG trade spend calculator</h3><p>From shelf price to what you keep, after retailer, distributor, promos and deductions.</p></a><a class="card" href="../tools/etsy-fee-calculator"><h3>Etsy fee calculator (US, UK and EU)</h3><p>Every Etsy fee on one order, by country, and the price that hits your margin.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[{id:"base",type:"select"},{id:"order",type:"number",min:1},{id:"re",type:"number",min:0},{id:"cogs",type:"number",min:0,max:100},{id:"ship",type:"number",min:0},{id:"pay",type:"select"},{id:"shipchg",type:"number",min:0,show:v => v.base === 'out'}],compute:function compute(v, h) {
+  const na = v.base === 'na', proc = o => na ? o * { 1: 3.5, 30: 2.4, 60: 1.9 }[v.pay] / 100 + .3 : v.pay === '1' ? (o + v.shipchg) * .03 : 0;
+  const order = (o, kind) => { const com = kind === 'direct' ? 0 : o * (kind === 'first' && !na ? .25 : .15), nw = kind === 'first' && na ? 10 : 0, p = proc(o), cogs = o * v.cogs / 100, fee = com + nw + p; return { com, nw, p, fee, keep: o - fee, profit: o - fee - cogs - v.ship }; };
+  const O = v.order, f = order(O, 'first'), r = order(O, 're'), d = order(O, 'direct'), n = v.re, life = f.profit + n * r.profit, sold = O * (n + 1), fees = f.fee + n * r.fee, lifeD = (n + 1) * d.profit;
+  const pc = x => O ? x / O * 100 : 0, fewest = na ? (() => { const k = 1 - .15 - { 1: 3.5, 30: 2.4, 60: 1.9 }[v.pay] / 100 - v.cogs / 100; return k > 0 ? (10.3 + v.ship) / k : 0; })() : 0;
+  return {
+    headline: [{ label: 'Profit on the first order', value: h.money(f.profit), bad: f.profit < 0 }, { label: 'Profit on each reorder', value: h.money(r.profit), bad: r.profit < 0 }],
+    stats: [{ label: 'Faire takes, first order', value: h.pct(pc(f.fee)) }, { label: 'Faire takes, reorder', value: h.pct(pc(r.fee)) }, { label: `Profit per shop after ${h.num(n)} reorders`, value: h.money(life) }, { label: 'Same shop on Faire Direct', value: h.money(lifeD) }],
+    verdict: r.profit < 0 ? { tone: 'bad', text: 'Even reorders lose money. Your wholesale price is too low for a 15% commission.' } : f.profit < 0 ? { tone: 'mid', text: 'You pay to win the shop and only earn if it comes back. Raise your opening order minimum.' } : na && O < 150 && f.nw / O > .07 ? { tone: 'mid', text: `The $10 new customer fee is ${h.pct(10 / O * 100)} of this order. A higher opening minimum shrinks it.` } : { text: `First orders pay for themselves. Shops you already know should come through Faire Direct, which is worth ${h.money(lifeD - life)} more per shop.` },
+    bars: { title: 'Where a first order goes', items: [{ label: 'Commission', value: f.com }, { label: 'New customer fee', value: f.nw }, { label: 'Payment processing', value: f.p }, { label: 'Making it', value: O * v.cogs / 100 }, { label: 'Shipping you cover', value: v.ship }, { label: 'You', value: Math.max(0, f.profit), keep: true }] },
+    html: `<div class="card"><h2>Three kinds of order</h2><table class="rows"><thead><tr><th></th><th style="text-align:right">First</th><th style="text-align:right">Reorder</th><th style="text-align:right">Direct</th></tr></thead><tbody>${[['Order value', x => O], ['Commission', x => -x.com], ['New customer fee', x => -x.nw], ['Processing', x => -x.p], ['Making it', () => -O * v.cogs / 100], ['Shipping you cover', () => -v.ship], ['Profit', x => x.profit]].map((k, i) => `<tr${i === 6 ? ' class="t"' : ''}><td>${k[0]}</td><td style="text-align:right">${h.money(k[1](f))}</td><td style="text-align:right">${h.money(k[1](r))}</td><td>${h.money(k[1](d))}</td></tr>`).join('')}</tbody></table><p class="note">Blended over ${h.num(n + 1)} orders, Faire keeps ${h.pct(sold ? fees / sold * 100 : 0)} of what the shop spends.${fewest ? ` Your first order breaks even at ${h.money(fewest)}.` : ''}</p></div>`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

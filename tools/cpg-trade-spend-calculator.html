@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPG Trade Spend Calculator: Shelf Price to Net</title>
+<meta name="description" content="See what a US grocery brand keeps per unit after retailer and distributor margins, promotions, chargebacks, slotting and broker, and the shelf price you need.">
+<link rel="canonical" href="https://mrpentool.com/tools/cpg-trade-spend-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="CPG Trade Spend Calculator: Shelf Price to Net">
+<meta property="og:description" content="See what a US grocery brand keeps per unit after retailer and distributor margins, promotions, chargebacks, slotting and broker, and the shelf price you need.">
+<meta property="og:url" content="https://mrpentool.com/tools/cpg-trade-spend-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"CPG trade spend calculator","url":"https://mrpentool.com/tools/cpg-trade-spend-calculator","description":"See what a US grocery brand keeps per unit after retailer and distributor margins, promotions, chargebacks, slotting and broker, and the shelf price you need.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"CPG trade spend calculator","item":"https://mrpentool.com/tools/cpg-trade-spend-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the default margins typical?","acceptedAnswer":{"@type":"Answer","text":"They’re examples for a small natural brand. Published figures run lower for big national brands: about 13% for a large distributor and 22% to 30% for center-store packaged food. Small brands usually pay more, so put in the numbers from your own agreements."}},{"@type":"Question","name":"Do retailers fund any of the discount?","acceptedAnswer":{"@type":"Answer","text":"Sometimes they take a lower margin during the promotion. If they do, bring down the share you fund. Get it in writing, since the default is that you pay for all of it."}},{"@type":"Question","name":"How do I lower trade spend without losing the shelf?","acceptedAnswer":{"@type":"Answer","text":"Fewer, deeper promotions often beat constant shallow ones, because shoppers stop noticing a permanent sale. Fixing case packs and labels also removes a surprising number of shortage and handling fines."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>CPG trade spend <span class="box">calculator.</span></h1><p class="sub">A $5.99 product doesn’t earn you $5.99, or even half. Walk the price down from shelf to bank and see how much of it is trade spend.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Price chain</legend><div class="f" id="w-srp"><label for="srp">Shelf price ($)</label><input type="number" inputmode="decimal" id="srp" value="5.99" min="0" step="any"></div>
+<div class="f" id="w-ret"><label for="ret">Retailer margin (%)</label><input type="number" inputmode="decimal" id="ret" value="35" min="0" max="90" step="any"></div>
+<div class="f" id="w-dist"><label for="dist">Distributor margin (%)<small>Use 0 if you sell direct</small></label><input type="number" inputmode="decimal" id="dist" value="25" min="0" max="90" step="any"></div>
+<div class="f" id="w-cost"><label for="cost">Cost to make one ($)</label><input type="number" inputmode="decimal" id="cost" value="1.45" min="0" step="any"></div>
+<div class="f" id="w-freight"><label for="freight">Freight per unit ($)</label><input type="number" inputmode="decimal" id="freight" value="0.15" min="0" step="any"></div>
+<div class="f" id="w-units"><label for="units">Units a year</label><input type="number" inputmode="decimal" id="units" value="60000" min="1" step="any"></div></fieldset>
+<fieldset><legend>Promotions</legend><div class="f" id="w-depth"><label for="depth">Discount off shelf price (%)</label><input type="number" inputmode="decimal" id="depth" value="20" min="0" max="100" step="any"></div>
+<div class="f" id="w-onpromo"><label for="onpromo">Units sold on promotion (%)<small>Not weeks. Sale weeks sell more</small></label><input type="number" inputmode="decimal" id="onpromo" value="30" min="0" max="100" step="any"></div>
+<div class="f" id="w-share"><label for="share">Share of the discount you fund (%)</label><input type="number" inputmode="decimal" id="share" value="100" min="0" max="100" step="any"></div></fieldset>
+<fieldset><legend>Deductions and one-offs</legend><div class="f" id="w-mcb"><label for="mcb">Manufacturer chargebacks (% of list)</label><input type="number" inputmode="decimal" id="mcb" value="4" min="0" max="100" step="any"></div>
+<div class="f" id="w-charge"><label for="charge">Spoilage, shorts and fines (% of list)</label><input type="number" inputmode="decimal" id="charge" value="3" min="0" max="100" step="any"></div>
+<div class="f" id="w-fixed"><label for="fixed">Slotting, free fill and shows ($ a year)</label><input type="number" inputmode="decimal" id="fixed" value="9000" min="0" step="any"></div>
+<div class="f" id="w-broker"><label for="broker">Broker (% of invoiced sales)</label><input type="number" inputmode="decimal" id="broker" value="5" min="0" max="50" step="any"></div>
+<div class="f" id="w-goal"><label for="goal">Margin you want on net sales (%)</label><input type="number" inputmode="decimal" id="goal" value="30" min="0" max="80" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What counts as trade spend</h2>
+<p>It’s money you give the trade so your product gets sold: promotions, chargebacks, slotting, free fill, ads in the retailer’s flyer, spoilage credits. Retailer and distributor margins aren’t trade spend. They’re built into the price chain before your list price exists.</p>
+<p>Finance firm Eightx puts it at 15% to 25% of gross sales for grocery brands, with established ones clustering around 18% to 20%. We measure it against your list price, which is the same idea.</p>
+<h2>Why promotions cost more than they look</h2>
+<p>You fund a discount on the shelf price, but you only earned the list price. Take 20% off a $5.99 item. That’s $1.20 per promoted unit. Your list price here is $2.92, so you’ve handed over 41% of what you were paid, not 20%.</p>
+<div class="scroll"><table class="lt"><caption>Same product, more of it sold on promotion</caption><thead><tr><th scope="col">Units sold on promotion</th><th scope="col" class="n">Trade spend</th><th scope="col" class="n">You keep per unit</th></tr></thead><tbody><tr><th scope="row">0%</th><td class="n">12.1%</td><td class="n">$0.83</td></tr><tr><th scope="row">15%</th><td class="n">18.3%</td><td class="n">$0.65</td></tr><tr><th scope="row">30%</th><td class="n">24.4%</td><td class="n">$0.47</td></tr><tr><th scope="row">50%</th><td class="n">32.6%</td><td class="n">$0.23</td></tr></tbody></table></div>
+<h2>Reading a distributor deduction</h2>
+<p>A manufacturer chargeback, or MCB, covers the gap when a store buys at your promo price. It should match a promotion you agreed to, in weeks you agreed to. Shorts and spoilage should match a delivery. Keep the proof, because deductions with no backup are the ones you can win back.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Are the default margins typical?</summary><p>They’re examples for a small natural brand. Published figures run lower for big national brands: about 13% for a large distributor and 22% to 30% for center-store packaged food. Small brands usually pay more, so put in the numbers from your own agreements.</p></details><details><summary>Do retailers fund any of the discount?</summary><p>Sometimes they take a lower margin during the promotion. If they do, bring down the share you fund. Get it in writing, since the default is that you pay for all of it.</p></details><details><summary>How do I lower trade spend without losing the shelf?</summary><p>Fewer, deeper promotions often beat constant shallow ones, because shoppers stop noticing a permanent sale. Fixing case packs and labels also removes a surprising number of shortage and handling fines.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://eightx.co/blog/cpg-retail-distribution-margins" rel="noopener" target="_blank">Eightx: US distribution margins and trade spend benchmarks</a></li><li><a href="https://eightx.co/blog/cpg-slotting-fees-cost" rel="noopener" target="_blank">Eightx: slotting costs</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">Starting percentages are examples, not industry averages.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Earn a price you don’t have to discount</h2><p class="lead">If your pack looks like the $4 one, shoppers expect $4. We design packs that hold a higher price.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/cpg-velocity-calculator"><h3>CPG velocity calculator</h3><p>Units per store per week, and how long slotting and free fill take to pay back.</p></a><a class="card" href="../tools/margin-chain-calculator"><h3>Distributor and retailer margin calculator</h3><p>Work back from shelf price to see what each middleman takes and what reaches you.</p></a><a class="card" href="../tools/faire-wholesale-calculator"><h3>Faire wholesale calculator</h3><p>What Faire takes on a first order, a reorder and a Faire Direct order.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[{id:"srp",type:"number",min:0},{id:"ret",type:"number",min:0,max:90},{id:"dist",type:"number",min:0,max:90},{id:"cost",type:"number",min:0},{id:"freight",type:"number",min:0},{id:"units",type:"number",min:1},{id:"depth",type:"number",min:0,max:100},{id:"onpromo",type:"number",min:0,max:100},{id:"share",type:"number",min:0,max:100},{id:"mcb",type:"number",min:0,max:100},{id:"charge",type:"number",min:0,max:100},{id:"fixed",type:"number",min:0},{id:"broker",type:"number",min:0,max:50},{id:"goal",type:"number",min:0,max:80}],compute:function compute(v, h) {
+  const calc = srp => {
+    const shop = srp * (1 - v.ret / 100), list = shop * (1 - v.dist / 100);
+    const promo = srp * v.depth / 100 * v.onpromo / 100 * v.share / 100, mcb = list * v.mcb / 100, spoil = list * v.charge / 100, one = v.units ? v.fixed / v.units : 0, broker = (list - mcb) * v.broker / 100, trade = promo + mcb + spoil + one;
+    return { shop, list, promo, mcb, spoil, one, broker, trade, net: list - trade, profit: list - trade - broker - v.cost - v.freight };
+  };
+  const x = calc(v.srp), pc = x.list ? x.trade / x.list * 100 : 0, m = x.net > 0 ? x.profit / x.net * 100 : 0;
+  let lo = 0, hi = 1000; for (let i = 0; i < 60; i++) { const c = (lo + hi) / 2, y = calc(c); (y.net > 0 && y.profit / y.net * 100 >= v.goal) ? hi = c : lo = c; } const need = hi < 999 ? Math.ceil(hi * 100) / 100 : 0;
+  return {
+    headline: [{ label: 'You keep per unit', value: h.money(x.profit), bad: x.profit < 0 }, { label: 'Trade spend', value: h.pct(pc), bad: pc > 25 }],
+    stats: [{ label: 'Your list price', value: h.money(x.list) }, { label: 'Net price after trade', value: h.money(x.net) }, { label: 'Margin on net sales', value: h.pct(m) }, { label: `Shelf price for ${h.num(v.goal)}% margin`, value: need ? h.money(need) : 'Not possible' }],
+    verdict: x.profit < 0 ? { tone: 'bad', text: `You lose ${h.money(-x.profit)} on every unit. More stores would make it worse.` } : pc > 25 ? { tone: 'mid', text: 'Trade spend is above the 15% to 25% range that’s common in grocery. Look at how many weeks you’re on sale.' } : m < v.goal ? { tone: 'mid', text: `You’re below your goal. ${x.promo > x.mcb + x.spoil ? 'Promotions are the biggest leak, so shorten them before you raise the price.' : 'Check deductions line by line. Some of them are usually disputable.'}` } : { text: 'The price structure works. You can afford to open more stores.' },
+    bars: { title: 'Where the shelf price goes', items: [{ label: 'Retailer', value: v.srp - x.shop }, { label: 'Distributor', value: x.shop - x.list }, { label: 'Promotions', value: x.promo }, { label: 'Chargebacks and other trade', value: x.mcb + x.spoil + x.one }, { label: 'Broker', value: x.broker }, { label: 'Making and moving it', value: v.cost + v.freight }, { label: 'You', value: Math.max(0, x.profit), keep: true }] },
+    rows: [['Shelf price', h.money(v.srp)], ['Retailer pays', h.money(x.shop)], ['Distributor pays you (list)', h.money(x.list)], ['Promotions you fund', h.money(-x.promo)], ['Manufacturer chargebacks', h.money(-x.mcb)], ['Spoilage, shorts and fines', h.money(-x.spoil)], ['Slotting and free fill, spread', h.money(-x.one)], ['Net price', h.money(x.net), 1], ['Broker', h.money(-x.broker)], ['Cost to make', h.money(-v.cost)], ['Freight', h.money(-v.freight)], ['You keep', h.money(x.profit), 1], ['Trade budget for the year', h.money(x.trade * v.units, null, 0)]],
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packaging Colour Contrast Checker for Label Text</title>
+<meta name="description" content="Check text against your pack colour before you print. See the contrast ratio, a small-print preview, the kraft board effect and the nearest shade that passes.">
+<link rel="canonical" href="https://mrpentool.com/tools/pack-colour-contrast-checker">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Packaging Colour Contrast Checker for Label Text">
+<meta property="og:description" content="Check text against your pack colour before you print. See the contrast ratio, a small-print preview, the kraft board effect and the nearest shade that passes.">
+<meta property="og:url" content="https://mrpentool.com/tools/pack-colour-contrast-checker">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}.cc-p{border:3px solid #000;padding:20px;margin-top:14px}.cc-p strong{font-size:30px;font-weight:800;line-height:1.1;display:block;margin-bottom:10px}.cc-p p{margin:0 0 8px;line-height:1.35;font-weight:500}.cc-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:14px}.cc-s{border:3px solid #000;padding:16px}.cc-s b{display:block;font-size:20px}.cc-s span{font-size:14px;font-weight:700}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Pack colour contrast checker","url":"https://mrpentool.com/tools/pack-colour-contrast-checker","description":"Check text against your pack colour before you print. See the contrast ratio, a small-print preview, the kraft board effect and the nearest shade that passes.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Pack colour contrast checker","item":"https://mrpentool.com/tools/pack-colour-contrast-checker"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My colour is a Pantone. How do I check it?","acceptedAnswer":{"@type":"Answer","text":"Use the screen value your design program shows for that Pantone. It’s close enough to catch a bad pair. Metallic and fluorescent inks can’t be judged on screen at all, so ask for a printed drawdown."}},{"@type":"Question","name":"Why does red on black fail when both colours are so strong?","acceptedAnswer":{"@type":"Answer","text":"Strong isn’t the same as bright. Red is dark to the eye, so red on black has little difference in brightness. Your eye reads text by light and dark first and by colour second."}},{"@type":"Question","name":"Does gloss or matte finish matter?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gloss film throws reflections over small text under shop lights. If the back panel must be dark, a matte finish there makes a bigger difference than another point of contrast."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero "><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pack sizes and print</p>
+<h1>Pack colour <span class="box">contrast checker.</span></h1><p class="sub">Pick your pack colour and your text colour. You’ll see if the ingredients list will be readable, and the closest shade that fixes it if not.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Colours</legend><div class="f" id="w-bg"><label for="bg">Pack colour</label><input type="color" id="bg" value="#f33fab"></div>
+<div class="f" id="w-text"><label for="text">Text colour</label><input type="color" id="text" value="#ffffff"></div></fieldset>
+<fieldset><legend>Printing</legend><div class="f full" id="w-base"><label for="base">Printed on</label><select id="base"><option value="white" selected>White board, white film or a white ink base</option><option value="kraft">Brown kraft with no white ink underneath</option></select></div>
+<div class="f" id="w-pt"><label for="pt">Your smallest text (pt)</label><input type="number" inputmode="decimal" id="pt" value="7" min="3" max="72" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What contrast does small print need?</h2>
+<p>There’s no print law with a number in it. EU food rules, for example, say mandatory text must be clearly legible and leave it there. So we borrow the web’s standard, which does have numbers: 4.5 to 1 for normal text and 3 to 1 for large text. Below 6 pt we ask for 7 to 1. That stricter line is our own, because ink spreads and thin strokes fill in.</p>
+<p>The default above is our own brand pink with white text. It scores 3.43 to 1. Lovely for a big brand name, not good enough for an ingredients list. On a pack in that colour, we’d set the small print in near-black, or move it to a white panel.</p>
+<h2>Kraft board changes everything</h2>
+<p>Ink is see-through. On white board a dark green like #166534 scores 7.13 to 1 against the board. Print the same green straight on brown kraft and it drops to 4.97, because the board itself is darker and the green picks up the brown. Bright colours suffer more. Our pink goes from 3.43 to 2.41.</p>
+<p>White text on kraft needs an actual white ink. Leave it out of the print file and your white words turn into bare brown board. The kraft setting here uses one mid-brown sample, so check your own board too.</p>
+<h2>How the ratio is worked out</h2>
+<p>Each colour gets a brightness from 0 (black) to 1 (white). Green counts most, then red, then blue, the way eyes work. Add 0.05 to both and divide the lighter by the darker. Black on white gives 1.05 ÷ 0.05, which is 21, the highest score there is.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>My colour is a Pantone. How do I check it?</summary><p>Use the screen value your design program shows for that Pantone. It’s close enough to catch a bad pair. Metallic and fluorescent inks can’t be judged on screen at all, so ask for a printed drawdown.</p></details><details><summary>Why does red on black fail when both colours are so strong?</summary><p>Strong isn’t the same as bright. Red is dark to the eye, so red on black has little difference in brightness. Your eye reads text by light and dark first and by colour second.</p></details><details><summary>Does gloss or matte finish matter?</summary><p>Yes. Gloss film throws reflections over small text under shop lights. If the back panel must be dark, a matte finish there makes a bigger difference than another point of contrast.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener" target="_blank">W3C: contrast minimum and how it’s calculated</a></li><li><a href="https://www.legislation.gov.uk/eur/2011/1169/article/13/data.html" rel="noopener" target="_blank">EU food information law, Article 13 on legibility</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Colour that works in ink, not only on screen</h2><p class="lead">We pick pack colours with the print process in mind, then check them on real proofs.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/packaging-type-size-calculator"><h3>Label font size calculator</h3><p>Points to millimetres, plus the smallest legal text size for your pack in India, the EU, UK and US.</p></a><a class="card" href="../tools/thumbnail-test"><h3>Pack thumbnail test</h3><p>See your pack at the tiny size shoppers see it, with a squint test and a grey test.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a><a class="card" href="../tools/label-size-calculator"><h3>Label size calculator</h3><p>Wrap label size for jars, bottles and cans, including the curved shape a tapered tub needs.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"bg",type:"color"},{id:"text",type:"color"},{id:"base",type:"select"},{id:"pt",type:"number",min:3,max:72}],compute:function compute(v, h) {
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), hex = a => '#' + a.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
+  const lin = x => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }, un = l => 255 * (l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055);
+  const kraft = [193, 154, 107].map(lin), on = a => v.base === 'kraft' ? a.map((x, i) => un(lin(x) * kraft[i])) : a;
+  const lum = a => { const l = a.map(lin); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }, ratio = (a, b) => { const x = lum(on(a)), y = lum(on(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const T = rgb(v.text), B = rgb(v.bg), r = ratio(T, B), R = x => (Math.floor(x * 100 + 1e-9) / 100).toFixed(2), black = ratio([0, 0, 0], B), white = ratio([255, 255, 255], B);
+  // step the text colour towards black or white until it passes
+  const goal = v.pt < 6 ? 7 : 4.5, fix = end => { for (let i = 0; i <= 100; i++) { const c = T.map(x => x + (end - x) * i / 100), q = rgb(hex(c)); if (ratio(q, B) >= goal) return { c: hex(c), r: ratio(q, B), i }; } return null; };
+  const fixB = end => { for (let i = 0; i <= 100; i++) { const c = rgb(hex(B.map(x => x + (end - x) * i / 100))); if (ratio(T, c) >= goal) return { c: hex(c), r: ratio(T, c), i }; } return null; };
+  const packs = [fixB(0), fixB(255)].filter(Boolean).sort((a, b) => a.i - b.i)[0];
+  const cand = [fix(0), fix(255)].filter(Boolean).sort((a, b) => a.i - b.i), sw = (c, t, l) => `<div class="cc-s" style="background:${hex(on(B))};color:${hex(on(rgb(c)))}"><b>${l}</b><span>${h.esc(c.toUpperCase())}, ${R(t)} to 1</span></div>`;
+  const verdict = r < 3 ? { tone: 'bad', text: 'Too close. Don’t use this pair for any words a shopper needs, not even big ones.' } : r < 4.5 ? { tone: 'mid', text: 'Fine for a large brand name or headline. Too weak for ingredients, dates or directions.' } : r < 7 && v.pt < 6 ? { tone: 'mid', text: 'It passes the usual line, but at this tiny size ink spread will eat into it. Aim for 7 to 1 under 6 pt.' } : { text: 'Clear enough for small print on this pack.' };
+  const pack2 = packs ? `<div class="cc-s" style="background:${hex(on(rgb(packs.c)))};color:${hex(on(T))}"><b>Change the pack</b><span>${packs.c.toUpperCase()}, ${R(packs.r)} to 1</span></div>` : '';
+  const eg = 'Ingredients: rolled oats (62%), almonds, jaggery, cocoa. Contains nuts. Best before: see base.';
+  return {
+    headline: [{ label: 'Contrast', value: `${R(r)} to 1`, bad: r < 3 }, { label: 'Small print', value: r >= goal ? 'Pass' : 'Too weak' }],
+    stats: [{ label: 'Black text on this colour', value: `${R(black)} to 1` }, { label: 'White text on this colour', value: v.base === 'kraft' ? 'Needs white ink' : `${R(white)} to 1` }, { label: 'What small print needs here', value: `${goal} to 1` }],
+    verdict,
+    html: `<div class="card"><h2>How it looks</h2><div class="cc-p" style="background:${hex(on(B))};color:${hex(on(T))}"><strong>Almond Granola</strong><p style="font-size:10pt">${eg}</p><p style="font-size:7pt">${eg}</p><p style="font-size:5pt">${eg}</p></div><p class="note" style="margin-top:12px">Small text here is 10, 7 and 5 pt. Screens differ, so print it at 100% for the real thing.</p></div>${r < goal ? cand.length || packs ? `<div class="card"><h2>Closest colours that pass</h2><div class="cc-g">${cand.map(c => sw(c.c, c.r, c === cand[0] ? 'Change the text' : 'Or this text')).join('')}${pack2}</div></div>` : `<div class="card"><p class="verdict bad" style="margin:0">No shade reaches ${goal} to 1 on this background. Lighten or darken the background, or put small print in a white panel.</p></div>` : ''}`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legal Metrology Font Size Calculator for Labels (mm, pt)</title>
+<meta name="description" content="Find the minimum height for net quantity, MRP and dates on an Indian pack from its panel size, in mm and points. Covers FSSAI text and the veg logo too.">
+<link rel="canonical" href="https://mrpentool.com/tools/legal-metrology-font-size-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Legal Metrology Font Size Calculator for Labels (mm, pt)">
+<meta property="og:description" content="Find the minimum height for net quantity, MRP and dates on an Indian pack from its panel size, in mm and points. Covers FSSAI text and the veg logo too.">
+<meta property="og:url" content="https://mrpentool.com/tools/legal-metrology-font-size-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Label font size calculator (India)","url":"https://mrpentool.com/tools/legal-metrology-font-size-calculator","description":"Find the minimum height for net quantity, MRP and dates on an Indian pack from its panel size, in mm and points. Covers FSSAI text and the veg logo too.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Label font size calculator (India)","item":"https://mrpentool.com/tools/legal-metrology-font-size-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the height of the letters the same as the point size?","acceptedAnswer":{"@type":"Answer","text":"No, and this is where most labels go wrong. A 7 pt digit is only about 1.75 mm tall, because point size includes space above and below. Measure the digit itself."}},{"@type":"Question","name":"Does the whole MRP line have to be this tall?","acceptedAnswer":{"@type":"Answer","text":"The Consumer Affairs FAQs say the size rule applies to the MRP figure, not to “MRP Rs.” or “inclusive of all taxes”. Those can be smaller, though they still have to be readable."}},{"@type":"Question","name":"Which panel do I measure on a pouch with a front and a back?","acceptedAnswer":{"@type":"Answer","text":"Use the panel that carries the declarations. For a rectangular pack that’s height times width of the side you’re using. If the information sits on the back, measure the back."}},{"@type":"Question","name":"Can I use a condensed font to fit more?","acceptedAnswer":{"@type":"Answer","text":"Up to a point. Each letter and digit has to be at least a third as wide as it is tall. The number 1 and the letters i, I and l are let off."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero "><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Labels and rules</p>
+<h1>Label font size <span class="box">calculator.</span></h1><p class="sub">Measure your pack. You’ll get the smallest text the law allows for MRP, net quantity and dates, converted to the point size your design software wants.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your pack</legend><div class="f full" id="w-shape"><label for="shape">Shape</label><select id="shape"><option value="box" selected>Box, pouch or flat label</option><option value="round">Bottle, jar, can or tube</option><option value="odd">Odd shape</option></select></div>
+<div class="f" id="w-hgt"><label for="hgt">Height of the panel (mm)<small>Leave out the neck, shoulder, lid and base</small></label><input type="number" inputmode="decimal" id="hgt" value="180" min="0" step="any"></div>
+<div class="f" id="w-w"><label for="w">Width of the panel (mm)</label><input type="number" inputmode="decimal" id="w" value="130" min="0" step="any"></div>
+<div class="f" id="w-dia"><label for="dia">Diameter (mm)</label><input type="number" inputmode="decimal" id="dia" value="70" min="0" step="any"></div>
+<div class="f" id="w-area"><label for="area">Total outside surface (sq cm)</label><input type="number" inputmode="decimal" id="area" value="400" min="0" step="any"></div></fieldset>
+<fieldset><legend>How it’s made</legend><div class="f full" id="w-how"><label for="how">The text is</label><select id="how"><option value="print" selected>Printed on the pack or label</option><option value="mould">Blown, formed or moulded into the container</option></select></div>
+<div class="f full" id="w-food"><label for="food">What’s inside</label><select id="food"><option value="yes" selected>Food or drink (FSSAI rules apply too)</option><option value="no">Something else</option></select></div>
+<div class="f" id="w-cap"><label for="cap">Digit height of your font (% of point size)<small>About 70% to 73% for most plain fonts</small></label><input type="number" inputmode="decimal" id="cap" value="71" min="40" max="100" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>Minimum font size for labels in India</h2>
+<p>The size depends on the area of your main panel, not on the weight of the pack. Plenty of older guides still show a table by grams. The rules now go by area:</p>
+<div class="scroll"><table class="lt"><thead><tr><th scope="col">Main panel area</th><th scope="col">Printed text</th><th scope="col">Moulded text</th><th scope="col">Point size, printed</th></tr></thead><tbody><tr><th scope="row">Up to 50 sq cm</th><td>1 mm</td><td>2 mm</td><td>4 pt</td></tr><tr><th scope="row">Over 50, up to 100</th><td>1.5 mm</td><td>3 mm</td><td>6 pt</td></tr><tr><th scope="row">Over 100, up to 500</th><td>2.5 mm</td><td>4 mm</td><td>10 pt</td></tr><tr><th scope="row">Over 500, up to 2,500</th><td>4 mm</td><td>6 mm</td><td>16 pt</td></tr><tr><th scope="row">Over 2,500</th><td>6 mm</td><td>6 mm</td><td>24 pt</td></tr></tbody></table></div>
+<p>The last column assumes digits that are 71% of the point size, which suits most plain fonts.</p>
+<h2>How to measure the panel</h2>
+<ul class="dots"><li>Box or pouch: height × width of the panel you’re using.</li><li>Bottle, jar or can: 40% of height × circumference.</li><li>Anything else: 40% of the total surface.</li></ul>
+<p>A jar 100 mm tall and 70 mm across has a circumference of 219.9 mm. That’s 219.9 sq cm of wall, and 40% of it is 88 sq cm. So the price and net quantity need 1.5 mm digits.</p>
+<h2>Food packs have a second table</h2>
+<p>FSSAI sets its own heights for text it asks for, like ingredients and nutrition. For net quantity, price, dates and consumer care it sends you back to Legal Metrology. On a 234 sq cm pouch that means 2.5 mm for the price and 2 mm for the ingredients.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Is the height of the letters the same as the point size?</summary><p>No, and this is where most labels go wrong. A 7 pt digit is only about 1.75 mm tall, because point size includes space above and below. Measure the digit itself.</p></details><details><summary>Does the whole MRP line have to be this tall?</summary><p>The Consumer Affairs FAQs say the size rule applies to the MRP figure, not to “MRP Rs.” or “inclusive of all taxes”. Those can be smaller, though they still have to be readable.</p></details><details><summary>Which panel do I measure on a pouch with a front and a back?</summary><p>Use the panel that carries the declarations. For a rectangular pack that’s height times width of the side you’re using. If the information sits on the back, measure the back.</p></details><details><summary>Can I use a condensed font to fit more?</summary><p>Up to a point. Each letter and digit has to be at least a third as wide as it is tall. The number 1 and the letters i, I and l are let off.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.khaitanco.com/sites/default/files/2026-03/Legal%20Metrology%20%28Packaged%20Commodities%29%20Rules%202011.pdf" rel="noopener" target="_blank">Legal Metrology (Packaged Commodities) Rules 2011, rule 7 (Khaitan &amp; Co copy, to February 2026)</a></li><li><a href="https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf" rel="noopener" target="_blank">FSSAI: Labelling and Display Regulations compendium, 4 December 2026</a></li><li><a href="https://taxguru.in/company-law/lmpc-labelling-rule-7-font-size-pdp-calculation-compliance.html" rel="noopener" target="_blank">TaxGuru: rule 7 sizes and panel area explained</a></li><li><a href="https://taxguru.in/corporate-law/faqs-legal-metrology-packaged-commodities-rules-2011.html" rel="noopener" target="_blank">Consumer Affairs FAQs, reproduced by TaxGuru</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">Medical devices follow their own rules. Some FSSAI declarations need larger text, usually 3 mm. The FSSAI compendium marks many amendments as effective from 1 July 2027.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Small text that still looks good</h2><p class="lead">We lay out the legal panel first, then design around it. That’s how a label passes and still looks calm.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/unit-sale-price-calculator"><h3>Unit sale price (USP) calculator</h3><p>Type MRP and net quantity. Get the exact USP line to print, or find out you don’t need one.</p></a><a class="card" href="../tools/label-requirement-checker"><h3>FSSAI label checker</h3><p>Everything an Indian pack must say, as a checklist.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 57 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"shape",type:"select"},{id:"hgt",type:"number",min:0,show:v => v.shape !== 'odd'},{id:"w",type:"number",min:0,show:v => v.shape === 'box'},{id:"dia",type:"number",min:0,show:v => v.shape === 'round'},{id:"area",type:"number",min:0,show:v => v.shape === 'odd'},{id:"how",type:"select"},{id:"food",type:"select"},{id:"cap",type:"number",min:40,max:100}],compute:function compute(v, h) {
+    const A = v.shape === 'box' ? v.hgt * v.w / 100 : v.shape === 'round' ? .4 * v.hgt * Math.PI * v.dia / 100 : .4 * v.area, md = v.how === 'mould' ? 1 : 0;
+    const pick = (T, a) => T.find(r => a <= r[0]) || T[T.length - 1];
+    const LM = [[50, 1, 2], [100, 1.5, 3], [500, 2.5, 4], [2500, 4, 6], [Infinity, 6, 6]], FS = [[200, 1, 2], [500, 2, 4], [2500, 3, 5], [Infinity, 6, 8]], VG = [[100, 6, 3, 2.5], [500, 8, 4, 3.5], [2500, 12, 6, 5], [Infinity, 16, 8, 7]];
+    const lm = pick(LM, A)[1 + md], fs = pick(FS, A)[1 + md], vg = pick(VG, A), food = v.food === 'yes';
+    const pt = mm => Math.ceil(mm * 72 / 25.4 / (v.cap / 100) * 10 - 1e-6) / 10, mm = x => h.num(x, 2) + ' mm';
+    const next = LM.find(r => r[0] > A && r[0] !== Infinity), near = next && A > next[0] * .9 && A > 0;
+    const line = (txt, x) => '<div style="font-weight:700;color:#000;line-height:1.35;white-space:nowrap;font-size:' + (x / (v.cap / 100)).toFixed(2) + 'mm">' + txt + '</div>';
+    return {
+      raw: { A, lm, fs, pt: pt(lm) },
+      headline: [{ label: 'MRP, net quantity, dates', value: mm(lm) }, { label: 'Set your type to at least', value: h.num(pt(lm), 1) + ' pt' }],
+      stats: [{ label: 'Main panel area', value: h.num(A, 1) + ' sq cm' }, { label: 'Narrowest letter allowed', value: mm(Math.round(lm / 3 * 100) / 100) }].concat(food ? [{ label: 'Other FSSAI text', value: mm(fs) + ' (' + h.num(pt(fs), 1) + ' pt)' }, { label: 'Veg or non-veg square', value: mm(vg[1]) + ' a side' }] : []),
+      verdict: near ? { tone: 'mid', text: 'You’re just under the ' + h.num(next[0]) + ' sq cm step. If the pack grows a little, the text has to grow too, so design for the next size now.' } : { text: 'Your panel is ' + h.num(A, 1) + ' sq cm. Anything smaller than ' + mm(lm) + ' for the price or net quantity breaks the rule.' },
+      rowsTitle: 'Your sizes',
+      rows: [['Net quantity, MRP, dates, consumer care', mm(lm) + ' / ' + h.num(pt(lm), 1) + ' pt']].concat(food ? [['Ingredients, nutrition, licence number', mm(fs) + ' / ' + h.num(pt(fs), 1) + ' pt'], ['Veg symbol: circle inside the square', mm(vg[2]) + ' across'], ['Non-veg symbol: triangle side', mm(vg[3])]] : [], [['Letter width', 'At least one third of its height']]),
+      html: '<div class="card"><h2>Roughly what that looks like</h2><div style="border:3px solid #000;background:#fff;padding:14px;margin-top:12px;overflow:hidden">' + line('Net Qty: 250 g', lm) + line('MRP ₹120.00', lm) + (food ? line('Ingredients: rice flour, edible oil, salt', fs) : '') + '</div><p class="note" style="margin-top:12px">Screens don’t show true millimetres. Print a proof at 100% and measure a digit with a ruler.</p></div>',
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

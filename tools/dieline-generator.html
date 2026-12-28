@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Dieline Generator: Tuck Boxes and Sleeves in SVG</title>
+<meta name="description" content="Make a tuck end box or sleeve dieline from length, width, height and board thickness. Download true-size SVG or PDF with cut, crease and bleed layers.">
+<link rel="canonical" href="https://mrpentool.com/tools/dieline-generator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Free Dieline Generator: Tuck Boxes and Sleeves in SVG">
+<meta property="og:description" content="Make a tuck end box or sleeve dieline from length, width, height and board thickness. Download true-size SVG or PDF with cut, crease and bleed layers.">
+<meta property="og:url" content="https://mrpentool.com/tools/dieline-generator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Dieline generator","url":"https://mrpentool.com/tools/dieline-generator","description":"Make a tuck end box or sleeve dieline from length, width, height and board thickness. Download true-size SVG or PDF with cut, crease and bleed layers.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Dieline generator","item":"https://mrpentool.com/tools/dieline-generator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I enter the inside or outside size of the box?","acceptedAnswer":{"@type":"Answer","text":"Inside. Measure your product at its widest points, then add a little room, about 1 to 2 mm each way for a bottle or jar. The result shows the outside size too, which you’ll need for shipping cases."}},{"@type":"Question","name":"Which way should the board grain run?","acceptedAnswer":{"@type":"Answer","text":"For a tall tuck carton the grain normally runs across the panels, around the box, so the walls stay stiff and don’t bow. Tell the printer which way you want it, because changing it changes how many cartons fit on a sheet."}},{"@type":"Question","name":"Can a printer cut straight from this file?","acceptedAnswer":{"@type":"Answer","text":"Treat it as a working template. Every die maker has their own allowances for board, crease width and gluing machine, and they’ll usually redraw it. What this saves you is the back and forth before that, since your artwork and quote both start from a sensible size."}},{"@type":"Question","name":"Does it do mailer boxes or auto-lock bottoms?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Corrugated mailers and crash-lock bases need allowances that depend on the flute and the gluing line, so a rough version would do more harm than good."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pack sizes and print</p>
+<h1>Free dieline <span class="box">generator.</span></h1><p class="sub">Give it the size of the thing going inside. You’ll get a flat carton drawing at real size, with cut, crease, bleed and safe areas on separate layers.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Box</legend><div class="f full" id="w-style"><label for="style">Box style</label><select id="style"><option value="rte" selected>Reverse tuck end carton</option><option value="ste">Straight tuck end carton</option><option value="sleeve">Open sleeve</option></select></div>
+<div class="f" id="w-L"><label for="L">Length inside (mm)<small>Left to right across the front</small></label><input type="number" inputmode="decimal" id="L" value="60" min="10" max="600" step="any"></div>
+<div class="f" id="w-W"><label for="W">Width inside (mm)<small>Front to back</small></label><input type="number" inputmode="decimal" id="W" value="40" min="5" max="400" step="any"></div>
+<div class="f" id="w-H"><label for="H">Height inside (mm)</label><input type="number" inputmode="decimal" id="H" value="120" min="10" max="800" step="any"></div></fieldset>
+<fieldset><legend>Board and flaps</legend><div class="f" id="w-t"><label for="t">Board thickness (mm)<small>Ask your printer. Often 0.3 to 0.6 for cartons</small></label><input type="number" inputmode="decimal" id="t" value="0.4" min="0.1" max="3" step="0.05"></div>
+<div class="f" id="w-G"><label for="G">Glue flap (mm)</label><input type="number" inputmode="decimal" id="G" value="15" min="6" max="40" step="any"></div>
+<div class="f" id="w-K"><label for="K">Tuck flap (mm)</label><input type="number" inputmode="decimal" id="K" value="15" min="5" max="40" step="any"></div>
+<label class="f chk" id="w-slits"><input type="checkbox" id="slits" checked><span>Slit locks on the tuck<small>Small cuts that stop the lid popping open</small></span></label>
+<label class="f chk" id="w-notch"><input type="checkbox" id="notch"><span>Thumb notch<small>A half-moon that makes the lid easier to open</small></span></label></fieldset>
+<fieldset><legend>Print</legend><div class="f" id="w-bleed"><label for="bleed">Bleed (mm)</label><input type="number" inputmode="decimal" id="bleed" value="3" min="0" max="10" step="any"></div>
+<div class="f" id="w-safe"><label for="safe">Keep text this far from folds (mm)</label><input type="number" inputmode="decimal" id="safe" value="3" min="0" max="20" step="any"></div>
+<div class="f" id="w-sw"><label for="sw">Press sheet width (mm)</label><input type="number" inputmode="decimal" id="sw" value="1020" min="100" max="2000" step="any"></div>
+<div class="f" id="w-sh"><label for="sh">Press sheet height (mm)</label><input type="number" inputmode="decimal" id="sh" value="720" min="100" max="2000" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>What this dieline gets right that a plain net doesn’t</h2>
+<p>Board has thickness, and a flat net drawn as if it didn’t will fight you at the gluing stage. So each wrap-around panel here is your inside size plus one board thickness. The last side panel is trimmed by at least 0.5 mm so its raw edge doesn’t peek out past the corner. The dust flaps hinge one board thickness lower than the lid, because the lid has to lie on top of them.</p>
+<p>Take the default 60 × 40 × 120 mm carton in 0.4 mm board. The four panels are 60.4, 40.4, 60.4 and 39.9 mm wide. Add a 15 mm glue flap and the flat is 216.1 mm across. Going up, it’s 121.2 mm of body plus a 40 mm lid and a 15 mm tuck at each end, so 231.2 mm.</p>
+<h2>Reverse tuck or straight tuck</h2>
+<p>On a reverse tuck carton the top lid hinges on the back and the bottom one hinges on the front. Flaps from neighbouring cartons can slot past each other on the press sheet, which can save board. On a straight tuck carton both lids hinge on the front and tuck in behind the back panel, so the front face shows no raw edge at either end. That’s the one to pick for perfume, skincare or anything photographed from the front.</p>
+<p>The sheet count here is a plain grid and doesn’t slot flaps together, so your printer will often beat it.</p>
+<h2>From download to a box in your hand</h2>
+<ol><li>Open the SVG in Illustrator, Affinity or Inkscape and measure the 50 mm line at the bottom. If it isn’t 50 mm, your program scaled the file.</li><li>Print it at 100%, cut, fold and put the real product in. Paper will do for the first try.</li><li>Ask the printer for a white sample in the actual board.</li><li>Put artwork under the lines, carry colour out to the pink bleed, and leave the glue flap free of ink and varnish.</li></ol>
+<p>The bleed is one shape with a thick outline. If your printer wants a hard edge, use Outline Stroke on it. In the PDF, cut and crease are spot colours called CutContour and Crease.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Do I enter the inside or outside size of the box?</summary><p>Inside. Measure your product at its widest points, then add a little room, about 1 to 2 mm each way for a bottle or jar. The result shows the outside size too, which you’ll need for shipping cases.</p></details><details><summary>Which way should the board grain run?</summary><p>For a tall tuck carton the grain normally runs across the panels, around the box, so the walls stay stiff and don’t bow. Tell the printer which way you want it, because changing it changes how many cartons fit on a sheet.</p></details><details><summary>Can a printer cut straight from this file?</summary><p>Treat it as a working template. Every die maker has their own allowances for board, crease width and gluing machine, and they’ll usually redraw it. What this saves you is the back and forth before that, since your artwork and quote both start from a sensible size.</p></details><details><summary>Does it do mailer boxes or auto-lock bottoms?</summary><p>Not yet. Corrugated mailers and crash-lock bases need allowances that depend on the flute and the gluing line, so a rough version would do more harm than good.</p></details></div>
+
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Got the box, need the design</h2><p class="lead">We draw the structure and the artwork together, so the carton looks right flat, folded and on a shelf.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/label-size-calculator"><h3>Label size calculator</h3><p>Wrap label size for jars, bottles and cans, including the curved shape a tapered tub needs.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a><a class="card" href="../tools/image-print-size-checker"><h3>Image print size checker</h3><p>Check if a photo is sharp enough to print on your pack, and how big it can go.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"style",type:"select"},{id:"L",type:"number",min:10,max:600},{id:"W",type:"number",min:5,max:400},{id:"H",type:"number",min:10,max:800},{id:"t",type:"number",min:0.1,max:3},{id:"G",type:"number",min:6,max:40},{id:"K",type:"number",min:5,max:40,show:v => v.style !== 'sleeve'},{id:"slits",type:"check",show:v => v.style !== 'sleeve'},{id:"notch",type:"check",show:v => v.style !== 'sleeve'},{id:"bleed",type:"number",min:0,max:10},{id:"safe",type:"number",min:0,max:20},{id:"sw",type:"number",min:100,max:2000},{id:"sh",type:"number",min:100,max:2000}],compute:function compute(v, h) {
+function r2(x) { return Math.round(x * 100) / 100; }
+  const { L, W, H, t, G, bleed, safe } = v, sl = v.style === 'sleeve';
+  const Lc = L + t, Wc = W + t, Wl = Math.max(1, Wc - Math.max(t, 0.5)), xs = [0, Lc, Lc + Wc, 2 * Lc + Wc, 2 * Lc + Wc + Wl], end = xs[4];
+  const B = sl ? H : H + 3 * t, dy = sl ? 0 : t, ins = Math.max(0.5, t / 2), Wd = W, K = Math.min(v.K, H);
+  const front = ['open', 'dust', 'lid', 'dust'], bot = sl ? ['open', 'open', 'open', 'open'] : front;
+  const top = sl ? bot : v.style === 'ste' ? front : ['lid', 'dust', 'open', 'dust'];
+  const D = Math.max(1, Math.min(L / 2 - Math.max(t, 0.5), W * 0.75));
+  const cut = [], crease = [], q = 0.5523, slit = v.slits && !sl ? Math.min(4, L / 8) : 0;
+  // one panel end, drawn left to right with "up" as negative; nodes are [x, y] or [x, y, control1x, control1y, control2x, control2y]
+  const edge = (role, i, lidAt, y) => {
+    const a = xs[i], b = xs[i + 1];
+    if (role === 'open') { const r = v.notch && !sl && (i === 0 || i === 2) ? Math.min(9, L / 6) : 0, m = (a + b) / 2; return r ? [[a, dy], [m - r, dy], [m, dy + r, m - r, dy + r * q, m - r * q, dy + r], [m + r, dy, m + r * q, dy + r, m + r, dy + r * q], [b, dy]] : [[a, dy], [b, dy]]; }
+    if (role === 'lid') {
+      const l = a + ins, r = b - ins, c = Math.min(K * 0.8, 12, (r - l) / 4), T = -Wd - K;
+      crease.push([[l, y(0)], [r, y(0)]], [[l + slit, y(-Wd)], [r - slit, y(-Wd)]]);
+      if (slit) cut.push([[l, y(-Wd)], [l + slit, y(-Wd)]], [[r - slit, y(-Wd)], [r, y(-Wd)]]);
+      return [[a, 0], [l, 0], [l, T + c], [l + c, T, l, T + c - c * q, l + c - c * q, T], [r - c, T], [r, T + c, r - c + c * q, T, r, T + c - c * q], [r, 0], [b, 0]];
+    }
+    // dust flap: slopes on the lid's hinge side, stays clear of the tuck on the other
+    crease.push([[a, y(dy)], [b, y(dy)]]);
+    const hingeLeft = i === 1 ? lidAt === 0 : lidAt === 2, s = Math.min(D * 0.27, W * 0.25), n = Math.min(t + 1, W * 0.2), c = Math.min(4, D / 3, W / 6), g = Math.min(0.5, W * 0.05), Y = dy - D;
+    return hingeLeft
+      ? [[a, dy], [a + g, dy], [a + g, dy - D * 0.2], [a + g + s, Y], [b - n - c, Y], [b - n, Y + c, b - n - c + c * q, Y, b - n, Y + c - c * q], [b - n, dy], [b, dy]]
+      : [[a, dy], [a + n, dy], [a + n, Y + c], [a + n + c, Y, a + n, Y + c - c * q, a + n + c - c * q, Y], [b - g - s, Y], [b - g, dy - D * 0.2], [b - g, dy], [b, dy]];
+  };
+  const up = top.flatMap((r, i) => edge(r, i, top.indexOf('lid'), y => y));
+  const dn = bot.flatMap((r, i) => edge(r, i, bot.indexOf('lid'), y => B - y)).map(p => p.map((c, i) => i % 2 ? B - c : c));
+  const back = []; for (let i = dn.length - 1; i >= 0; i--) { const nx = dn[i + 1]; back.push(nx && nx.length > 2 ? [dn[i][0], dn[i][1], nx[4], nx[5], nx[2], nx[3]] : [dn[i][0], dn[i][1]]); }
+  const go = sl ? Math.min(1, B / 10) : t + 1, ch = Math.min(G * 0.268, B / 4), glue = [[0, B - go], [-G, B - go - ch], [-G, go + ch], [0, go]];
+  const outline = up.concat(back, glue);
+  for (let i = 0; i < 4; i++) { const f = (r, j) => r[j] === 'lid' ? 0 : dy, m = r => i ? Math.max(f(r, i - 1), f(r, i)) : go; crease.push([[xs[i], m(top)], [xs[i], B - m(bot)]]); }
+  const reachT = sl ? 0 : Wd + K, fw = end + G, fh = B + 2 * reachT;
+  const n2 = x => String(Math.round(x * 1000) / 1000);
+  const names = ['Back', 'Side', 'Front', 'Side'], barY = B + reachT + bleed + 10;
+  // place everything on a page with a margin for the bleed and the scale bar
+  const m = Math.max(bleed + 4, 6), PW = Math.max(fw + 2 * m, 50 + 2 * m), PH = fh + 2 * m + 12, ox = G + m, oy = reachT + m;
+  const X = x => n2(x + ox), Y = y => n2(y + oy);
+  const d = (p, z) => p.map((c, i) => i ? c.length > 2 ? `C${X(c[2])} ${Y(c[3])} ${X(c[4])} ${Y(c[5])} ${X(c[0])} ${Y(c[1])}` : `L${X(c[0])} ${Y(c[1])}` : `M${X(c[0])} ${Y(c[1])}`).join('') + (z ? 'Z' : '');
+  const safes = [0, 1, 2, 3].map(i => { const w = xs[i + 1] - xs[i] - 2 * safe, k = B - 2 * dy - 2 * safe; return w > 0 && k > 0 ? [xs[i] + safe, dy + safe, w, k] : null; }).filter(Boolean);
+  const fs = Math.max(2.2, Math.min(7, Math.min(L, W, H) / 6)), C = '#e11d8f', K1 = '#0284c7';
+  const layer = (id, body) => `<g id="${id}" inkscape:groupmode="layer" inkscape:label="${id}">${body}</g>`;
+  const svg = (screen) => {
+    const sw = screen ? Math.max(PW, PH) / 420 : 0.25;
+    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" ${screen ? 'role="img" aria-label="Flat drawing of the carton with cut and crease lines"' : `width="${n2(PW)}mm" height="${n2(PH)}mm"`} viewBox="0 0 ${n2(PW)} ${n2(PH)}">`
+      + (bleed ? layer('Bleed', `<path d="${d(outline, 1)}" fill="#fbcfe8" stroke="#fbcfe8" stroke-width="${n2(2 * bleed)}" stroke-linejoin="miter"/>`) : '')
+      + (screen ? `<path d="${d(outline, 1)}" fill="#fff"/><path d="${d(glue, 1)}" fill="#fde047"/>` : '')
+      + layer('Safe', safes.map(r => `<rect x="${X(r[0])}" y="${Y(r[1])}" width="${n2(r[2])}" height="${n2(r[3])}" fill="none" stroke="#65a30d" stroke-width="${n2(sw * 0.7)}" stroke-dasharray="${n2(sw * 2)} ${n2(sw * 3)}"/>`).join(''))
+      + layer('Crease', `<path d="${crease.map(c => d(c)).join('')}" fill="none" stroke="${K1}" stroke-width="${n2(sw)}" stroke-dasharray="${n2(sw * 6)} ${n2(sw * 3)}"/>`)
+      + layer('Cut', `<path d="${d(outline, 1)}${cut.map(c => d(c)).join('')}" fill="none" stroke="${C}" stroke-width="${n2(sw)}"/>`)
+      + layer('Notes', names.map((s, i) => `<text x="${X((xs[i] + xs[i + 1]) / 2)}" y="${Y(B / 2)}" font-size="${n2(fs)}" font-weight="700" text-anchor="middle" font-family="Arial,sans-serif" fill="#0f172a">${s}</text>`).join('')
+        + `<path d="M${n2(m)} ${n2(PH - 5)}h50M${n2(m)} ${n2(PH - 7)}v4M${n2(m + 50)} ${n2(PH - 7)}v4" fill="none" stroke="#000" stroke-width="${n2(Math.max(0.25, sw * 0.7))}"/><text x="${n2(m)}" y="${n2(PH - 8.5)}" font-size="3" font-family="Arial,sans-serif" fill="#000">This line is 50 mm. Inside size ${n2(L)} x ${n2(W)} x ${n2(H)} mm, board ${n2(t)} mm</text>`)
+      + '</svg>';
+  };
+  const pdf = () => {
+    const k = 72 / 25.4, x = a => n2((a + ox) * k), y = b => n2((PH - (b + oy)) * k);
+    const p = (c, z) => c.map((a, i) => i ? a.length > 2 ? `${x(a[2])} ${y(a[3])} ${x(a[4])} ${y(a[5])} ${x(a[0])} ${y(a[1])} c` : `${x(a[0])} ${y(a[1])} l` : `${x(a[0])} ${y(a[1])} m`).join('\n') + (z ? '\nh' : '') + '\n';
+    const lay = (i, s) => `/OC /L${i} BDC\nq\n${s}Q\nEMC\n`;
+    const body = (bleed ? lay(0, `/Bleed cs 1 scn /Bleed CS 1 SCN 0 j ${n2(2 * bleed * k)} w\n${p(outline, 1)}B\n`) : '')
+      + lay(1, `0.6 0 1 0 K 0.5 w [2 3] 0 d\n${safes.map(r => `${x(r[0])} ${y(r[1] + r[3])} ${n2(r[2] * k)} ${n2(r[3] * k)} re S\n`).join('')}`)
+      + lay(2, `/Crease CS 1 SCN 0.7 w [5 3] 0 d\n${crease.map(c => p(c) + 'S\n').join('')}`)
+      + lay(3, `/CutContour CS 1 SCN 0.7 w\n${p(outline, 1)}S\n${cut.map(c => p(c) + 'S\n').join('')}`)
+      + lay(4, `0 0 0 1 k 0 0 0 1 K 0.7 w\n${n2(m * k)} ${n2(5 * k)} m ${n2((m + 50) * k)} ${n2(5 * k)} l S\nBT /F1 8 Tf ${n2(m * k)} ${n2(7 * k)} Td (This line is 50 mm. Inside size ${n2(L)} x ${n2(W)} x ${n2(H)} mm, board ${n2(t)} mm) Tj ET\n` + names.map((s, i) => `BT /F1 ${n2(fs * k)} Tf ${n2(((xs[i] + xs[i + 1]) / 2 + ox) * k - s.length * fs * k * 0.27)} ${y(B / 2)} Td (${s}) Tj ET\n`).join(''));
+    const spot = (nm, c) => `/${nm} [/Separation /${nm} /DeviceCMYK << /FunctionType 2 /Domain [0 1] /C0 [0 0 0 0] /C1 [${c}] /N 1 >>]`;
+    const o = ['<< /Type /Catalog /Pages 2 0 R /OCProperties << /OCGs [6 0 R 7 0 R 8 0 R 9 0 R 10 0 R] /D << /Order [6 0 R 7 0 R 8 0 R 9 0 R 10 0 R] /ON [6 0 R 7 0 R 8 0 R 9 0 R 10 0 R] >> >> >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n2(PW * k)} ${n2(PH * k)}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> /ColorSpace << ${spot('CutContour', '0 1 0 0')} ${spot('Crease', '1 0 0 0')} ${spot('Bleed', '0 0.2 0 0')} >> /Properties << /L0 6 0 R /L1 7 0 R /L2 8 0 R /L3 9 0 R /L4 10 0 R >> >> >>`,
+      `<< /Length ${body.length} >>\nstream\n${body}\nendstream`, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', ...['Bleed', 'Safe', 'Crease', 'Cut', 'Notes'].map(s => `<< /Type /OCG /Name (${s}) >>`)];
+    let f = '%PDF-1.5\n'; const at = o.map((s, i) => { const z = f.length; f += `${i + 1} 0 obj\n${s}\nendobj\n`; return z; }), xr = f.length;
+    return f + `xref\n0 ${o.length + 1}\n0000000000 65535 f \n${at.map(a => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer << /Size ${o.length + 1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  };
+  const bw = fw + 2 * bleed, bh = fh + 2 * bleed, sw = v.sw - 20, sh = v.sh - 20, f = Math.floor, ups = Math.max(0, f(sw / bw) * f(sh / bh), f(sw / bh) * f(sh / bw));
+  const warn = W > L ? 'Width is bigger than length. Swap them so the lid hinges on the long side, which is how most cartons are built.'
+    : G > W ? 'The glue flap is wider than the side it sticks to. Make it smaller than the width.'
+    : !sl && v.K > H ? 'The tuck flap is longer than the box is tall, so it was shortened to fit.'
+    : !sl && v.K > 0 && v.K < 10 ? 'A tuck under 10 mm tends to pop open. Go for 12 mm or more if you can.' : '';
+  const name = `${{ rte: 'reverse-tuck', ste: 'straight-tuck', sleeve: 'sleeve' }[v.style]}-${n2(L)}x${n2(W)}x${n2(H)}mm`;
+  return {
+    headline: [{ label: 'Flat size of one carton', value: `${r2(fw)} × ${r2(fh)} mm` }, { label: 'Cartons on your sheet', value: h.num(ups) }],
+    stats: [{ label: 'Flat size with bleed', value: `${r2(bw)} × ${r2(bh)} mm` }, { label: 'Outside size when closed', value: `${r2(L + 2 * t)} × ${r2(W + 2 * t)} × ${r2(sl ? H : H + 4 * t)} mm` }, { label: 'Space inside', value: `${h.num(L * W * H / 1000)} ml` }],
+    verdict: warn ? { tone: 'mid', text: warn } : { text: 'Good to go for a white sample. Get one cut and folded before you send artwork.' },
+    html: `<div class="card dg"><h2>Your dieline</h2><div>${svg(true)}</div><div class="key"><span><i style="border-color:${C}"></i>Cut</span><span><i style="border-color:${K1};border-top-style:dashed"></i>Crease</span><span><i style="border-top:10px solid #fbcfe8"></i>Bleed</span><span><i style="border-color:#65a30d;border-top-style:dotted"></i>Safe area</span><span><i style="border-top:10px solid #fde047"></i>Glue, no ink</span></div></div>`,
+    after(out, h) { window.DL = f => f === 'svg' ? h.save(name + '.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + svg(false), 'image/svg+xml') : h.save(name + '.pdf', pdf(), 'application/pdf'); },
+  };
+},mount:function(out,h,run){var d=document.createElement('div');d.className='acts';d.style.marginTop='20px';d.innerHTML="<button type=\"button\" class=\"btn\" data-f=\"svg\">Download SVG</button><button type=\"button\" class=\"btn w\" data-f=\"pdf\">Download PDF</button>";out.after(d);d.onclick=function(e){var b=e.target.closest('[data-f]');if(b&&window.DL)window.DL(b.dataset.f)};}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

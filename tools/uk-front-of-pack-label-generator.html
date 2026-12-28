@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Traffic Light Label Generator (Front of Pack)</title>
+<meta name="description" content="Make a UK front-of-pack traffic light label for free. Works out the red, amber and green colours, portion values and %RI, then downloads as SVG or PNG.">
+<link rel="canonical" href="https://mrpentool.com/tools/uk-front-of-pack-label-generator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="UK Traffic Light Label Generator (Front of Pack)">
+<meta property="og:description" content="Make a UK front-of-pack traffic light label for free. Works out the red, amber and green colours, portion values and %RI, then downloads as SVG or PNG.">
+<meta property="og:url" content="https://mrpentool.com/tools/uk-front-of-pack-label-generator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>#mbar{display:none}.fp svg{width:100%;height:auto;margin:14px 0 20px}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"UK traffic light label maker","url":"https://mrpentool.com/tools/uk-front-of-pack-label-generator","description":"Make a UK front-of-pack traffic light label for free. Works out the red, amber and green colours, portion values and %RI, then downloads as SVG or PNG.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"UK traffic light label maker","item":"https://mrpentool.com/tools/uk-front-of-pack-label-generator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a traffic light label compulsory in the UK?","acceptedAnswer":{"@type":"Answer","text":"No, it’s voluntary for most food. Big supermarkets usually ask for it on their own label products. If you do use one, follow the government format, because a made-up version can mislead people."}},{"@type":"Question","name":"Can I show only calories on the front?","acceptedAnswer":{"@type":"Answer","text":"Yes. The guidance allows energy alone, or energy with fat, saturates, sugars and salt. You can’t pick only the ones that look good."}},{"@type":"Question","name":"Can I choose a small portion to avoid red?","acceptedAnswer":{"@type":"Answer","text":"It wouldn’t help much. The per 100 g test applies whatever portion you print, and a portion nobody would recognise invites complaints."}},{"@type":"Question","name":"Does red mean the product counts as HFSS?","acceptedAnswer":{"@type":"Answer","text":"They’re different tests. HFSS uses a points score that gives credit for protein, fibre and fruit. A product can have a red light and still pass. Check yours with our HFSS calculator."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Labels and rules</p>
+<h1>UK traffic light <span class="box">label generator.</span></h1><p class="sub">Copy the per 100 g numbers from your back-of-pack table. You’ll get the front-of-pack label with the right colours, rounded amounts and reference intakes.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your product</legend><div class="f full" id="w-type"><label for="type">Type</label><select id="type"><option value="food" selected>Food</option><option value="drink">Drink</option></select></div>
+<div class="f full" id="w-name"><label for="name">What one portion is called<small>Such as pack, bar or 1/2 pot</small></label><input type="text" id="name" value="pack"></div>
+<div class="f" id="w-portion"><label for="portion">Portion size (g or ml)</label><input type="number" inputmode="decimal" id="portion" value="400" min="1" step="any"></div>
+<label class="f chk" id="w-words"><input type="checkbox" id="words" checked><span>Print Low, Med or High as well<small>Helps shoppers who can’t tell the colours apart</small></span></label></fieldset>
+<fieldset><legend>Values per 100 g or 100 ml</legend><div class="f" id="w-kj"><label for="kj">Energy (kJ)</label><input type="number" inputmode="decimal" id="kj" value="353" min="0" step="any"></div>
+<div class="f" id="w-kcal"><label for="kcal">Energy (kcal)</label><input type="number" inputmode="decimal" id="kcal" value="84" min="0" step="any"></div>
+<div class="f" id="w-fat"><label for="fat">Fat (g)</label><input type="number" inputmode="decimal" id="fat" value="2.2" min="0" step="any"></div>
+<div class="f" id="w-sat"><label for="sat">Saturates (g)</label><input type="number" inputmode="decimal" id="sat" value="0.4" min="0" step="any"></div>
+<div class="f" id="w-sug"><label for="sug">Sugars (g)</label><input type="number" inputmode="decimal" id="sug" value="1.5" min="0" step="any"></div>
+<div class="f" id="w-salt"><label for="salt">Salt (g)</label><input type="number" inputmode="decimal" id="salt" value="0.35" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>The colour cut-offs</h2>
+<div class="scroll"><table class="lt"><caption>Food, per 100 g</caption><thead><tr><th scope="col">Nutrient</th><th scope="col" class="n">Green up to</th><th scope="col" class="n">Amber up to</th><th scope="col" class="n">Red above</th><th scope="col" class="n">Red above, per portion*</th></tr></thead><tbody><tr><th scope="row">Fat</th><td class="n">3 g</td><td class="n">17.5 g</td><td class="n">17.5 g</td><td class="n">21 g</td></tr><tr><th scope="row">Saturates</th><td class="n">1.5 g</td><td class="n">5 g</td><td class="n">5 g</td><td class="n">6 g</td></tr><tr><th scope="row">Sugars</th><td class="n">5 g</td><td class="n">22.5 g</td><td class="n">22.5 g</td><td class="n">27 g</td></tr><tr><th scope="row">Salt</th><td class="n">0.3 g</td><td class="n">1.5 g</td><td class="n">1.5 g</td><td class="n">1.8 g</td></tr></tbody></table></div>
+<div class="scroll"><table class="lt"><caption>Drinks, per 100 ml</caption><thead><tr><th scope="col">Nutrient</th><th scope="col" class="n">Green up to</th><th scope="col" class="n">Amber up to</th><th scope="col" class="n">Red above</th><th scope="col" class="n">Red above, per portion*</th></tr></thead><tbody><tr><th scope="row">Fat</th><td class="n">1.5 g</td><td class="n">8.75 g</td><td class="n">8.75 g</td><td class="n">10.5 g</td></tr><tr><th scope="row">Saturates</th><td class="n">0.75 g</td><td class="n">2.5 g</td><td class="n">2.5 g</td><td class="n">3 g</td></tr><tr><th scope="row">Sugars</th><td class="n">2.5 g</td><td class="n">11.25 g</td><td class="n">11.25 g</td><td class="n">13.5 g</td></tr><tr><th scope="row">Salt</th><td class="n">0.3 g</td><td class="n">0.75 g</td><td class="n">0.75 g</td><td class="n">0.9 g</td></tr></tbody></table></div>
+<p>*The portion test only applies to food portions over 100 g and drink portions over 150 ml. It’s there so a big serving can’t hide behind a modest per 100 g number.</p>
+<h2>A worked example</h2>
+<p>A 400 g ready meal has 0.35 g of salt per 100 g. That’s just over 0.3 g, so salt is amber. The whole meal holds 1.4 g, under the 1.8 g portion limit, so it stays amber. As a share of the 6 g adult reference intake it’s 23%.</p>
+<h2>Designing with it</h2>
+<p>Energy never gets a colour. The energy per 100 g has to be there in both kJ and kcal. It goes on the side shoppers see first, with an x-height of at least 1.2 mm. For print, the guidance targets PMS 375 green, PMS 143 amber and Red 032, and it asks you to avoid pastels. So don’t tint the colours to match your brand.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Is a traffic light label compulsory in the UK?</summary><p>No, it’s voluntary for most food. Big supermarkets usually ask for it on their own label products. If you do use one, follow the government format, because a made-up version can mislead people.</p></details><details><summary>Can I show only calories on the front?</summary><p>Yes. The guidance allows energy alone, or energy with fat, saturates, sugars and salt. You can’t pick only the ones that look good.</p></details><details><summary>Can I choose a small portion to avoid red?</summary><p>It wouldn’t help much. The per 100 g test applies whatever portion you print, and a portion nobody would recognise invites complaints.</p></details><details><summary>Does red mean the product counts as HFSS?</summary><p>They’re different tests. HFSS uses a points score that gives credit for protein, fibre and fruit. A product can have a red light and still pass. Check yours with our HFSS calculator.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://assets.publishing.service.gov.uk/media/5a80cd03ed915d74e33fc7c5/FoP_Nutrition_labelling_UK_guidance.pdf" rel="noopener" target="_blank">UK Government: guide to creating a front of pack nutrition label (PDF)</a></li><li><a href="https://www.gov.uk/government/publications/nutrition-labelling/nutrition-labelling" rel="noopener" target="_blank">GOV.UK: nutrition labelling</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">You’re responsible for the nutrition values and for a compliance check before printing. The layout is ours and follows the content the guidance asks for. It isn’t an official template.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Traffic lights and a good-looking front</h2><p class="lead">We design fronts where the label has its own place, so it doesn’t get dropped on top at the end.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/uk-hfss-calculator"><h3>HFSS calculator (UK)</h3><p>Score your product, see if it’s HFSS, what that restricts and the cut that would pass it.</p></a><a class="card" href="../tools/nutri-score-calculator"><h3>Nutri-Score calculator</h3><p>Your A to E grade on the updated algorithm, plus the smallest change that lifts it.</p></a><a class="card" href="../tools/eu-food-label-checklist"><h3>EU food label checklist</h3><p>Smallest legal type, the 14 allergens, language by country and what your pack must say.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"GBP",locale:"en-GB",fields:[{id:"type",type:"select"},{id:"name",type:"text"},{id:"portion",type:"number",min:1},{id:"words",type:"check"},{id:"kj",type:"number",min:0},{id:"kcal",type:"number",min:0},{id:"fat",type:"number",min:0},{id:"sat",type:"number",min:0},{id:"sug",type:"number",min:0},{id:"salt",type:"number",min:0}],compute:function compute(v, h) {
+  const dr = v.type === 'drink', p = v.portion, k = p / 100, u = dr ? 'ml' : 'g';
+  // green up to, amber up to (per 100), red above per portion
+  const T = dr ? { fat: [1.5, 8.75, 10.5], sat: [.75, 2.5, 3], sug: [2.5, 11.25, 13.5], salt: [.3, .75, .9] } : { fat: [3, 17.5, 21], sat: [1.5, 5, 6], sug: [5, 22.5, 27], salt: [.3, 1.5, 1.8] };
+  const RI = { fat: 70, sat: 20, sug: 90, salt: 6 }, big = p > (dr ? 150 : 100), E = 1e-9;
+  const col = n => { const x = v[n], t = T[n]; return big && x * k > t[2] + E ? 'red' : x > t[1] + E ? 'red' : x > t[0] + E ? 'amber' : 'green'; };
+  const amt = (n, x) => n === 'salt' ? (x >= 1 ? h.num(x, 1) : h.num(x, 2)) : x >= 10 ? h.num(x) : (n !== 'sat' && x < .5 && x > 0) ? '<0.5' : h.num(x, 1);
+  const N = [['fat', 'Fat'], ['sat', 'Saturates'], ['sug', 'Sugars'], ['salt', 'Salt']].map(([id, name]) => ({ id, name, a: amt(id, v[id] * k), ri: Math.round(v[id] * k / RI[id] * 100), c: col(id), by: big && v[id] * k > T[id][2] + E && v[id] <= T[id][1] + E }));
+  const H = { green: '#97d700', amber: '#f1b434', red: '#ef3340' }, W = { green: 'LOW', amber: 'MED', red: 'HIGH' }, kj = v.kj * k, kc = v.kcal * k, e = h.esc, F = 'font-family="Helvetica Neue,Helvetica,Arial,sans-serif"';
+  const cell = (i, name, l1, l2, ri, fill, word) => { const x = 6 + i * 98, c = x + 46; return `<g><rect x="${x}" y="34" width="92" height="126" rx="40" fill="${fill}" stroke="#111" stroke-width="2"/><text x="${c}" y="62" font-size="14" font-weight="700">${name}</text><text x="${c}" y="${l2 ? 83 : 92}" font-size="${l2 ? 16 : 21}" font-weight="800">${l1}</text>${l2 ? `<text x="${c}" y="101" font-size="16" font-weight="800">${l2}</text>` : ''}${word ? `<text x="${c}" y="110" font-size="11" font-weight="800">${word}</text>` : ''}<rect x="${x + 1}" y="118" width="90" height="1.5" fill="#111"/><text x="${c}" y="140" font-size="17" font-weight="800">${ri}%</text></g>`; };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 208" width="494" height="208" role="img" aria-label="Front of pack nutrition label" ${F}><rect width="494" height="208" fill="#fff"/><g fill="#111" text-anchor="middle"><text x="247" y="22" font-size="15" font-weight="700">Each ${e(v.name)} (${h.num(p, 1)}${u}) contains</text>${cell(0, 'Energy', h.num(kj) + 'kJ', h.num(kc) + 'kcal', Math.round(v.kj * k / 8400 * 100), '#fff', '')}${N.map((n, i) => cell(i + 1, n.name, n.a + 'g', '', n.ri, H[n.c], v.words ? W[n.c] : '')).join('')}<text x="247" y="180" font-size="13">of an adult’s reference intake</text><text x="247" y="199" font-size="13">Typical values per 100${u}: Energy ${h.num(v.kj)}kJ/${h.num(v.kcal)}kcal</text></g></svg>`;
+  const reds = N.filter(n => n.c === 'red'), by = N.filter(n => n.by), warn = v.sat > v.fat ? 'Saturates can’t be higher than fat.' : Math.abs(v.kcal * 4.184 - v.kj) > Math.max(12, v.kj * .05) ? 'Your kJ and kcal don’t match. 1 kcal is about 4.184 kJ.' : '';
+  return {
+    html: `<div class="card fp"><h2>Your label</h2>${svg}<div class="acts"><button type="button" class="btn" id="svg">Download SVG</button><button type="button" class="btn w" id="png">Download PNG</button></div><p class="verdict ${warn || by.length ? 'mid' : reds.length ? 'bad' : ''}">${warn || (by.length ? `${by.map(n => n.name).join(' and ')} turned red because of your portion size. Per 100${u} it would be amber or green.` : reds.length ? `Red for ${reds.map(n => n.name.toLowerCase()).join(' and ')}.` : 'No reds on this label.')}</p></div><div class="card"><h2>Colour and share of daily intake</h2><table class="rows"><tbody>${N.map(n => `<tr><td>${n.name}, ${n.a}g a portion</td><td>${n.c[0].toUpperCase() + n.c.slice(1)}, ${n.ri}%</td></tr>`).join('')}</tbody></table></div>`,
+    after(out, h2) {
+      out.querySelector('#svg').onclick = () => h2.save('front-of-pack-label.svg', svg, 'image/svg+xml');
+      out.querySelector('#png').onclick = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 1976; c.height = 832; c.getContext('2d').drawImage(im, 0, 0, 1976, 832); c.toBlob(b => h2.save('front-of-pack-label.png', b), 'image/png'); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); };
+    },
+  };
+},mount:function mount() { document.getElementById('form').addEventListener('change', e => { if (e.target.matches('input:not([type=checkbox]),textarea')) e.stopPropagation(); }, true); }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

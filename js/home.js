@@ -88,8 +88,6 @@
     const t0 = performance.now(), run = n => { const t = clamp((n - t0) / 2600); drawn = ease(t); show(); t < 1 && requestAnimationFrame(run); };
     requestAnimationFrame(run);
   }, { threshold: .35 }).observe(rows[0].parentNode);
-  /* keep the floating button off the service descriptions */
-  new IntersectionObserver(([e]) => $('#sticky-cta-wrapper').classList.toggle('hm-away', e.isIntersecting), { rootMargin: '-45% 0px -15% 0px' }).observe(serv);
   const scroll = () => {
     if (!moving) return;
     const r = say.getBoundingClientRect(), n = clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .22)) * words.length;

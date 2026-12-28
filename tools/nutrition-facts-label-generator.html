@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutrition Facts Label Generator (Free SVG and PNG)</title>
+<meta name="description" content="Make an FDA-format Nutrition Facts label for free. It applies the rounding rules and % Daily Values for you, then downloads as print-ready SVG or PNG.">
+<link rel="canonical" href="https://mrpentool.com/tools/nutrition-facts-label-generator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Nutrition Facts Label Generator (Free SVG and PNG)">
+<meta property="og:description" content="Make an FDA-format Nutrition Facts label for free. It applies the rounding rules and % Daily Values for you, then downloads as print-ready SVG or PNG.">
+<meta property="og:url" content="https://mrpentool.com/tools/nutrition-facts-label-generator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>#mbar{display:none}.nf svg{width:100%;max-width:330px;height:auto;margin:14px 0 20px}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Nutrition Facts label generator","url":"https://mrpentool.com/tools/nutrition-facts-label-generator","description":"Make an FDA-format Nutrition Facts label for free. It applies the rounding rules and % Daily Values for you, then downloads as print-ready SVG or PNG.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Nutrition Facts label generator","item":"https://mrpentool.com/tools/nutrition-facts-label-generator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a lab test?","acceptedAnswer":{"@type":"Answer","text":"FDA doesn’t tell you where your numbers must come from, but it does hold you to them. Many small brands calculate from a database and test once the recipe settles. Fried, fermented or roasted food is worth testing early because cooking changes it."}},{"@type":"Question","name":"Is my small business exempt?","acceptedAnswer":{"@type":"Answer","text":"Possibly. The low-volume exemption covers firms under 100 full-time staff selling fewer than 100,000 units of that product a year, and you file a notice with FDA every year. One nutrition claim on the pack, even “low sodium”, and the exemption is gone."}},{"@type":"Question","name":"When do I need two columns?","acceptedAnswer":{"@type":"Answer","text":"When the whole pack holds between 200% and 300% of FDA’s reference amount for that food. A 75 g bag of chips is the classic case. Our serving size calculator checks it for you."}},{"@type":"Question","name":"Why does potassium show 0%?","acceptedAnswer":{"@type":"Answer","text":"Under 2% of the daily value, the label can say zero. Potassium has a daily value of 4,700 mg, so anything below 94 mg a serving falls in that group."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero lime"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Labels and rules</p>
+<h1>Nutrition Facts <span class="box">label generator.</span></h1><p class="sub">Paste in your lab values per serving or per 100 g. The label rounds each number the way FDA asks, works out the % Daily Values and downloads as a file your printer can use.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Serving</legend><div class="f full" id="w-size"><label for="size">Serving size in household units<small>Such as 2/3 cup, 1 bar or 12 crackers</small></label><input type="text" id="size" value="2/3 cup"></div>
+<div class="f" id="w-grams"><label for="grams">Weight or volume of that serving</label><input type="number" inputmode="decimal" id="grams" value="55" min="0.1" step="any"></div>
+<div class="f full" id="w-gu"><label for="gu">Measured in</label><select id="gu"><option value="g" selected>Grams</option><option value="mL">Milliliters</option></select></div>
+<div class="f" id="w-servings"><label for="servings">Servings per container</label><input type="number" inputmode="decimal" id="servings" value="8" min="0" step="any"></div>
+<label class="f chk" id="w-about"><input type="checkbox" id="about"><span>Put “About” in front<small>Needed when you rounded the count</small></span></label>
+<div class="f full" id="w-basis"><label for="basis">The values below are</label><select id="basis"><option value="serving" selected>Per serving</option><option value="100">Per 100 g or 100 mL (lab report)</option></select></div></fieldset>
+<fieldset><legend>Main nutrients</legend><div class="f" id="w-cal"><label for="cal">Calories</label><input type="number" inputmode="decimal" id="cal" value="230" min="0" step="any"></div>
+<div class="f" id="w-fat"><label for="fat">Total fat (g)</label><input type="number" inputmode="decimal" id="fat" value="8" min="0" step="any"></div>
+<div class="f" id="w-sat"><label for="sat">Saturated fat (g)</label><input type="number" inputmode="decimal" id="sat" value="1" min="0" step="any"></div>
+<div class="f" id="w-trans"><label for="trans">Trans fat (g)</label><input type="number" inputmode="decimal" id="trans" value="0" min="0" step="any"></div>
+<div class="f" id="w-chol"><label for="chol">Cholesterol (mg)</label><input type="number" inputmode="decimal" id="chol" value="0" min="0" step="any"></div>
+<div class="f" id="w-na"><label for="na">Sodium (mg)</label><input type="number" inputmode="decimal" id="na" value="160" min="0" step="any"></div>
+<div class="f" id="w-carb"><label for="carb">Total carbohydrate (g)</label><input type="number" inputmode="decimal" id="carb" value="37" min="0" step="any"></div>
+<div class="f" id="w-fib"><label for="fib">Dietary fiber (g)</label><input type="number" inputmode="decimal" id="fib" value="4" min="0" step="any"></div>
+<div class="f" id="w-sug"><label for="sug">Total sugars (g)</label><input type="number" inputmode="decimal" id="sug" value="12" min="0" step="any"></div>
+<div class="f" id="w-add"><label for="add">Added sugars (g)</label><input type="number" inputmode="decimal" id="add" value="10" min="0" step="any"></div>
+<div class="f" id="w-pro"><label for="pro">Protein (g)</label><input type="number" inputmode="decimal" id="pro" value="3" min="0" step="any"></div></fieldset>
+<fieldset><legend>Vitamins and minerals</legend><div class="f" id="w-vd"><label for="vd">Vitamin D (mcg)</label><input type="number" inputmode="decimal" id="vd" value="2" min="0" step="any"></div>
+<div class="f" id="w-ca"><label for="ca">Calcium (mg)</label><input type="number" inputmode="decimal" id="ca" value="260" min="0" step="any"></div>
+<div class="f" id="w-fe"><label for="fe">Iron (mg)</label><input type="number" inputmode="decimal" id="fe" value="8" min="0" step="any"></div>
+<div class="f" id="w-k"><label for="k">Potassium (mg)</label><input type="number" inputmode="decimal" id="k" value="235" min="0" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>FDA rounding rules this label follows</h2>
+<div class="scroll"><table class="lt"><caption>How each value is rounded</caption><thead><tr><th scope="col">Nutrient</th><th scope="col">Rule</th><th scope="col">Shows as zero</th></tr></thead><tbody><tr><th scope="row">Calories</th><td>Nearest 5 up to 50, nearest 10 above</td><td>Under 5</td></tr><tr><th scope="row">All fats</th><td>Nearest 0.5 g under 5 g, nearest 1 g above</td><td>Under 0.5 g</td></tr><tr><th scope="row">Cholesterol</th><td>Nearest 5 mg. From 2 to 5 mg says “less than 5mg”</td><td>Under 2 mg</td></tr><tr><th scope="row">Sodium</th><td>Nearest 5 mg up to 140 mg, nearest 10 mg above</td><td>Under 5 mg</td></tr><tr><th scope="row">Carbs, fiber, sugars, protein</th><td>Nearest 1 g. From 0.5 to 1 g says “less than 1g”</td><td>Under 0.5 g</td></tr><tr><th scope="row">Vitamin and mineral %DV</th><td>Nearest 2% up to 10%, 5% up to 50%, then 10%</td><td>Under 2%</td></tr></tbody></table></div>
+<h2>How the % Daily Value is worked out</h2>
+<p>Divide the amount in one serving by the daily value, then round to a whole percent. Take 37 g of carbohydrate. The daily value is 275 g, so 37 ÷ 275 is 13.45%, which prints as 13%. FDA lets you use either the rounded or the unrounded amount. We use the unrounded one because it’s closer to the truth.</p>
+<p>The defaults on this page are the numbers from FDA’s own teaching label, so you can hold our result next to theirs.</p>
+<h2>How big it has to be on pack</h2>
+<p>The file is 3 inches wide, with “Calories” at 20 point and the number at 30. FDA’s minimums on a standard label are 16 and 22 point, and 10 point for the serving lines. Shrinking this label to 96% keeps the serving lines at 10 point. If the pack has 40 square inches or less of label space, a tabular or linear layout may be allowed instead. This tool draws the standard vertical one.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>Do I need a lab test?</summary><p>FDA doesn’t tell you where your numbers must come from, but it does hold you to them. Many small brands calculate from a database and test once the recipe settles. Fried, fermented or roasted food is worth testing early because cooking changes it.</p></details><details><summary>Is my small business exempt?</summary><p>Possibly. The low-volume exemption covers firms under 100 full-time staff selling fewer than 100,000 units of that product a year, and you file a notice with FDA every year. One nutrition claim on the pack, even “low sodium”, and the exemption is gone.</p></details><details><summary>When do I need two columns?</summary><p>When the whole pack holds between 200% and 300% of FDA’s reference amount for that food. A 75 g bag of chips is the classic case. Our serving size calculator checks it for you.</p></details><details><summary>Why does potassium show 0%?</summary><p>Under 2% of the daily value, the label can say zero. Potassium has a daily value of 4,700 mg, so anything below 94 mg a serving falls in that group.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.govinfo.gov/content/pkg/CFR-2022-title21-vol2/pdf/CFR-2022-title21-vol2-sec101-9.pdf" rel="noopener" target="_blank">21 CFR 101.9, nutrition labeling of food (govinfo.gov)</a></li><li><a href="https://fda.gov/media/134505/download" rel="noopener" target="_blank">FDA: reference guide to daily values</a></li><li><a href="https://www.fda.gov/media/135623/download" rel="noopener" target="_blank">FDA: Understanding and Using the Nutrition Facts Label (sample label)</a></li><li><a href="https://www.fda.gov/food/labeling-nutrition-guidance-documents-regulatory-information/small-business-nutrition-labeling-exemption" rel="noopener" target="_blank">FDA: small business nutrition labeling exemption</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+<p class="note" style="margin-top:24px">You’re responsible for the lab values and for a compliance check before you print. This tool formats numbers. It doesn’t approve labels, and it doesn’t cover supplements, infant food or meat and poultry under USDA.</p>
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>The label is done. Now the other five sides</h2><p class="lead">We design the whole pack around the panel, so the legal text fits and the front still sells.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/fda-serving-size-calculator"><h3>FDA serving size calculator</h3><p>Serving size, servings per container and whether you need a dual-column label.</p></a><a class="card" href="../tools/us-food-label-checklist"><h3>US food label checklist (FDA)</h3><p>What your pack must say, the smallest legal net weight type and your allergen line.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 60 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-US",fields:[{id:"size",type:"text"},{id:"grams",type:"number",min:0.1},{id:"gu",type:"select"},{id:"servings",type:"number",min:0},{id:"about",type:"check"},{id:"basis",type:"select"},{id:"cal",type:"number",min:0},{id:"fat",type:"number",min:0},{id:"sat",type:"number",min:0},{id:"trans",type:"number",min:0},{id:"chol",type:"number",min:0},{id:"na",type:"number",min:0},{id:"carb",type:"number",min:0},{id:"fib",type:"number",min:0},{id:"sug",type:"number",min:0},{id:"add",type:"number",min:0},{id:"pro",type:"number",min:0},{id:"vd",type:"number",min:0},{id:"ca",type:"number",min:0},{id:"fe",type:"number",min:0},{id:"k",type:"number",min:0}],compute:function compute(v, h) {
+  const k = v.basis === '100' ? v.grams / 100 : 1, g = id => v[id] * k;
+  const cal = x => x < 5 ? 0 : x <= 50 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10;
+  const fat = x => x < .5 ? 0 : x < 5 ? Math.round(x * 2) / 2 : Math.round(x), one = x => x < .5 ? '0g' : x < 1 ? 'less than 1g' : Math.round(x) + 'g';
+  const chol = x => x < 2 ? '0mg' : x < 5 ? 'less than 5mg' : Math.round(x / 5) * 5 + 'mg', na = x => x < 5 ? 0 : x <= 140 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10;
+  const dv = (x, ref) => Math.round(x / ref * 100 + 1e-9), mdv = (x, ref) => { const p = x / ref * 100; return p < 2 ? 0 : p <= 10 ? Math.round(p / 2) * 2 : p <= 50 ? Math.round(p / 5) * 5 : Math.round(p / 10) * 10; };
+  const t1 = x => +x.toFixed(1), n = { cal: cal(g('cal')), fat: fat(g('fat')), sat: fat(g('sat')), trans: fat(g('trans')), chol: chol(g('chol')), na: na(g('na')), carb: one(g('carb')), fib: one(g('fib')), sug: one(g('sug')), add: one(g('add')), pro: one(g('pro')) };
+  const lines = [['b', 'Total Fat', n.fat + 'g', dv(g('fat'), 78)], ['i', 'Saturated Fat', n.sat + 'g', dv(g('sat'), 20)], ['i', 'Trans', n.trans + 'g', null], ['b', 'Cholesterol', n.chol, dv(g('chol'), 300)], ['b', 'Sodium', n.na + 'mg', dv(g('na'), 2300)], ['b', 'Total Carbohydrate', n.carb, dv(g('carb'), 275)], ['i', 'Dietary Fiber', n.fib, dv(g('fib'), 28)], ['i', 'Total Sugars', n.sug, null], ['j', 'Includes ' + n.add + ' Added Sugars', '', dv(g('add'), 50)], ['b', 'Protein', n.pro, null]];
+  const vit = [['Vitamin D', 'vd', 20, 'mcg'], ['Calcium', 'ca', 1300, 'mg'], ['Iron', 'fe', 18, 'mg'], ['Potassium', 'k', 4700, 'mg']].map(m => { const x = g(m[1]), p = mdv(x, m[2]); return [m[0] + ' ' + (p === 0 ? 0 : m[3] === 'mcg' || m[1] === 'fe' ? t1(x) : Math.round(x)) + m[3], p]; });
+  // drawn in points: 1 unit = 1/72 inch, label is 3 inches wide
+  const W = 216, L = 7, R = W - 7, F = 'font-family="Helvetica Neue,Helvetica,Arial,sans-serif"', e = h.esc; let y = 0, s = '';
+  const tx = (x, yy, size, wt, str, o) => `<text x="${x}" y="${yy.toFixed(1)}" font-size="${size}" font-weight="${wt}"${o || ''}>${str}</text>`, bar = (yy, ht) => `<rect x="${L}" y="${yy.toFixed(1)}" width="${R - L}" height="${ht}"/>`, end = ' text-anchor="end"';
+  y = 30; s += tx(L, y, 32, 900, 'Nutrition Facts', ` textLength="${R - L}" lengthAdjust="spacingAndGlyphs"`); y += 6; s += bar(y, .5); y += 13;
+  const srv = v.servings > 0 ? (v.about ? 'About ' : '') + h.num(v.servings, 1) + (v.servings === 1 ? ' serving' : ' servings') + ' per container' : ''; s += tx(L, y, 10.5, 400, e(srv)); y += 13;
+  const size = e(v.size) + ' (' + h.num(v.grams, v.grams < 5 ? 1 : 0) + v.gu + ')', long = size.length > 21; s += tx(L, y, 10.5, 900, 'Serving size') + tx(R, y, 10.5, 900, size, end + (long ? ` textLength="${R - L - 70}" lengthAdjust="spacingAndGlyphs"` : '')); y += 5; s += bar(y, 7); y += 17;
+  s += tx(L, y, 8, 900, 'Amount per serving'); y += 20; s += tx(L, y, 20, 900, 'Calories') + tx(R, y + 1, 30, 900, h.num(n.cal), end); y += 6; s += bar(y, 4); y += 13; s += tx(R, y, 8, 900, '% Daily Value*', end); y += 4;
+  lines.forEach(a => { const x = a[0] === 'b' ? L : a[0] === 'i' ? L + 10 : L + 22; s += a[0] === 'j' ? `<rect x="${x}" y="${y.toFixed(1)}" width="${R - x}" height=".5"/>` : bar(y, .5); y += 10.8;
+    s += a[0] === 'b' ? `<text x="${x}" y="${y.toFixed(1)}" font-size="9"><tspan font-weight="900">${a[1]}</tspan> ${a[2]}</text>` : a[1] === 'Trans' ? `<text x="${x}" y="${y.toFixed(1)}" font-size="9"><tspan font-style="italic">Trans</tspan> Fat ${a[2]}</text>` : tx(x, y, 9, 400, a[1] + (a[2] ? ' ' + a[2] : ''));
+    if (a[3] != null) s += tx(R, y, 9, 900, a[3] + '%', end); y += 3.7; });
+  s += bar(y, 7); y += 7; vit.forEach((m, i) => { if (i) s += bar(y, .5); y += 11; s += tx(L, y, 9, 400, m[0]) + tx(R, y, 9, 400, m[1] + '%', end); y += 3.7; });
+  s += bar(y, 4); y += 13; ['* The % Daily Value (DV) tells you how much a nutrient in', 'a serving of food contributes to a daily diet. 2,000 calories', 'a day is used for general nutrition advice.'].forEach(l => { s += tx(L, y, 7, 400, l); y += 8.4; });
+  const H = Math.ceil(y + 1), svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}pt" height="${H}pt" viewBox="0 0 ${W} ${H}" role="img" aria-label="Nutrition Facts label" ${F}><rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="#fff" stroke="#000" stroke-width="1.5"/><g fill="#000">${s}</g></svg>`;
+  const est = g('fat') * 9 + g('carb') * 4 + g('pro') * 4, off = est > 40 && Math.abs(est - g('cal')) / est > .2, warn = [];
+  if (g('add') > g('sug') + .01) warn.push('Added sugars can’t be higher than total sugars.'); if (g('sug') + g('fib') > g('carb') + .5) warn.push('Sugars and fiber together are more than total carbohydrate.'); if (g('sat') + g('trans') > g('fat') + .5) warn.push('Saturated and trans fat together are more than total fat.'); if (off) warn.push(`Your fat, carbs and protein add up to about ${h.num(est)} calories, not ${h.num(g('cal'))}. Check the lab sheet.`);
+  return {
+    html: `<div class="card nf"><h2>Your label</h2>${svg}<div class="acts"><button type="button" class="btn" id="svg">Download SVG</button><button type="button" class="btn w" id="png">Download PNG</button></div><p class="verdict ${warn.length ? 'mid' : ''}">${warn.length ? warn.map(h.esc).join(' ') : 'The numbers fit together. Get the values from a lab or a trusted database before you print.'}</p></div>`,
+    after(out, h2) {
+      out.querySelector('#svg').onclick = () => h2.save('nutrition-facts.svg', svg, 'image/svg+xml');
+      out.querySelector('#png').onclick = () => { const im = new Image(), z = 1200 / W; im.onload = () => { const c = document.createElement('canvas'); c.width = 1200; c.height = Math.round(H * z); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => h2.save('nutrition-facts.png', b), 'image/png'); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); };
+    },
+  };
+},mount:function mount() { document.getElementById('form').addEventListener('change', e => { if (e.target.matches('input:not([type=checkbox]),textarea')) e.stopPropagation(); }, true); }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

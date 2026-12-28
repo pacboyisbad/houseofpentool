@@ -1,0 +1,23 @@
+/* Shared footer. The HTML comes from footer() in src/lib.mjs. */
+.foot{background:#000;color:#fff;padding:clamp(36px,4vw,60px) 0 36px;font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:0;text-align:left}
+.foot .wrap{max-width:none;margin:0;padding:0 var(--edge)}
+.foot .cols{display:grid;gap:32px 20px;grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.foot .who{grid-column:1/-1}
+.foot .who img{display:block;height:56px;width:auto;max-width:none}
+.foot .who p{max-width:36ch;margin:16px 0 0;font-size:15.5px;line-height:1.55;color:#e2e8f0}
+.foot h2{color:#bef264;font:800 15px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:0 0 8px}
+.foot ul{list-style:none;margin:0;padding:0}.foot li{margin:0;padding:0}
+.foot li a{display:inline-block;overflow-wrap:anywhere;padding:6px 0;font-size:15px;font-weight:600;color:#fff;text-decoration:none;line-height:1.35}
+.foot li a:hover{text-decoration:underline;text-decoration-color:#f33fab;text-decoration-thickness:2px;text-underline-offset:3px}
+.foot a:focus-visible{outline:3px solid #bef264;outline-offset:3px}
+.foot .end{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;border-top:2px solid #334155;margin-top:36px;padding-top:18px;font-size:14px;color:#cbd5e1}
+@media(min-width:768px){.foot .cols{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:32px 24px}}
+@media(min-width:1024px){.foot .cols{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:24px}.foot .who{grid-column:auto}}
+.foot a[href^=mailto]{white-space:nowrap}
+@media(min-width:1280px){.foot .cols{gap:40px}}
+@media(max-width:767px){.foot li a{padding:12px 0}.foot li a[href^=mailto]{font-size:14.5px;letter-spacing:-.01em}}
+@media(max-width:374px){.foot li a[href^=mailto]{font-size:13px}}
+@media(max-width:600px){.has-mbar .foot{padding-bottom:110px}}
+@media print{.foot{display:none!important}}
+@media(min-width:1024px) and (max-width:1279px){.foot li a[href^=mailto]{font-size:14px;letter-spacing:-.01em}}
+@media(max-width:345px){.foot li a[href^=mailto]{white-space:normal}}

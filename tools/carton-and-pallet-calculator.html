@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pallet Calculator: Cases per Layer and Units per Pallet</title>
+<meta name="description" content="Work out the case size for your packs, cases per layer, layers and units per pallet for Euro, US 48 × 40 and 1200 × 1000 pallets, with a stacking drawing.">
+<link rel="canonical" href="https://mrpentool.com/tools/carton-and-pallet-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Pallet Calculator: Cases per Layer and Units per Pallet">
+<meta property="og:description" content="Work out the case size for your packs, cases per layer, layers and units per pallet for Euro, US 48 × 40 and 1200 × 1000 pallets, with a stacking drawing.">
+<meta property="og:url" content="https://mrpentool.com/tools/carton-and-pallet-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Carton and pallet calculator","url":"https://mrpentool.com/tools/carton-and-pallet-calculator","description":"Work out the case size for your packs, cases per layer, layers and units per pallet for Euro, US 48 × 40 and 1200 × 1000 pallets, with a stacking drawing.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Carton and pallet calculator","item":"https://mrpentool.com/tools/carton-and-pallet-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How high can a pallet be?","acceptedAnswer":{"@type":"Answer","text":"The buyer decides. Amazon’s US warehouses take a single pallet up to 72 inches, about 1.83 m, and 1,500 lb. Amazon’s UK freight guide mentions around 1.8 m for one pallet and 90 cm each when two are stacked. Always get the figure in writing."}},{"@type":"Question","name":"Should I stack cases in columns or criss-cross?","acceptedAnswer":{"@type":"Answer","text":"Columns carry more weight, because the corners of a box are its strongest part and they line up. Criss-cross holds together better but loads the weak middle of the walls. A common answer is columns with a criss-cross top layer and stretch film."}},{"@type":"Question","name":"How many packs should go in a case?","acceptedAnswer":{"@type":"Answer","text":"Start from the shop, not the pallet. A small store won’t buy 48 of something new. 12 or 24 is an easy first order, and it keeps each case light enough to lift."}},{"@type":"Question","name":"Can cases hang over the edge of the pallet?","acceptedAnswer":{"@type":"Answer","text":"Best not. A corner with nothing under it carries almost no load, so the bottom layer crushes first. If a case is a few millimetres too long, fix the pack."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Shipping and stock</p>
+<h1>Carton and pallet <span class="box">calculator.</span></h1><p class="sub">Start from one pack. You’ll get a case that holds it, the best way to lay those cases on a pallet, and how many packs ride on it.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>One pack</legend><div class="f" id="w-l"><label for="l">Length (mm)</label><input type="number" inputmode="decimal" id="l" value="90" min="1" max="1500" step="any"></div>
+<div class="f" id="w-w"><label for="w">Width (mm)</label><input type="number" inputmode="decimal" id="w" value="60" min="1" max="1500" step="any"></div>
+<div class="f" id="w-h"><label for="h">Height (mm)<small>Packs stay upright</small></label><input type="number" inputmode="decimal" id="h" value="160" min="1" max="1500" step="any"></div>
+<div class="f" id="w-g"><label for="g">Weight, filled (g)</label><input type="number" inputmode="decimal" id="g" value="280" min="0" max="100000" step="any"></div></fieldset>
+<fieldset><legend>The case</legend><div class="f" id="w-n"><label for="n">Packs in a case</label><input type="number" inputmode="decimal" id="n" value="24" min="1" max="500" step="1"></div>
+<label class="f chk" id="w-one"><input type="checkbox" id="one"><span>Keep packs in a single layer<small>Safer for soft or fragile packs</small></span></label>
+<div class="f" id="w-wall"><label for="wall">Case board thickness (mm)<small>About 3 to 4 for single wall</small></label><input type="number" inputmode="decimal" id="wall" value="4" min="0" max="15" step="any"></div>
+<div class="f" id="w-tare"><label for="tare">Empty case weight (g)</label><input type="number" inputmode="decimal" id="tare" value="350" min="0" max="10000" step="any"></div></fieldset>
+<fieldset><legend>The pallet</legend><div class="f full" id="w-pal"><label for="pal">Pallet</label><select id="pal"><option value="eur" selected>Euro pallet, 1200 × 800 mm</option><option value="ind">1200 × 1000 mm (India, UK)</option><option value="us">US pallet, 48 × 40 in</option><option value="own">My own size</option></select></div>
+<div class="f" id="w-pl"><label for="pl">Pallet length (mm)</label><input type="number" inputmode="decimal" id="pl" value="1100" min="300" max="2500" step="any"></div>
+<div class="f" id="w-pw"><label for="pw">Pallet width (mm)</label><input type="number" inputmode="decimal" id="pw" value="1100" min="300" max="2500" step="any"></div>
+<div class="f" id="w-maxh"><label for="maxh">Height limit, pallet included (mm)<small>Ask the warehouse</small></label><input type="number" inputmode="decimal" id="maxh" value="1800" min="300" max="3000" step="any"></div>
+<div class="f" id="w-maxkg"><label for="maxkg">Weight limit for the goods (kg)</label><input type="number" inputmode="decimal" id="maxkg" value="900" min="10" max="3000" step="any"></div>
+<div class="f" id="w-over"><label for="over">Overhang allowed each side (mm)<small>Keep at 0. Hanging corners crush</small></label><input type="number" inputmode="decimal" id="over" value="0" min="0" max="50" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>5 mm on the pack can empty a third of the pallet</h2>
+<p>Here’s why designers should care about pallets. The default pack is 90 × 60 × 160 mm. Twenty-four of them go in a 278 × 248 × 336 mm case, twelve cases make a layer on a Euro pallet, and four layers fit under 1.8 m. That’s 1,152 packs.</p>
+<p>Now make the pack 65 mm wide instead of 60. It looks nicer in the hand. The case grows by 20 mm, only eight cases fit on a layer, and the pallet drops to 768 packs. You’d pay for three trucks where two used to do. Type 65 into the width box and watch it happen.</p>
+<h2>How the count works</h2>
+<ol><li><strong>Case.</strong> We try every neat arrangement of your packs and keep the one that uses the least board. Two board thicknesses are added to the length and width, and four to the height because the flaps fold over each other.</li><li><strong>Layer.</strong> Cases are laid both ways round and in mixed blocks, not only in straight rows.</li><li><strong>Stack.</strong> Layers go up until they hit your height limit or your weight limit.</li></ol>
+<h2>Pallet sizes to know</h2>
+<p>The Euro pallet is 1200 × 800 mm, 144 mm high and about 25 kg. The UK and India mostly use 1200 × 1000 mm. The American one is 48 × 40 inches, or 1219 × 1016 mm. A case that measures 400 × 300 mm outside is a safe bet for all three. Eight cover a Euro pallet completely, and ten cover a 1200 × 1000.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>How high can a pallet be?</summary><p>The buyer decides. Amazon’s US warehouses take a single pallet up to 72 inches, about 1.83 m, and 1,500 lb. Amazon’s UK freight guide mentions around 1.8 m for one pallet and 90 cm each when two are stacked. Always get the figure in writing.</p></details><details><summary>Should I stack cases in columns or criss-cross?</summary><p>Columns carry more weight, because the corners of a box are its strongest part and they line up. Criss-cross holds together better but loads the weak middle of the walls. A common answer is columns with a criss-cross top layer and stretch film.</p></details><details><summary>How many packs should go in a case?</summary><p>Start from the shop, not the pallet. A small store won’t buy 48 of something new. 12 or 24 is an easy first order, and it keeps each case light enough to lift.</p></details><details><summary>Can cases hang over the edge of the pallet?</summary><p>Best not. A corner with nothing under it carries almost no load, so the bottom layer crushes first. If a case is a few millimetres too long, fix the pack.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://uk-irl.epal-pallets.org/load-carriers/epal-euro-pallet" rel="noopener" target="_blank">EPAL: Euro pallet size, weight and load</a></li><li><a href="https://www.mecalux.com/blog/american-pallet" rel="noopener" target="_blank">Mecalux: American (GMA) pallet</a></li><li><a href="https://igps.net/gma-pallets-standard-sizes-and-specifications-explained/" rel="noopener" target="_blank">iGPS: GMA pallet loads</a></li><li><a href="https://freight.amazon.co.uk/newsroom/normal-pallet-size-freight" rel="noopener" target="_blank">Amazon Freight UK: pallet sizes and heights</a></li><li><a href="https://www.flexport.com/help/amazon-pallet-requirements-fcl/" rel="noopener" target="_blank">Flexport: Amazon US pallet limits</a></li><li><a href="https://www.sino-shipping.com/de/country-guides-freight-from-china-to-india/iso-india-pallets/" rel="noopener" target="_blank">Sino Shipping: pallets used in India</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>A pack that fits the pallet</h2><p class="lead">We size packs with the case and the pallet in mind, so you stop paying to move empty space.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/container-load-calculator"><h3>Container load calculator</h3><p>How many cartons or pallets fit in a 20 ft, 40 ft or high cube container.</p></a><a class="card" href="../tools/dimensional-weight-calculator"><h3>Volumetric weight calculator</h3><p>See what DHL, FedEx, UPS, USPS and Indian couriers will really bill for your box.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"l",type:"number",min:1,max:1500},{id:"w",type:"number",min:1,max:1500},{id:"h",type:"number",min:1,max:1500},{id:"g",type:"number",min:0,max:100000},{id:"n",type:"number",min:1,max:500},{id:"one",type:"check"},{id:"wall",type:"number",min:0,max:15},{id:"tare",type:"number",min:0,max:10000},{id:"pal",type:"select"},{id:"pl",type:"number",min:300,max:2500,show:v => v.pal === 'own'},{id:"pw",type:"number",min:300,max:2500,show:v => v.pal === 'own'},{id:"maxh",type:"number",min:300,max:3000},{id:"maxkg",type:"number",min:10,max:3000},{id:"over",type:"number",min:0,max:50}],compute:function compute(v, h) {
+function r2(x) { return Math.round(x * 100) / 100; }
+function layout(L, W, l, w) {
+  if (!(l > 0 && w > 0 && L > 0 && W > 0)) return [];
+  const e = 1e-6, fl = Math.floor, best = { n: 0, b: [] };
+  const block = (x, y, dx, dy, a, b) => { const i = Math.max(0, fl(dx / a + e)), j = Math.max(0, fl(dy / b + e)); return { x, y, i, j, a, b, n: i * j }; };
+  const fit = (x, y, dx, dy) => { const p = block(x, y, dx, dy, l, w), q = block(x, y, dx, dy, w, l); return p.n >= q.n ? p : q; };
+  const take = bs => { const n = bs.reduce((s, b) => s + b.n, 0); if (n > best.n) { best.n = n; best.b = bs; } };
+  take([fit(0, 0, L, W)]);
+  const max = fl(L * W / (l * w) + e);
+  for (const [a, b] of [[l, w], [w, l]]) {
+    const I = fl(L / a + e), J = fl(W / b + e);
+    // split the floor into two strips
+    for (let i = 1; i < I; i++) take([block(0, 0, i * a, W, a, b), fit(i * a, 0, L - i * a, W)]);
+    for (let j = 1; j < J; j++) take([block(0, 0, L, j * b, a, b), fit(0, j * b, L, W - j * b)]);
+    const Q = fl(W / a + e);
+    if (I * J * Q * I > 3e5) continue;
+    // four blocks round the corners with a fifth in the hole
+    for (let i1 = 1; i1 <= I && best.n < max; i1++) for (let j1 = 1; j1 <= J; j1++) {
+      const x1 = i1 * a, y1 = j1 * b, i2 = fl((L - x1) / b + e); if (!i2) continue;
+      for (let j2 = 1; j2 <= Q; j2++) {
+        const x2 = L - i2 * b, y2 = j2 * a, j3 = fl((W - y2) / b + e); if (!j3) continue;
+        for (let i3 = 1; i3 <= I; i3++) {
+          const x3 = L - i3 * a, y3 = W - j3 * b, i4 = fl(x3 / b + e), j4 = fl((W - y1) / a + e); if (!i4 || !j4) continue;
+          if (x1 > x3 + e && y1 > y3 + e) continue;
+          const x4 = i4 * b, y4 = W - j4 * a; if (x4 > x2 + e && y2 > y4 + e) continue;
+          const cx = Math.max(x1, x4), dx = Math.min(x2, x3) - cx, cy = Math.max(y1, y2), dy = Math.min(y3, y4) - cy, mid = dx > 0 && dy > 0 ? fit(cx, cy, dx, dy) : { n: 0 };
+          take([{ x: 0, y: 0, i: i1, j: j1, a, b, n: i1 * j1 }, { x: x2, y: 0, i: i2, j: j2, a: b, b: a, n: i2 * j2 }, { x: x3, y: y3, i: i3, j: j3, a, b, n: i3 * j3 }, { x: 0, y: y4, i: i4, j: j4, a: b, b: a, n: i4 * j4 }].concat(mid.n ? [mid] : []));
+        }
+      }
+    }
+  }
+  const out = []; best.b.forEach(b => { for (let i = 0; i < b.i; i++) for (let j = 0; j < b.j; j++) out.push([b.x + i * b.a, b.y + j * b.b, b.a, b.b]); });
+  return out;
+}
+  const [PL, PW, PHt, Pkg, name] = { eur: [1200, 800, 144, 25, 'Euro pallet'], ind: [1200, 1000, 150, 25, '1200 × 1000 pallet'], us: [1219, 1016, 145, 20, '48 × 40 in pallet'], own: [v.pl, v.pw, 150, 25, 'your pallet'] }[v.pal];
+  const n = Math.max(1, Math.round(v.n)), t = v.wall; let best = null;
+  for (let a = 1; a <= n; a++) if (n % a === 0) for (let b = 1; b <= n / a; b++) if ((n / a) % b === 0) {
+    const c = n / a / b, L = a * v.l + 2 * t, W = b * v.w + 2 * t, H = c * v.h + 4 * t; if (v.one && c > 1) continue;
+    // least board, but no silly long thin cases
+    const s = 2 * (L * W + L * H + W * H) * (Math.max(L, W, H) > 600 ? 1.5 : 1); if (!best || s < best.s - 1e-6) best = { a, b, c, L: Math.max(L, W), W: Math.min(L, W), H, s };
+  }
+  const c = best, kg = (n * v.g + v.tare) / 1000, lay = layout(PL + 2 * v.over, PW + 2 * v.over, c.L, c.W), per = lay.length;
+  const byH = Math.max(0, Math.floor((v.maxh - PHt) / c.H + 1e-9)), byKg = per && kg ? Math.max(0, Math.floor(v.maxkg / (kg * per) + 1e-9)) : byH, layers = Math.min(byH, byKg), cases = per * layers, tall = PHt + layers * c.H, load = cases * kg, use = per * c.L * c.W / (PL * PW) * 100;
+  const f = x => String(Math.round(x * 10) / 10), m = 40, ov = v.over, sw = PL / 300, cols = ['#bef264', '#38bdf8'];
+  const topv = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pallet seen from above, ${per} cases on a layer" viewBox="${-m} ${-m} ${PL + 2 * m} ${PW + 2 * m}"><rect width="${PL}" height="${PW}" fill="#fde68a" stroke="#000" stroke-width="${sw}"/>${lay.map(r => `<rect x="${f(r[0] - ov)}" y="${f(r[1] - ov)}" width="${f(r[2])}" height="${f(r[3])}" fill="${cols[Math.abs(r[2] - c.L) < 0.01 ? 0 : 1]}" stroke="#000" stroke-width="${sw}"/>`).join('')}</svg>`;
+  const front = [...new Set(lay.map(r => f(r[0]) + ',' + f(r[2])))].map(s => s.split(',').map(Number)), row = lay.filter(r => r[1] < 1), sh = Math.max(v.maxh, tall) + 2 * m;
+  const side = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loaded pallet from the side, ${layers} layers" viewBox="${-m} ${-m} ${PL + 2 * m} ${f(sh)}"><path d="M${-m} 0H${PL + m}" stroke="#e11d8f" stroke-width="${sw * 1.5}" stroke-dasharray="${sw * 6} ${sw * 4}"/>${Array.from({ length: Math.min(layers, 60) }, (_, i) => row.map(r => `<rect x="${f(r[0] - ov)}" y="${f(v.maxh - PHt - (i + 1) * c.H)}" width="${f(r[2])}" height="${f(c.H)}" fill="${cols[Math.abs(r[2] - c.L) < 0.01 ? 0 : 1]}" stroke="#000" stroke-width="${sw}"/>`).join('')).join('')}<path d="M0 ${f(v.maxh - PHt)}h${PL}v22H0ZM0 ${v.maxh - 22}h${PL}v22H0ZM0 ${f(v.maxh - PHt)}h100v${PHt}H0ZM${PL / 2 - 60} ${f(v.maxh - PHt)}h120v${PHt}h-120ZM${PL - 100} ${f(v.maxh - PHt)}h100v${PHt}h-100Z" fill="#fde68a" stroke="#000" stroke-width="${sw}"/></svg>`;
+  const verdict = !per ? { tone: 'bad', text: 'The case is bigger than the pallet. Put fewer packs in each case.' } : !layers ? { tone: 'bad', text: byH ? 'One layer is already over the weight limit.' : 'Not even one layer fits under the height limit.' }
+    : kg > 15 ? { tone: 'mid', text: `Each case weighs ${r2(kg)} kg. That’s a lot to lift all day, and heavy cases get dropped. Think about fewer packs per case.` }
+    : use < 80 ? { tone: 'mid', text: `Only ${h.num(use)}% of the pallet floor is covered. Changing the pack or case by a few millimetres could add cases to every layer.` }
+    : { text: `Good fit. ${byKg < byH ? 'Weight' : 'Height'} is what stops you adding another layer.` };
+  return {
+    headline: [{ label: 'Cases on a pallet', value: h.num(cases) }, { label: 'Packs on a pallet', value: h.num(cases * n) }],
+    stats: [{ label: 'Case size, outside', value: `${f(c.L)} × ${f(c.W)} × ${f(c.H)} mm` }, { label: 'Packs inside a case', value: `${c.a} × ${c.b}, ${c.c} high` }, { label: 'Case weight', value: `${r2(kg)} kg` }, { label: 'Cases per layer', value: `${per}, ${layers} layers` }, { label: 'Loaded height', value: `${h.num(tall)} mm` }, { label: 'Loaded weight with pallet', value: `${h.num(load + Pkg)} kg` }, { label: 'Pallet floor covered', value: h.pct(use, 0) }],
+    verdict,
+    html: `<div class="card dg"><h2>One layer on ${name}</h2><div>${topv}</div></div><div class="card dg"><h2>From the side</h2><div style="max-width:380px">${side}</div><div class="key"><span><i style="border-color:#e11d8f;border-top-style:dashed"></i>Your height limit</span></div></div>`,
+  };
+}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

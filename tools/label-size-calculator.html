@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Label Size Calculator for Jars, Bottles and Cans</title>
+<meta name="description" content="Work out wrap label size from diameter or circumference and height. Adds overlap and bleed, draws the curve for tapered tubs, and gives a real-size SVG.">
+<link rel="canonical" href="https://mrpentool.com/tools/label-size-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Label Size Calculator for Jars, Bottles and Cans">
+<meta property="og:description" content="Work out wrap label size from diameter or circumference and height. Adds overlap and bleed, draws the curve for tapered tubs, and gives a real-size SVG.">
+<meta property="og:url" content="https://mrpentool.com/tools/label-size-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<style>@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Label size calculator","url":"https://mrpentool.com/tools/label-size-calculator","description":"Work out wrap label size from diameter or circumference and height. Adds overlap and bleed, draws the curve for tapered tubs, and gives a real-size SVG.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Label size calculator","item":"https://mrpentool.com/tools/label-size-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much overlap should a wrap label have?","acceptedAnswer":{"@type":"Answer","text":"10 mm is a comfortable start for hand application. Machines can work with less, and your label printer will know the figure. Leave the strip under the overlap free of varnish or foil, because glue doesn’t hold well on either."}},{"@type":"Question","name":"Should I measure the jar full or empty?","acceptedAnswer":{"@type":"Answer","text":"Full, for anything soft. Plastic bottles swell a little when filled, and chilled ones shrink. Glass hardly moves."}},{"@type":"Question","name":"My label has a seam on the front. What went wrong?","acceptedAnswer":{"@type":"Answer","text":"The artwork was centred on the whole label width, including the overlap. Centre your front panel first, then let the join fall at the back."}},{"@type":"Question","name":"Do I need a different label size for a square bottle?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use four straight sides plus the corners, or put separate labels on the front and back. This page only handles round packs."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pack sizes and print</p>
+<h1>Label size <span class="box">calculator.</span></h1><p class="sub">Measure the jar, not the photo of it. Put in the width and the flat part of the wall, and you’ll get the label size plus a template you can design on.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>The container</legend><div class="f full" id="w-shape"><label for="shape">Wall</label><select id="shape"><option value="straight" selected>Straight sides (most jars, bottles, cans)</option><option value="taper">Tapered sides (tubs, cups, buckets)</option></select></div>
+<div class="f full" id="w-measure"><label for="measure">I measured</label><select id="measure"><option value="d" selected>Diameter (straight across)</option><option value="c">Circumference (tape round the outside)</option></select></div>
+<div class="f" id="w-d1"><label for="d1">That measurement, at the top of the wall (mm)</label><input type="number" inputmode="decimal" id="d1" value="75" min="10" max="2000" step="any"></div>
+<div class="f" id="w-d2"><label for="d2">Same measurement at the bottom (mm)</label><input type="number" inputmode="decimal" id="d2" value="65" min="10" max="2000" step="any"></div>
+<div class="f" id="w-wall"><label for="wall">Height of the flat wall (mm)<small>Between the curves at top and bottom. On a tapered tub, measure along the slope</small></label><input type="number" inputmode="decimal" id="wall" value="60" min="5" max="1000" step="any"></div></fieldset>
+<fieldset><legend>The label</legend><div class="f" id="w-clear"><label for="clear">Gap above and below (mm)<small>Keeps the label off the curves</small></label><input type="number" inputmode="decimal" id="clear" value="3" min="0" max="50" step="any"></div>
+<div class="f full" id="w-join"><label for="join">Where the ends meet</label><select id="join"><option value="lap" selected>Overlap</option><option value="gap">Leave a gap</option></select></div>
+<div class="f" id="w-amt"><label for="amt">Overlap or gap (mm)</label><input type="number" inputmode="decimal" id="amt" value="10" min="0" max="100" step="any"></div>
+<div class="f" id="w-bleed"><label for="bleed">Bleed (mm)</label><input type="number" inputmode="decimal" id="bleed" value="2" min="0" max="10" step="any"></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>How to work out a wrap label by hand</h2>
+<p>Multiply the diameter by 3.1416 to get the distance round, then add your overlap. A 75 mm jar is 235.62 mm round. With 10 mm of overlap the label is 245.62 mm wide. If the flat wall is 60 mm tall and you leave 3 mm at the top and bottom, the label is 54 mm high.</p>
+<p>The common mistake is measuring the full height of the jar. Glass curves in at the shoulder and the base, and a label can only bend one way at a time. Run a fingernail up the wall and stop where it starts to roll. That’s your real height.</p>
+<h2>Why a tapered tub needs a curved label</h2>
+<p>Wrap a straight strip round a curd tub and it climbs. The wall is part of a cone, and a cone unrolls into a slice of a ring. Say the top is 100 mm across, the bottom is 80 mm and the wall is 100 mm along the slope. The label’s outer curve has a radius of 500 mm, and its ends sit about 24.5 mm lower than its middle. No amount of stretching hides that. Pick “Tapered sides” and the template draws the right curve.</p>
+<p>Text on a curved label should follow the same curve, or it’ll look crooked once it’s on the tub.</p>
+<h2>Keep the front message inside the front</h2>
+<p>From straight ahead, a shopper reads less than half of a round pack. We show 40% of the way round, which is also the share US food rules use for the front of a cylinder. On the 75 mm jar that’s 94 mm. If your brand name is wider, someone sees half a word.</p>
+<div class="faq"><h2>Common questions</h2><details open><summary>How much overlap should a wrap label have?</summary><p>10 mm is a comfortable start for hand application. Machines can work with less, and your label printer will know the figure. Leave the strip under the overlap free of varnish or foil, because glue doesn’t hold well on either.</p></details><details><summary>Should I measure the jar full or empty?</summary><p>Full, for anything soft. Plastic bottles swell a little when filled, and chilled ones shrink. Glass hardly moves.</p></details><details><summary>My label has a seam on the front. What went wrong?</summary><p>The artwork was centred on the whole label width, including the overlap. Centre your front panel first, then let the join fall at the back.</p></details><details><summary>Do I need a different label size for a square bottle?</summary><p>Yes. Use four straight sides plus the corners, or put separate labels on the front and back. This page only handles round packs.</p></details></div>
+<div><h2>Where these figures come from</h2><ul class="dots"><li><a href="https://www.law.cornell.edu/cfr/text/21/101.1" rel="noopener" target="_blank">21 CFR 101.1, front panel area on cylinders</a></li></ul><p class="note">Last checked on 29 December 2026.</p></div>
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Labels that sit straight and sell</h2><p class="lead">We design jar, bottle and can labels, and check them on the real container before you print thousands.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/packaging-type-size-calculator"><h3>Label font size calculator</h3><p>Points to millimetres, plus the smallest legal text size for your pack in India, the EU, UK and US.</p></a><a class="card" href="../tools/dieline-generator"><h3>Dieline generator</h3><p>Type your box size and download a real-size carton dieline with cut, crease and bleed layers.</p></a><a class="card" href="../tools/barcode-generator"><h3>Barcode generator</h3><p>EAN-13, UPC-A, EAN-8 and ITF-14 barcodes at true print size, with a colour check.</p></a><a class="card" href="../tools/pack-colour-contrast-checker"><h3>Pack colour contrast checker</h3><p>Check if text will be readable on your pack colour, including plain brown kraft board.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script src="../js/shell.js?v=1" defer></script>
+<script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"shape",type:"select"},{id:"measure",type:"select"},{id:"d1",type:"number",min:10,max:2000},{id:"d2",type:"number",min:10,max:2000,show:v => v.shape === 'taper'},{id:"wall",type:"number",min:5,max:1000},{id:"clear",type:"number",min:0,max:50},{id:"join",type:"select"},{id:"amt",type:"number",min:0,max:100},{id:"bleed",type:"number",min:0,max:10}],compute:function compute(v, h) {
+function r2(x) { return Math.round(x * 100) / 100; }
+  const PI = Math.PI, tap = v.shape === 'taper', c = v.measure === 'c' ? 1 / PI : 1, d1 = v.d1 * c, d2 = tap ? v.d2 * c : d1, S = v.wall, k = Math.min(v.clear, S / 2 - 0.5), H = S - 2 * k, b = v.bleed;
+  const join = v.join === 'lap' ? v.amt : -v.amt, a = d1 + (d2 - d1) * k / S, z = d1 + (d2 - d1) * (S - k) / S, big = Math.max(a, z), sm = Math.min(a, z), curved = tap && big - sm > 0.01;
+  const len = Math.max(1, PI * big + join), f = x => String(Math.round(x * 1000) / 1000);
+  let W, Ht, rise = 0, Ro = 0, Ri = 0, th = 0, shape, lap = '';
+  const m = b + 5;
+  if (!curved) {
+    W = len; Ht = H; shape = o => `M${f(m - o)} ${f(m - o)}h${f(W + 2 * o)}v${f(H + 2 * o)}h${f(-W - 2 * o)}Z`;
+    if (join > 0) lap = `<path d="M${f(m + W - join)} ${f(m)}v${f(H)}" fill="none" stroke="#0284c7" stroke-width=".25" stroke-dasharray="1.5 1"/>`;
+  } else {
+    Ro = H * big / (big - sm); Ri = Math.max(0, Ro - H); th = len / Ro; const half = Math.min(th / 2, PI * 0.99);
+    W = half < PI / 2 ? 2 * Ro * Math.sin(half) : 2 * Ro; Ht = Ro - (half < PI / 2 ? Ri : Ro) * Math.cos(half); rise = Ro * (1 - Math.cos(half));
+    const up = a > z, cx = m + W / 2, cy = up ? m + Ro : m + Ht - Ro, s = up ? -1 : 1;
+    shape = o => { const R = Ro + o, r = Math.max(0, Ri - o), q = half + o / Math.max(1, (Ro + Ri) / 2), p = (rad, g) => `${f(cx + rad * Math.sin(g))} ${f(cy + s * rad * Math.cos(g))}`, big2 = 2 * q > PI ? 1 : 0, w = up ? 1 : 0; return `M${p(R, -q)}A${f(R)} ${f(R)} 0 ${big2} ${w} ${p(R, q)}L${p(r, q)}A${f(r)} ${f(r)} 0 ${big2} ${1 - w} ${p(r, -q)}Z`; };
+    if (join > 0) { const g = half - join / Ro, p = r => `${f(cx + r * Math.sin(g))} ${f(cy + s * r * Math.cos(g))}`; lap = `<path d="M${p(Ro)}L${p(Ri)}" fill="none" stroke="#0284c7" stroke-width=".25" stroke-dasharray="1.5 1"/>`; }
+  }
+  const PW = Math.max(W, 50) + 2 * m, PH = Ht + 2 * m + 10, L = (id, x) => `<g id="${id}" inkscape:groupmode="layer" inkscape:label="${id}">${x}</g>`, sw = s => s ? Math.max(PW, PH) / 380 : 0.25;
+  const svg = scr => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" ${scr ? 'role="img" aria-label="Flat shape of the label"' : `width="${f(PW)}mm" height="${f(PH)}mm"`} viewBox="0 0 ${f(PW)} ${f(PH)}">${b ? L('Bleed', `<path d="${shape(b)}" fill="#fbcfe8"/>`) : ''}${scr ? `<path d="${shape(0)}" fill="#fff"/>` : ''}${L('Overlap', lap.replace('.25"', f(sw(scr)) + '"'))}${L('Cut', `<path d="${shape(0)}" fill="none" stroke="#e11d8f" stroke-width="${f(sw(scr))}"/>`)}${L('Notes', `<path d="M${f(m)} ${f(PH - 4)}h50M${f(m)} ${f(PH - 5.5)}v3M${f(m + 50)} ${f(PH - 5.5)}v3" stroke="#000" fill="none" stroke-width="${f(sw(scr))}"/><text x="${f(m)}" y="${f(PH - 7)}" font-size="3" font-family="Arial,sans-serif">This line is 50 mm</text>`)}</svg>`;
+  const circ = PI * big, warn = curved && Math.min(th / 2, PI) >= PI * 0.99 ? { tone: 'bad', text: 'That taper is too steep for one wrap label. Use a front and back label, or a shrink sleeve.' }
+    : curved && rise > 1.5 ? { tone: 'mid', text: `This needs a curved label. Stick a straight one on and it will drift about ${r2(rise)} mm off level by the time it gets round, with creases at the narrow edge.` }
+    : curved ? { text: 'The taper is slight. A straight label in a stretchy film will probably sit fine, but try one first.' }
+    : v.join === 'lap' && v.amt < 5 ? { tone: 'mid', text: 'Under 5 mm of overlap leaves almost nothing for the applicator to miss by. Ask your label printer what their machine needs.' }
+    : { text: 'Straight wall, straight label. Wrap a paper strip this size round a filled pack to check it.' };
+  return {
+    headline: [{ label: curved ? 'Label width, end to end' : 'Label width', value: `${r2(W)} mm` }, { label: curved ? 'Space the shape needs, height' : 'Label height', value: `${r2(Ht)} mm` }],
+    stats: [{ label: 'Distance round the pack', value: `${r2(circ)} mm` }, { label: 'Artwork size with bleed', value: `${r2(W + 2 * b)} × ${r2(Ht + 2 * b)} mm` }, { label: 'What a shopper sees head-on (40%)', value: `${r2(circ * 0.4)} mm` }].concat(curved ? [{ label: 'Curve radius, outer and inner', value: `${r2(Ro)} and ${r2(Ri)} mm` }] : []),
+    verdict: warn,
+    html: `<div class="card dg"><h2>Flat label</h2><div>${svg(true)}</div><div class="key"><span><i style="border-color:#e11d8f"></i>Cut</span><span><i style="border-top:10px solid #fbcfe8"></i>Bleed</span>${join > 0 ? '<span><i style="border-color:#0284c7;border-top-style:dashed"></i>Overlap starts</span>' : ''}</div></div>`,
+    after(o, h) { window.DL = () => h.save(`label-${r2(W)}x${r2(Ht)}mm.svg`, '<?xml version="1.0" encoding="UTF-8"?>\n' + svg(false), 'image/svg+xml'); },
+  };
+},mount:function(out,h,run){var d=document.createElement('div');d.className='acts';d.style.marginTop='20px';d.innerHTML="<button type=\"button\" class=\"btn\" data-f=\"svg\">Download SVG template</button>";out.after(d);d.onclick=function(e){var b=e.target.closest('[data-f]');if(b&&window.DL)window.DL(b.dataset.f)};}}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>

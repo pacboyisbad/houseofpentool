@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://mrpentool.com/Feronia%20Catalogue/"/>
@@ -23,9 +23,9 @@
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/shell.css?v=1">
+<link rel="stylesheet" href="../css/foot.css?v=1">
 <style>
 /* VOICE: House of Pentool — loud, sticker-bright neo-brutalist studio, matching houseofpentool case pages.
    IDEA: a studio portfolio pinned up like printed proofs: thick black frames, hard shadows, taped stickers.
@@ -39,10 +39,10 @@
   --truk:#ff7a1a;--champ:#efe2d3;--copper:#9a5a3a;
   --font:"Plus Jakarta Sans","Arial Black",system-ui,sans-serif;
   --b:4px solid #000;--sh:12px 12px 0 0 #000;--sh-sm:6px 6px 0 0 #000;
-  --gut:clamp(16px,5vw,80px);--max:1280px;
+  --gut:20px;--max:1280px;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;letter-spacing:.3px;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p{margin:0}
@@ -65,17 +65,6 @@ button{font:inherit;color:inherit}
 .btn:hover{transform:translateY(-3px) rotate(2deg) scale(1.05)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* header */
-.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:var(--b)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo img{height:36px;width:auto}
-.logo span{font-weight:800;font-size:14px;text-transform:uppercase;word-spacing:.35em;letter-spacing:.04em}
-.top nav{display:flex;gap:clamp(14px,2.5vw,36px);flex-wrap:wrap}
-.top nav a{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.14em;text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:760px){.top nav{display:none}}
 
 /* index hero */
 .intro{background:var(--blue);border-bottom:var(--b)}
@@ -119,7 +108,7 @@ button{font:inherit;color:inherit}
 .metas{display:grid;grid-template-columns:repeat(5,1fr);background:#000;color:#fff;border-bottom:var(--b)}
 .metas div{padding:18px clamp(12px,2vw,28px);display:grid;gap:4px;border-right:2px solid #333;align-content:start}
 .metas div:last-child{border-right:0}
-.metas .eyebrow{color:var(--volt);font-size:11px}
+.metas .eyebrow{color:var(--volt);font-size:12.5px}
 .metas b{font-weight:700;font-size:15px;line-height:1.3}
 @media (max-width:900px){.metas{grid-template-columns:1fr 1fr}.metas div{border-bottom:2px solid #333}}
 
@@ -137,13 +126,13 @@ button{font:inherit;color:inherit}
 
 /* flavours */
 .flav-nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
-.flav-nav a{border:3px solid #000;box-shadow:4px 4px 0 0 #000;padding:7px 12px;font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;background:var(--c);color:var(--t,#000);transition:transform .2s}
+.flav-nav a{display:flex;align-items:center;min-height:44px;border:3px solid #000;box-shadow:4px 4px 0 0 #000;padding:7px 12px;font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;background:var(--c);color:var(--t,#000);transition:transform .2s}
 .flav-nav a:hover{transform:translateY(-2px) rotate(-2deg)}
 .flavours{display:grid;gap:clamp(28px,4vw,48px)}
 .flav{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);border:var(--b);box-shadow:var(--sh);background:var(--c)}
 .flav .txt{padding:clamp(20px,2.6vw,34px);display:grid;gap:14px;align-content:space-between;color:var(--t,#000);border-right:var(--b)}
 .flav .txt h4{margin:0;font-size:clamp(26px,2.8vw,40px);font-weight:800;text-transform:uppercase;line-height:.95}
-.flav .txt small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-top:8px;opacity:.85}
+.flav .txt small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin-top:8px}
 .flav .line{font-weight:800;font-size:clamp(18px,1.7vw,22px);line-height:1.2;background:#000;color:#fff;padding:10px 14px;justify-self:start;transform:rotate(-1.5deg)}
 .flav .txt p{font-weight:600;font-size:15px}
 .flav button{padding:0;border:0;background:#000;cursor:zoom-in;display:block}
@@ -190,19 +179,6 @@ button{font:inherit;color:inherit}
 .next .wrap{padding-block:clamp(40px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .next h3{font-size:clamp(30px,4.4vw,60px)}
 
-/* footer */
-.foot{background:#fff}
-.foot .wrap{padding-block:clamp(36px,5vw,56px);display:grid;gap:32px}
-.foot .brandrow{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.foot .brandrow .logo img{height:44px}
-.foot .brandrow .logo span{font-size:clamp(22px,3vw,36px);word-spacing:.1em}
-.foot .grid{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b)}
-.foot .grid div{padding:16px 18px;border-right:var(--b);display:grid;gap:4px;align-content:start}
-.foot .grid div:last-child{border-right:0}
-.foot .grid .eyebrow{font-size:11px;color:var(--muted)}
-.foot .grid b{font-weight:800;text-transform:uppercase;font-size:14.5px;line-height:1.3}
-.foot .copy{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-@media (max-width:760px){.foot .grid{grid-template-columns:1fr 1fr}.foot .grid div:nth-child(2){border-right:0}.foot .grid div:nth-child(-n+2){border-bottom:var(--b)}}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;place-items:center;padding:clamp(12px,3vw,40px)}
@@ -265,21 +241,23 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
 .lb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square}
 .lb .pv,.lb .nx{transform:translateY(-50%)}
 /* same left edge as the rest of the site */
+@media(min-width:768px){:root{--gut:40px}}
 @media(min-width:1024px){:root{--max:1440px;--gut:80px}}
+@media(max-width:360px){.fan{grid-template-columns:minmax(0,1fr)}.vs,.vs>div{min-width:0;overflow-wrap:anywhere}.head h3,.head h2,h2 .hl,h3 .hl{font-size:27px}}
 </style>
-<link rel="stylesheet" href="../project-details.css?v=3"/>
+<link rel="stylesheet" href="../project-details.css?v=4"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://mrpentool.com/Feronia%20Catalogue/#work", "name": "Feronia Catalogue 2024", "url": "https://mrpentool.com/Feronia%20Catalogue/", "image": "https://mrpentool.com/images/share/feronia.jpg", "description": "Catalogue design for Feronia, a lab-grown diamond jewellery brand. It sells the sparkle first, then the specs.", "genre": "Jewellery catalogue", "creator": {"@id": "https://mrpentool.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mrpentool.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://mrpentool.com/portfolio"}, {"@type": "ListItem", "position": 3, "name": "Feronia Catalogue 2024", "item": "https://mrpentool.com/Feronia%20Catalogue/"}]}]}</script>
 </head>
-<body id="top">
+<body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="../"><img src="../logo-full.svg" alt="House of Pentool" style="height:46px;width:auto"></a>
-    <nav aria-label="Case study sections">
-      <a href="../portfolio">All work</a><a href="#feronia">Overview</a><a href="#feronia-spreads">Spreads</a><a href="#feronia-book">Flip book</a>
-    </nav>
-    <a class="btn" href="#feronia-spreads">Spreads ↓</a>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<script>document.documentElement.classList.add('njs')</script>
+<header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main"><a href="../portfolio" aria-current="page">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools">Tools</a><a class="m" href="../contact">Contact</a></nav>
+<a class="tb-go" href="../booking#book">Get started</a></div></header>
+<div class="pd-nav"><a class="all" href="../portfolio">← All work</a><nav aria-label="On this page"><a href="#feronia">Overview</a><a href="#feronia-spreads">Spreads</a><a href="#feronia-book">Flip book</a></nav></div>
+<main id="main">
 <!-- ================= PROJECT: FERONIA (Catalogue 1) ================= -->
 <!-- Project details: same layout on every project -->
 <section class="pd pd-page" id="feronia" style="--c:var(--coral)">
@@ -329,22 +307,16 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
     <a class="btn" href="../Mister Truk Sauce Range/" style="background:#fff">← Mister Truk</a>
   </div>
 </section>
-<div class="pd" style="--c:var(--coral)"><section class="pd-end"><p>Got a product like this?</p><a href="../booking#book">Start a project →</a></section>
-</div><footer class="foot">
-  <div class="wrap">
-    <div class="brandrow">
-      <a class="logo" href="#top"><img src="../logo-full.svg" alt="House of Pentool" style="height:72px;width:auto"></a>
-      <a class="btn" href="#top">Back to top ↑</a>
-    </div>
-    <div class="grid">
-      <div><span class="eyebrow">Studio</span><b>House of Pentool</b></div>
-      <div><span class="eyebrow">Project</span><b>Feronia catalogue 2024</b></div>
-      <div><span class="eyebrow">Discipline</span><b>Catalogue · Print · Editorial</b></div>
-      <div><span class="eyebrow">More work</span><b><a href="../portfolio">All projects ↗</a></b></div>
-    </div>
-    <p class="copy">© 2026 House of Pentool. All rights unboxed.</p>
-  </div>
-</footer>
+<div class="pd" style="--c:var(--coral)"><section class="pd-end"><p>Got a product like this?</p><div class="pd-go"><a href="../booking#book">Start a project →</a><a class="nx" href="../Funtrip Mayo Range/">Next: Funtrip: 1 kg Mayo Pouch Range →</a></div></section>
+</div>
+</main>
+<!--foot--><footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul><li><a href="../brand-strategy-agency">Brand strategy</a></li><li><a href="../cpg-branding-agency">CPG branding</a></li><li><a href="../fmcg-branding-agency">FMCG branding</a></li><li><a href="../packaging-design-agency">Packaging design</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/amazon-fba-calculator-us">Amazon FBA calculator (US)</a></li><li><a href="../tools/dieline-generator">Dieline generator</a></li><li><a href="../tools/barcode-generator">Barcode generator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 54 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer><!--/foot-->
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="x" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -372,11 +344,11 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 const flav = [
   {id:'ketchup',name:'Tomato Ketchup',kind:'Sweet & zesty',line:'The classic',c:'#e3262b',t:'#fff',a:1,b:2,note:'Red on red, ketchup on fries, then a burger that drips. The hero flavour gets the boldest bite.'},
-  {id:'bbq',name:'BBQ Sauce',kind:'Sauce',line:'Made for Smokey Bites',c:'#3aa335',t:'#fff',a:3,b:4,note:'Smoky skewers on green, then the name repeated into a hot-pink type wall for a thumb-stopping break in the grid.'},
+  {id:'bbq',name:'BBQ Sauce',kind:'Sauce',line:'Made for Smokey Bites',c:'#3aa335',t:'#000',a:3,b:4,note:'Smoky skewers on green, then the name repeated into a hot-pink type wall for a thumb-stopping break in the grid.'},
   {id:'chilli',name:'Sweet Chilli',kind:'Sauce',line:'Made for Crispy Bites',c:'#f05a5f',t:'#000',a:5,b:6,note:'Spring rolls glazed in chilli, then a wrap taken with wide eyes.'},
   {id:'cheese',name:'Melto Cheese',kind:'Dressing',line:'Made to Melt In',c:'#d68a2e',t:'#000',a:7,b:8,note:'Nachos under a pour of cheese, then a burger bite caught licking a finger.'},
   {id:'khatti',name:'Khatti Meethi',kind:'Chutney',line:'Made to Crave More',c:'#9ad13f',t:'#000',a:9,b:10,note:'Tangy-sweet chutney over pakoras, then a pakora dunked straight into the bowl.'},
-  {id:'pudina',name:'Dhaniya Pudina',kind:'Chutney',line:'Made to Bring The Zing',c:'#22a447',t:'#fff',a:11,b:12,note:'Green chutney poured on a samosa, then a samosa dipped and savoured.'},
+  {id:'pudina',name:'Dhaniya Pudina',kind:'Chutney',line:'Made to Bring The Zing',c:'#22a447',t:'#000',a:11,b:12,note:'Green chutney poured on a samosa, then a samosa dipped and savoured.'},
   {id:'makhani',name:'Amritsari Makhani',kind:'Dressing',line:'Made for Rich Bites',c:'#22c4d8',t:'#000',a:13,b:14,note:'Makhani over a stuffed roll on pink, then a roll dipped against cyan.'}
 ];
 if(document.getElementById('flavNav')) document.getElementById('flavNav').innerHTML = flav.map(f=>`<a href="#fl-${f.id}" style="--c:${f.c};--t:${f.t}">${esc(f.name)}</a>`).join('');
@@ -457,5 +429,6 @@ document.querySelectorAll('.book').forEach(book=>{
 });
 }
 </script>
+<script src="../js/shell.js?v=1" defer></script>
 </body>
 </html>

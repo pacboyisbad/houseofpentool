@@ -1,5 +1,5 @@
 // Site-wide lists used by build.mjs
-export const GROUPS = { market: 'Marketplace profit', price: 'Pricing and margins', law: 'Labels and rules', pack: 'Pack sizes and print', ship: 'Shipping and stock', brand: 'Brand and launch' };
+export const GROUPS = { market: 'Marketplace profit', price: 'Pricing and margins', law: 'Labels and rules', pack: 'Pack sizes and print', ship: 'Shipping and stock', brand: 'Brand and launch', play: 'Games and quizzes', kit: 'Templates and lists' };
 export const REGIONS = { any: 'Any country', in: 'India', us: 'United States', uk: 'United Kingdom', eu: 'Europe', gulf: 'UAE and Saudi' };
 // the four original tools, written by hand in /tools
 export const LEGACY = [
@@ -10,7 +10,7 @@ export const LEGACY = [
 ];
 export const FOOT = {
   tools: ['blinkit-profit-calculator', 'amazon-fba-calculator-us', 'dieline-generator', 'barcode-generator', 'label-requirement-checker'],
-  places: ['dubai', 'new-york', 'london', 'chandigarh', 'indore', 'toronto'],
+  places: ['dubai', 'new-york', 'london', 'toronto', 'chandigarh', 'mumbai', 'indore'],
 };
 // hand-written pages: [path, last changed]
 export const SITEMAP = [
@@ -20,7 +20,6 @@ export const SITEMAP = [
   ["process", "2026-12-23"],
   ["contact", "2026-12-23"],
   ["booking", "2026-12-23"],
-  ["tools", "2026-12-23"],
   ["tools/amazon-flipkart-profit-calculator", "2026-12-23"],
   ["tools/blinkit-profit-calculator", "2026-12-23"],
   ["tools/label-requirement-checker", "2026-12-23"],
