@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distributor &amp; Retailer Margin Calculator for FMCG</title>
+<meta name="description" content="Work out retailer, distributor and super stockist margins from your MRP or shelf price. See your ex-factory price, profit per unit and true margin.">
+<link rel="canonical" href="https://mrpentool.com/tools/margin-chain-calculator">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="House of Pentool">
+<meta property="og:title" content="Distributor &amp; Retailer Margin Calculator for FMCG">
+<meta property="og:description" content="Work out retailer, distributor and super stockist margins from your MRP or shelf price. See your ex-factory price, profit per unit and true margin.">
+<meta property="og:url" content="https://mrpentool.com/tools/margin-chain-calculator">
+<meta property="og:image" content="https://mrpentool.com/images/share/tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=1">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Distributor and retailer margin calculator","url":"https://mrpentool.com/tools/margin-chain-calculator","description":"Work out retailer, distributor and super stockist margins from your MRP or shelf price. See your ex-factory price, profit per unit and true margin.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Distributor and retailer margin calculator","item":"https://mrpentool.com/tools/margin-chain-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I give the same margin to every retailer?","acceptedAnswer":{"@type":"Answer","text":"Most small shops in one area talk to each other, so different rates cause trouble. Keep one base margin and use short schemes, such as free units on a case, when you want to push harder."}},{"@type":"Question","name":"What if a supermarket asks for listing fees too?","acceptedAnswer":{"@type":"Answer","text":"Treat listing fees, promoter costs and returns as extra cost per unit. Divide the yearly total by the units you honestly expect to sell there, then add it to your making cost above."}}]}]</script>
+</head>
+<body class="has-mbar">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<nav aria-label="Main"><a href="../portfolio">Work</a><a href="../services">Services</a><a href="../process">Process</a><a href="../tools" aria-current="page">Tools</a></nav>
+<a class="btn" href="../booking#book">Get started</a></div></div>
+<main id="main">
+<header class="hero sun"><div class="wrap"><p class="crumb"><a href="../tools">Free tools</a> / Pricing and margins</p>
+<h1>Distributor and retailer <span class="box">margin calculator.</span></h1><p class="sub">Type your shelf price and the margin each trade partner wants. You’ll see what each one pays, and what’s left for you after making the product.</p></div></header>
+<div class="wrap tool">
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Your product</legend><div class="f" id="w-mrp"><label for="mrp">Shelf price (₹)<small>What the shopper pays, tax included</small></label><input type="number" inputmode="decimal" id="mrp" value="100" min="0" step="any"></div>
+<div class="f" id="w-tax"><label for="tax">GST or VAT in that price (%)</label><input type="number" inputmode="decimal" id="tax" value="5" min="0" max="50" step="any"></div>
+<div class="f" id="w-cost"><label for="cost">Cost to make one unit (₹)<small>Ingredients, pack, labour</small></label><input type="number" inputmode="decimal" id="cost" value="38" min="0" step="any"></div></fieldset>
+<fieldset><legend>Who takes a cut</legend><div class="f" id="w-ret"><label for="ret">Retailer margin (%)</label><input type="number" inputmode="decimal" id="ret" value="20" min="0" max="90" step="any"></div>
+<div class="f" id="w-dist"><label for="dist">Distributor margin (%)</label><input type="number" inputmode="decimal" id="dist" value="8" min="0" max="90" step="any"></div>
+<div class="f" id="w-ss"><label for="ss">Super stockist margin (%)<small>Use 0 if you don’t have one</small></label><input type="number" inputmode="decimal" id="ss" value="4" min="0" max="90" step="any"></div>
+<div class="f full" id="w-basis"><label for="basis">Margins are worked out on</label><select id="basis"><option value="markdown" selected>Their selling price (margin)</option><option value="markup">Their buying price (mark-up)</option></select></div></fieldset>
+<div class="acts"><button type="reset" class="btn w">Reset</button></div>
+</form>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+</div>
+<section class="sec"><div class="wrap"><div class="prose">
+<h2>Margin and mark-up aren’t the same number</h2>
+<p>A shopkeeper who buys at ₹80 and sells at ₹100 has a 20% margin, because ₹20 is a fifth of ₹100. On the ₹80 he paid, the same ₹20 is a 25% mark-up. Ask which one your distributor means before you agree. On a ₹100 pack the mix-up costs you about ₹3 a unit, every unit, for as long as the deal lasts.</p>
+<h2>How the chain works backwards</h2>
+<ol><li>Take the tax out of the shelf price.</li><li>Take off the retailer’s margin. That’s what the distributor charges the shop.</li><li>Take off the distributor’s margin, then the super stockist’s if you use one.</li><li>What’s left is your selling price. Subtract your making cost and you have your profit.</li></ol>
+<div class="faq"><h2>Common questions</h2><details open><summary>Should I give the same margin to every retailer?</summary><p>Most small shops in one area talk to each other, so different rates cause trouble. Keep one base margin and use short schemes, such as free units on a case, when you want to push harder.</p></details><details><summary>What if a supermarket asks for listing fees too?</summary><p>Treat listing fees, promoter costs and returns as extra cost per unit. Divide the yearly total by the units you honestly expect to sell there, then add it to your making cost above.</p></details></div>
+
+
+</div></div></section>
+<section class="sec lime"><div class="wrap"><h2>Shops give space to packs that sell</h2><p class="lead">We design packaging for food, drink and home brands that has to earn its place on a crowded shelf.</p><div class="btns"><a class="btn k" href="../booking#book">Book a free call</a></div></div></section>
+<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards"><a class="card" href="../tools/blinkit-profit-calculator"><h3>Blinkit profit calculator</h3><p>Blinkit’s fees, your bank payout and your real profit per unit.</p></a><a class="card" href="../tools/quick-commerce-fee-comparison"><h3>Quick commerce fee comparison</h3><p>Blinkit, Zepto, Instamart and BigBasket side by side for the same product.</p></a></div></div></section>
+<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>
+</main>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="../logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p></div>
+<div><h2>Services</h2><ul></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="../tools/blinkit-profit-calculator">Blinkit profit calculator</a></li><li><a href="../tools/label-requirement-checker">FSSAI label checker</a></li><li><a href="../tools">All 5 free tools</a></li></ul></div>
+<div><h2>Where we work</h2><ul></ul></div>
+<div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
+</div><div class="end"><span>© 2026 House of Pentool</span></div></div></footer>
+<script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"mrp",type:"number",min:0},{id:"tax",type:"number",min:0,max:50},{id:"cost",type:"number",min:0},{id:"ret",type:"number",min:0,max:90},{id:"dist",type:"number",min:0,max:90},{id:"ss",type:"number",min:0,max:90},{id:"basis",type:"select"}],compute:function compute(v, h) {
+    const cut = (p, m) => v.basis === 'markup' ? p / (1 + m / 100) : p * (1 - m / 100);
+    const net = v.mrp / (1 + v.tax / 100), a = cut(net, v.ret), b = cut(a, v.dist), c = cut(b, v.ss), profit = c - v.cost;
+    const m = c ? profit / c * 100 : 0;
+    return {
+      headline: [{ label: 'You sell it at', value: h.money(c, 'INR', 2) }, { label: 'Your profit per unit', value: h.money(profit, 'INR', 2), bad: profit < 0 }],
+      stats: [{ label: 'Your margin', value: h.pct(m) }, { label: 'Retailer buys at (before tax)', value: h.money(a, 'INR', 2) }, { label: 'Trade keeps', value: h.pct(net ? (net - c) / net * 100 : 0) }],
+      verdict: profit < 0 ? { tone: 'bad', text: 'You lose money on every unit. Raise the price, cut a layer, or make it for less.' } : m < 25 ? { tone: 'mid', text: 'There’s profit here, but little room for schemes, samples or returns.' } : { text: 'Enough room to fund schemes and still make money.' },
+      bars: { title: 'Who gets what from the shelf price', items: [{ label: 'Tax', value: v.mrp - net }, { label: 'Retailer', value: net - a }, { label: 'Distributor', value: a - b }, { label: 'Super stockist', value: b - c }, { label: 'Making it', value: Math.min(v.cost, c) }, { label: 'You', value: Math.max(profit, 0), keep: true }] },
+      rows: [['Shelf price', h.money(v.mrp, 'INR', 2)], ['Less tax', h.money(-(v.mrp - net), 'INR', 2)], ['Retailer pays', h.money(a, 'INR', 2)], ['Distributor pays', h.money(b, 'INR', 2)], ['You’re paid', h.money(c, 'INR', 2)], ['Cost to make', h.money(-v.cost, 'INR', 2)], ['Profit per unit', h.money(profit, 'INR', 2), 1]],
+    };
+  }}</script>
+<script src="../js/tool.js?v=1"></script>
+</body>
+</html>
