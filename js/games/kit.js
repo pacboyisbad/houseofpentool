@@ -88,10 +88,10 @@ window.HOP = function (slug, title) {
     }
     S.fit = fit; if (window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentNode); else addEventListener('resize', fit); setTimeout(fit); return S;
   };
-  /* calls fn(seconds since last frame) about 60 times a second, and stops while the tab is hidden */
+  /* calls fn(seconds since last frame) about 60 times a second, and stops while the tab is hidden or the game is scrolled away */
   K.loop = function (fn) {
-    var last = 0, on = true, id = 0;
-    function f(n) { if (!on) return; var dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; fn(dt, n / 1000); id = requestAnimationFrame(f); }
+    var last = 0, on = true, id = 0, seen = true; if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(root);
+    function f(n) { if (!on) return; var dt = last ? Math.min(0.05, (n - last) / 1000) : 0; last = n; if (seen) fn(dt, n / 1000); id = requestAnimationFrame(f); }
     function vis() { cancelAnimationFrame(id); last = 0; if (document.hidden) { if (ac) ac.suspend(); if (K.onhide) K.onhide(); } else { if (ac) ac.resume(); if (on) id = requestAnimationFrame(f); } }
     document.addEventListener('visibilitychange', vis); id = requestAnimationFrame(f);
     return { stop: function () { on = false; cancelAnimationFrame(id); document.removeEventListener('visibilitychange', vis); } };

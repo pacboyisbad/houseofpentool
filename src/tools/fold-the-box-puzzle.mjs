@@ -4,7 +4,7 @@ export default {
   group: 'play', region: ['any'], color: 'lime', wide: true, form: false, inputs: [],
   title: 'Box Folding Test: Free Cube Net & Spatial Puzzles',
   desc: 'Practise box folding questions free. See a cube net or carton dieline, pick the box it folds into, then watch it fold in 3D and learn why others fail.',
-  h1: ['Box folding', 'practice test.'],
+  h1: ['Box folding', 'practice test'],
   intro: 'New nets every time, a 3D fold for every answer, and a plain reason for each wrong box.',
   game: ['kit', 'fold-geometry', 'fold-the-box-puzzle'],
   style: `.fg{position:absolute;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1.15fr) minmax(0,1fr) auto;background:#fff}
@@ -31,6 +31,6 @@ export default {
 <p>Every carton starts as a flat sheet called a dieline. We draw the front, back, sides, lid and base on it, and some of those panels have to be printed upside down so they read properly once folded. Get one wrong and you’ve paid for a few thousand boxes with an upside-down lid. The brown tabs in the carton set are real too: one narrow strip for glue, and dust flaps that fold in under the lid. You can make a flat drawing for your own box size with our <a href="{{root}}tools/dieline-generator">dieline generator</a>.</p>`,
   faqs: [['Are the answers always right?', 'The page folds each net with real 3D coordinates, then checks every option against all 24 ways you can turn a box. Exactly one of the four matches. We ran that check on thousands of random puzzles before publishing.'], ['How many puzzles are there?', 'New ones are built as you play, so you won’t run out. The first three use marks that look the same whichever way they’re turned. From the fourth, pictures have a right way up.'], ['What are the three ways to play?', 'Practice has no clock and explains every answer. 60 seconds is a race: a right answer adds three seconds, a wrong one costs four. Exam gives you ten questions with no feedback, then shows your time and the reason for each one.'], ['Is this the official SSC or Wonderlic test?', 'No. It’s free practice for the same kind of question and has no link with any exam body. Check the current syllabus of your exam before you plan your study.'], ['Can I use the keyboard?', 'Yes. Press A, B, C or D to answer and Enter for the next box. The arrow keys move the fold slider, or turn the box when it’s selected.']],
   sources: [{ name: 'Physics Wallah: paper cutting and folding questions for SSC exams', url: 'https://www.pw.live/ssc/exams/paper-cutting-and-folding-ssc-questions' }, { name: 'Open Exam Prep: folding boxes in the Wonderlic Scholastic test', url: 'https://open-exam-prep.com/study-guides/wonderlic-scholastic/spatial-perceptual-speed/cube-folding-nets' }], checked: '29 December 2026',
-  related: ['dieline-generator', 'packaging-designer-quiz', 'shelf-test-game'],
+  related: ['truck-loading-puzzle-game', 'dieline-generator', 'shelf-test-game'],
   cta: ['Need a box that folds right first time?', 'We design the artwork and the dieline together, so nothing lands upside down.'],
 };

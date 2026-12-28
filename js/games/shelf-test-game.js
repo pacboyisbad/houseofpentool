@@ -74,7 +74,7 @@
     q.fillStyle = '#000'; q.fillRect(0, L.top - 3, W, L.fas + 6); q.fillStyle = A.lip; q.fillRect(0, L.top, W, L.fas); q.fillStyle = '#fff'; q.font = '800 ' + (L.ph ? 15 : 18) + 'px ' + K.FONT; q.textAlign = 'left'; q.textBaseline = 'middle'; q.fillText('AISLE ' + (b.lv + 1) + '  ' + A.name.toUpperCase(), L.ph ? 14 : 34, L.top + L.fas / 2 + 1);
     if (A.sway) for (i = 0; i <= 14; i++) { var bx = W * i / 14, by = L.top + L.fas + 5 + Math.abs(i % 2 - 0.5) * 8; q.beginPath(); q.arc(bx, by, 6, 0, 7); q.fillStyle = ['#ff8a1f', '#ffd21f'][i % 2]; q.fill(); q.lineWidth = 2; q.strokeStyle = '#000'; q.stroke(); }
     /* light: strip lamp at the top, darker corners */
-    g = q.createRadialGradient(W / 2, y0, 10, W / 2, y0, Math.max(W, S.h) * 0.75); g.addColorStop(0, 'rgba(255,255,240,.34)'); g.addColorStop(0.45, 'rgba(255,255,240,0)'); g.addColorStop(1, 'rgba(20,0,60,.26)'); b.light = g; b.img = c;
+    g = q.createRadialGradient(W / 2, y0, 10, W / 2, y0, Math.max(W, S.h) * 0.75); g.addColorStop(0, 'rgba(255,255,240,.34)'); g.addColorStop(0.45, 'rgba(255,255,240,0)'); g.addColorStop(1, 'rgba(20,0,60,.26)'); q.fillStyle = g; q.fillRect(0, y0, W, y1 - y0); b.img = c;
     /* floor */
     q.fillStyle = '#2b2440'; q.fillRect(0, y1, W, L.bot); q.fillStyle = 'rgba(255,255,255,.07)'; for (i = -2; i < 12; i++) { P.poly(q, [W / 2 + (i - 5) * W * 0.14, y1, W / 2 + (i - 4.5) * W * 0.14, y1, W / 2 + (i - 4.5) * W * 0.24, S.h, W / 2 + (i - 5) * W * 0.24, S.h]); q.fill(); } q.fillStyle = '#000'; q.fillRect(0, y1 - 2, W, 4);
   }
@@ -101,7 +101,7 @@
       if (p.show) { s = 1.08 + Math.sin(G.t * 9) * 0.04; x.save(); x.globalAlpha = 0.95; x.translate(X, Y - 66 * p.s); x.rotate(G.t * 0.7); x.fillStyle = '#fde047'; P.star(x, 12, 88 * p.s, 66 * p.s); x.fill(); x.lineWidth = 3; x.strokeStyle = '#000'; x.stroke(); x.restore(); }
       x.save(); x.translate(X, Y); x.rotate(a); x.scale(s, s); put(x, p.img, 0, 0, p.s); x.restore();
     });
-    x.fillStyle = b.light; x.fillRect(0, L.top + L.fas, S.w, S.h - L.top - L.bot - L.fas); x.restore();
+    x.restore();
   }
   function clipShelf() { x.beginPath(); x.rect(0, L.top + L.fas + 3, S.w, S.h - L.top - L.fas - L.bot - 5); x.clip(); }
   function drawAll(dt) {
