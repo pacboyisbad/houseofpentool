@@ -62,7 +62,7 @@ ${jump(list)}</div></header>
 
 <section class="sec lime"><div class="wrap split l"><div><h2>Practicalities</h2></div><div>
 <p>Nairobi is two and a half hours behind India. Johannesburg and Cape Town are three and a half, Lagos four and a half and Accra five and a half. None of them change their clocks, so your morning is always our working afternoon.</p>
-<p>If you print in India, you’ll be in the same time zone as us, and first samples can be checked by courier. If you print at home, we’ll need the press details and film widths, and someone on your side to approve the first run.</p>
+<p>If you print in India, we can talk to the printer in our own time zone, check first samples by courier and explain your brief in Hindi. If you print at home, we’ll need the press details and film widths, and someone on your side to approve the first run.</p>
 <p>Shipping printed film from India makes sense for some brands and not for others. Add freight, duty and six to eight weeks of waiting as a rough guess before you compare prices with your local supplier.</p></div></div></section>`,
   faqs: [
     ['Can we use one pack for Kenya, Nigeria, Ghana and South Africa?', 'The front can be shared, since English works on labels in our sources for Kenya and is widely used in the others. Rules on dates, batch numbers and metric units differ a little, so have each back label checked locally.'],

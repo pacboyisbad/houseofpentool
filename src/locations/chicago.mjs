@@ -52,7 +52,7 @@ export default {
 
 <section class="sec tint"><div class="wrap split l"><div><h2>Our day, your day</h2></div><div>
 <p>Chicago is 11 and a half hours behind India in winter and 10 and a half in summer. An 8 am Central call lands at 7:30 pm or 6:30 pm for us, and that’s our regular slot.</p>
-<p>Your morning is our evening, so calls fit there. Clear written comments in between do most of the work.</p>
+<p>It works like a night shift. You send notes from the office, we work through your night, and there’s a new version at breakfast. For one weekly call and written comments in between, it’s quicker than it sounds.</p>
 <p>We’ll need your co-packer’s dieline, the case count and a photo of the freezer or shelf at the store you’re targeting. If your line runs at a plant in Bridgeview or Elk Grove, ask the manager what jams most often. That answer has saved more launches than any mood board.</p></div></div></section>`.replace('That answer has saved more launches than any mood board.', 'It’ll shape the seal area and the pouch width more than any mood board.'),
   faqs: [
     ['We’re a protein snack. How do we avoid looking like every other one?', 'Lead with the food. Most protein packs shout a number in heavy black type, so show the bite, name the flavor and set the grams smaller. You’ll still pass the search for protein.'],

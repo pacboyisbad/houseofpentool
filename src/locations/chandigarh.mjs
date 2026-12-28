@@ -45,7 +45,7 @@ export default {
 <li><div><h3>You send the real thing</h3><p>Courier your sample and two rival packs, or shoot them on your phone next to a ₹10 coin. We talk on a video call in Hindi or English.</p></div></li>
 <li><div><h3>We go shopping in your aisle</h3><p>You take twenty photos in the shops you want to enter, say a Sector 19 supermarket and a Phase 7 kirana. We mark what every rival is doing, then design away from it.</p></div></li>
 <li><div><h3>You see it on a shelf, not a white page</h3><p>Every route is shown beside those rivals and at app-thumbnail size.</p></div></li>
-<li><div><h3>Your printer gets print-ready files</h3><p>They’re built to the template from your printer in Baddi, Mohali or wherever you buy. Someone from your side stands at the machine for the first run while we check photos.</p></div></li></ol></div></section>`,
+<li><div><h3>We talk to your printer</h3><p>Print files go straight to your printer in Baddi, Mohali or wherever you buy. Someone from your side stands at the machine for the first run while we check photos.</p></div></li></ol></div></section>`,
   faqs: [
     ['Do you have an office in Chandigarh or Mohali?', 'No. We work with you over video calls, shared files and couriered samples. If you want someone who can drop in every week, a local studio will suit you better.'],
     ['My product is made by a contract manufacturer in Baddi. Can you still design the pack?', 'Yes, and that’s a common set-up. We need the factory’s label or carton template and the licence details they print. If they only offer standard bottles, we design around the bottle they stock.'],

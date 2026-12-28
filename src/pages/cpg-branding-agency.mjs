@@ -61,10 +61,10 @@ export default {
 
 <section class="sec"><div class="wrap split l"><div><h2>Working with a studio in India</h2><p>We’re 10.5 hours ahead of New York in winter and 9.5 in summer. Used well, that’s handy. Used badly, it’s a day lost per question.</p></div>
 <ol class="steps">
-<li><div><h3>Pick a time that works for both</h3><p>9 a.m. in New York is 7:30 p.m. here in winter, so your morning is the easy overlap. Save the big decisions for a live call.</p></div></li>
-<li><div><h3>Write notes that stand alone</h3><p>Say what you want changed and why. We should be able to act on it without waiting a day to ask what you meant.</p></div></li>
+<li><div><h3>One live call a week</h3><p>9 a.m. in New York is 7:30 p.m. here in winter. For the West Coast we take a late-evening slot. Big decisions happen live.</p></div></li>
+<li><div><h3>Overnight rounds</h3><p>Send notes at the end of your day. We work while you sleep, so there’s something to react to in the morning.</p></div></li>
 <li><div><h3>Notes in one place</h3><p>One marked-up PDF from one person. Comments scattered over email, text and a deck are where mistakes come from.</p></div></li>
-<li><div><h3>Get the template early</h3><p>Ask your printer or co-packer for the dieline and artwork guide before design starts. We build the files on it.</p></div></li></ol></div></section>
+<li><div><h3>Straight to your converter</h3><p>We talk to your printer or co-packer directly on templates and proofs, with you copied in.</p></div></li></ol></div></section>
 
 <section class="sec lime"><div class="wrap"><h2>Got a buyer meeting coming up?</h2><p class="lead">Send the date and the current pack. We’ll tell you what can be fixed before it, and what should wait for the next print run.</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}packaging-design-agency">What you get</a></div></div></section>
 ${pick.length ? `<section class="sec"><div class="wrap"><h2>Free tools for US sellers</h2><div class="cards">${pick.map(x => c.toolCard(x)).join('')}</div></div></section>` : ''}

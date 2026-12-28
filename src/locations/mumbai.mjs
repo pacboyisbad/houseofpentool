@@ -43,7 +43,7 @@ export default {
 
 <section class="sec"><div class="wrap split l"><div><h2>When we’re the wrong choice</h2></div><div>
 <p>If you need TV ads, a media plan and forty people in a pitch room, hire one of the big Mumbai agencies. If you need consumer research across six cities before you begin, get a research firm first.</p>
-<p>Come to us when you need a pack, a name, a range system or a full brand look, and want it done by people who’ll argue about a barcode’s position. Selling in the capital as well? Our <a href="{{root}}locations/delhi-ncr">Delhi NCR page</a> covers that shelf.</p></div></div></section>`,
+<p>Come to us when you need a pack, a name, a range system or a full brand look, and want it done by people who’ll argue about a barcode’s position. We quote a fixed price for a fixed list. Selling in the capital as well? Our <a href="{{root}}locations/delhi-ncr">Delhi NCR page</a> covers that shelf.</p></div></div></section>`,
   faqs: [
     ['Can you come to our office in BKC or Andheri for meetings?', 'We work on video by default, and that’s how our prices are set. If a press check or workshop really needs someone in the room, we’ll talk about travel costs before you sign.'],
     ['We have an ad agency. Can you do only the packaging?', 'Yes. We’ll need your brand guidelines and one contact there. We give them the final files too, so campaigns and packs match.'],

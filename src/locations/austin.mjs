@@ -44,7 +44,7 @@ export default {
 <div><h2>Spring is busy</h2>
 <p><strong>Expo West</strong> runs from March 2 to 5, 2027, in Anaheim. <strong>SXSW</strong> follows in Austin from March 15 to 21. If you’re sampling at either, order pack mock-ups by early February.</p>
 <p>We’re 11 and a half hours ahead of you in winter and 10 and a half in summer. An 8 am call at your kitchen table is 7:30 or 6:30 in our evening.</p>
-<p>Your printer in Texas gets files built to its own template.</p></div></div></section>`,
+<p>We draw overnight, you react over coffee, and your printer in Texas gets files built to its own template.</p></div></div></section>`,
   faqs: [
     ['Will better packaging help me win the H-E-B contest?', 'It helps judges take you seriously, and H-E-B needs something it can put on a shelf. It won’t save a weak product. Get the recipe, the cost per unit and your supply sorted first.'],
     ['How much of the brand should I finish before applying to an accelerator?', 'Enough to test. A clear name, one good pack and a price are fine. You’ll learn things in the program that change the design, so don’t pay for ten flavors yet.'],

@@ -49,7 +49,7 @@ ${c('detroit', 'Detroit: everyone knows the bag', `Better Made has fried chips o
 
 <section class="sec lime"><div class="wrap split l"><div><h2>Our hours and yours</h2></div><div>
 <p>Eastern time is ten and a half hours behind India in winter and nine and a half in summer. Central is one hour more. We keep our evenings free for your mornings, so 8 or 9 am is the usual call.</p>
-<p>In between, you leave notes on the artwork, in writing, in one place.</p>
+<p>In between, you leave notes on the artwork and we answer them overnight. A normal round takes a day, not a week.</p>
 <p>You’ll handle two things we can’t do from here: stand at the press and walk the store. We’ll give you a checklist for both, and a list of angles to photograph.</p></div></div></section>`,
   faqs: [
     ['We sell Indian food. Should the pack say “Indian” in big letters?', 'Name the dish and describe it in plain English. “Butter paneer, creamy tomato curry” does more than the word “Indian.” Your shopper is choosing dinner, not a country.'],
