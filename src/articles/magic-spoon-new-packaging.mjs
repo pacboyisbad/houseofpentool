@@ -3,14 +3,14 @@ export default {
   title: 'Magic Spoon New Packaging 2026: Contrast Up, Charm Down',
   short: 'Magic Spoon: a scene from Spy Kids',
   card: 'On contrast the new box wins. On a human note, the lady on the parrot was better when she had space.',
-  desc: 'Magic Spoon’s new box shows a giant bowl, a purple gradient and bigger protein numbers. On contrast it wins, but it’s crowded and I prefer the old one’s charm.',
+  desc: 'Magic Spoon’s new box shows a giant bowl, a purple gradient and bigger protein numbers. On contrast it wins, but it’s crowded and I miss the old charm.',
   h1: 'Magic Spoon now looks like a scene from Spy Kids',
   deck: 'A purple sky, a milk explosion, flying cereal, and one small parrot in the corner wondering what happened.',
   verdict: 'On contrast the new one wins. On a human note the first one was better. The second one is too crowded.',
   facts: [['Brand', 'Magic Spoon'], ['Country', 'USA'], ['Category', 'Cereal'], ['Design', 'Hart Brands (Fred Hart)'], ['When', 'October 2026, rolling out slowly']],
   xray: {
-    before: { shape: 'box', note: 'The character is the pack.', blocks: [['logo', 5, 7, 62, 17, 'Logo'], ['name', 5, 25, 60, 5], ['claim', 72, 8, 24, 45, 'Facts'], ['art', 4, 33, 66, 60, 'Rider on a parrot'], ['name', 72, 86, 24, 8, 'Flavour']] },
-    after: { shape: 'box', note: 'The bowl is the pack.', blocks: [['logo', 5, 6, 52, 17, 'Logo'], ['name', 5, 24, 52, 8, 'Protein'], ['claim', 78, 6, 18, 33, 'Facts'], ['claim', 60, 7, 17, 7], ['food', 10, 36, 80, 37, 'Bowl of cereal'], ['art', 2, 74, 34, 23, 'Rider'], ['name', 60, 78, 36, 8, 'Flavour'], ['info', 60, 89, 36, 7]] },
+    before: { shape: 'box', note: 'The character is the pack.', blocks: [['logo', 5, 7, 62, 17, 'Logo'], ['name', 5, 25, 60, 5], ['claim', 72, 8, 24, 45, 'Facts'], ['art', 4, 33, 66, 60, 'Rider on a parrot'], ['name', 72, 86, 24, 8, '']] },
+    after: { shape: 'box', note: 'The bowl is the pack.', blocks: [['logo', 5, 6, 52, 17, 'Logo'], ['name', 5, 24, 52, 8, 'Protein'], ['claim', 78, 6, 18, 33, ''], ['claim', 60, 7, 17, 7], ['food', 10, 36, 80, 37, 'Bowl of cereal'], ['art', 2, 74, 34, 23, 'Rider'], ['name', 60, 78, 36, 8, 'Flavour'], ['info', 60, 89, 36, 7]] },
     see: ['DIELINE', 'https://thedieline.com/magic-spoon-gets-a-shelf-friendly-redesign-without-losing-its-saturday-morning-essence/'],
   },
   body: `<p>Count the things on the new Fruity box. Logo, a white label for “Protein Cereal”, a yellow ribbon about taste and fibre, a tall capsule with three numbers, two flying loops, a milk splash, a mountain of cereal, a pink bowl, pink leaves, a parrot with a rider, a flavour bubble and three small seals. I got tired and stopped there.</p>
@@ -24,7 +24,7 @@ export default {
 <p>The parrot rider is still there, and I’m glad they kept her. But she went from being the hero to being a sticker in the corner. If you never saw the old box, you won’t understand why she’s there at all.</p>
 <p>This is the part I’d push back on. They solved the shelf problem by adding more. I wish they had solved it by cutting more. Take the same purple, the same bowl and the same big protein number, and remove the ribbon, the flying loops and half the leaves. Give the lady her space back. I think it would be louder, because there would be less noise around the loud things.</p>
 <h2>A small exercise for your own front</h2>
-<p>Write every element on your pack as a list, like I did in the first line. Then cross out the ones a shopper wouldn’t miss. Most founders I can imagine reading this have at least two seals and one ribbon that nobody asked for.</p>
+<p>Write every element on your pack as a list, like I did in the first line. Then cross out the ones a shopper wouldn’t miss. I’m sure you’ll find a seal or a ribbon that nobody asked for.</p>
 <p>When you have more than one “important” claim, give one of them real size and let the others be small. If you need help deciding which one, our <a href="{{root}}tools/packaging-brief-template">brief template</a> makes you choose before the design starts, and that’s the right time to fight about it.</p>
 <p>So, before or after? I’d put the new one on the shelf and the old one on my desk.</p>`,
   faqs: [['Did Magic Spoon change the cereal?', 'The new Fruity box lists 6 g of fibre next to the usual 13 g of protein and 0 g of sugar. Stack3d reported the added fibre along with the new look.']],

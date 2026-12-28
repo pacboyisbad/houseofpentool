@@ -3,7 +3,7 @@ export default {
   title: 'Oreo New Logo 2027: Why I Like the Flat Version',
   short: 'Oreo: I’m happy, people are not',
   card: 'The leaked logo is flat, upright and round. People say it lost the fun. I think it’s fun and it works harder.',
-  desc: 'Oreo’s new logo leaked in December 2026. It drops the tilt, the gradients and the shadows. People hate it. I’m a packaging designer and I think it’s fantastic.',
+  desc: 'Oreo’s new logo leaked in December 2026. It drops the tilt, the gradients and the shadows. People hate it. I’m a designer and I think it’s fantastic.',
   h1: 'Oreo got a new logo. I’m happy, people are not',
   deck: 'It’s not 3D, but it feels 3D. And it will sit straight in a layout for the first time in 25 years.',
   verdict: 'It’s fantastic. It looks a little less fun than the old one at first, but it works much harder. Give it a few months and it’s fun actually.',

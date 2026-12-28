@@ -10,14 +10,14 @@ export default {
   facts: [['Brand', 'MorningStar Farms, part of Kellanova, now owned by Mars'], ['Country', 'USA'], ['Category', 'Frozen plant-based food'], ['Design', 'Design Bridge and Partners'], ['When', 'Announced September 2026']],
   xray: {
     before: { shape: 'pouch', note: 'One block on the left holds everything you need.', blocks: [['logo', 8, 18, 44, 25, 'Logo'], ['name', 8, 43, 44, 13, 'Name'], ['claim', 8, 56, 44, 9, 'Protein'], ['food', 54, 38, 36, 42, 'Nuggets'], ['claim', 78, 82, 14, 7], ['info', 8, 92, 60, 4]] },
-    after: { shape: 'pouch', note: 'The leaves take the top, and the claims go into a column.', blocks: [['art', 2, 1, 96, 20, 'Leaves'], ['logo', 20, 23, 62, 11, 'Logo'], ['name', 38, 36, 34, 13, 'Name'], ['claim', 8, 37, 24, 26, 'Claims'], ['food', 18, 65, 70, 25, 'Nuggets'], ['info', 8, 93, 84, 4]] },
+    after: { shape: 'pouch', note: 'The leaves take the top, and the claims go into a column.', blocks: [['art', 2, 1, 96, 20, 'Leaves'], ['logo', 20, 23, 62, 11, 'Logo'], ['name', 40, 36, 34, 13, 'Name'], ['claim', 6, 37, 30, 26, 'Claims'], ['food', 18, 65, 70, 25, 'Nuggets'], ['info', 8, 93, 84, 4]] },
     see: ['DIELINE', 'https://thedieline.com/morning-star-farms-gets-a-fresh-new-look/'],
   },
   body: `<p>I looked at this redesign for a solid half an hour, and I’m surprised. I kept changing my mind, and that doesn’t happen to me much.</p>
 <p>Take the Chik’n Nuggets bag. The old one was white with some pale leaves in the background. On the left there was a box with the logo, right below it a dark band with CHIK’N NUGGETS in thick white capitals, and below that a light green strip saying 12g protein. A small round badge told you it’s ready in 2 minutes. It wasn’t a beautiful bag, but it had an order.</p>
 <p>The new one is deep green from top to bottom. A drawn frame of leaves and stems grows around the front, there’s a “Since 1974” badge at the top, and the product name is in a chunky retro typeface. The logo now runs in one line. Protein, hormones, fat and cholesterol sit in a narrow column at the side.</p>
 <h2>The designer in me is happy</h2>
-<p>This is amazing work. The leaves turn around the claims like a garden frame, so even the boring information looks like it belongs there. The bright rays under the food push the nuggets forward. And the whole range looks like one family, which the old white bags didn’t manage as strongly.</p>
+<p>This is amazing work. The leaves turn around the claims like a garden frame, so even the boring information looks like it belongs there. The bright rays under the food push the nuggets forward. And the whole range looks like one family, and you’d recognise a new flavour of it right away.</p>
 <p>The idea has a reason too. The brand has been around since 1974, and <a href="https://www.fastcompany.com/91615070/morningstar-farms-rebrand" target="_blank" rel="noopener">Fast Company reports</a> that the team went through old records, posters and the brand’s own cookbooks to get this feeling. So the retro look is theirs, it isn’t borrowed from a mood board.</p>
 <h2>The shopper in me is slower</h2>
 <p>Now put yourself in the shoes of a customer. The old pack would have hit you in the face, in a good way. Name, then protein, then time, all in one block. Zero thinking needed.</p>

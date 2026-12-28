@@ -15,3 +15,10 @@ Tool options beyond the sample: `compute(v,h)` returns `{headline,stats,verdict,
 `articles/<slug>.mjs` → `/articles/<slug>`: `{slug, type:'review'|'guide', title (≤62), short, card, desc (120-158), h1, deck, date, updated, color, brand, where (country), verdict, facts:[[k,v]], xray, body, faqs, sources, checked, tools, related, cta, disclosure}`.
 `xray` is a layout sketch: `{before:{shape,note,blocks:[[kind,x,y,w,h,label]]}, after:{…}, see:['DIELINE', url]}`. Shapes: box wide pouch bag can bottle jar tub tube bar. Kinds: logo name food claim art info. Numbers are % of the front. It never copies artwork, logos or brand colours.
 Body can be a function: `({slider}) => ...`; `slider([img,alt],[img,alt],caption,w,h)` is for our own projects' real pictures only.
+
+## Hand-written pages, hub and author page
+- After `build.mjs` run `node src/sync.mjs`. It gives the hand-written pages the shared top bar and stylesheet numbers from `lib.mjs`, fills `<!--latest-->` (three newest articles) and `<!--read-->` (articles that link to that project), and adds phone-size pictures.
+- `pages/articles.mjs` builds `/articles` from every article. Lead story: `lead: true` on an article, otherwise the newest review with a sketch. Filters read `where`, `facts` (Category, Country, Design) and House of Pentool as the designer means "Our work".
+- Pictures: put `name-360.webp`, `name-700.webp`, `name-1000.webp` or `name.webp` next to a picture and `pics()` in `lib.mjs` adds the `srcset` by itself.
+- Share pictures: `PW_FROM=<folder with playwright-core>/package.json CHROME=<chrome> node src/share.mjs [slug]`, then build again.
+- When a file in `css/` or `js/` changes, raise its number in `V` (lib.mjs).

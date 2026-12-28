@@ -226,5 +226,5 @@
   K.$('[data-undo]').onclick = undo; K.$('[data-hint]').onclick = hint; K.$('[data-redo]').onclick = function () { if (G.st === 'play') start(G.n); }; K.$('[data-list]').onclick = function () { if (G.st === 'play' && !K.$('.gs-over')) levels(); };
   K.root.hopGame = { get G() { return G; }, get L() { return L; }, LV: LV, start: start };
   var c = K.link(), first = c && c.seed >= 1 && c.seed <= 30 ? c.seed - 1 : K.clamp(K.get('last', 0), 0, 29); if (!c && stars[first] && first < 29) first++;
-  start(first); K.fonts(function () { if (S.w) scene(); }); K.loop(draw);
+  S.fit(); start(first); K.fonts(function () { if (S.w) scene(); }); K.loop(draw);
 })();
