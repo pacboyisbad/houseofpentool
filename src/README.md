@@ -26,4 +26,4 @@ Body can be a function: `({slider}) => ...`; `slider([img,alt],[img,alt],caption
 - Share pictures: `PW_FROM=<folder with playwright-core>/package.json CHROME=<chrome> node src/share.mjs [slug or @articles]`, then build again.
 - When a file in `css/` or `js/` changes, raise its number in `V` (lib.mjs).
 
-Snack game: `js/games/three.js` is a cut-down three.js built from `src/games/three-entry.js` (`npx esbuild src/games/three-entry.js --bundle --minify --format=iife --global-name=THREE`). Rules are in `snack-rules.js`; after changing them run `node src/games/snack-sim.mjs 200` and update the numbers in the page's FAQ.
+Snack game: `js/games/three.js` is a cut-down three.js built from `src/games/three-entry.js` (`npx esbuild src/games/three-entry.js --bundle --minify --format=iife --global-name=THREE`). Rules are in `snack-rules.js` (the simple first version, on purpose); after changing them run `node src/games/snack-sim.mjs 200` and update the numbers in the page's FAQ.

@@ -2,7 +2,7 @@
    Style: a printed street poster. Flat colour with one hard dark side, thin navy lines, white block lettering. */
 (function (root) {
 'use strict';
-const { HEX, FLAVS, SHAPES, seen, inkOn, mix, clamp } = root.SnackRules;
+const { HEX, SHAPES, seen, inkOn, mix, clamp } = root.SnackRules;
 const FONT = 'Anton,"Plus Jakarta Sans",Impact,Arial,sans-serif', INK = '#0c1230', CREAM = '#f7faff';
 const SKIN = ['#f2c79f', '#d99a6c', '#b5764a', '#8d5633', '#6b3f25'], WEAR = ['#e2303a', '#2f7fe0', '#f7b548', '#f7faff', '#1f57a8', '#ef7a3a', '#6ea8ea', '#0f1d44'];
 function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -48,13 +48,12 @@ function rawPack(c, d, flat) {
   if (d.fin === 'gloss') { c.strokeStyle = mix(body, '#ffffff', 0.8); c.lineCap = 'round'; c.lineWidth = 3; c.beginPath(); c.moveTo(-22.5, -70); c.quadraticCurveTo(-20.5, -54, -21.5, -42); c.moveTo(-21.5, -36); c.lineTo(-21.6, -32); c.stroke(); }
   c.strokeStyle = mix(body, '#000000', 0.45); c.lineCap = 'round'; c.lineWidth = 1.1; [[21, -60, 1.6], [23, -52, 1], [-22, -16, 1.4], [20, -24, 1.2], [-12, -75, 1]].forEach(t => { c.beginPath(); c.moveTo(t[0], t[1]); c.lineTo(t[0] - t[2], t[1] + 4); c.stroke(); });
   if (d.fest) { c.fillStyle = '#7f1d1d'; c.fillRect(-30, -13, 60, 9); for (let i = -2; i < 3; i++) dot(c, i * 11, -8.5, 2.2, '#fde047'); }
-  if (d.flav && d.pic !== 'pattern') { const f = FLAVS.find(x => x.id === d.flav); if (f) { c.save(); c.translate(sh === 'can' ? 11 : 16, d.size === 2 ? -9 : -14); c.rotate(-0.2); dot(c, 0, 0, 6.6, f.hex, 1.4); text(c, { salt: 'SALT', spice: 'HOT', cheese: 'CHZ', lime: 'LIME' }[d.flav], 0, 0.4, d.flav === 'spice' ? 4.4 : 3.9, INK); c.restore(); } }
   c.restore(); if (flat) return; outline(c, sh); c.lineWidth = 2.6; c.lineJoin = 'round'; c.strokeStyle = INK; c.stroke();
 }
 // packs are drawn once, then stamped
 const sprites = new Map();
 function pack(c, d, x, y, k, sx, sy) {
-  const res = c.getTransform().a * k, q = Math.max(1, Math.ceil(res * 2) / 2), key = [d.shape, d.col, d.name, d.size, d.pic, d.fin, d.fest ? 1 : 0, d.flav, q].join();
+  const res = c.getTransform().a * k, q = Math.max(1, Math.ceil(res * 2) / 2), key = [d.shape, d.col, d.name, d.size, d.pic, d.fin, d.fest ? 1 : 0, q].join();
   let s = sprites.get(key); if (!s) { if (sprites.size > 90) sprites.clear(); s = document.createElement('canvas'); s.width = 66 * q; s.height = 90 * q; const z = s.getContext('2d'); z.scale(q, q); z.translate(33, 84); rawPack(z, d); sprites.set(key, s); }
   const w = 66 * k * (sx || 1), h = 90 * k * (sy || 1); c.drawImage(s, x - w / 2, y - h * 84 / 90, w, h);
 }

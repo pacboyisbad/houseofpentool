@@ -57,7 +57,7 @@ const PACK = {
 const RIM = {}; for (const k of ['bag', 'pouch']) { const g = PACK[k].clone(), P = g.attributes.position; g.computeBoundingBox(); const cy = PH / 2; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setXYZ(i, x + Math.sign(x) * 0.03 * Math.min(1, Math.abs(x) / (PW * 0.36)), y + Math.sign(y - cy) * 0.03 * Math.min(1, Math.abs(y - cy) / (PH * 0.42)), 0); } RIM[k] = g; }
 const HULL = { bag: [1.045, 1.03, 1.2], pouch: [1.045, 1.03, 1.2], box: [1.06, 1.04, 1.12], can: [1.06, 1.035, 1.06] };
 const packs = new Map();
-const pkey = d => [d.shape, d.col, d.name, d.size, d.pic, d.fin, d.fest ? 1 : 0, d.flav].join();
+const pkey = d => [d.shape, d.col, d.name, d.size, d.pic, d.fin, d.fest ? 1 : 0].join();
 function packMat(d, env) {
   const k = pkey(d); let m = packs.get(k); if (!m) { if (packs.size > 60) { packs.forEach(x => { x.map.dispose(); x.dispose(); }); packs.clear(); } const t = new T.CanvasTexture(A.skin(d, 5)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; m = toon({ map: t, side: T.DoubleSide }); packs.set(k, m); } return m;
 }
