@@ -26,7 +26,7 @@ const SHAPES = {
 const FLAVS = [{ id: 'salt', name: 'Classic salted', hex: '#38bdf8' }, { id: 'spice', name: 'Hot masala', hex: '#ef4444' }, { id: 'cheese', name: 'Cheesy', hex: '#fbbf24' }, { id: 'lime', name: 'Lime and herb', hex: '#84cc16' }];
 const SHOPS = [
   { id: 'corner', fav: 'spice', name: 'Corner shop', n: 23, keep: 0.62, lag: 1, fee: 0, c: 0.52, t: 0.24, tol: 1, trip: 0.85, like: { gloss: 1.05, matte: 1, kraft: 0.92, foil: 1.1 }, sets: ['red yellow orange', 'red red yellow', 'yellow green red', 'orange red pink'] },
-  { id: 'app', fav: 'cheese', name: '10-minute app', n: 19, keep: 0.55, lag: 0, fee: 13000, c: 0.3, t: 0.46, tol: 1.05, trip: 1.05, like: { gloss: 1, matte: 1, kraft: 1, foil: 1 }, sets: ['purple navy sky', 'black purple pink', 'sky teal navy', 'purple pink red'] },
+  { id: 'app', fav: 'cheese', name: 'Quickit', n: 19, keep: 0.55, lag: 0, fee: 13000, c: 0.3, t: 0.46, tol: 1.05, trip: 1.05, like: { gloss: 1, matte: 1, kraft: 1, foil: 1 }, sets: ['purple navy sky', 'black purple pink', 'sky teal navy', 'purple pink red'] },
   { id: 'super', fav: 'salt', name: 'Supermarket', n: 32, keep: 0.54, lag: 2, fee: 24000, c: 0.52, t: 0.24, tol: 1.05, trip: 1.2, like: { gloss: 1, matte: 1.06, kraft: 1, foil: 1.12 }, sets: ['red navy green', 'yellow red navy', 'sky red orange', 'green yellow lime'] },
   { id: 'deli', fav: 'lime', name: 'Fancy deli', n: 15, keep: 0.6, lag: 1, fee: 15000, c: 0.45, t: 0.24, tol: 1.4, trip: 1.35, like: { gloss: 0.88, matte: 1.12, kraft: 1.15, foil: 1 }, sets: ['cream green black', 'cream cream teal', 'black cream orange', 'green lime cream'] },
 ];
@@ -169,7 +169,7 @@ function create(o) {
       a: [['Match it', '₹4 less for every pack', () => { S.cut = 2; S.matched = true; }], ['Hold your price', 'Lose some shoppers', () => { S.cut = 2; S.matched = false; }]] },
     copy: { when: () => S.m > 2, face: 'rival', t: 'A rival copied your colour', d: () => 'Two shelves now have a pack that looks like yours.', pre: () => { const r = R(S.m, 9); S.shops.forEach((s, i) => { if (s.open && (i === 0 || r() < 0.6)) s.riv[Math.floor(r() * 3)].col = D().col; }); },
       a: [['Redesign now', () => `${inr(9000)}, pick a new look`, () => { S.cash -= 9000; S.redo = true; }, 9000], ['Hold your nerve', 'Fans still find you', () => {}]] },
-    rain: { when: () => S.m % 12 === 6, face: 'rain', t: 'The monsoon is here', d: () => 'Roads flood and the van crawls. Fewer people walk in, more order on the app.',
+    rain: { when: () => S.m % 12 === 6, face: 'rain', t: 'The monsoon is here', d: () => 'Roads flood and the van crawls. Fewer people walk in, more order from Quickit.',
       a: [['Rent a bigger truck', () => `${inr(5000)}, no delay`, () => { S.cash -= 5000; S.rain = 1; }, 5000], ['Drive slowly', 'Every trip takes longer', () => { S.rain = 2; }]] },
     label: { when: () => S.m > 1 && G.stock() > 4 && !has('taster'), face: 'label', t: 'The allergen line is missing', d: () => 'Somebody left “contains peanuts” off the label. You can’t sell it like this.',
       a: [['Sticker every pack', () => `${inr(7000)} and a long night`, () => { S.cash -= 7000; }, 7000], ['Bin what you have', () => `Lose ${G.stock()} crates`, () => { S.binned = (S.binned || 0) + G.stock(); S.stock = []; }]] },
@@ -263,7 +263,7 @@ function create(o) {
     b.saw++; if (p.a > look || p.b > want - adW) p.ad = 1; if (p.ad) T.adN++;
     if (p.b > Math.min(0.97, want)) { T.put++; if (q.want.dear > 1.02) b.dear++; if (p.d < 0.45) { T.riv++; b.riv++; } return q.want.dear > 1.02 ? 'dear' : 'meh'; }
     if (s.shelf < 1) { b.empty++; T.missed++; T.streak = 0; T.hype = Math.max(0, T.hype - 8); s.fans = Math.max(0, s.fans - 0.012); s.mood = -1; T.riv++; b.riv++; return 'empty'; }
-    const n = p.sp === 'bulk' ? Math.min(3, s.shelf) : 1; s.shelf -= n; b.sold += n; T.sold += n; const money = n * 100 * q.want.price * (T.flash > 0 ? 0.82 : 1) * G.keep(p.i); T.rev += money; if (p.ad) { T.adSold += n; T.adCash += money; }
+    const n = p.sp === 'bulk' ? Math.min(3, s.shelf) : 1; s.shelf -= n; b.buy = (b.buy || 0) + 1; b.sold += n; T.sold += n; const money = n * 100 * q.want.price * (T.flash > 0 ? 0.82 : 1) * G.keep(p.i); T.rev += money; if (p.ad) { T.adSold += n; T.adCash += money; }
     s.fans = Math.min(0.55, s.fans + 0.0065 * n * [0.6, 1, 1.4][S.grade] * (1 + pk('loyal')) * (D().pic === 'face' ? 1.7 : 1) * (0.7 + 0.3 * D().size) * (S.up.recipe ? 1.35 : 1) * (S.up.balloon ? 1.5 : 1)); if (s.shelf > 0) s.mood = 1;
     const lag = G.lag(p.i); if (lag) { T.iou += money; const k = S.m + lag; S.owed[k] += money; if (p.i === 0) S.who[k] = (S.who[k] || 0) + money; } else { T.cash += money; S.cash += money; }
     T.streak++; T.best = Math.max(T.best, T.streak); const tier = TIERS.filter(x => T.streak >= x).length; p.tier = TIERS.includes(T.streak) ? tier : 0;
@@ -292,7 +292,7 @@ function create(o) {
     streak: { n: () => 7 + Math.min(14, S.m), t: n => `Sell to ${n} people in a row`, get: () => T.best }, stars: { ok: () => S.m > 1, n: () => 1, t: () => 'Reach a 4 star rating', get: () => rateAfter() >= 4 ? 1 : 0 },
     party: { ok: () => S.m > 0, n: () => 1, t: () => 'Win a party order', get: () => T.won }, full: { ok: () => S.m > 0, n: () => 1, t: () => 'Let nobody find an empty shelf', get: () => T.missed ? 0 : T.t >= T.len ? 1 : 0, fail: () => T.missed > 0 },
     fever: { ok: () => S.m > 1, n: () => 1, t: () => 'Set off fever', get: () => T.fevers }, press: { n: () => 1, t: () => 'Hit a perfect press', get: () => T.press === 2 ? 1 : 0 },
-    shop: { ok: () => S.m > 0, n: () => Math.round(7 + S.m * 0.7), t: (n, i) => `Sell ${n} crates at the ${SHOPS[i].name.toLowerCase()}`, get: () => T.by[S.mis.i].sold }, honk: { ok: () => S.m < 4, n: () => 3, t: n => `Honk the van ${n} times`, get: () => T.honks || 0 },
+    shop: { ok: () => S.m > 0, n: () => Math.round(7 + S.m * 0.7), t: (n, i) => `Sell ${n} crates at ${SHOPS[i].id === 'app' ? 'Quickit' : 'the ' + SHOPS[i].name.toLowerCase()}`, get: () => T.by[S.mis.i].sold }, honk: { ok: () => S.m < 4, n: () => 3, t: n => `Honk the van ${n} times`, get: () => T.honks || 0 },
   };
   function newMission() { const r = R(S.m, 50), pool = Object.keys(MIS).filter(k => (!MIS[k].ok || MIS[k].ok()) && k !== S.lastMis), id = S.m ? pool[Math.floor(r() * pool.length)] : 'streak', op = S.shops.map((s, i) => i).filter(i => S.shops[i].open), i = op[Math.floor(r() * op.length)]; S.lastMis = id; S.mis = { id, i, n: S.m ? MIS[id].n() : 5, pay: 3500 + 250 * Math.min(12, S.m) }; }
   G.mission = () => { const m = S.mis; if (!m) return null; const x = MIS[m.id], got = T ? Math.min(m.n, x.get()) : 0; return { t: x.t(m.n, m.i), n: m.n, got, done: got >= m.n, fail: !!(T && x.fail && x.fail()), pay: m.pay }; };
