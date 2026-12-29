@@ -1,6 +1,6 @@
 // Article pages: rebrand reviews and guides. See src/README.md for the fields.
 import { esc, faqHtml, ORG, SITE } from './lib.mjs';
-export const AUTHOR = { '@type': 'Person', '@id': `${SITE}/#udbhav`, name: 'Udbhav Midha', url: `${SITE}/udbhav-midha`, jobTitle: 'Packaging designer', worksFor: { '@id': `${SITE}/#org` }, sameAs: ['https://www.linkedin.com/in/mrpentool/', 'https://www.instagram.com/mr_pentool/'] };
+export const AUTHOR = { '@type': 'Person', '@id': `${SITE}/#udbhav`, name: 'Udbhav Midha', url: `${SITE}/udbhav-midha`, image: `${SITE}/images/udbhav.jpg`, jobTitle: 'Packaging designer', worksFor: { '@id': `${SITE}/#org` }, sameAs: ['https://www.linkedin.com/in/mrpentool/', 'https://www.instagram.com/mr_pentool/'] };
 export const KIND = { review: 'Rebrand reviews', guide: 'Guides' };
 const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export { day };
@@ -66,7 +66,7 @@ export function articlePage(a, c) {
   const tools = (a.tools || []).map(s => c.tools.find(t => t.slug === s)).filter(Boolean);
   const html = `<article><header class="hero ${a.color || 'white'} ah"><div class="wrap"><p class="crumb"><a href="{{root}}articles">Articles</a> / ${KIND[a.type]}</p>
 <h1>${a.h1}</h1><p class="sub">${a.deck}</p>
-<p class="by"><a href="{{root}}udbhav-midha" rel="author">Udbhav Midha</a><span>${day(a.date)}${a.updated && a.updated !== a.date ? `, updated ${day(a.updated)}` : ''}</span><span>${mins} minute read</span></p></div></header>
+<p class="by"><a class="who-by" href="{{root}}udbhav-midha" rel="author"><img src="{{root}}images/udbhav-face.webp" alt="" width="44" height="44">Udbhav Midha</a><span>${day(a.date)}${a.updated && a.updated !== a.date ? `, updated ${day(a.updated)}` : ''}</span><span>${mins} minute read</span></p></div></header>
 <div class="sec"><div class="wrap al"><div class="prose ap">
 ${a.verdict ? `<p class="vd"><b>My verdict</b>${a.verdict}</p>` : ''}
 ${a.xray ? xray(a.xray) : ''}
