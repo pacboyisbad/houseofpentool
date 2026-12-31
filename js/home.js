@@ -7,8 +7,8 @@
   const make = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.append(e); return e; };
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-  /* The character stands on his nib: the tip of the logo sits exactly on (0,0) */
-  const penMan = (h, parent) => { const g = make('g', {}, parent); make('use', { href: '#penman', width: h * .436, height: h, x: -h * .2318, y: -h }, g); return g; };
+  /* The nib from the logo: its tip sits exactly on (0,0) */
+  const penMan = (h, parent) => { const g = make('g', {}, parent); make('use', { href: '#penman', width: h * .72, height: h * .72, x: -h * .36, y: -h * .71 }, g); return g; };
 
   /* ---------- client logos: the row is copied here so the page itself only carries it once ---------- */
   const track = $('.hm-track'), row = track && $('ul', track);

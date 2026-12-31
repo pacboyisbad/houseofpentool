@@ -30,7 +30,7 @@ export const pics = (html, dir = '', sizes = '(min-width:900px) 46vw, 92vw') => 
 // Top bar for every page. "Contact" only shows inside the phone menu.
 export const header = (r, cur) => `<a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
-<header class="topbar"><div class="tb-in"><a class="brand" href="${r}"><img src="${r}logo-full.svg" alt="House of Pentool" width="140" height="56"></a>
+<header class="topbar"><div class="tb-in"><a class="brand" href="${r}"><img src="${r}logo-full.svg" alt="House of Pentool" width="147" height="56"></a>
 <button type="button" class="tb-menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav id="site-nav" aria-label="Main">${[['portfolio', 'Work'], ['services', 'Services'], ['process', 'Process'], ['tools', 'Tools'], ['articles', 'Articles'], ['contact', 'Contact']].map(([h, t]) => `<a${h === 'contact' ? ' class="m"' : ''} href="${r}${h}"${cur === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <a class="tb-go" href="${r}booking#book">Get started</a></div></header>`;
@@ -42,7 +42,7 @@ export const shellJs = r => `<script src="${r}js/shell.js?v=${V.js}" defer></scr
 
 // links: { tools:[[href,label]], places:[[href,label]] } chosen in build.mjs
 export const footer = (r, links) => `<footer class="foot"><div class="wrap"><div class="cols">
-<div class="who"><img src="${r}logo-full-white.svg" alt="House of Pentool" width="140" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p><p class="go"><a href="${r}portfolio">Our work</a><a href="${r}articles">Articles</a><a href="${r}udbhav-midha">About Udbhav</a></p></div>
+<div class="who"><img src="${r}logo-full-white.svg" alt="House of Pentool" width="167" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p><p class="go"><a href="${r}portfolio">Our work</a><a href="${r}articles">Articles</a><a href="${r}udbhav-midha">About Udbhav</a></p></div>
 ${[['Services', links.services], ['Free tools', links.tools], ['Where we work', links.places], ['Say hello', [['booking#book', 'Book a free call'], ['contact', 'Send a brief'], ['mailto:udbhav@mrpentool.com', 'udbhav@mrpentool.com'], ['https://www.instagram.com/mr_pentool/', 'Instagram'], ['https://www.linkedin.com/in/mrpentool/', 'LinkedIn'], ['client', 'Client portal']]]].map(([h, l]) => `<div><h2>${h}</h2><ul>${l.map(([a, t]) => `<li><a href="${/^(https?:|mailto:)/.test(a) ? a : r + a}"${/^https/.test(a) ? ' target="_blank" rel="noopener"' : ''}>${t}</a></li>`).join('')}</ul></div>`).join('\n')}
 </div><div class="end"><span>© ${YEAR} House of Pentool</span></div></div></footer>`;
 
