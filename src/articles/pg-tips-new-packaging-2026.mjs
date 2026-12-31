@@ -4,9 +4,10 @@ export default {
   card: 'Striped wallpaper, a worktop and a steaming kettle. Sweet idea, with a lot of small things on it.',
   desc: 'PG Tips has a new box by Boundless with wallpaper, a kettle and two big tea leaves. I compare it with the 2023 pack and say which details I’d take off.',
   h1: 'PG Tips moved into your kitchen', deck: 'The new box has wallpaper, a worktop and a kettle on it. I like the house. I’d tidy up a little.',
-  date: '2026-12-29', checked: '29 December 2026',
+  date: '2026-12-29', updated: '2027-01-01', checked: '29 December 2026',
   verdict: 'The new box has a feeling, the 2023 one had a swoosh. I’d pick the new one and remove three things from the front.',
   facts: [['Brand', 'PG Tips'], ['Country', 'UK'], ['Category', 'Tea'], ['Design', 'Boundless Brand Design'], ['When', 'In UK shops from autumn 2026']],
+  pics: { before: { img: 'pg-tips-before', alt: 'PG Tips packs from 2020 with a white panel and green and red sides', cap: 'Packs from 2020, one design older than the 2023 box I compare below.', by: ['Nalinc3, CC BY-SA 4.0, cropped', 'https://commons.wikimedia.org/wiki/File:PG_tips_Tea.jpg', 'https://creativecommons.org/licenses/by-sa/4.0'] } },
   xray: {
     before: { shape: 'wide', note: 'Curves lead down to a cup.', blocks: [['art', 0, 0, 100, 66, ''], ['name', 32, 3, 36, 11, 'Original'], ['logo', 30, 15, 40, 40, 'Brand'], ['claim', 5, 18, 20, 26, 'New'], ['name', 38, 57, 24, 11, '80'], ['food', 42, 74, 16, 20, 'Cup'], ['claim', 5, 76, 32, 17, 'Taste'], ['info', 63, 76, 32, 17, '1930']] },
     after: { shape: 'wide', note: 'A room, with the name on a panel.', blocks: [['art', 0, 0, 100, 62, ''], ['info', 26, 5, 48, 8, ''], ['logo', 26, 14, 48, 40, 'Brand'], ['claim', 7, 17, 17, 18, 'New'], ['art', 77, 36, 22, 26, 'Kettle'], ['name', 30, 56, 40, 10, 'Original'], ['name', 40, 67, 20, 14, '80'], ['art', 15, 82, 70, 15, 'Tea leaves']] },

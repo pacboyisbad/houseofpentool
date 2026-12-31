@@ -4,9 +4,10 @@ export default {
   card: 'Same red thumb, new edges. The outline is gone and the shadow does the work now.',
   desc: 'Thums Up changed its logo in January 2026, its first big update in over 20 years. I compare the old and new thumb and say where the shadow can go wrong.',
   h1: 'The thumb finally looks strong', deck: 'Thums Up’s first big logo change in over twenty years. I like it a lot, and I have one worry about the shadow.',
-  date: '2026-12-29', checked: '29 December 2026',
+  date: '2026-12-29', updated: '2027-01-01', checked: '29 December 2026',
   verdict: 'The old thumb was wearing an outline all around it. The new one threw it to one side and looks twice as strong. I’m completely with the new one.',
   facts: [['Brand', 'Thums Up (Coca-Cola India)'], ['Country', 'India'], ['Category', 'Cola'], ['Design', 'In-house team with SUPERULTRARARE'], ['When', 'Announced 16 January 2026']],
+  pics: { before: { img: 'thums-up-before', alt: 'A blue Thums Up can with the old thumb logo, outlined in white and navy', cap: 'The old thumb on a can, 2014. Look at the outline going all the way round.', by: ['John Hoey, CC BY 2.0, cropped', 'https://commons.wikimedia.org/wiki/File:Thum%27s_Up_(15124224444).jpg', 'https://creativecommons.org/licenses/by/2.0'] } },
   xray: {
     before: { shape: 'wide', note: 'An even outline runs all the way round.', blocks: [['info', 14, 8, 72, 84, ''], ['art', 20, 14, 26, 72, 'Thumb'], ['logo', 48, 34, 32, 36, 'Name'], ['info', 89, 76, 7, 12, '']] },
     after: { shape: 'wide', note: 'Outline gone, shadow on one side.', blocks: [['info', 24, 18, 66, 76, ''], ['art', 12, 8, 30, 76, 'Thumb'], ['logo', 42, 30, 42, 40, 'Name']] },

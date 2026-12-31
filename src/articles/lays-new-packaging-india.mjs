@@ -1,5 +1,5 @@
 export default {
-  slug: 'lays-new-packaging-india', type: 'review', color: 'sun', date: '2026-12-29', brand: 'Lay’s', where: 'India',
+  slug: 'lays-new-packaging-india', type: 'review', color: 'sun', date: '2026-12-29', updated: '2027-01-01', brand: 'Lay’s', where: 'India',
   title: 'Lay’s New Packaging in India: Too Premium for ₹10?',
   short: 'Lay’s in India: a premium suit on a ₹10 packet',
   card: 'It’s a good rebrand for the US. On a small packet hanging in a kirana, I think it’s the wrong mood.',
@@ -8,6 +8,7 @@ export default {
   deck: 'Good rebrand for first world countries. For India, I don’t think it was a very good move.',
   verdict: 'The design itself is good. But it’s a premium look, and a ₹10 chips packet in India didn’t need one.',
   facts: [['Brand', 'Lay’s (PepsiCo)'], ['Country', 'India'], ['Category', 'Potato chips (snacks)'], ['Design', 'PepsiCo’s in-house design team'], ['When', 'In India from the first week of March 2026']],
+  pics: { before: { img: 'lays-before', alt: 'An old green Lay’s packet with a glossy yellow ball behind the logo', cap: 'Old packets on a shelf, 2019.', by: ['Gaurav Dhwaj Khadka, CC BY-SA 4.0, cropped', 'https://commons.wikimedia.org/wiki/File:Lays.jpg', 'https://creativecommons.org/licenses/by-sa/4.0'] }, after: { img: 'lays-after', alt: 'The new Lay’s logo with sun rays behind a red ribbon', cap: 'The new logo, with sun rays.', by: ['the brand’s logo, on Wikimedia Commons as public domain', 'https://commons.wikimedia.org/wiki/File:Lay%27s_2025.svg'] } },
   xray: {
     before: { shape: 'bag', note: 'An older Magic Masala pack. Logo with a glow, big chips.', blocks: [['claim', 6, 3, 24, 7, ''], ['logo', 20, 11, 62, 28, 'Logo'], ['name', 18, 43, 66, 11, 'Flavour'], ['food', 6, 58, 88, 37, 'Potato, spices, chips']] },
     after: { shape: 'bag', note: 'A label down the middle with food around it.', blocks: [['claim', 66, 5, 30, 8, ''], ['logo', 28, 15, 44, 27, 'Logo'], ['name', 30, 42, 40, 10, 'Flavour'], ['claim', 30, 52, 40, 6, ''], ['food', 12, 60, 76, 22, 'Chips and spices'], ['info', 74, 88, 18, 8, '']] },

@@ -1,5 +1,5 @@
 export default {
-  slug: '7up-new-can-design', type: 'review', color: 'lime', date: '2026-12-29', brand: '7UP', where: 'USA',
+  slug: '7up-new-can-design', type: 'review', color: 'lime', date: '2026-12-29', updated: '2027-01-01', brand: '7UP', where: 'USA',
   title: '7UP New Can Design 2026: Where Did the Fizz Go?',
   short: '7UP: they removed the fizz',
   card: 'A big sideways logo, plain green, no bubbles, no lemon. I looked for one thing to like and I’m still looking.',
@@ -8,6 +8,7 @@ export default {
   deck: 'That fizzy fresh feel is gone, and I can’t find a single thing I like about it.',
   verdict: 'I’m totally disappointed with this one. They removed the clutter and the fizz went out with it. The old can wins, and it’s not close.',
   facts: [['Brand', '7UP (Keurig Dr Pepper, USA)'], ['Country', 'USA'], ['Category', 'Soft drink'], ['Design', 'In-house with James Somerville and Deutsch LA'], ['When', 'August 2026, with a new lime-forward recipe']],
+  pics: { before: { img: '7up-before', alt: 'An old green 7UP can with bubbles, a citrus slice and a tilted logo', cap: 'The old can, photographed in 2022.', by: ['IBERZA, CC BY 3.0, cropped', 'https://commons.wikimedia.org/wiki/File:Can_of_Seven_Up.jpg', 'https://creativecommons.org/licenses/by/3.0'] }, after: { img: '7up-after', alt: 'The new 7UP logo in flat green with the red dot tucked behind the letters', cap: 'The new logo. On the can it’s turned on its side.', by: ['redrawn by Kazkm calik, on Wikimedia Commons as CC0', 'https://commons.wikimedia.org/wiki/File:7up_-_2026.svg'] } },
   xray: {
     before: { shape: 'can', note: 'The logo sits inside the bubbles and fruit.', blocks: [['art', 2, 10, 96, 78, ''], ['logo', 6, 20, 88, 40, 'Logo'], ['food', 60, 62, 30, 11, 'Fruit'], ['name', 30, 75, 62, 12, 'Flavour']] },
     after: { shape: 'can', note: 'Everything turned on its side, nothing behind it.', blocks: [['name', 16, 13, 17, 62, ''], ['logo', 36, 10, 40, 74, 'Logo'], ['info', 80, 6, 14, 6]] },

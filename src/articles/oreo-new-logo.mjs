@@ -1,6 +1,6 @@
 export default {
-  slug: 'oreo-new-logo', type: 'review', color: 'sky', date: '2026-12-29', brand: 'Oreo', where: 'Worldwide',
-  title: 'Oreo New Logo 2027: Why I Like the Flat Version',
+  slug: 'oreo-new-logo', type: 'review', color: 'sky', date: '2026-12-29', updated: '2027-01-01', brand: 'Oreo', where: 'Worldwide',
+  title: 'New Oreo Logo 2027: Old vs New, Before and After',
   short: 'Oreo: I’m happy, people are not',
   card: 'The leaked logo is flat, upright and round. People say it lost the fun. I think it’s fun and it works harder.',
   desc: 'Oreo’s new logo leaked in December 2026. It drops the tilt, the gradients and the shadows. People hate it. I’m a designer and I think it’s fantastic.',
@@ -8,6 +8,7 @@ export default {
   deck: 'It’s not 3D, but it feels 3D. And it will sit straight in a layout for the first time in 25 years.',
   verdict: 'It’s fantastic. It looks a little less fun than the old one at first, but it works much harder. Give it a few months and it’s fun actually.',
   facts: [['Brand', 'Oreo (Mondelez)'], ['Country', 'Worldwide brand, US owner'], ['Category', 'Cookies'], ['Design', 'Not named yet'], ['When', 'Leaked 16 December 2026, relaunch expected in 2027']],
+  pics: { before: { img: 'oreo-before', alt: 'The old Oreo logo, tilted, with gradients and a purple shadow', cap: 'The one from 2001.', by: ['the brand’s logo, on Wikimedia Commons as public domain', 'https://commons.wikimedia.org/wiki/File:Oreo_logo_2001.png'] }, after: { img: 'oreo-after', alt: 'The new flat Oreo logo, upright white letters on navy with a light blue outline', cap: 'The leaked one.', by: ['the brand’s logo, on Wikimedia Commons as public domain', 'https://commons.wikimedia.org/wiki/File:Oreo_2026.png'] } },
   xray: {
     before: { shape: 'wide', note: 'Drawn in perspective. The first O is the biggest and the word climbs up.', blocks: [['logo', 4, 34, 32, 44, 'O'], ['logo', 37, 29, 18, 38, 'R'], ['logo', 56, 25, 18, 34, 'E'], ['logo', 75, 21, 18, 30, 'O']] },
     after: { shape: 'wide', note: 'Four letters, one size, one straight line.', blocks: [['logo', 5, 33, 25, 34, 'O'], ['logo', 31, 33, 19, 34, 'R'], ['logo', 51, 33, 17, 34, 'E'], ['logo', 69, 33, 25, 34, 'O']] },

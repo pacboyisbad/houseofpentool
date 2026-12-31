@@ -8,7 +8,7 @@ export default {
   h1: 'Your back panel won’t clear America',
   deck: 'India counts per 100 g. America counts per serving. That one difference changes the whole back of your pack.',
   verdict: 'Place the Nutrition Facts panel first, at real size, and design the rest of the label around it. On a small jar it runs the show.',
-  body: `<p class="warn">If your factory is already registered with FDA, check it today. The renewal window closes on 31 December 2026, and a registration that isn’t renewed by then counts as expired.</p>
+  body: `<p class="warn">If your factory is registered with FDA, check that it was renewed. The last renewal window closed on 31 December 2026, and a registration that wasn’t renewed by then counts as expired.</p>
 <p>I’m a designer, not a food lawyer. So I’ll explain the American panel the way I look at it, as a box that has to fit on a pack, and you should get the final numbers checked by a US labelling consultant or your importer.</p>
 <h2>Everything is per serving</h2>
 <p>In India we’re used to a table per 100 g or 100 ml. In the US it’s built around one serving, and you can’t choose a small serving to look healthy. FDA has a list of how much people normally eat of each kind of food, and your serving comes from there.</p>

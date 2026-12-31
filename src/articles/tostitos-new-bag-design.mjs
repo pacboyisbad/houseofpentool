@@ -1,5 +1,5 @@
 export default {
-  slug: 'tostitos-new-bag-design', type: 'review', color: 'sky', date: '2026-12-29', brand: 'Tostitos', where: 'USA',
+  slug: 'tostitos-new-bag-design', type: 'review', color: 'sky', date: '2026-12-29', updated: '2027-01-01', brand: 'Tostitos', where: 'USA',
   title: 'Tostitos New Bag Design 2026: Finally in the Right Place',
   short: 'Tostitos: hate me, I like the new bag',
   card: 'The confetti is gone and the corn has arrived. A lot of people won’t agree, but it’s positioned rightly now.',
@@ -8,6 +8,7 @@ export default {
   deck: 'The old bag was dressed for a party. The new one tells you what it’s made of, and that was missing.',
   verdict: 'I know a lot of people are going to hate me for liking the new design, but it’s positioned rightly now.',
   facts: [['Brand', 'Tostitos (PepsiCo)'], ['Country', 'USA'], ['Category', 'Tortilla chips (snacks)'], ['Design', 'No outside agency named'], ['When', 'Announced 2 April 2026']],
+  pics: { before: { img: 'tostitos-before', alt: 'An old purple Tostitos Scoops bag with a Party Size banner and a salsa photo', cap: 'An old Scoops bag, 2021.', by: ['Famartin, CC BY-SA 4.0, cropped', 'https://commons.wikimedia.org/wiki/File:2021-08-12_17_16_08_A_bag_of_Tostitos_Scoops!_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg', 'https://creativecommons.org/licenses/by-sa/4.0'] }, after: { img: 'tostitos-after', alt: 'The new Tostitos logo in black with softer yellow and red', cap: 'The new logo, with calmer colours.', by: ['the brand’s logo, on Wikimedia Commons as public domain', 'https://commons.wikimedia.org/wiki/File:Tostitos_2026.svg'] } },
   xray: {
     before: { shape: 'bag', note: 'Pattern everywhere, a banner and a salsa photo.', blocks: [['art', 2, 2, 96, 96, ''], ['claim', 14, 7, 72, 9, 'Claim'], ['logo', 5, 24, 90, 18, 'Logo'], ['name', 28, 45, 44, 9, 'Type'], ['food', 14, 58, 72, 32, 'Chips, salsa']] },
     after: { shape: 'bag', note: 'Colour on top, cream below, corn on both sides.', blocks: [['claim', 16, 9, 68, 9, 'Masa claim'], ['logo', 5, 22, 90, 17, 'Logo'], ['name', 16, 42, 68, 11, 'Type'], ['food', 27, 56, 46, 36, 'Window, salsa'], ['art', 3, 58, 23, 32, 'Corn'], ['art', 74, 58, 23, 32, 'Corn']] },

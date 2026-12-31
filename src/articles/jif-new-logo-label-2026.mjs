@@ -4,9 +4,10 @@ export default {
   card: 'First big change in over 30 years. The drop shadow is gone, the logo is smaller and the jar says more.',
   desc: 'Jif changed its peanut butter label for the first time in over 30 years. What moved on the jar, why the smaller logo works, and the bit I’d still fix.',
   h1: 'Jif made its logo smaller and the jar got louder', deck: 'Everybody asks for a bigger logo. Here’s a giant brand that went the other way.',
-  date: '2026-12-29', checked: '29 December 2026',
+  date: '2026-12-29', updated: '2027-01-01', checked: '29 December 2026',
   verdict: 'This is a proper clean-up. The logo gave up some space and the whole label got easier to shop.',
   facts: [['Brand', 'Jif (The J.M. Smucker Co.)'], ['Country', 'USA'], ['Category', 'Peanut butter'], ['Design', 'Soulsight, credited by DIELINE'], ['When', 'Announced 10 August 2026, shipping from October']],
+  pics: { before: { img: 'jif-before', alt: 'The old Jif logo, fat white letters with a black shadow on red, blue and green stripes', cap: 'The old logo, with the shadow that’s now gone.', by: ['the brand’s logo, on Wikimedia Commons as public domain', 'https://commons.wikimedia.org/wiki/File:Jif_(peanut_butter)_logo.svg'] } },
   xray: {
     before: { shape: 'jar', note: 'The logo owns the label.', blocks: [['logo', 4, 12, 92, 46, 'Brand name'], ['name', 22, 61, 48, 15, 'Creamy'], ['claim', 73, 52, 25, 26, '7g'], ['info', 24, 80, 46, 10, 'Weight']] },
     after: { shape: 'jar', note: 'The logo shares.', blocks: [['logo', 3, 10, 64, 38, 'Brand name'], ['claim', 71, 13, 26, 25, '7g'], ['name', 3, 53, 55, 25, 'Creamy'], ['food', 61, 44, 36, 42, 'Apple slice']] },

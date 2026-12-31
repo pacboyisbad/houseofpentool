@@ -34,6 +34,11 @@ const side = (s, t) => {
 };
 export const xray = x => `<div class="xray"><div class="xr">${side(x.before, 'Before')}${side(x.after, 'After')}</div><ul class="xk">${[...new Set([...x.before.blocks, ...x.after.blocks].map(b => b[0]))].map(k => `<li><i style="background:${C[k]}"></i>${JOB[k]}</li>`).join('')}</ul><p class="note">My rough layout sketch from the published pictures. It shows how much room each thing gets, not the artwork, and it isn’t to scale.${x.see ? ` See the real packs at <a href="${esc(x.see[1])}" target="_blank" rel="noopener">${x.see[0]}</a>.` : ''}</p></div>`;
 
+/* Real pictures with an open licence, side by side. x = { before, after? }, side = { img, alt, cap, by: [credit, source page, licence link?] } */
+const shot = (s, t) => `<figure><img src="{{root}}images/articles/${s.img}.webp" alt="${esc(s.alt)}" width="760" height="760"><figcaption><b>${t}</b> ${s.cap}</figcaption></figure>`;
+const credit = (s, t) => `${t}: <a href="${esc(s.by[1])}" target="_blank" rel="noopener">${s.by[0]}</a>${s.by[2] ? ` (<a href="${esc(s.by[2])}" target="_blank" rel="license noopener">licence</a>)` : ''}.`;
+export const pics = x => `<div class="xray pics${x.after ? '' : ' one'}"><div class="xr">${shot(x.before, 'Before')}${x.after ? shot(x.after, 'After') : ''}</div><p class="note">${credit(x.before, x.after ? 'Before' : 'Picture')}${x.after ? ` ${credit(x.after, 'After')}` : ''} Names and logos belong to their brands.</p></div>`;
+
 /* Real before and after pictures, only for our own projects or pictures Udbhav has the right to use */
 export const slider = (b, a, cap, w = 900, h = 675) => `<figure class="ba"><div class="bas" style="--p:50%;aspect-ratio:${w}/${h}"><img src="{{root}}${a[0]}" alt="${esc(a[1])}" width="${w}" height="${h}" loading="lazy"><img class="b" src="{{root}}${b[0]}" alt="${esc(b[1])}" width="${w}" height="${h}" loading="lazy"><i></i><span class="l">Before</span><span class="r">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" oninput="this.parentNode.style.setProperty('--p',this.value+'%')"></div><figcaption>${cap}</figcaption></figure>`;
 
@@ -69,6 +74,7 @@ export function articlePage(a, c) {
 <p class="by"><a class="who-by" href="{{root}}udbhav-midha" rel="author"><img src="{{root}}images/udbhav-face.webp" alt="" width="44" height="44">Udbhav Midha</a><span>${day(a.date)}${a.updated && a.updated !== a.date ? `, updated ${day(a.updated)}` : ''}</span><span>${mins} minute read</span></p></div></header>
 <div class="sec"><div class="wrap al"><div class="prose ap">
 ${a.verdict ? `<p class="vd"><b>My verdict</b>${a.verdict}</p>` : ''}
+${a.pics ? pics(a.pics) : ''}
 ${a.xray ? xray(a.xray) : ''}
 ${body}
 ${a.disclosure ? `<p class="note">${a.disclosure}</p>` : ''}
