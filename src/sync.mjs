@@ -4,8 +4,8 @@
 //  - <!--read-->...<!--/read-->     on project pages: the articles that link to that project
 //  - smaller pictures for phones (srcset), where name-360/-700/-1000.webp exist
 import fs from 'node:fs'; import path from 'node:path'; import { byOrder } from './order.mjs'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { header, V, pics } from './lib.mjs';
-import { artCard, artTag, pair, HUE } from './article.mjs';
+import { header, V, pics, ownLinks, esc } from './lib.mjs';
+import { artCard, artTag, pair, HUE } from './article.mjs'; import { cover } from './pictures.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = path.join(root, 'src/articles'), articles = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !f.startsWith('_')) : []) { try { articles.push((await import(pathToFileURL(path.join(dir, f)))).default); } catch (e) { console.error(`SKIPPED ${f}: ${e.message}`); process.exitCode = 1; } }
 articles.sort(byOrder);
@@ -13,7 +13,7 @@ articles.sort(byOrder);
 const rev = articles.filter(a => a.type === 'review'), gui = articles.filter(a => a.type !== 'review');
 const top = [...rev.slice(0, gui.length ? 2 : 3), ...gui.slice(0, 1)], latest = [...top, ...articles.filter(a => !top.includes(a))].slice(0, 3);
 const bodyOf = a => { try { return typeof a.body === 'function' ? a.body({ articles, tools: [], pages: [], places: [], xray: () => '', slider: () => '', toolCard: () => '', artCard: () => '', srcList: () => '', faqHtml: () => '' }) : a.body || ''; } catch { return ''; } };
-const homeCard = (a, r) => { const c = `style="--c:${HUE[a.color] || '#fff'}"`, t = `<small>${artTag(a)}</small><h3>${a.short || a.title}</h3>`; return `<a href="${r}articles/${a.slug}">${a.xray ? `<span class="pic" ${c}>${pair(a.xray)}</span>${t}` : `<div class="pic g" ${c}>${t}</div>`}<p>${a.card}</p></a>`; };
+const homeCard = (a, r) => { const v = cover(a.slug); return `<a href="${r}articles/${a.slug}"><span class="pic ph" style="--c:${HUE[a.color] || '#fff'}">${v ? `<img src="${r}${v.src}" alt="${esc(v.alt)}" width="960" height="600" loading="lazy">` : pair(a.xray)}</span><small>${artTag(a)}</small><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`; };
 const css = { shell: V.shell, foot: V.foot, site: V.css };
 const skip = /^(node_modules|\.git|src|tailwind|email-signature|tools|locations|articles)$/;
 const walk = d => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? (skip.test(e.name) && d === '.' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
@@ -39,6 +39,7 @@ for (const f of files) {
     return `<!--read-->${!articles.length || (!mine.length && !/Oat|Mayo|msg|cloudpop|potapop|tangyo|Truk/i.test(f)) ? '' : `<p class="pd-read">${mine.length ? `Read more: ${mine.map(a => `<a href="${r}articles/${a.slug}">${a.short || a.title}</a>`).join(', ')}` : `Udbhav also reviews packs other people designed. <a href="${r}articles">Read the rebrand reviews</a>`}</p>`}${/class="pd /.test(s) ? `<p class="pd-read">Planning something similar? See <a href="${r}${svc[0]}">${svc[1]}</a>.</p>` : ''}<!--/read-->`;
   });
   const cut = s.indexOf('<body'); s = s.slice(0, cut) + s.slice(cut).split(/(<script[\s\S]*?<\/script>)/).map(x => x.startsWith('<script') ? x : pics(x, path.dirname(f), /class="work"/.test(s) ? '(min-width:1100px) 22vw, (min-width:768px) 31vw, 46vw' : undefined)).join('');
+  if (f.startsWith('tools')) s = ownLinks(s, f);
   if (s !== was) { fs.writeFileSync(p, s); n++; }
 }
 console.log(`${n} hand-written pages updated, ${articles.length} articles`);

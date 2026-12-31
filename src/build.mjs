@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path'; import { byOrder } from './order.mjs';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { shell, crumbs, faqHtml, esc, strip, ORG, SITE, V } from './lib.mjs';
+import { shell, crumbs, faqHtml, esc, strip, ORG, SITE, V, ownLinks } from './lib.mjs';
 import { articlePage, artCard } from './article.mjs'; import { plan } from './match.mjs';
 import { LEGACY, GROUPS, REGIONS, FOOT } from './site.mjs';
 
@@ -27,7 +27,7 @@ const links = {
   tools: [...FOOT.tools.map(s => allTools.find(t => t.slug === s)).filter(Boolean).map(t => [`tools/${t.slug}`, t.short]), ['tools', `All ${allTools.length} free tools`]],
   places: [...FOOT.places.map(s => places.find(p => p.slug === s)).filter(Boolean).map(p => [`locations/${p.slug}`, p.city]), ...(places.length ? [['locations', 'All locations']] : [])],
 };
-const write = (p, html) => { if (only && !p.includes(only)) return; const f = path.join(root, p + '.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); n++; };
+const write = (p, html) => { if (only && !p.includes(only)) return; const f = path.join(root, p + '.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, ownLinks(html, p)); n++; };
 let n = 0;
 const share = s => fs.existsSync(path.join(root, 'images/share', s)) ? s : undefined;
 const srcList = (s, checked) => !s?.length ? '' : `<div><h2>Where these figures come from</h2><ul class="dots">${s.map(x => `<li><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.name)}</a></li>`).join('')}</ul>${checked ? `<p class="note">Last checked on ${checked}.</p>` : ''}</div>`;

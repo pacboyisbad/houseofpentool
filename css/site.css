@@ -133,3 +133,5 @@ a.art{display:flex;flex-direction:column;align-items:flex-start;padding:0 0 20px
 .ws ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}@media(min-width:900px){.ws ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}}.ws li a{display:block;color:#000;text-decoration:none!important;line-height:1.3}.ws img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:4px solid #000;box-shadow:5px 5px 0 #000;margin-bottom:14px;transition:transform .15s}.ws a:hover img{transform:translateY(-4px)}.ws b,.ws span{display:block}.ws b{font-weight:800}.ws span{font-weight:500;font-size:15px;color:var(--mute)}
 
 .who-by{display:inline-flex;align-items:center;gap:10px}.who-by img{width:44px;height:44px;border:3px solid #000;border-radius:50%;object-fit:cover}
+
+.cv{margin:0 0 36px}.cv img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:4px solid #000;box-shadow:var(--sh);background:#fff}.cv figcaption{font-size:16px;line-height:1.45;margin-top:16px;font-weight:500}.cv small{display:block;font-size:13px;color:var(--mute);margin-top:4px}

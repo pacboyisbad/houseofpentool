@@ -1,5 +1,6 @@
 // Article pages: rebrand reviews and guides. See src/README.md for the fields.
 import { esc, faqHtml, ORG, SITE } from './lib.mjs';
+import { cover } from './pictures.mjs';
 export const AUTHOR = { '@type': 'Person', '@id': `${SITE}/#udbhav`, name: 'Udbhav Midha', url: `${SITE}/udbhav-midha`, image: `${SITE}/images/udbhav.jpg`, jobTitle: 'Packaging designer', worksFor: { '@id': `${SITE}/#org` }, sameAs: ['https://www.linkedin.com/in/mrpentool/', 'https://www.instagram.com/mr_pentool/'] };
 export const KIND = { review: 'Rebrand reviews', guide: 'Guides' };
 const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -62,8 +63,9 @@ export const photo = a => isOurs(a) ? OWN.find(([re]) => re.test(a.slug))?.[1] :
 const words = h => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 export const artTag = a => a.type !== 'review' ? 'Guide' : isOurs(a) ? 'Our work' : plain(a.where) || 'Review';
 // reviews show the two sketches; a guide's headline is its picture
-export const artCard = (a, r = '{{root}}', extra = '') => { const t = `<span class="tag">${artTag(a)}</span>`, h = `<h3>${a.short || a.title}</h3>`, ph = photo(a), c = `style="--c:${HUE[a.color] || '#fff'}"`; return `<a class="card art ${a.xray || ph ? 'review' : 'guide'}" href="${r}articles/${a.slug}"${extra}>${ph ? `<span class="ap-pic ph"><img src="${r}images/work/${ph}.webp" alt="" width="640" height="640" loading="lazy" data-sizes="(min-width:1000px) 30vw, 92vw"></span>${t}${h}` : a.xray ? `<span class="ap-pic" ${c}>${pair(a.xray)}</span>${t}${h}` : `<div class="ap-pic" ${c}>${t}${h}</div>`}<p>${a.card}</p></a>`; };
+export const artCard = (a, r = '{{root}}', extra = '') => { const v = cover(a.slug), c = `style="--c:${HUE[a.color] || '#fff'}"`; return `<a class="card art review" href="${r}articles/${a.slug}"${extra}><span class="ap-pic${v ? ' ph' : ''}" ${c}>${v ? `<img src="${r}${v.src}" alt="${esc(v.alt)}" width="960" height="600" loading="lazy" data-sizes="(min-width:1000px) 30vw, 92vw">` : a.xray ? pair(a.xray) : ''}</span><span class="tag">${artTag(a)}</span><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`; };
 export function articlePage(a, c) {
+  const v = cover(a.slug);
   const body = typeof a.body === 'function' ? a.body({ ...c, xray, slider }) : a.body;
   const mins = Math.max(2, Math.round(words(body) / 210));
   const rel = (a.related || []).map(s => c.articles.find(x => x.slug === s)).filter(Boolean);
@@ -74,7 +76,7 @@ export function articlePage(a, c) {
 <p class="by"><a class="who-by" href="{{root}}udbhav-midha" rel="author"><img src="{{root}}images/udbhav-face.webp" alt="" width="44" height="44">Udbhav Midha</a><span>${day(a.date)}${a.updated && a.updated !== a.date ? `, updated ${day(a.updated)}` : ''}</span><span>${mins} minute read</span></p></div></header>
 <div class="sec"><div class="wrap al"><div class="prose ap">
 ${a.verdict ? `<p class="vd"><b>My verdict</b>${a.verdict}</p>` : ''}
-${a.pics ? pics(a.pics) : ''}
+${a.pics ? pics(a.pics) : v?.cap ? `<figure class="cv"><img src="{{root}}${v.src}" alt="${esc(v.alt)}" width="960" height="600" fetchpriority="high" data-sizes="(min-width:1000px) 660px, 92vw"><figcaption>${v.cap}${v.by ? ` <small>${v.by}</small>` : ''}</figcaption></figure>` : ''}
 ${a.xray ? xray(a.xray) : ''}
 ${body}
 ${a.disclosure ? `<p class="note">${a.disclosure}</p>` : ''}
@@ -84,7 +86,7 @@ ${faqHtml(a.faqs)}${c.srcList(a.sources, a.checked)}
 ${tools.length ? `<section class="sec tint"><div class="wrap"><h2>Tools that help with this</h2><div class="cards">${tools.map(t => c.toolCard(t)).join('')}</div></div></section>` : ''}
 <section class="sec tint"><div class="wrap"><h2>Read next</h2><div class="cards">${(c.readNext?.[a.slug] || [...rel, ...auto]).map(x => artCard(x)).join('')}</div></div></section>
 <section class="sec lime"><div class="wrap"><h2>${a.cta?.[0] || 'Got a pack you’re not sure about?'}</h2><p class="lead">${a.cta?.[1] || 'Send me a photo. I’ll tell you what I’d keep and what I’d change, on a free call.'}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></div></div></section>`;
-  const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, datePublished: a.date, dateModified: a.updated || a.date, author: AUTHOR, publisher: ORG, mainEntityOfPage: `${SITE}/articles/${a.slug}`, image: `${SITE}/images/share/${a.slug}.jpg`, ...(a.brand ? { about: { '@type': 'Brand', name: a.brand } } : {}) }];
+  const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, datePublished: a.date, dateModified: a.updated || a.date, author: AUTHOR, publisher: ORG, mainEntityOfPage: `${SITE}/articles/${a.slug}`, image: [...(v ? [`${SITE}/${v.src}`] : []), `${SITE}/images/share/${a.slug}.jpg`], ...(a.brand ? { about: { '@type': 'Brand', name: a.brand } } : {}) }];
   return { html, schema, words: words(body) };
 }
 // three articles for a service page: start = which one to begin with, so the pages don't all show the same ones

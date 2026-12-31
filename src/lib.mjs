@@ -8,7 +8,7 @@ export const YEAR = 2027;
 export const esc = s => String(s ?? '').replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`;
-export const V = { css: 7, tool: 2, shell: 2, foot: 2, js: 2 };
+export const V = { css: 9, tool: 2, shell: 2, foot: 2, js: 2 };
 
 /* Pictures: when name-360.webp, name-700.webp, name-1000.webp or name.webp sits next to a picture, phones get the smaller
    file through srcset. dir = folder of the page the HTML belongs to, from the site root. Pictures with a srcset are left alone. */
@@ -100,3 +100,7 @@ ${p.script || ''}
 }
 export const crumbs = (list) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${SITE}/${p}` })) });
 export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'House of Pentool', url: `${SITE}/` };
+
+// Links out: only kept where a reader needs them (rules, official fee pages, licences, our own profiles). Everything else stays as plain text.
+const KEEP = /(^|\.)(mrpentool\.com|calendly\.com|linkedin\.com|instagram\.com|behance\.net|wa\.me|whatsapp\.com|myportfolio\.com|wikimedia\.org|creativecommons\.org|gov|gov\.[a-z]{2}|govt\.[a-z]{2}|admin\.ch|europa\.eu|gs1[a-z]*\.(org|se)|gs1uk\.org|wipo\.int|ipindia\.gov\.in|law\.cornell\.edu|fao\.org|jma\.or\.jp|amazon\.[a-z.]+|flipkart\.com|meesho\.com|walmart\.com|noon\.partners|ebay\.[a-z.]+|etsy\.com|faire\.com|shopify\.com|usps\.com)$/;
+export const ownLinks = (html, p = '') => /trade-show/.test(p) ? html : html.split(/(<script[\s\S]*?<\/script>)/).map(x => x.startsWith('<script') ? x : x.replace(/<a\b[^>]*?href="(https?:\/\/([^"\/]+)[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (m, u, h, inner) => KEEP.test(h.replace(/^www\./, '')) ? m : inner)).join('');
