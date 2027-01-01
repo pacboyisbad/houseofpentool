@@ -29,7 +29,7 @@
   function val(n) { return (f.elements[n].value || '').trim(); }
   function bad(el, t) { msg(t, 1); el.setAttribute('aria-invalid', 'true'); el.focus(); }
   f.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
-  function sent() { f.hidden = true; var d = document.getElementById('lead-done'); d.hidden = false; d.focus(); d.scrollIntoView({ block: 'center' }); }
+  function sent() { f.hidden = true; var d = document.getElementById('lead-done'); d.hidden = false; d.focus({ preventScroll: true }); requestAnimationFrame(function () { scrollTo({ top: d.getBoundingClientRect().top + scrollY - 130, behavior: 'instant' }); }); }
   function failed() { go.disabled = false; go.textContent = 'Send it'; msg('It didn’t go through, and nothing you typed is lost. Press Send again, or write to udbhav@mrpentool.com.', 1); }
   f.addEventListener('submit', function (e) {
     e.preventDefault(); if (go.disabled) return;
