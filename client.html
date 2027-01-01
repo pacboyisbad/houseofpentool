@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.myportfolio.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' 'sha256-paP8eGoUZRSdiWtTevfl76mNAzIXxzAhm6D/oKGUvXA=' 'sha256-DX1Op/ot2bv7NNIr8ZmcAi6tGx//1LmTMcVVtA1Hjvw=' 'sha256-Zx/qV0g3Ud2GvL02hWvW2UirTkp3nPTynVeD+IT5rag='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://cdn.myportfolio.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="no-referrer"/>
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <title>Client Portal | House of Pentool</title>
 <meta name="robots" content="noindex, nofollow"/>
+<meta name="referrer" content="no-referrer"/>
 <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/shell.css?v=2">
 <link rel="stylesheet" href="/css/foot.css?v=2">
@@ -76,6 +77,7 @@
 </div></div></div>
 </main>
 <script>
+if(top!==self)document.documentElement.style.display='none'; /* never show the password box inside another site */
 const ABC='abcdefghjkmnpqrstuvwxyz23456789',ITER=600000;
 const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const TE=new TextEncoder,TD=new TextDecoder;

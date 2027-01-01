@@ -23,4 +23,6 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !f.startsW
   }
   if (e.length) { bad++; console.log('✗ ' + t.slug + '\n   ' + e.join('\n   ')); }
 }
+import { LOCKED, lockScripts } from './csp.mjs';
+for (const f of LOCKED) { const h = fs.readFileSync(path.join(dir, '../..', f), 'utf8'); if (lockScripts(f, h) !== h || /\son[a-z]+="/.test(h)) { bad++; console.log(`✗ ${f}\n   its security rule is out of date: run node src/sync.mjs, and use no onclick="" in this page`); } }
 console.log(`${n} cases run, ${bad} tools with problems`); process.exitCode = bad ? 1 : 0;

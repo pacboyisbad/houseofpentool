@@ -5,7 +5,7 @@
 //  - smaller pictures for phones (srcset), where name-360/-700/-1000.webp exist
 import fs from 'node:fs'; import path from 'node:path'; import { byOrder } from './order.mjs'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { header, V, pics, ownLinks, esc } from './lib.mjs';
-import { artCard, artTag, pair, HUE } from './article.mjs'; import { cover } from './pictures.mjs';
+import { artCard, artTag, pair, HUE } from './article.mjs'; import { cover } from './pictures.mjs'; import { lockScripts } from './csp.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = path.join(root, 'src/articles'), articles = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !f.startsWith('_')) : []) { try { articles.push((await import(pathToFileURL(path.join(dir, f)))).default); } catch (e) { console.error(`SKIPPED ${f}: ${e.message}`); process.exitCode = 1; } }
 articles.sort(byOrder);
@@ -40,6 +40,7 @@ for (const f of files) {
   });
   const cut = s.indexOf('<body'); s = s.slice(0, cut) + s.slice(cut).split(/(<script[\s\S]*?<\/script>)/).map(x => x.startsWith('<script') ? x : pics(x, path.dirname(f), /class="work"/.test(s) ? '(min-width:1100px) 22vw, (min-width:768px) 31vw, 46vw' : undefined)).join('');
   if (f.startsWith('tools')) s = ownLinks(s, f);
+  s = lockScripts(f, s);
   if (s !== was) { fs.writeFileSync(p, s); n++; }
 }
 console.log(`${n} hand-written pages updated, ${articles.length} articles`);

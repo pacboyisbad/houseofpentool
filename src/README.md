@@ -36,3 +36,5 @@ Snack game: `js/games/three.js` is a cut-down three.js built from `src/games/thr
 `pages/_process.mjs` holds the five steps; it feeds `/process` and the five pages under `/process/`. All pictures there are from The Oat Project.
 `pages/food-branding-agency.mjs` is a service page (`footer: true`). Don't add more city or category pages that say the same thing in other words: Google treats those as doorway pages.
 `js/games/pen-tool-game.js`: shapes are in `LV`, points are `[x, y, in-x, in-y, out-x, out-y]` with handles measured from the point.
+
+Security: `client.html` and `contact.html` run only our own scripts (`src/csp.mjs`). After changing a script in them run `node src/sync.mjs`; `test.mjs` fails if you forget. Never put keys, passwords, client files or private client names in this repo: it is public. Anything typed by a visitor goes on the page with `textContent` or `h.esc()`, never straight into HTML.

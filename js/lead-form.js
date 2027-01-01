@@ -1,7 +1,7 @@
 /* The project form on /contact. Sends to a script in our own Google account, which emails us and adds a row to our sheet. */
 (function () {
   'use strict';
-  var URL = ''; /* web address of that script, ends in /exec */
+  var URL = 'https://script.google.com/macros/s/AKfycbwhDDzHwTkWsdKVItuRCLzLlcY0NDf2Jy5G-Ey5Q09OeagF6MYV5LKG-OtGRCbf-uhm/exec'; /* web address of that script, ends in /exec */
   var f = document.getElementById('lead'); if (!f) return;
   var $ = function (s) { return f.querySelector(s); }, t0 = Date.now(), photo = null, say = $('.lf-say'), go = $('.lf-go'), drop = $('.lf-photo'), pick = $('#lf-file');
   var q = new URLSearchParams(location.search).get('pack'); if (q) f.querySelectorAll('[name=pack]').forEach(function (c) { if (c.value.toLowerCase() === q.toLowerCase()) c.checked = true; });
