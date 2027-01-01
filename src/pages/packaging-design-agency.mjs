@@ -5,11 +5,12 @@ const sources = [
   { name: 'Awesome Sauce Creative: published packaging timelines in India', url: 'https://www.awesomesauce.in/insights/how-much-does-packaging-design-cost-in-india' },
 ];
 export default {
-  path: 'packaging-design-agency', short: 'Packaging design', nav: 'services', footer: true, updated: '29 December 2026',
-  title: 'Packaging Design Agency for Food, Drink & Beauty Brands',
+  path: 'packaging-design-agency', short: 'Packaging design', nav: 'services', footer: true, updated: '2 January 2027',
+  title: 'Packaging Design Agency & Services for Consumer Brands',
   desc: 'Packaging design for labels, pouches, jars, cartons and canisters. See what files you get, what changes the price, how long it takes and how to brief us.',
   schema: [{ '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Packaging design', name: 'Packaging design', provider: { '@id': 'https://mrpentool.com/#org' }, url: 'https://mrpentool.com/packaging-design-agency' }],
   faqs: [
+    ['Do you do custom packaging design for small brands?', 'Yes. Many jobs start with one product and one pack. We design the artwork for your exact pack. We don’t make or sell the boxes and pouches.'],
     ['Do you print the packs too?', 'No. We design the artwork and prepare the files. You pay your printer or converter directly, and we’ll answer their file questions while the job is being set up.'],
     ['Can you work from a pack I already have?', 'Yes, and it’s often the better job. Send the open artwork file if you have it, plus a photo of the pack on a real shelf. Some of what’s there is worth keeping, because existing buyers look for it.'],
     ['Who checks the label is legal?', 'We leave the right space, follow the size rules we know and use the text you approve. The final sign-off on claims, ingredients and nutrition values has to come from you or your food consultant, since your name is on the licence.'],
@@ -23,6 +24,7 @@ export default {
 <div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}portfolio">See our work</a></div></div>
 <img src="{{root}}The%20Oat%20Project/img/cmp_final.jpg" alt="The Oat Project Mixed Berry cup designed by House of Pentool" width="900" height="675"></div></header>
 
+<section class="sec tint"><div class="wrap"><h2>Packaging design services by pack type</h2><div class="cards"><a class="card" href="{{root}}label-design"><h3>Product label design</h3><p>Bottles, jars, cups and supplement tubs.</p></a><a class="card" href="{{root}}pouch-packaging-design"><h3>Pouch packaging design</h3><p>Stand-up pouches, pillow packs, sachets and coffee bags.</p></a><a class="card" href="{{root}}product-box-design"><h3>Product box design</h3><p>Cartons, sleeves and gift boxes, all six sides.</p></a></div></div></section>
 <section class="sec"><div class="wrap"><h2>What lands in your inbox</h2>
 <div class="scroll"><table class="lt"><thead><tr><th>File</th><th>What it’s for</th></tr></thead><tbody>
 <tr><th>Print-ready PDF</th><td>Goes to the printer. Real size, on their dieline, with bleed, outlined fonts and the barcode placed.</td></tr>

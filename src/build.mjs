@@ -50,6 +50,9 @@ const field = f => {
 };
 const js = v => typeof v === 'function' ? (/^(async\s+)?(function|\(|[\w$]+\s*=>)/.test(v.toString()) ? v.toString() : 'function ' + v.toString()) : JSON.stringify(v);
 const SVC = { market: ['fmcg-branding-agency', 'What we do for FMCG brands'], price: ['fmcg-branding-agency', 'What we do for FMCG brands'], law: ['food-branding-agency', 'What we do for food brands'], brand: ['brand-strategy-agency', 'How we plan a brand'] };
+const FMT = { 'label-size-calculator': 1, 'nutrition-facts-label-generator': 1, 'barcode-generator': 1, 'packaging-type-size-calculator': 1, 'legal-metrology-font-size-calculator': 1, 'natashas-law-label-maker': 1, 'pouch-size-calculator': 2, 'dieline-generator': 3, 'carton-and-pallet-calculator': 3 };
+const FP = [0, ['label-design', 'How we design labels'], ['pouch-packaging-design', 'How we design pouches'], ['product-box-design', 'How we design boxes']];
+const svc = t => FP[FMT[t.slug]] || SVC[t.group] || ['packaging-design-agency', 'See how we design packs'];
 // everything under the tool itself: help text, sources, call to action, related tools
 const after = (t, rel) => `<section class="sec"><div class="wrap"><div class="prose">
 ${t.learn}
@@ -57,7 +60,7 @@ ${faqHtml(t.faqs)}
 ${srcList(t.sources, t.checked)}
 ${t.disclaimer ? `<p class="note" style="margin-top:24px">${t.disclaimer}</p>` : ''}
 </div></div></section>
-${t.cta ? `<section class="sec lime"><div class="wrap"><h2>${t.cta[0]}</h2><p class="lead">${t.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}${SVC[t.group] ? SVC[t.group][0] : 'packaging-design-agency'}">${SVC[t.group] ? SVC[t.group][1] : 'See how we design packs'}</a></div></div></section>` : ''}
+${t.cta ? `<section class="sec lime"><div class="wrap"><h2>${t.cta[0]}</h2><p class="lead">${t.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}${svc(t)[0]}">${svc(t)[1]}</a></div></div></section>` : ''}
 ${rel.length ? `<section class="sec tint more"><div class="wrap"><h2>Try these next</h2><div class="cards">${rel.map(x => toolCard(x)).join('')}</div></div></section>` : ''}${readMore(MATCH.tool[t.slug], 'Read before you design')}`;
 for (const t of tools) {
   const fields = t.inputs.flatMap(g => g.fields);
