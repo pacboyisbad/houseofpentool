@@ -30,5 +30,5 @@ export default {
 <p>Print your pack front at real size and cut every element out with scissors. Lay them on a table. Now build the front again and only add a piece if the pack looks wrong without it. It sounds like a school project, but you’ll quickly find out what’s furniture and what’s a wall.</p>
 <p>And if you’re using a gold or silver film, spend your money on the <a href="{{root}}articles/spot-uv-foil-matte-finish-cost">finish and the contrast</a> before you spend it on a background pattern. Foil is already a pattern.</p>`,
   sources: [{ name: 'Mediaweek: Cadbury Old Gold’s new look, 5 November 2026', url: 'https://www.mediaweek.com.au/brand-campaigns/adbury-old-gold-gets-a-new-look-to-woo-younger-shoppers' }, { name: 'B&T: Old Gold’s refresh via Bulletproof', url: 'https://www.bandt.com.au/cadburys-old-gold-gets-a-golden-refresh-via-bulletproof/' }, { name: 'CHOICE: photo of the earlier 70% cocoa block', url: 'https://www.choice.com.au/products/food-and-drink/sweets/chocolate/cadbury-old-gold-dark-chocolate-70-cocoa' }],
-  tools: ['label-size-calculator', 'shelf-test-game'], related: ['pg-tips-new-packaging-2026', 'schweppes-new-logo-can-redesign'],
+  tools: ['label-size-calculator'], related: ['pg-tips-new-packaging-2026', 'schweppes-new-logo-can-redesign'],
 };

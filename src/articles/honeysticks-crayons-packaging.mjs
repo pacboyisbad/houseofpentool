@@ -31,5 +31,5 @@ export default {
 <p>So the kid gets a hill that smiles back, and the parent gets peace of mind. Same box, no shouting.</p>`,
   faqs: [],
   sources: [{ name: 'DIELINE: Milk’s rebrand of Honeysticks, June 2026', url: 'https://thedieline.com/milk-gives-honeysticks-an-award-winning-rebrand-infused-with-joy-over-toxins/' }, { name: 'Best Design Awards: Honeysticks packaging', url: 'https://bestawards.co.nz/graphic/packaging/milk/honeysticks-1' }, { name: 'Honeysticks: Super Jumbos product page', url: 'https://honeysticks.com/products/honeysticks-super-jumbos-6pk' }, { name: 'Bee Like Kids: the earlier box', url: 'https://www.beelikekids.com/products/honeysticks-original-crayons' }],
-  checked: '29 December 2026', tools: ['pack-colour-contrast-checker', 'spot-the-label-mistake'], related: ['tostitos-new-bag-design', 'betty-crocker-new-packaging'],
+  checked: '29 December 2026', tools: ['pack-colour-contrast-checker'], related: ['tostitos-new-bag-design', 'betty-crocker-new-packaging'],
 };

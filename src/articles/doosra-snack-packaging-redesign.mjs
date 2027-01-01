@@ -30,5 +30,5 @@ export default {
 <p>If your brand name doesn’t explain your product, you need a plain line that does, and it has to be readable at arm’s length. Two or three words. “Millet noodles.” “Mango pickle.” Then give it to somebody who has never seen your product, take it away after one glance and ask what it was. If they tell you the brand and not the product, make the line bigger. If they tell you the product and not the brand, you’ve gone where Doosra has gone, and you may need to come back a little.</p>
 <p>Old bag for my shelf, new bag for their business. I’d have probably done the same thing in their place.</p>`,
   sources: [{ name: 'Nosh: Doosra’s do-over, inside the packaging revamp', url: 'https://www.nosh.com/news/2025/doosras-do-over-inside-indian-snack-brands-packaging-revamp' }],
-  tools: ['shelf-test-game', 'faire-wholesale-calculator'], related: ['bhuja-rebrand-packaging', 'truly-indian-packaging-redesign'],
+  tools: ['faire-wholesale-calculator'], related: ['bhuja-rebrand-packaging', 'truly-indian-packaging-redesign'],
 };

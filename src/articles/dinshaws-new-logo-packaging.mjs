@@ -31,5 +31,5 @@ export default {
 <p>The people behind it are NH1 Design, and <a href="https://thedieline.com/dinshaws-redesigns-with-its-logo-front-and-center/" target="_blank" rel="noopener">DIELINE has the full set of pictures</a>. I couldn’t find clear photos of the old packs, so my comparison is between the two logos. Even on that alone, it’s not close.</p>
 <p>Somebody please send this to every dairy with a swoosh.</p>`,
   sources: [{ name: 'DIELINE: Dinshaw’s redesign with its logo front and centre', url: 'https://thedieline.com/dinshaws-redesigns-with-its-logo-front-and-center/' }, { name: 'afaqs: Dinshaw’s rebrand', url: 'https://www.afaqs.com/news/brands/dinshaws-8890579' }, { name: 'BestMediaInfo: Dinshaw’s gets a brand makeover', url: 'https://bestmediainfo.com/mediainfo/mediainfo-marketing/ice-cream-brand-dinshaws-gets-a-brand-makeover-8885948' }],
-  tools: ['colour-memory-shelf', 'packaging-brief-template'], related: ['mother-dairy-new-milk-packet-2026', 'milk-packet-colours-india'],
+  tools: ['packaging-brief-template'], related: ['mother-dairy-new-milk-packet-2026', 'milk-packet-colours-india'],
 };

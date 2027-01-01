@@ -42,5 +42,5 @@ ${sketch}
 <p>Take one small thing instead. A character on the inside flap. A window in a funny shape. Flavours that people can ask for by picture. Lettering that a hand made. And keep your trust marks together at the bottom, two of them and not eight, where the careful reader will go looking.</p>
 <p>Then show the pack to a six year old. If they reach for it, you’re close.</p>`,
   sources: [{ name: 'DIELINE: Honeysticks crayons', url: 'https://thedieline.com/honeysticks-makes-safer-crayons-for-kids/' }, { name: 'DIELINE: Derek&Eric and Little Dish', url: 'https://thedieline.com/derekeric-reimagines-little-dish-turning-kids-mealtime-into-a-design-playground/' }, { name: 'DIELINE: Lune & Wild by Wild People', url: 'https://thedieline.com/baby-food-doesnt-have-to-be-beige-or-cartoonish-lune-wild-found-the-happy-middle/' }, { name: 'Asian Trader: BEAR’s new packs, April 2026', url: 'https://www.asiantrader.biz/bear-sustainable-packaging-redesign' }, { name: 'DIELINE: GoodPop refreshes once again', url: 'https://thedieline.com/goodpop-refreshes-once-again/' }],
-  tools: ['shelf-test-game', 'spot-the-label-mistake'], related: ['natures-path-new-packaging-2026', 'big-flat-packaging-trend'],
+  tools: ['thumbnail-test'], related: ['natures-path-new-packaging-2026', 'big-flat-packaging-trend'],
 };

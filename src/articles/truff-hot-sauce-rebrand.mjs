@@ -32,5 +32,5 @@ export default {
 <p>The new TRUFF may well sell more. I just don’t think I’d have stopped to look at it if it had started out like this.</p>`,
   faqs: [],
   sources: [{ name: 'TRUFF: packaging refresh announcement, 23 February 2026', url: 'https://www.prnewswire.com/news-releases/truff-enters-a-bold-new-era-with-first-ever-packaging-refresh-across-portfolio-302694685.html' }, { name: 'DIELINE: TRUFF’s retail-ready refresh', url: 'https://thedieline.com/truff-loses-its-design-edge-with-retail-ready-refresh' }, { name: 'DIELINE: Colony’s original TRUFF packaging, 2020', url: 'https://thedieline.com/blog/2020/2/17/colony-creates-a-distinctive-package-for-a-very-special-hot-sauce' }],
-  checked: '29 December 2026', tools: ['label-size-calculator', 'shelf-test-game'], related: ['how-to-launch-a-sauce-brand-in-india', 'tanica-bottle-redesign'],
+  checked: '29 December 2026', tools: ['label-size-calculator'], related: ['how-to-launch-a-sauce-brand-in-india', 'tanica-bottle-redesign'],
 };

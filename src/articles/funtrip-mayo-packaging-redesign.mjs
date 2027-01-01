@@ -34,6 +34,6 @@ ${slider([im('lite', 'old'), 'Old Funtrip Eggless Mayonnaise Lite pouch in pale 
 <p>Put all your packs in one photo and cover the logo with your thumb. If they don’t look related, don’t start with colours. First decide what each one is for and write it in five words. Then fix what must never move, usually the logo, the name and one picture idea. Whatever is left can change.</p>
 <p>The full project, with the grid and the colour pairs, is on the <a href="{{root}}Funtrip%20Mayo%20Range/">Funtrip project page</a>. So, purple or teal, which one would you grab?</p>`,
   disclosure: 'Funtrip is our client and this is our own design. I don’t have sales numbers to share, so I’m not claiming any.',
-  tools: ['colour-memory-shelf'], related: ['mister-truk-ketchup-label-redesign', 'pouch-vs-jar-vs-bottle'],
+  tools: ['thumbnail-test'], related: ['mister-truk-ketchup-label-redesign', 'pouch-vs-jar-vs-bottle'],
   cta: ['Packs that don’t look related?', 'Send me one photo of your whole range. I’ll tell you what I’d fix first, on a free call.'],
 };

@@ -34,8 +34,8 @@ ${shelf}
 <p>And it proves the point I wanted to make. You don’t have to break every rule on the shelf, only one of them, and very visibly.</p>
 <h2>If you’re launching a namkeen brand</h2>
 <p>Take a screenshot of the first page of the category, and put your design in it at the same size. Then choose one rule to break. A ground colour nobody’s using, or a pattern from your own town, or your name in Hindi at double the size of the English. Keep the heap of food and keep it real, no computer made bhujia please, everybody can tell.</p>
-<p>You can also show it to strangers for a few seconds with the <a href="{{root}}tools/shelf-test-game">shelf test</a> and see if they find you. If they can’t, don’t add a starburst. Take something away.</p>
+<p>You can also shrink it with the <a href="{{root}}tools/thumbnail-test">thumbnail test</a>, show it to a few strangers and see if they find you. If they can’t, don’t add a starburst. Take something away.</p>
 <p>This was one shelf on one app, and mostly two brands, so don’t treat it as a census. But open the page yourself and squint. I think you’ll see that long red packet too.</p>`,
   sources: [{ name: 'BigBasket: namkeen and savoury snacks', url: 'https://www.bigbasket.com/pc/snacks-branded-foods/snacks-namkeen/namkeen-savoury-snacks/' }, { name: 'BigBasket: Bikaji namkeen', url: 'https://www.bigbasket.com/pb/bikaji/namkeen-savoury-snacks/' }, { name: 'BigBasket: Bikaji Bikaneri Bhujia, new pack', url: 'https://www.bigbasket.com/pd/30011836/bikaji-bikaneri-bhujia-200-g-pouch/' }],
-  tools: ['shelf-test-game', 'thumbnail-test'], related: ['bikaji-new-logo-packaging', 'lays-new-packaging-india'],
+  tools: ['thumbnail-test'], related: ['bikaji-new-logo-packaging', 'lays-new-packaging-india'],
 };

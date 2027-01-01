@@ -19,7 +19,7 @@ export default {
     const pick = ['dieline-generator', 'barcode-generator', 'label-requirement-checker', 'margin-chain-calculator'].map(s => c.tools.find(k => k.slug === s)).filter(Boolean);
     return `<header class="hero two lime"><div class="wrap"><div><p class="crumb"><a href="{{root}}services">Services</a> / Packaging design</p>
 <h1>Packaging design <span class="box">agency.</span></h1>
-<p class="sub">We design labels, pouches, jars, cartons and canisters for food, drink, beauty and home brands. You get a pack people notice, and files your printer can run without calling you six times.</p>
+<p class="sub">We design labels, pouches, jars, cartons and canisters for food, drink, beauty and home brands. You get a pack people notice, and files your printer can run without calling you six times. Based in India, working remotely with brands worldwide.</p>
 <div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}portfolio">See our work</a></div></div>
 <img src="{{root}}The%20Oat%20Project/img/cmp_final.jpg" alt="The Oat Project Mixed Berry cup designed by House of Pentool" width="900" height="675"></div></header>
 
@@ -51,6 +51,7 @@ export default {
 </div></div></section>
 
 <section class="sec sun"><div class="wrap"><h2>How long it takes</h2>
+<p>You can <a href="{{root}}process">follow one real job step by step</a>, from the first brief to the print file.</p>
 <p class="lead">Typical ranges in India, not a promise: one to three weeks for a single label, four to eight weeks for a small range. Printing is extra.</p>
 <p>What slows a job is rarely the drawing. It’s a missing nutrition report, a dieline that turns up late, or four partners giving feedback on four different days. Pick one person to collect comments and you’ll save a week. If you have a print date, tell us in the first message and we’ll say honestly if it’s possible.</p></div></section>
 

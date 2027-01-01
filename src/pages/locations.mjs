@@ -31,11 +31,11 @@ export default {
     const all = [...seen.values()].sort((a, b) => a[0].localeCompare(b[0]));
     for (const x of all) x[0] = x[0].split(',')[0];
     const names = Object.keys(parts).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
-    const svc = [['packaging-design-agency', 'Packaging design'], ['fmcg-branding-agency', 'FMCG branding'], ['cpg-branding-agency', 'CPG branding'], ['brand-strategy-agency', 'Brand strategy']].filter(([p]) => has(p));
+    const svc = [['packaging-design-agency', 'Packaging design'], ['food-branding-agency', 'Food branding'], ['fmcg-branding-agency', 'FMCG branding'], ['cpg-branding-agency', 'CPG branding'], ['brand-strategy-agency', 'Brand strategy']].filter(([p]) => has(p));
     const id = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
     const cityCard = p => `<a class="card" href="{{root}}locations/${p.slug}"><h3>${p.city}</h3><p>${p.line || ''}</p></a>`;
     const regionCard = ([p, c]) => `<div class="card region"><h3><a href="{{root}}locations/${p.slug}">${p.city}</a></h3><p>${p.line || ''}</p><ul class="tags">${c.map(([a, n]) => `<li><a class="tag" href="{{root}}locations/${p.slug}${a ? '#' + a : ''}">${n}</a></li>`).join('')}</ul></div>`;
-    return `<header class="hero sun"><div class="wrap"><h1>Packaging notes on <span class="box">${all.length} cities.</span></h1>
+    return `<header class="hero sun"><div class="wrap"><h1>Packaging design <span class="box">by market.</span></h1>
 <p class="sub">We’re one studio, based in India, working with brands over video and courier. These aren’t offices. It’s our homework: what people make in a place, which packs changed lately, the label rules and where things sell.</p></div></header>
 <section class="sec"><div class="wrap"><div class="finder" style="margin-bottom:0"><label for="q"><strong>Find your city</strong></label><input id="q" type="search" placeholder="Try Surat, Leeds or Doha" autocomplete="off"><ul class="tags" id="hits" aria-live="polite"></ul><p id="none" class="note" hidden>We haven’t written about that one yet. We can still work with you there.</p></div>
 <ul class="tags" style="margin-top:22px">${names.map(n => `<li><a class="tag" href="#${id(n)}">${n}</a></li>`).join('')}</ul></div></section>

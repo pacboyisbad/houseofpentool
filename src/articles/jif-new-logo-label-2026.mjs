@@ -31,5 +31,5 @@ export default {
 <p>Don’t do it if nobody knows you yet and your name is hard to read. Jif could afford this because those three letters are already sitting in people’s heads. Yours may need the space for one more year.</p>`,
   faqs: [['Did the Jif recipe change with the new label?', 'No. DIELINE reports that the peanut butter itself stays the same. Some products get new names, for example Jif To Go becomes Jif Dippers.']],
   sources: [{ name: 'The J.M. Smucker Co.: press release, 10 August 2026 (PDF)', url: 'https://s203.q4cdn.com/703080298/files/doc_news/Jif-Unveils-First-Major-Brand-Refresh-in-More-than-30-Years-as-Peanut-Butter-Moves-Beyond-the-PBJ-2026.pdf' }, { name: 'DIELINE: Jif’s first redesign in 30 years', url: 'https://thedieline.com/jif-peanut-butter-unveils-first-brand-redesign-in-30-years/' }, { name: 'H-E-B: product page with the previous creamy jar', url: 'https://www.heb.com/product-detail/jif-creamy-peanut-butter-16-oz/116561' }],
-  tools: ['thumbnail-test', 'shelf-test-game'], related: ['big-flat-packaging-trend', 'bar-keepers-friend-new-packaging'],
+  tools: ['thumbnail-test'], related: ['big-flat-packaging-trend', 'bar-keepers-friend-new-packaging'],
 };

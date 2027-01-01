@@ -32,5 +32,5 @@ export default {
 <p>Would this stop you in the aisle, or would you walk right past it?</p>`,
   faqs: [],
   sources: [{ name: 'DIELINE: MorningStar Farms gets a fresh new look', url: 'https://thedieline.com/morning-star-farms-gets-a-fresh-new-look/' }, { name: 'Fast Company: the MorningStar Farms rebrand, October 2026', url: 'https://www.fastcompany.com/91615070/morningstar-farms-rebrand' }, { name: 'Vegconomist: MorningStar Farms packaging overhaul', url: 'https://vegconomist.com/packaging/morningstar-farms-bets-1970s-heritage-packaging-overhaul-across-frozen-range/' }, { name: 'Stop & Shop: previous nugget bag, value pack', url: 'https://stopandshop.com/groceries/product/morningstar-farms-plant-based-chikn-nuggets-value-pack-frozen-21-oz-pkg/267544' }],
-  checked: '29 December 2026', tools: ['pack-colour-contrast-checker', 'shelf-test-game'], related: ['how-many-seconds-shoppers-look-at-packaging', 'waterloo-sparkling-water-redesign'],
+  checked: '29 December 2026', tools: ['pack-colour-contrast-checker'], related: ['how-many-seconds-shoppers-look-at-packaging', 'waterloo-sparkling-water-redesign'],
 };

@@ -16,14 +16,23 @@ Games: set `game: ['kit', 'my-game']` and the page gets a slim title bar plus on
 
 ## Articles
 `articles/<slug>.mjs` → `/articles/<slug>`: `{slug, type:'review'|'guide', title (≤62), short, card, desc (120-158), h1, deck, date, updated, color, brand, where (country), verdict, facts:[[k,v]], xray, body, faqs, sources, checked, tools, related, cta, disclosure}`.
-`xray` is a layout sketch: `{before:{shape,note,blocks:[[kind,x,y,w,h,label]]}, after:{…}, see:['DIELINE', url]}`. Shapes: box wide pouch bag can bottle jar tub tube bar. Kinds: logo name food claim art info. Numbers are % of the front. It never copies artwork, logos or brand colours.
+`xray` is old and no longer shown. Don't write new ones.
+Pictures: every review needs a real before and after. Put `<slug>-before.jpg` and `<slug>-after.jpg` in a folder OUTSIDE this public repo, run `python3 src/realpics.py <folder> <slug>`, then add the slug and a plain alt text to `REAL` in `src/pictures.mjs`, then `node src/share.mjs <slug>`. It saves pixels only, so no camera or app data is left. Pictures come from Udbhav or from a free licence. Never take a brand's or agency's photo off a website, never draw an illustration or use AI pictures instead. No picture yet means the article stays a draft and is not published.
+No captions or credits under pictures. Free-licence credits live on `/picture-credits`.
+Article order: big picture, title, facts, verdict, then the body. In the body: what he noticed first, what changed, what was kept, what he would miss or change, one thing a small brand can copy, a question at the end.
+Voice: Udbhav's LinkedIn posts. Short lines, simple words, an honest first reaction. No em dashes, no hype, no press text. Every fact needs a source that was opened. Never write about ADNOC.
 Body can be a function: `({slider}) => ...`; `slider([img,alt],[img,alt],caption,w,h)` is for our own projects' real pictures only.
 
 ## Hand-written pages, hub and author page
 - After `build.mjs` run `node src/sync.mjs`. It gives the hand-written pages the shared top bar and stylesheet numbers from `lib.mjs`, fills `<!--latest-->` (three newest articles) and `<!--read-->` (articles that link to that project), and adds phone-size pictures.
-- `pages/articles.mjs` builds `/articles` from every article. Lead story: `lead: true` on an article, otherwise the newest review with a sketch. Filters read `where`, `facts` (Category, Country, Design) and House of Pentool as the designer means "Our work".
+- `pages/articles.mjs` builds `/articles` from every article. Lead story: `lead: true` on an article, otherwise the first review with a real before and after. Filters read `where`, `facts` (Category, Country, Design) and House of Pentool as the designer means "Our work".
 - Pictures: put `name-360.webp`, `name-700.webp`, `name-1000.webp` or `name.webp` next to a picture and `pics()` in `lib.mjs` adds the `srcset` by itself.
 - Share pictures: `PW_FROM=<folder with playwright-core>/package.json CHROME=<chrome> node src/share.mjs [slug or @articles]`, then build again.
 - When a file in `css/` or `js/` changes, raise its number in `V` (lib.mjs).
 
 Snack game: `js/games/three.js` is a cut-down three.js built from `src/games/three-entry.js` (`npx esbuild src/games/three-entry.js --bundle --minify --format=iife --global-name=THREE`). Rules are in `snack-rules.js` (the simple first version, on purpose); after changing them run `node src/games/snack-sim.mjs 200` and update the numbers in the page's FAQ.
+
+## Process, food page, pen tool game
+`pages/_process.mjs` holds the five steps; it feeds `/process` and the five pages under `/process/`. All pictures there are from The Oat Project.
+`pages/food-branding-agency.mjs` is a service page (`footer: true`). Don't add more city or category pages that say the same thing in other words: Google treats those as doorway pages.
+`js/games/pen-tool-game.js`: shapes are in `LV`, points are `[x, y, in-x, in-y, out-x, out-y]` with handles measured from the point.

@@ -13,7 +13,7 @@ articles.sort(byOrder);
 const rev = articles.filter(a => a.type === 'review'), gui = articles.filter(a => a.type !== 'review');
 const top = [...rev.slice(0, gui.length ? 2 : 3), ...gui.slice(0, 1)], latest = [...top, ...articles.filter(a => !top.includes(a))].slice(0, 3);
 const bodyOf = a => { try { return typeof a.body === 'function' ? a.body({ articles, tools: [], pages: [], places: [], xray: () => '', slider: () => '', toolCard: () => '', artCard: () => '', srcList: () => '', faqHtml: () => '' }) : a.body || ''; } catch { return ''; } };
-const homeCard = (a, r) => { const v = cover(a.slug); return `<a href="${r}articles/${a.slug}"><span class="pic ph" style="--c:${HUE[a.color] || '#fff'}">${v ? `<img src="${r}${v.src}" alt="${esc(v.alt)}" width="960" height="600" loading="lazy">` : pair(a.xray)}</span><small>${artTag(a)}</small><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`; };
+const homeCard = (a, r) => { const v = cover(a.slug); return `<a href="${r}articles/${a.slug}"><span class="pic ph" style="--c:${HUE[a.color] || '#fff'}">${v ? `<img src="${r}${v.src}" alt="${esc(v.alt)}" width="1600" height="1000" loading="lazy">` : ''}</span><small>${artTag(a)}</small><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`; };
 const css = { shell: V.shell, foot: V.foot, site: V.css };
 const skip = /^(node_modules|\.git|src|tailwind|email-signature|tools|locations|articles)$/;
 const walk = d => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? (skip.test(e.name) && d === '.' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);

@@ -29,5 +29,5 @@ export default {
 <p>If you make namkeen or masala and you’re planning to sell abroad, this one is worth studying for ten minutes. Pick one word a foreigner can say. Make it enormous. Then keep your own script on the front as a proud second, not as wallpaper. The Hindi, Tamil or Gujarati on your pack is the one thing the big supermarket label can’t borrow from you.</p>
 <p>So tell me, new JIN or old Jin?</p>`,
   sources: [{ name: 'DIELINE: Otoki redesign, with before and after packs', url: 'https://thedieline.com/otoki-gets-a-color-driven-redesign-for-a-global-audience' }, { name: 'Packaging Strategies: Chase Design Group rebrand for Otoki', url: 'https://www.packagingstrategies.com/articles/106327-chase-design-group-launches-full-rebrand-for-otoki' }],
-  tools: ['shelf-test-game', 'brand-name-generator'], related: ['big-flat-packaging-trend', 'jif-new-logo-label-2026'],
+  tools: ['brand-name-generator'], related: ['big-flat-packaging-trend', 'jif-new-logo-label-2026'],
 };

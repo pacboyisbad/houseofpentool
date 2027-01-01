@@ -45,5 +45,5 @@ ${table('My rating, after reading what’s public', ['Number', 'What it measures
     { name: 'Monash University: first moment of truth', url: 'https://www.monash.edu/business/marketing/marketing-dictionary/f/first-moment-of-truth-fmot' },
     { name: 'Wikipedia: moment of truth in marketing', url: 'https://en.wikipedia.org/wiki/Moment_of_truth_(marketing)' },
   ], checked: CHECKED,
-  tools: ['thumbnail-test', 'shelf-test-game', 'colour-memory-shelf'], related: ['packaging-design-for-blinkit-zepto', 'matte-vs-glossy-packaging'],
+  tools: ['thumbnail-test'], related: ['packaging-design-for-blinkit-zepto', 'matte-vs-glossy-packaging'],
 };

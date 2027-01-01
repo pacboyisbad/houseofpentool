@@ -1,0 +1,5 @@
+// Photographers whose free-licence pictures are used in the articles.
+import { creditList } from '../pictures.mjs';
+export default { path: 'picture-credits', short: 'Picture credits', nav: 'articles', noindex: true, trail: [['Articles', 'articles']], updated: '1 January 2027',
+  title: 'Picture Credits | House of Pentool', desc: 'The photographers behind the free-licence pictures used in our articles, with a link to each original. Brand names and logos belong to their owners.',
+  body: ({ articles }) => `<header class="hero white"><div class="wrap"><h1>Picture credits</h1><p class="sub">Thank you to the people who share their photos freely. Brand names, packs and logos belong to their owners and are shown here for review.</p></div></header><section class="sec"><div class="wrap"><ul class="dots">${creditList().map(([s, c]) => { const a = articles.find(x => x.slug === s); return a ? `<li><a href="{{root}}articles/${s}">${a.short}</a>: ${c}</li>` : ''; }).join('')}</ul></div></section>` };

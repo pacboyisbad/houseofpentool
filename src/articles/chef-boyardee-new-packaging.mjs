@@ -29,5 +29,5 @@ export default {
 <p>I just wish they had kept a little more of that original vibe. The letters can stay.</p>`,
   faqs: [],
   sources: [{ name: 'Packaging Digest: Chef Boyardee redesign with before and after, November 2026', url: 'https://www.packagingdigest.com/food-packaging/chef-boyardee-redesign-brings-a-fresh-look-to-an-iconic-brand' }, { name: 'DIELINE: Little Big Brands and Chef Boyardee, September 2026', url: 'https://thedieline.com/little-big-brands-lets-chef-boyardee-cook-in-brand-refresh/' }],
-  checked: '29 December 2026', tools: ['packaging-brief-template', 'shelf-test-game'], related: ['betty-crocker-new-packaging', 'truff-hot-sauce-rebrand'],
+  checked: '29 December 2026', tools: ['packaging-brief-template'], related: ['betty-crocker-new-packaging', 'truff-hot-sauce-rebrand'],
 };

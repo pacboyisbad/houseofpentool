@@ -28,5 +28,5 @@ export default {
 <h2>Try the badge test</h2>
 <p>Cover every badge on your pack with small bits of paper. Then take them off one by one and stop when the pack has said enough. I think most packs could stop at three. Ask one question for each: would somebody put this back on the shelf if it wasn’t there. If the answer is no, it can go to the side panel, where there’s plenty of space and nobody is in a hurry.</p>`,
   sources: [{ name: 'Nosh: Nature’s Path press release, 3 March 2026', url: 'https://www.nosh.com/pr/2026/03/03/natures-path-organic-foods-enters-its-next-chapter-with-portfoliowide-packaging-refresh' }, { name: 'Baking Business: Nature’s Path rebrands packaging and logo', url: 'https://www.bakingbusiness.com/articles/65812-natures-path-rebrands-packaging-logo' }, { name: 'H-E-B: the new Heritage Flakes box', url: 'https://www.heb.com/product-detail/nature-s-path-organic-heritage-flakes-cereal/152468' }, { name: 'Good Eggs: the earlier Heritage Flakes box', url: 'https://www.goodeggs.com/sfbay/naturespathsfbay/organic-heritage-flakes-cereal/5b32761ff25a7c000f22449f' }],
-  tools: ['shelf-test-game', 'us-food-label-checklist'], related: ['pg-tips-new-packaging-2026', 'kids-packaging-design-2026'],
+  tools: ['us-food-label-checklist'], related: ['pg-tips-new-packaging-2026', 'kids-packaging-design-2026'],
 };

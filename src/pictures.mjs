@@ -55,6 +55,18 @@ const P = {
   'how-to-brief-a-packaging-designer': ['Tangyo cereal box with cornflakes on a table', 'Tangyo, one of ours. Every box like this starts with somebody’s brief.'],
   'funtrip-mayo-packaging-redesign': ['Funtrip veg mayo pouch'], 'mister-truk-ketchup-label-redesign': ['Mister Truk sauce range'], 'the-oat-project-packaging-redesign': ['The Oat Project mixed berry cup'],
 };
+// Real before and after photos (made by src/realpics.py). Everything here beats the list above.
+const REAL = { '7up-new-can-design': '7UP can', 'chef-boyardee-new-packaging': 'Chef Boyardee beef ravioli can', 'newtons-new-packaging': 'Fig Newtons pack', 'truff-hot-sauce-rebrand': 'TRUFF hot sauce bottle', 'morningstar-farms-packaging-redesign': 'MorningStar Farms nuggets bag', 'magic-spoon-new-packaging': 'Magic Spoon cereal box', 'honeysticks-crayons-packaging': 'Honeysticks crayons box', 'carling-rebrand-2026': 'Carling cans and pint glass', 'bhuja-rebrand-packaging': 'Bhuja snack bag', 'oreo-new-logo': 'Oreo logo', 'tostitos-new-bag-design': ['Old Tostitos Scoops bag', 'new Tostitos logo'], 'lays-new-packaging-india': ['Old Lay’s packets', 'new Lay’s logo'],
+  'yorkshire-tea-new-packaging': 'Yorkshire Tea decaf box', 'wild-turkey-cola-new-can': 'Wild Turkey and Cola can', 'jus-rol-new-packaging': 'Jus-Rol shortcrust pastry pack', 'queen-anne-new-packaging': 'Queen Anne cordial cherries box', 'body-shop-british-rose-body-butter': 'The Body Shop British Rose Body Butter lid', 'biotiful-kefir-new-packaging': 'Biotiful kefir bottle', 'cumin-club-new-packaging': 'Cumin Club paneer tikka masala pouch', 'archie-rose-straight-rye-bottle': 'Archie Rose rye whisky bottle',
+  'the-oat-project-packaging-redesign': 'The Oat Project cup', 'funtrip-mayo-packaging-redesign': 'Funtrip veg mayo pouch', 'mister-truk-ketchup-label-redesign': 'Mister Truk ketchup bottle' };
+export const isReal = slug => slug in REAL;
+const OWN_BRAND = /^(amstel|bar-keepers|betty|schweppes|thums|jif|pg-tips|dinshaws)/; // the picture shows the brand itself, so it needs no explaining
 const lic = l => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)$/); return m ? `<a href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}" target="_blank" rel="license nofollow noopener">${l}</a>` : l; };
 const one = (who, l, f) => `<a href="https://commons.wikimedia.org/wiki/File:${f}" target="_blank" rel="nofollow noopener">${who}</a>, ${lic(l)}`;
-export const cover = slug => P[slug] && { src: `images/articles/covers/${slug}.webp`, alt: P[slug][0], cap: P[slug][1], by: P[slug][2] ? `Photo: ${one(...P[slug].slice(2, 5))}${P[slug][5] ? ` and ${one(...P[slug].slice(5, 8))}` : ''}, cropped.` : '' };
+export const cover = slug => {
+  const src = `images/articles/covers/${slug}.webp`;
+  if (REAL[slug]) { const r = REAL[slug]; return { src, alt: Array.isArray(r) ? `${r[0]} beside the ${r[1]}` : `${r}, before and after: the old one beside the new one` }; }
+  return P[slug] && { src, alt: P[slug][0], cap: P[slug][2] && !OWN_BRAND.test(slug) ? P[slug][1] : '', credit: P[slug][2] ? `${one(...P[slug].slice(2, 5))}${P[slug][5] ? ` and ${one(...P[slug].slice(5, 8))}` : ''}, cropped` : '' };
+};
+// every free-licence photo still on the site, for /picture-credits
+export const creditList = () => Object.keys(P).filter(s => !REAL[s] && P[s][2]).map(s => [s, cover(s).credit]).concat([['lays-new-packaging-india', one('Gaurav Dhwaj Khadka', SA, 'Lays.jpg') + ', cropped']]);

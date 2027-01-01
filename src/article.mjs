@@ -63,29 +63,30 @@ export const photo = a => isOurs(a) ? OWN.find(([re]) => re.test(a.slug))?.[1] :
 const words = h => h.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 export const artTag = a => a.type !== 'review' ? 'Guide' : isOurs(a) ? 'Our work' : plain(a.where) || 'Review';
 // reviews show the two sketches; a guide's headline is its picture
-export const artCard = (a, r = '{{root}}', extra = '') => { const v = cover(a.slug), c = `style="--c:${HUE[a.color] || '#fff'}"`; return `<a class="card art review" href="${r}articles/${a.slug}"${extra}><span class="ap-pic${v ? ' ph' : ''}" ${c}>${v ? `<img src="${r}${v.src}" alt="${esc(v.alt)}" width="960" height="600" loading="lazy" data-sizes="(min-width:1000px) 30vw, 92vw">` : a.xray ? pair(a.xray) : ''}</span><span class="tag">${artTag(a)}</span><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`; };
+export const artCard = (a, r = '{{root}}', extra = '') => { const v = cover(a.slug), c = `style="--c:${HUE[a.color] || '#fff'}"`; return `<a class="card art review" href="${r}articles/${a.slug}"${extra}><span class="ap-pic${v ? ' ph' : ''}" ${c}>${v ? `<img src="${r}${v.src}" alt="${esc(v.alt)}" width="1600" height="1000" loading="lazy" data-sizes="(min-width:1000px) 30vw, 92vw">` : ''}</span><span class="tag">${artTag(a)}</span><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`; };
+/* The first thing on the page: one big real picture, then the headline. Real before and after photos come from src/realpics.py. */
+const SERVICE = a => a.type !== 'review' ? ['packaging-design-agency', 'See how we design packs'] : isOurs(a) || isIndia(a) || /UK|Gulf/.test(plain(a.where)) ? ['fmcg-branding-agency', 'How we do FMCG branding'] : ['cpg-branding-agency', 'How we do CPG branding'];
 export function articlePage(a, c) {
   const v = cover(a.slug);
-  const body = typeof a.body === 'function' ? a.body({ ...c, xray, slider }) : a.body;
+  const body = typeof a.body === 'function' ? a.body({ ...c, xray: () => '', slider }) : a.body;
   const mins = Math.max(2, Math.round(words(body) / 210));
   const rel = (a.related || []).map(s => c.articles.find(x => x.slug === s)).filter(Boolean);
   const auto = c.articles.filter(x => x.slug !== a.slug && x.type === a.type && !rel.includes(x)).slice(0, Math.max(0, 3 - rel.length));
-  const tools = (a.tools || []).map(s => c.tools.find(t => t.slug === s)).filter(Boolean);
-  const html = `<article><header class="hero ${a.color || 'white'} ah"><div class="wrap"><p class="crumb"><a href="{{root}}articles">Articles</a> / ${KIND[a.type]}</p>
+  const tools = (a.tools || []).map(s => c.tools.find(t => t.slug === s)).filter(Boolean), svc = SERVICE(a);
+  const html = `<article><header class="hero ${a.color || 'white'} ah"><div class="wrap">${v ? `<figure class="top"><img src="{{root}}${v.src}" alt="${esc(v.alt)}" width="1600" height="1000" fetchpriority="high" data-sizes="(min-width:1000px) 56vw, 100vw">${v.cap ? `<figcaption>${v.cap}</figcaption>` : ''}</figure>` : ''}
+<div class="tt"><p class="crumb"><a href="{{root}}articles">Articles</a> / ${KIND[a.type]}</p>
 <h1>${a.h1}</h1><p class="sub">${a.deck}</p>
-<p class="by"><a class="who-by" href="{{root}}udbhav-midha" rel="author"><img src="{{root}}images/udbhav-face.webp" alt="" width="44" height="44">Udbhav Midha</a><span>${day(a.date)}${a.updated && a.updated !== a.date ? `, updated ${day(a.updated)}` : ''}</span><span>${mins} minute read</span></p></div></header>
+<p class="by"><a class="who-by" href="{{root}}udbhav-midha" rel="author"><img src="{{root}}images/udbhav-face.webp" alt="" width="44" height="44">Udbhav Midha</a><span>${day(a.date)}${a.updated && a.updated !== a.date ? `, updated ${day(a.updated)}` : ''}</span><span>${mins} minute read</span></p></div></div></header>
+${a.facts ? `<div class="fs"><dl class="wrap">${a.facts.map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl></div>` : ''}
 <div class="sec"><div class="wrap al"><div class="prose ap">
-${a.verdict ? `<p class="vd"><b>My verdict</b>${a.verdict}</p>` : ''}
-${a.pics ? pics(a.pics) : v?.cap ? `<figure class="cv"><img src="{{root}}${v.src}" alt="${esc(v.alt)}" width="960" height="600" fetchpriority="high" data-sizes="(min-width:1000px) 660px, 92vw"><figcaption>${v.cap}${v.by ? ` <small>${v.by}</small>` : ''}</figcaption></figure>` : ''}
-${a.xray ? xray(a.xray) : ''}
+${a.verdict ? `<p class="vd"><b>${a.type === 'review' ? 'My verdict' : 'The short answer'}</b>${a.verdict}</p>` : ''}
 ${body}
 ${a.disclosure ? `<p class="note">${a.disclosure}</p>` : ''}
-${faqHtml(a.faqs)}${c.srcList(a.sources, a.checked)}
-</div><aside class="as">${a.facts ? `<div class="card fx"><h2>The facts</h2><dl>${a.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>` : ''}
-<div class="card au"><h2>Who’s writing</h2><p>I’m Udbhav, a packaging designer in India. I run House of Pentool and I look at packs for a living. These are my own opinions.</p><p><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">Argue with me on LinkedIn</a></p></div></aside></div></div></article>
+${faqHtml(a.faqs)}${c.srcList(a.sources, a.checked)}${v?.credit ? '<p class="note"><a href="{{root}}picture-credits">Picture credits</a></p>' : ''}
+</div><aside class="as"><div class="card cta"><h2>Changing your own pack?</h2><p>I’m Udbhav. I design packs for food, drink and beauty brands. Send me a photo of yours and I’ll tell you what I’d keep and what I’d change, on a free call.</p><p class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></p><p><a href="{{root}}${svc[0]}">${svc[1]}</a></p></div></aside></div></div></article>
 ${tools.length ? `<section class="sec tint"><div class="wrap"><h2>Tools that help with this</h2><div class="cards">${tools.map(t => c.toolCard(t)).join('')}</div></div></section>` : ''}
 <section class="sec tint"><div class="wrap"><h2>Read next</h2><div class="cards">${(c.readNext?.[a.slug] || [...rel, ...auto]).map(x => artCard(x)).join('')}</div></div></section>
-<section class="sec lime"><div class="wrap"><h2>${a.cta?.[0] || 'Got a pack you’re not sure about?'}</h2><p class="lead">${a.cta?.[1] || 'Send me a photo. I’ll tell you what I’d keep and what I’d change, on a free call.'}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></div></div></section>`;
+<section class="sec lime"><div class="wrap"><h2>${a.cta?.[0] || 'Got a pack you’re not sure about?'}</h2><p class="lead">${a.cta?.[1] || 'Send me a photo. I’ll tell you what I’d keep and what I’d change, on a free call.'}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}${svc[0]}">${svc[1]}</a></div></div></section>`;
   const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, datePublished: a.date, dateModified: a.updated || a.date, author: AUTHOR, publisher: ORG, mainEntityOfPage: `${SITE}/articles/${a.slug}`, image: [...(v ? [`${SITE}/${v.src}`] : []), `${SITE}/images/share/${a.slug}.jpg`], ...(a.brand ? { about: { '@type': 'Brand', name: a.brand } } : {}) }];
   return { html, schema, words: words(body) };
 }

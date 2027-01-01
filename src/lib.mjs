@@ -8,7 +8,7 @@ export const YEAR = 2027;
 export const esc = s => String(s ?? '').replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`;
-export const V = { css: 9, tool: 2, shell: 2, foot: 2, js: 2 };
+export const V = { css: 10, tool: 2, shell: 2, foot: 2, js: 2 };
 
 /* Pictures: when name-360.webp, name-700.webp, name-1000.webp or name.webp sits next to a picture, phones get the smaller
    file through srcset. dir = folder of the page the HTML belongs to, from the site root. Pictures with a srcset are left alone. */
@@ -67,6 +67,7 @@ export function shell(p, body, links) {
 <script>/* hide .html in the address bar */if(/(^|\\.)mrpentool\\.com$/.test(location.hostname)&&/\\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\\.html$/,'')+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)}</title>
+<meta name="robots" content="${p.noindex ? 'noindex,follow' : 'max-image-preview:large'}">
 <meta name="description" content="${esc(p.desc)}">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="${r}favicon.ico" sizes="48x48">

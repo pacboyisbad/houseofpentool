@@ -33,5 +33,5 @@ export default {
 <p>The old look was gorgeous, and I’d hang it on a wall. The new one I’d find in a fridge. Poor swirl.</p>`,
   faqs: [['Did Waterloo change its recipe too?', 'No. The company says the flavours are the same and only the packaging is new.']],
   sources: [{ name: 'BevNET: Waterloo’s announcement, 4 August 2026', url: 'https://bevnet.com/pr/2026/08/04/waterloo-sparkling-water-announces-new-packaging-amid-strong-business-results' }, { name: 'Vending Market Watch: Waterloo redesigns packaging', url: 'https://www.vendingmarketwatch.com/beverage/news/55398669/waterloo-sparkling-water-waterloo-redesigns-packaging-to-stand-out-in-crowded-sparkling-water-category' }, { name: 'DIELINE: Waterloo refreshed packaging', url: 'https://thedieline.com/waterloo-sparkling-water-announces-refreshed-packaging/' }, { name: 'Beverage Industry: the earlier cans, April 2026', url: 'https://www.bevindustry.com/articles/98299-waterloo-banana-berry-bliss-melon-medley-and-lemon-italian-ice' }],
-  checked: '29 December 2026', tools: ['thumbnail-test', 'shelf-test-game'], related: ['magic-spoon-new-packaging', '7up-new-can-design'],
+  checked: '29 December 2026', tools: ['thumbnail-test'], related: ['magic-spoon-new-packaging', '7up-new-can-design'],
 };

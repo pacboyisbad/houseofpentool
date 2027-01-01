@@ -276,5 +276,5 @@ function SnackGame(out) {
   if (root.__SNACKTEST) root.__SNACKTEST({ get G() { return G; }, get view() { return view; }, set speed(v) { speed = v; }, W, card, end, tally });
   resize(); title(); requestAnimationFrame(frame);
 }
-const host = document.getElementById('game'); if (host) { if (root.SnackWorld && root.SnackWorld.ok()) SnackGame(host); else host.innerHTML = '<p class="gs-load"><span>This game is drawn in 3D, and this browser has 3D switched off. Try it in Chrome, Safari or Firefox, or play the <a href="shelf-test-game">supermarket shelf game</a>.</span></p>'; }
+const host = document.getElementById('game'); if (host) { if (root.SnackWorld && root.SnackWorld.ok()) SnackGame(host); else host.innerHTML = '<p class="gs-load"><span>This game is drawn in 3D, and this browser has 3D switched off. Try it in Chrome, Safari or Firefox.</span></p>'; }
 })(window);

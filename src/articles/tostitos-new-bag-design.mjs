@@ -34,5 +34,5 @@ export default {
 <p>That’s my take. You’ll find me on LinkedIn if you want to defend the confetti.</p>`,
   faqs: [['Did Tostitos change its recipe?', 'No. Fast Company reports that the ingredients are still corn, oil and salt, and PepsiCo’s announcement is about the packaging.']],
   sources: [{ name: 'PepsiCo: Tostitos’ new look, 2 April 2026', url: 'https://www.pepsico.com/newsroom/stories/2026/From-corn-to-chip-tostitos-reveals-a-new-look-rooted-in-craft-and-quality-ingredients' }, { name: 'Fast Company: Tostitos redesigned its bags', url: 'https://fastcompany.com/91519544/tostitos-redesigned-its-bags-to-emphasize-one-obvious-thing' }, { name: 'Packaging World: old and new bags together, April 2026', url: 'https://www.packworld.com/coding-printing-labeling/package-printing/article/22965575/tostitos-gets-a-packaging-refresh-signaling-craft-chips' }],
-  checked: '29 December 2026', tools: ['shelf-test-game', 'packaging-brief-template'], related: ['lays-new-packaging-india', 'newtons-new-packaging'],
+  checked: '29 December 2026', tools: ['packaging-brief-template'], related: ['lays-new-packaging-india', 'newtons-new-packaging'],
 };

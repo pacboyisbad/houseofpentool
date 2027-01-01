@@ -29,5 +29,5 @@ export default {
 <p>So before your next redesign, ask five customers to describe your pack from memory. Whatever they mention, even if it embarrasses you, stays. Polish it, don’t replace it.</p>
 <p>And read your own name slowly once. There may be an apostrophe waiting in there.</p>`,
   sources: [{ name: 'Bar Keeper’s Friend: press release, 9 April 2026', url: 'https://www.prnewswire.com/news-releases/bar-keepers-friend-unveils-new-visual-brand-identity-for-the-first-time-in-a-decade-302737394.html' }, { name: 'DIELINE: JKR’s refresh, with old and new logo', url: 'https://thedieline.com/jkrs-refresh-for-bar-keepers-friend-adds-some-much-needed-shimmer-and-shine/' }, { name: 'Bob Vila: 2021 review with photos of the old can', url: 'https://www.bobvila.com/articles/bar-keepers-friend/' }],
-  tools: ['pack-colour-contrast-checker', 'shelf-test-game'], related: ['jif-new-logo-label-2026', 'every-man-jack-new-packaging'],
+  tools: ['pack-colour-contrast-checker'], related: ['jif-new-logo-label-2026', 'every-man-jack-new-packaging'],
 };

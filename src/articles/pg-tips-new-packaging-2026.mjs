@@ -30,5 +30,5 @@ export default {
 <p>If you sell something people use at one place and one time, draw that place. Pickle belongs next to a paratha. Face wash belongs on a messy sink. You don’t need a photo shoot, a few flat shapes will do. Then make the background the part that changes between flavours, and don’t touch the rest.</p>
 <p>Which one would you keep on your counter, the swoosh or the kitchen?</p>`,
   sources: [{ name: 'Packaging Europe: PG Tips refreshed design, November 2026', url: 'https://www.packagingeurope.com/pg-tips-unveils-refreshed-packaging-design/' }, { name: 'Retail Times: PG Tips brand refresh, October 2026', url: 'https://retailtimes.co.uk/pg-tips-is-rolling-out-a-major-brand-refresh-across-uk-retailers/' }, { name: 'Better Retailing: the 2023 PG Tips relaunch and pack', url: 'https://betterretailing.com/br/product-news/pg-tips-gets-relaunch-with-new-blend-packaging-and-retailer-support' }],
-  tools: ['shelf-test-game', 'packaging-type-size-calculator'], related: ['cadbury-old-gold-new-packaging', 'natures-path-new-packaging-2026'],
+  tools: ['packaging-type-size-calculator'], related: ['cadbury-old-gold-new-packaging', 'natures-path-new-packaging-2026'],
 };

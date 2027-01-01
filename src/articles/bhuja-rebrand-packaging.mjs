@@ -25,9 +25,9 @@ export default {
 <p>There’s one more thing to keep in mind. I’m looking at pictures of single bags. On a full shelf, one solid red block might look very strong next to all the foil and black snack bags. The brand may have thought about exactly that.</p>
 <h2>How many shouting colours do you need?</h2>
 <p>One. Pick the one that owns the pack, and let it take most of the front. Then pick a second one only for the thing people must not miss, and choose it from the other side of the colour wheel, so a warm pack gets a cool badge. Everything else should be black, white or cream.</p>
-<p>If you want to feel this and not just read it, play a round of our <a href="{{root}}tools/shelf-test-game">supermarket shelf game</a> and notice what your eye goes to first. In my experience it’s the pack that’s different, more than the one that’s brightest.</p>
+<p>If you want to feel this and not just read it, stand two metres from any snack shelf and notice what your eye goes to first. In my experience it’s the pack that’s different, more than the one that’s brightest.</p>
 <p>I’d take this bag over the old one. I’d only ask it to choose its favourite colour.</p>`,
   faqs: [],
   sources: [{ name: 'B&T: Bhuja’s first major rebrand, 1 July 2026', url: 'https://www.bandt.com.au/snack-brand-bhuja-gets-first-major-rebrand-in-nearly-40-years/' }, { name: 'Medianet: Bhuja campaign release with the new pack, October 2026', url: 'https://newshub.medianet.com.au/2026/10/bhuja-launches-its-first-brand-campaign-in-60-years-real-food-bold-crunch/174336/' }, { name: 'Costco Australia: the earlier 1 kg pack', url: 'https://www.costco.com.au/Business-Delivery/Majans-Bhuja-Original-Mix-1kg/p/102010_BD' }, { name: 'Dan Murphy’s: an earlier 200 g pack', url: 'https://www.danmurphys.com.au/product/DM_452213/majans-bhuja-original-mix-200g' }],
-  checked: '29 December 2026', tools: ['shelf-test-game', 'pack-colour-contrast-checker'], related: ['lays-new-packaging-india', 'magic-spoon-new-packaging'],
+  checked: '29 December 2026', tools: ['pack-colour-contrast-checker'], related: ['lays-new-packaging-india', 'magic-spoon-new-packaging'],
 };

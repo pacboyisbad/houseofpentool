@@ -41,7 +41,7 @@ ${pills('by-g', 'What do you need?', groups.map(([k, n, l]) => [k, n, l.length])
 <p class="found"><span id="found" role="status">${tools.length} in total</span><button type="button" id="clear" hidden>Clear filters</button></p>
 </form></div></div>
 <div id="list">
-${band('play', 'play', '<p class="lead">No spreadsheet needed. Play a round and test your eye for packs and labels.</p>')}
+${band('play', 'play', '<p class="lead">No spreadsheet needed. Run a snack brand, or finally learn the pen tool.</p>')}
 ${band(groups.filter(g => !['play', 'kit'].includes(g[0])).map(g => g[0]), 'sec tint')}
 ${band('kit', 'sec kit', '<p class="lead">Copy, fill in, send. Made for briefs, printers and launch week.</p>')}
 <section class="sec tint band" id="none" hidden><div class="wrap"><div class="none"><p><b>Nothing matches that yet.</b></p><p>Try a shorter word or clear the filters. If you need a tool we don’t have, <a href="{{root}}contact">tell us what it should do</a>.</p></div></div></section>

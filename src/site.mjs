@@ -1,5 +1,5 @@
 // Site-wide lists used by build.mjs
-export const GROUPS = { market: 'Marketplace profit', price: 'Pricing and margins', law: 'Labels and rules', pack: 'Pack sizes and print', ship: 'Shipping and stock', brand: 'Brand and launch', play: 'Games and quizzes', kit: 'Templates and lists' };
+export const GROUPS = { market: 'Marketplace profit', price: 'Pricing and margins', law: 'Labels and rules', pack: 'Pack sizes and print', ship: 'Shipping and stock', brand: 'Brand and launch', play: 'Games', kit: 'Templates and lists' };
 export const REGIONS = { any: 'Any country', in: 'India', us: 'United States', uk: 'United Kingdom', eu: 'Europe', gulf: 'UAE and Saudi' };
 // the four original tools, written by hand in /tools
 export const LEGACY = [
@@ -17,7 +17,6 @@ export const SITEMAP = [
   ["", "2026-12-29"],
   ["portfolio", "2026-12-29"],
   ["services", "2026-12-29"],
-  ["process", "2026-12-23"],
   ["contact", "2026-12-23"],
   ["booking", "2026-12-23"],
   ["tools/amazon-flipkart-profit-calculator", "2026-12-29"],
