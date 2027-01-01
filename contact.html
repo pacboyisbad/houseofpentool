@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://forms.formbuilder.com; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <script>/* hide .html in the address bar */if(/(^|\.)mrpentool\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 <link rel="canonical" href="https://mrpentool.com/contact"/>
@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="./css/foot.css?v=2">
 <link rel="stylesheet" href="css/site.css?v=10">
 <link rel="stylesheet" href="css/main.css?v=1">
+<link rel="stylesheet" href="css/lead-form.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://mrpentool.com/contact"}]},{"@type":"ContactPage","name":"Get a packaging design quote","url":"https://mrpentool.com/contact","about":{"@id":"https://mrpentool.com/#org"}}]}</script>
 </head>
 <body data-no-start>
@@ -41,7 +42,15 @@
 <p>Tell us about the product, the number of flavours or sizes, and your print date if you have one. No budget yet? Say so. We’ll tell you what changes the price.</p>
 <div class="mail"><i><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M479-55q-88 0-165-33t-135-91q-58-58-91-135.36-33-77.36-33-165.5T88-645.5q33-77.5 90.84-135.55 57.85-58.06 135.28-91.5Q391.56-906 479.78-906t165.84 33.37q77.62 33.37 135.59 91.29 57.98 57.92 91.39 134.96Q906-569.34 906-481v52.5q0 62.5-45.61 104Q814.79-283 751-283q-39.08 0-73.04-18.5Q644-320 627-354q-24 37-63.34 54t-83.35 17q-82.92 0-140.61-56.97Q282-396.93 282-480.48q0-83.55 57.26-141.03Q396.52-679 479.76-679q83.24 0 140.74 57.49Q678-564.02 678-480v45.93q0 28.48 22.07 48.78Q722.13-365 751.5-365q28.93 0 49.72-20.29Q822-405.59 822-434.07V-481q0-141.96-100-241.48Q622-822 480-822T238-722Q138-622 138-480t99.52 242Q337.04-138 479-138h215v83H479Zm83-343.75q34-33.75 34-81.25 0-49-34.06-83t-82-34Q432-597 398-563t-34 83q0 47.5 34.06 81.25t82 33.75Q528-365 562-398.75Z"/></svg></i><div><small>Email Us</small><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></div></div></div></section>
 <section class="form"><p class="pill">Get a Quote</p><h2>Project Details</h2><p>Rough notes are fine. A photo of the current pack helps more than a long brief.</p>
-<div class="frame"><iframe src="https://forms.formbuilder.com/embed/project-inquiry-a1pvdj" title="Project details form" width="100%" height="720"></iframe></div></section></div>
+<form class="lf" id="lead" novalidate><fieldset><legend>What do you need?</legend><div class="lf-chips"><label><input type="checkbox" name="pack" value="Label"><span>Label</span></label><label><input type="checkbox" name="pack" value="Pouch"><span>Pouch</span></label><label><input type="checkbox" name="pack" value="Box"><span>Box</span></label><label><input type="checkbox" name="pack" value="Whole range"><span>Whole range</span></label><label><input type="checkbox" name="pack" value="Logo and brand"><span>Logo and brand</span></label><label><input type="checkbox" name="pack" value="Listing images"><span>Listing images</span></label><label><input type="checkbox" name="pack" value="Not sure"><span>Not sure yet</span></label></div></fieldset>
+<div class="r"><label class="l" for="lf-p">What’s the product?</label><textarea id="lf-p" name="product" maxlength="2000" required placeholder="Peanut butter, 3 flavours, 340 g jars. The old label looks cheap."></textarea></div>
+<div class="r"><span class="l">Got a photo? <small>Optional, but it helps the most</small></span><div class="lf-photo"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><img alt="Your photo" hidden><div><b>Add a photo of the pack</b><small>A phone photo is fine</small></div><input type="file" id="lf-file" accept="image/*" aria-label="Add a photo of the pack"></div><button type="button" class="lf-rm" hidden>Remove photo</button></div>
+<div class="lf-2 r"><div><label class="l" for="lf-m">Where will it sell? <small>Optional</small></label><input type="text" id="lf-m" name="market" maxlength="200" placeholder="India, Amazon US, cafés"></div><div><label class="l" for="lf-w">When do you need it? <small>Optional</small></label><select id="lf-w" name="when"><option value="">Choose one</option><option value="In a hurry">In a hurry</option><option value="1 to 2 months">In 1 to 2 months</option><option value="3 months or more">In 3 months or more</option><option value="No date yet">No date yet</option></select></div></div>
+<div class="lf-2 r"><div><label class="l" for="lf-n">Your name</label><input type="text" id="lf-n" name="name" maxlength="120" autocomplete="name" required></div><div><label class="l" for="lf-e">Your email</label><input type="email" id="lf-e" name="email" maxlength="200" autocomplete="email" required></div></div>
+<div class="lf-2 r"><div><label class="l" for="lf-t">WhatsApp <small>Optional</small></label><input type="tel" id="lf-t" name="phone" maxlength="40" autocomplete="tel" placeholder="With country code"></div><div><label class="l" for="lf-b">Budget in mind? <small>Optional</small></label><input type="text" id="lf-b" name="budget" maxlength="120" placeholder="A rough number or “no idea”"></div></div>
+<div class="lf-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company_site" tabindex="-1" autocomplete="off"></label></div>
+<button class="lf-go" type="submit">Send it</button><p class="lf-say" role="status"></p><p class="lf-note">We use your details only to reply to you.</p></form>
+<div class="lf-done" id="lead-done" tabindex="-1" hidden><h2>Got it. Thank you!</h2><p>Your message is with Udbhav, and he’ll reply to your email. Want to talk sooner? Pick a time that suits you.</p><div class="btns"><a class="btn k" href="booking#book">Book a free call</a></div></div></section></div>
 </main>
 <!--foot--><footer class="foot"><div class="wrap"><div class="cols">
 <div class="who"><img src="./logo-full-white.svg" alt="House of Pentool" width="167" height="56" loading="lazy"><p>Packaging, branding and strategy for food, drink, beauty and home brands. Based in India, working with brands worldwide.</p><p class="go"><a href="./portfolio">Our work</a><a href="./articles">Articles</a><a href="./udbhav-midha">About Udbhav</a></p></div>
@@ -51,5 +60,6 @@
 <div><h2>Say hello</h2><ul><li><a href="./booking#book">Book a free call</a></li><li><a href="./contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="./client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2027 House of Pentool</span></div></div></footer><!--/foot-->
 <script src="./js/shell.js?v=2" defer></script>
+<script src="js/lead-form.js?v=1" defer></script>
 </body>
 </html>
