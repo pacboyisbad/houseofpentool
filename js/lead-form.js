@@ -26,6 +26,8 @@
   $('.lf-rm').onclick = function () { photo = null; pick.value = ''; $('.lf-photo img').hidden = true; drop.classList.remove('has'); $('.lf-photo b').textContent = 'Add a photo of the pack'; this.hidden = true; };
 
   function msg(t, bad) { say.textContent = t; say.classList.toggle('bad', !!bad); }
+  /* which page brought them here: where they landed, then the page before this one */
+  function from() { try { var a = sessionStorage.getItem('hop-first') || '', b = sessionStorage.getItem('hop-last') || ''; return a === b ? a : a + ' then ' + b; } catch (e) { return ''; } }
   function val(n) { return (f.elements[n].value || '').trim(); }
   function bad(el, t) { msg(t, 1); el.setAttribute('aria-invalid', 'true'); el.focus(); }
   f.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
@@ -36,7 +38,7 @@
     if (!val('product')) return bad(f.elements.product, 'Tell us what the product is. A few words will do.');
     if (!val('name')) return bad(f.elements.name, 'What should we call you?');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) return bad(f.elements.email, 'Check your email. That’s where we’ll reply.');
-    var d = { packs: [].map.call(f.querySelectorAll('[name=pack]:checked'), function (c) { return c.value; }).join(', '), product: val('product'), market: val('market'), when: val('when'), budget: val('budget'), name: val('name'), email: val('email'), phone: val('phone'), site: val('company_site'), secs: Math.round((Date.now() - t0) / 1000), photo: photo || '' };
+    var d = { packs: [].map.call(f.querySelectorAll('[name=pack]:checked'), function (c) { return c.value; }).join(', '), product: val('product'), market: val('market'), when: val('when'), budget: val('budget'), name: val('name'), email: val('email'), phone: val('phone'), site: val('company_site'), secs: Math.round((Date.now() - t0) / 1000), photo: photo || '', page: from() };
     go.disabled = true; go.textContent = 'Sending…'; msg('');
     if (!URL) return failed();
     var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 45000);

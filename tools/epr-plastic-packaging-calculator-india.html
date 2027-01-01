@@ -24,13 +24,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/shell.css?v=2">
+<link rel="stylesheet" href="../css/shell.css?v=3">
 <link rel="stylesheet" href="../css/foot.css?v=2">
 <link rel="stylesheet" href="../css/site.css?v=10">
 <style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Plastic EPR calculator (India)","url":"https://mrpentool.com/tools/epr-plastic-packaging-calculator-india","description":"Work out your plastic packaging EPR target in India. Covers categories I to IV, recycling and recycled content by year, reuse, and who has to register.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Plastic EPR calculator (India)","item":"https://mrpentool.com/tools/epr-plastic-packaging-calculator-india"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My packaging supplier says they’ve registered. Am I covered?","acceptedAnswer":{"@type":"Answer","text":"Their registration covers what they owe as a producer. As the brand owner you have your own line for the packaging you put on the market. Ask for their registration number and the tonnes they supplied you, since both of you report it."}},{"@type":"Question","name":"Is a laminated pouch category II or III?","acceptedAnswer":{"@type":"Answer","text":"It depends on what’s in the layers. Plastic stuck to plastic is category II. Plastic with foil or paper is category III. Your converter’s spec sheet will list the layers. Moving a pouch to an all-plastic structure shifts it from III to II."}},{"@type":"Question","name":"Does recycled content apply to food packs?","acceptedAnswer":{"@type":"Answer","text":"It does unless a law or a compulsory Indian Standard bars recycled plastic for your pack, and you claim that in the annual return. Unmet 2025-26 targets for food-contact packs can be carried forward for up to three years, with at least a third done each year."}},{"@type":"Question","name":"Can I use rigid certificates to cover pouches?","acceptedAnswer":{"@type":"Answer","text":"No. CPCB said in January 2026 that certificates can’t be swapped between categories."}}]}]</script>
 </head>
-<body class="has-mbar">
+<body class="has-mbar" data-ask="Know what must go on it? Let’s design the label.">
 <a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="147" height="56"></a>
@@ -57,7 +57,7 @@
 <div class="f" id="w-ec"><label for="ec">Compensation rate for a shortfall (₹ per tonne)</label><input type="number" inputmode="decimal" id="ec" value="5000" min="0" step="any"></div></fieldset>
 <div class="acts"><button type="reset" class="btn w">Reset</button></div>
 </form>
-<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div><div class="ask"><b>Know what must go on it? Let’s design the label.</b><a href="../booking#book">Book a free call</a></div></div>
 </div>
 <section class="sec"><div class="wrap"><div class="prose">
 <h2>Who has to register for plastic EPR?</h2>
@@ -83,7 +83,7 @@
 <div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
 <div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2027 House of Pentool</span></div></div></footer>
-<script src="../js/shell.js?v=2" defer></script>
+<script src="../js/shell.js?v=3" defer></script>
 <script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"role",type:"select"},{id:"msme",type:"select"},{id:"yr",type:"select"},{id:"packs",type:"number",min:0},{id:"g1",type:"number",min:0},{id:"g2",type:"number",min:0},{id:"g3",type:"number",min:0},{id:"g4",type:"number",min:0},{id:"pre",type:"number",min:0},{id:"sup",type:"number",min:0,show:v => v.role !== 'brand'},{id:"ban",type:"check"},{id:"reuse",type:"select",show:v => v.role === 'brand'},{id:"ec",type:"number",min:0}],compute:function compute(v, h) {
     const i = { 25: 0, 26: 1, 27: 2, 28: 3 }[v.yr], R = [[60, 70, 80, 80], [40, 50, 60, 60], [40, 50, 60, 60], [60, 70, 80, 80]], K = [[30, 40, 50, 60], [10, 10, 20, 20], [5, 5, 10, 10], [0, 0, 0, 0]], U = { none: [0, 0, 0, 0], A: [10, 15, 20, 25], B: [70, 75, 80, 85], C: [10, 10, 15, 15] };
     const T = [v.g1, v.g2, v.g3, v.g4].map(g => g * v.packs / 1e6), sold = T.reduce((a, b) => a + b, 0), out = v.role === 'brand' ? 0 : v.sup, Q = Math.max(0, sold + v.pre - out);

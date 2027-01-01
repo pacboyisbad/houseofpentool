@@ -24,13 +24,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/shell.css?v=2">
+<link rel="stylesheet" href="../css/shell.css?v=3">
 <link rel="stylesheet" href="../css/foot.css?v=2">
 <link rel="stylesheet" href="../css/site.css?v=10">
 <style>@media(min-width:900px){.tool .out{position:static}}.heads b{font-size:clamp(20px,2vw,29px)}.dg svg{display:block;width:100%;height:auto;max-height:600px;background:#fff}.dg .acts{margin-top:16px}.dg h2+*{margin-top:12px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:14px;font-weight:700}.key span{display:flex;gap:7px;align-items:center}.key i{width:20px;height:0;border-top:3px solid #000}</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Container load calculator","url":"https://mrpentool.com/tools/container-load-calculator","description":"See how many cartons or pallets fit in a 20 ft, 40 ft or 40 ft high cube container by size and weight, with a floor plan and the containers you need.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Container load calculator","item":"https://mrpentool.com/tools/container-load-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What’s the difference between FCL and LCL?","acceptedAnswer":{"@type":"Answer","text":"FCL means you hire the whole container. LCL means you share it and pay for the space you use. If your order fills less than half of a 20 ft, get prices for both."}},{"@type":"Question","name":"Why is the door height listed separately?","acceptedAnswer":{"@type":"Answer","text":"The door is about 10 cm lower than the ceiling. A pallet can be short enough for the inside and still not get through the door. We check pallets against the door."}},{"@type":"Question","name":"Can I change my carton to fit more in?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Try 1 cm off one side and watch the count. Because the change repeats across every row, a small trim can add a full extra stack."}},{"@type":"Question","name":"Is the container’s weight limit the only one?","acceptedAnswer":{"@type":"Answer","text":"No. Roads have limits too, and they change by country and by truck. Ask your forwarder for the legal weight at both ends, especially for 20 ft containers with liquids."}}]}]</script>
 </head>
-<body class="has-mbar">
+<body class="has-mbar" data-ask="Stock planned? Let’s design the pack.">
 <a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="147" height="56"></a>
@@ -59,7 +59,7 @@
 <div class="f" id="w-gap"><label for="gap">Gap left under the roof (cm)<small>Room for hands and airflow</small></label><input type="number" inputmode="decimal" id="gap" value="5" min="0" max="100" step="any"></div></fieldset>
 <div class="acts"><button type="reset" class="btn w">Reset</button></div>
 </form>
-<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div><div class="ask"><b>Stock planned? Let’s design the pack.</b><a href="../booking#book">Book a free call</a></div></div>
 </div>
 <section class="sec"><div class="wrap"><div class="prose">
 <h2>How many cartons fit in a 20 ft container?</h2>
@@ -86,7 +86,7 @@
 <div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
 <div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2027 House of Pentool</span></div></div></footer>
-<script src="../js/shell.js?v=2" defer></script>
+<script src="../js/shell.js?v=3" defer></script>
 <script>window.TOOL={currency:"USD",locale:"en-GB",fields:[{id:"mode",type:"select"},{id:"box",type:"select",numeric:true},{id:"want",type:"number",min:1,max:1000000},{id:"l",type:"number",min:1,max:590,show:v => v.mode === 'loose'},{id:"w",type:"number",min:1,max:235,show:v => v.mode === 'loose'},{id:"h",type:"number",min:1,max:259,show:v => v.mode === 'loose'},{id:"kg",type:"number",min:0,max:2000,show:v => v.mode === 'loose'},{id:"up",type:"check",show:v => v.mode === 'loose'},{id:"pal",type:"select",show:v => v.mode === 'pallet'},{id:"cpp",type:"number",min:1,max:5000,show:v => v.mode === 'pallet'},{id:"ph",type:"number",min:20,max:270,show:v => v.mode === 'pallet'},{id:"pkg",type:"number",min:0,max:3000,show:v => v.mode === 'pallet'},{id:"slack",type:"number",min:0,max:10,show:v => v.mode === 'pallet'},{id:"dbl",type:"check",show:v => v.mode === 'pallet'},{id:"gap",type:"number",min:0,max:100}],compute:function compute(v, h) {
 function r2(x) { return Math.round(x * 100) / 100; }
 function layout(L, W, l, w) {

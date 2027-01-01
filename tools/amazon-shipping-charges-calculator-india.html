@@ -24,13 +24,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/shell.css?v=2">
+<link rel="stylesheet" href="../css/shell.css?v=3">
 <link rel="stylesheet" href="../css/foot.css?v=2">
 <link rel="stylesheet" href="../css/site.css?v=10">
 <style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Amazon shipping charges calculator (India)","url":"https://mrpentool.com/tools/amazon-shipping-charges-calculator-india","description":"Calculate Amazon seller shipping charges in India by weight, box size and region. Compare Easy Ship, FBA and self-ship with the March 2026 rates and 18% GST.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Amazon shipping charges calculator (India)","item":"https://mrpentool.com/tools/amazon-shipping-charges-calculator-india"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do buyers pay these charges?","acceptedAnswer":{"@type":"Answer","text":"No. These are what Amazon charges the seller to deliver an order. What a shopper sees at checkout depends on Prime, the order value and the seller’s own settings. To see the full effect on your profit, use the Amazon vs Flipkart calculator below."}},{"@type":"Question","name":"Why is Easy Ship the same for every city?","acceptedAnswer":{"@type":"Answer","text":"Since 16 March 2026 the published Easy Ship card is one flat rate for the whole country. Only FBA still changes with distance: cheaper when Amazon’s warehouse and the buyer are in the same region, dearer when the parcel crosses regions."}},{"@type":"Question","name":"Is there a discount on products under ₹300?","acceptedAnswer":{"@type":"Answer","text":"Amazon’s March 2026 note says Easy Ship sellers pay ₹10 less for delivery and ₹5 less in closing fees on products under ₹300. We leave that out because the rate card doesn’t show it. If your product is under ₹300, expect a slightly smaller bill."}},{"@type":"Question","name":"What makes a parcel heavy and bulky?","acceptedAnswer":{"@type":"Answer","text":"Any one of these: over 22.5 kg, a longest side over 183 cm, or length plus twice the width and height over 300 cm. Fridges, beds and similar goods count too."}}]}]</script>
 </head>
-<body class="has-mbar">
+<body class="has-mbar" data-ask="Stock planned? Let’s design the pack.">
 <a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="147" height="56"></a>
@@ -57,7 +57,7 @@
 <fieldset><legend>Volume</legend><div class="f" id="w-orders"><label for="orders">Parcels a month</label><input type="number" inputmode="decimal" id="orders" value="300" min="0" step="any"></div></fieldset>
 <div class="acts"><button type="reset" class="btn w">Reset</button></div>
 </form>
-<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div><div class="ask"><b>Stock planned? Let’s design the pack.</b><a href="../booking#book">Book a free call</a></div></div>
 </div>
 <section class="sec"><div class="wrap"><div class="prose">
 <h2>Amazon shipping charges in India, 2026</h2>
@@ -84,7 +84,7 @@
 <div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
 <div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2027 House of Pentool</span></div></div></footer>
-<script src="../js/shell.js?v=2" defer></script>
+<script src="../js/shell.js?v=3" defer></script>
 <script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"g",type:"number",min:0},{id:"L",type:"number",min:0},{id:"W",type:"number",min:0},{id:"H",type:"number",min:0},{id:"from",type:"select"},{id:"to",type:"select"},{id:"city",type:"select"},{id:"step",type:"select",numeric:true},{id:"months",type:"number",min:0,max:24},{id:"c1",type:"number",min:0},{id:"c2",type:"number",min:0},{id:"box",type:"number",min:0},{id:"orders",type:"number",min:0}],compute:function compute(v, h) {
     const m = x => h.money(x, 'INR', 2), up = x => Math.ceil(+x.toFixed(6)), reg = x => x[0], same = reg(v.from) === reg(v.to), zone = same ? 'Regional' : 'National', k = v.step;
     const vol = v.L * v.W * v.H / 5000, act = v.g / 1000, kg = Math.max(act, vol, .01), side = [v.L, v.W, v.H].sort((a, b) => b - a), hb = kg > 22.5 || side[0] > 183 || side[0] + 2 * (side[1] + side[2]) > 300;

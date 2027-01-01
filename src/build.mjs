@@ -1,6 +1,7 @@
 // Turns everything in src/tools, src/pages and src/locations into static pages.
 //   node src/build.mjs            build all
 //   node src/build.mjs tools/x    build only paths containing "tools/x"
+import { ask, toolAsk, placeAsk } from './ask.mjs';
 import fs from 'node:fs';
 import path from 'node:path'; import { byOrder } from './order.mjs';
 import crypto from 'node:crypto';
@@ -79,12 +80,12 @@ ${t.form === false ? '' : `<form class="card" id="form" autocomplete="off">
 ${t.inputs.map(g => `<fieldset><legend>${g.legend}</legend>${g.fields.map(field).join('\n')}</fieldset>`).join('\n')}
 <div class="acts"><button type="reset" class="btn w">Reset</button></div>
 </form>`}
-<div><div class="out" id="out"${t.form === false ? '' : ' aria-live="polite"'}></div>${t.compute && t.copy !== false ? `<div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div>` : ''}</div>
+<div><div class="out" id="out"${t.form === false ? '' : ' aria-live="polite"'}></div>${t.compute && t.copy !== false ? `<div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div>` : ''}${toolAsk(t) ? ask(toolAsk(t)) : ''}</div>
 </div>
 ${after(t, rel)}
 ${t.form === false ? '' : '<a href="#out" class="mbar hide" id="mbar" aria-label="Jump to result"></a>'}`; // form:false = a game that draws its own controls
   write(path_, shell({
-    path: path_, title: t.title, desc: t.desc, nav: 'tools', bodyClass: t.form === false ? '' : 'has-mbar', share: share(`${t.slug}.jpg`) || 'tools.jpg', lang: t.lang, style: t.game ? fs.readFileSync(path.join(root, 'css/games.css'), 'utf8') + (t.style || '') : t.style,
+    path: path_, title: t.title, desc: t.desc, nav: 'tools', ask: toolAsk(t), bodyClass: t.form === false ? '' : 'has-mbar', share: share(`${t.slug}.jpg`) || 'tools.jpg', lang: t.lang, style: t.game ? fs.readFileSync(path.join(root, 'css/games.css'), 'utf8') + (t.style || '') : t.style,
     schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.short, url: `${SITE}/${path_}`, description: t.desc, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: t.currency || 'USD' }, publisher: ORG },
       crumbs([['Home', ''], ['Free tools', 'tools'], [t.short, path_]]), ...faqSchema(t.faqs)],
     script: `<script>window.TOOL=${cfg.replace(/<\/script/gi, '<\\/script')}</script>\n<script src="../js/tool.js?v=${V.tool}"></script>${(t.game || []).map(g => `\n<script src="../js/games/${g}.js?v=${gv(`js/games/${g}.js`)}"></script>`).join('')}`,
@@ -101,16 +102,16 @@ for (const p of pages) {
 // ---------- articles ----------
 for (const a of articles) {
   const { html, schema } = articlePage(a, ctx), path_ = `articles/${a.slug}`;
-  write(path_, shell({ path: path_, title: a.title, desc: a.desc, nav: 'articles', ogType: 'article', share: share(`${a.slug}.jpg`), schema: [...schema, crumbs([['Home', ''], ['Articles', 'articles'], [a.short || a.title, path_]])] }, html, links));
+  write(path_, shell({ path: path_, title: a.title, desc: a.desc, nav: 'articles', ogType: 'article', ask: a.type === 'review' ? 'Is your pack due a redesign?' : 'Working on your own pack?', share: share(`${a.slug}.jpg`), schema: [...schema, crumbs([['Home', ''], ['Articles', 'articles'], [a.short || a.title, path_]])] }, html, links));
 }
 
 // ---------- locations ----------
 for (const p of places) {
   const path_ = `locations/${p.slug}`;
   write(path_, shell({
-    path: path_, title: p.title, desc: p.desc, nav: 'services', share: share(`${p.slug}.jpg`), schema: [crumbs([['Home', ''], ['Locations', 'locations'], [p.city, path_]]),
+    path: path_, title: p.title, desc: p.desc, nav: 'services', ask: placeAsk(p), share: share(`${p.slug}.jpg`), schema: [crumbs([['Home', ''], ['Locations', 'locations'], [p.city, path_]]),
       { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Packaging design and branding', name: strip(p.h1.join(' ')), areaServed: p.area, provider: ORG, url: `${SITE}/${path_}` }, ...faqSchema(p.faqs)],
-  }, `${p.body}
+  }, `${p.body.replace('</header>', () => '</header>\n' + ask(placeAsk(p), '{{root}}', 'band'))}
 <section class="sec tint"><div class="wrap">${faqHtml(p.faqs)}${srcList(p.sources, p.checked)}</div></section>
 <section class="sec lime"><div class="wrap"><h2>${p.cta[0]}</h2><p class="lead">${p.cta[1]}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}portfolio">See our work</a></div>${links.services.length ? `<p class="also">What we do: ${links.services.map(([h, t]) => `<a href="{{root}}${h}">${t}</a>`).join(', ')}</p>` : ''}</div></section>
 ${(p.tools || []).length ? `<section class="sec"><div class="wrap"><h2>${p.toolsTitle || 'Free tools for this market'}</h2><div class="cards">${p.tools.map(s => allTools.find(t => t.slug === s)).filter(Boolean).map(t => toolCard(t)).join('')}</div></div></section>` : ''}${readMore(MATCH.place[p.slug], 'Packs and guides worth a look')}`, links));

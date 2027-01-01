@@ -38,3 +38,5 @@ Snack game: `js/games/three.js` is a cut-down three.js built from `src/games/thr
 `js/games/pen-tool-game.js`: shapes are in `LV`, points are `[x, y, in-x, in-y, out-x, out-y]` with handles measured from the point.
 
 Security: `client.html` and `contact.html` run only our own scripts (`src/csp.mjs`). After changing a script in them run `node src/sync.mjs`; `test.mjs` fails if you forget. Never put keys, passwords, client files or private client names in this repo: it is public. Anything typed by a visitor goes on the page with `textContent` or `h.esc()`, never straight into HTML.
+
+Booking lines: every question and button lives in `src/ask.mjs` (project pages, calculators, city pages, and the phone bar). New page or tool group: add its question there. At most two booking buttons in a page, one early and one at the end.

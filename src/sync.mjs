@@ -5,7 +5,7 @@
 //  - smaller pictures for phones (srcset), where name-360/-700/-1000.webp exist
 import fs from 'node:fs'; import path from 'node:path'; import { byOrder } from './order.mjs'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { header, V, pics, ownLinks, esc } from './lib.mjs';
-import { artCard, artTag, pair, HUE } from './article.mjs'; import { cover } from './pictures.mjs'; import { lockScripts } from './csp.mjs';
+import { artCard, artTag, pair, HUE } from './article.mjs'; import { cover } from './pictures.mjs'; import { lockScripts } from './csp.mjs'; import { ask, workAsk, toolAsk, barAsk } from './ask.mjs'; import { LEGACY } from './site.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = path.join(root, 'src/articles'), articles = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !f.startsWith('_')) : []) { try { articles.push((await import(pathToFileURL(path.join(dir, f)))).default); } catch (e) { console.error(`SKIPPED ${f}: ${e.message}`); process.exitCode = 1; } }
 articles.sort(byOrder);
@@ -40,6 +40,15 @@ for (const f of files) {
   });
   const cut = s.indexOf('<body'); s = s.slice(0, cut) + s.slice(cut).split(/(<script[\s\S]*?<\/script>)/).map(x => x.startsWith('<script') ? x : pics(x, path.dirname(f), /class="work"/.test(s) ? '(min-width:1100px) 22vw, (min-width:768px) 31vw, 46vw' : undefined)).join('');
   if (f.startsWith('tools')) s = ownLinks(s, f);
+  // the booking line: <!--ask-->...<!--/ask--> early in the page, the last line on project pages, and the phone bar's question
+  const old = LEGACY.find(t => f === `tools/${t.slug}.html`), q = old ? toolAsk(old) : workAsk(f), put = h => `<!--ask-->${h}<!--/ask-->`;
+  if (q && (old || s.includes('class="pd-end"'))) {
+    if (!s.includes('<!--ask-->')) s = old ? s.replace('</section>\n</main>', () => put('') + '\n</section>\n</main>') : s.replace(/^<div class="pd-story">.*<\/div>$/m, m => m + '\n' + put(''));
+    if (!s.includes('<!--ask-->')) throw Error(f + ' has no place for the booking line');
+    s = s.replace(/<!--ask-->[\s\S]*?<!--\/ask-->/, () => put(ask(q, r)));
+    s = s.replace(/(<section class="pd-end"><p>)[^<]*(<\/p><div class="pd-go"><a href="[^"]*booking#book">)[^<]*/, (m, a, b) => a + q + b + 'Book a free call');
+  }
+  if (!/<body[^>]*data-no-start/.test(s)) s = s.replace(/<body([^>]*?)(?: data-ask="[^"]*")?>/, (m, a) => `<body${a} data-ask="${esc(q || barAsk(f.replace(/\.html$/, '')))}">`);
   s = lockScripts(f, s);
   if (s !== was) { fs.writeFileSync(p, s); n++; }
 }

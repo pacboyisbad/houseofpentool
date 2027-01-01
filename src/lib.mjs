@@ -2,13 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { barAsk } from './ask.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://mrpentool.com';
 export const YEAR = 2027;
 export const esc = s => String(s ?? '').replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`;
-export const V = { css: 10, tool: 2, shell: 2, foot: 2, js: 2 };
+export const V = { css: 10, tool: 2, shell: 3, foot: 2, js: 3 };
 
 /* Pictures: when name-360.webp, name-700.webp, name-1000.webp or name.webp sits next to a picture, phones get the smaller
    file through srcset. dir = folder of the page the HTML belongs to, from the site root. Pictures with a srcset are left alone. */
@@ -87,7 +88,7 @@ ${shellCss(r)}
 <link rel="stylesheet" href="${r}css/site.css?v=${V.css}">
 ${p.style ? `<style>${p.style}</style>\n` : ''}<script type="application/ld+json">${JSON.stringify(p.schema).replace(/</g, '\\u003c')}</script>
 </head>
-<body${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>
+<body${p.bodyClass ? ` class="${p.bodyClass}"` : ''} data-ask="${esc(p.ask || barAsk(p.path))}">
 ${header(r, p.nav)}
 <main id="main">
 ${pics((p.path.startsWith('locations/') ? withWork(body, p.path) : body).replaceAll('{{root}}', r), path.dirname(p.path))}

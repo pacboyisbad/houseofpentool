@@ -24,13 +24,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/shell.css?v=2">
+<link rel="stylesheet" href="../css/shell.css?v=3">
 <link rel="stylesheet" href="../css/foot.css?v=2">
 <link rel="stylesheet" href="../css/site.css?v=10">
 <style>.rows td+td{padding-left:10px}@media(max-width:600px){.heads b{font-size:19px;overflow-wrap:normal}.rows{font-size:14px}.f:has(input[type=date]){grid-template-columns:minmax(0,1fr)}}</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"COD and RTO loss calculator","url":"https://mrpentool.com/tools/cod-rto-calculator","description":"Work out what each undelivered COD order costs, your monthly RTO loss, and the largest prepaid discount you can offer before it stops paying for itself.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"COD and RTO loss calculator","item":"https://mrpentool.com/tools/cod-rto-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a 26% RTO rate normal?","acceptedAnswer":{"@type":"Answer","text":"It’s the figure Shipway published for COD orders at Indian D2C brands in FY25, with prepaid under 2%. ClickPost’s own network shows a higher 37.5% for COD. Fashion usually sits above home goods. Your own number by pin code matters more than any average."}},{"@type":"Question","name":"Should ad cost count as part of RTO?","acceptedAnswer":{"@type":"Answer","text":"Yes. You paid for the click whether or not the parcel was accepted. Leave it out and RTO looks like a courier problem costing ₹200 a time, when it’s closer to double that."}},{"@type":"Question","name":"Why is the prepaid discount limit so low?","acceptedAnswer":{"@type":"Answer","text":"Everyone who already pays upfront takes the discount as well. If a third of your buyers are prepaid, you’re paying them to do what they’d have done anyway. A small gift or faster delivery for prepaid orders often costs less."}},{"@type":"Question","name":"Would charging for COD work better?","acceptedAnswer":{"@type":"Answer","text":"Often. A ₹40 COD charge recovers the courier’s COD fee and puts off some of the people who were never going to accept the parcel. Test it for two weeks and watch total orders as well as RTO."}}]}]</script>
 </head>
-<body class="has-mbar">
+<body class="has-mbar" data-ask="Stock planned? Let’s design the pack.">
 <a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="147" height="56"></a>
@@ -61,7 +61,7 @@
 <div class="f" id="w-disc"><label for="disc">Prepaid discount you’d offer (₹)</label><input type="number" inputmode="decimal" id="disc" value="50" min="0" step="any"></div></fieldset>
 <div class="acts"><button type="reset" class="btn w">Reset</button></div>
 </form>
-<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div><div class="ask"><b>Stock planned? Let’s design the pack.</b><a href="../booking#book">Book a free call</a></div></div>
 </div>
 <section class="sec"><div class="wrap"><div class="prose">
 <h2>What is RTO, and what does it cost?</h2>
@@ -86,7 +86,7 @@
 <div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
 <div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2027 House of Pentool</span></div></div></footer>
-<script src="../js/shell.js?v=2" defer></script>
+<script src="../js/shell.js?v=3" defer></script>
 <script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"orders",type:"number",min:0},{id:"aov",type:"number",min:0},{id:"gst",type:"number",min:0,max:40},{id:"goods",type:"number",min:0},{id:"cac",type:"number",min:0},{id:"cod",type:"number",min:0,max:100},{id:"rc",type:"number",min:0,max:100},{id:"rp",type:"number",min:0,max:100},{id:"dam",type:"number",min:0,max:100},{id:"fwd",type:"number",min:0},{id:"back",type:"number",min:0},{id:"fee",type:"number",min:0},{id:"feep",type:"number",min:0,max:10},{id:"pack",type:"number",min:0},{id:"pg",type:"number",min:0,max:10},{id:"shift",type:"number",min:0,max:100},{id:"disc",type:"number",min:0}],compute:function compute(v, h) {
     const m = x => h.money(x, 'INR'), net = v.aov / (1 + v.gst / 100), fee = Math.max(v.fee, v.aov * v.feep / 100);
     const dead = v.goods * v.dam / 100, lose = v.fwd + v.back + v.pack + dead + v.cac; // one refused parcel; couriers bill the COD fee on delivered cash

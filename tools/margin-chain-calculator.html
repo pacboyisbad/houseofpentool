@@ -24,12 +24,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/shell.css?v=2">
+<link rel="stylesheet" href="../css/shell.css?v=3">
 <link rel="stylesheet" href="../css/foot.css?v=2">
 <link rel="stylesheet" href="../css/site.css?v=10">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Distributor and retailer margin calculator","url":"https://mrpentool.com/tools/margin-chain-calculator","description":"Work out retailer, distributor and super stockist margins from your MRP or shelf price. See your ex-factory price, profit per unit and true margin.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","@id":"https://mrpentool.com/#org","name":"House of Pentool","url":"https://mrpentool.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrpentool.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://mrpentool.com/tools"},{"@type":"ListItem","position":3,"name":"Distributor and retailer margin calculator","item":"https://mrpentool.com/tools/margin-chain-calculator"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I give the same margin to every retailer?","acceptedAnswer":{"@type":"Answer","text":"Most small shops in one area talk to each other, so different rates cause trouble. Keep one base margin and use short schemes, such as free units on a case, when you want to push harder."}},{"@type":"Question","name":"What if a supermarket asks for listing fees too?","acceptedAnswer":{"@type":"Answer","text":"Treat listing fees, promoter costs and returns as extra cost per unit. Divide the yearly total by the units you honestly expect to sell there, then add it to your making cost above."}}]}]</script>
 </head>
-<body class="has-mbar">
+<body class="has-mbar" data-ask="Happy with the price? Let’s design the pack.">
 <a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.classList.add('njs')</script>
 <header class="topbar"><div class="tb-in"><a class="brand" href="../"><img src="../logo-full.svg" alt="House of Pentool" width="147" height="56"></a>
@@ -50,7 +50,7 @@
 <div class="f full" id="w-basis"><label for="basis">Margins are worked out on</label><select id="basis"><option value="markdown" selected>Their selling price (margin)</option><option value="markup">Their buying price (mark-up)</option></select></div></fieldset>
 <div class="acts"><button type="reset" class="btn w">Reset</button></div>
 </form>
-<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div></div>
+<div><div class="out" id="out" aria-live="polite"></div><div class="acts" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy result</button><span id="copied" class="note" role="status"></span></div><div class="ask"><b>Happy with the price? Let’s design the pack.</b><a href="../booking#book">Book a free call</a></div></div>
 </div>
 <section class="sec"><div class="wrap"><div class="prose">
 <h2>Margin and mark-up aren’t the same number</h2>
@@ -72,7 +72,7 @@
 <div><h2>Where we work</h2><ul><li><a href="../locations/dubai">Dubai</a></li><li><a href="../locations/new-york">New York</a></li><li><a href="../locations/london">London</a></li><li><a href="../locations/toronto">Toronto</a></li><li><a href="../locations/chandigarh">Chandigarh</a></li><li><a href="../locations/mumbai">Mumbai</a></li><li><a href="../locations/indore">Indore</a></li><li><a href="../locations">All locations</a></li></ul></div>
 <div><h2>Say hello</h2><ul><li><a href="../booking#book">Book a free call</a></li><li><a href="../contact">Send a brief</a></li><li><a href="mailto:udbhav@mrpentool.com">udbhav@mrpentool.com</a></li><li><a href="https://www.instagram.com/mr_pentool/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/mrpentool/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../client">Client portal</a></li></ul></div>
 </div><div class="end"><span>© 2027 House of Pentool</span></div></div></footer>
-<script src="../js/shell.js?v=2" defer></script>
+<script src="../js/shell.js?v=3" defer></script>
 <script>window.TOOL={currency:"INR",locale:"en-IN",fields:[{id:"mrp",type:"number",min:0},{id:"tax",type:"number",min:0,max:50},{id:"cost",type:"number",min:0},{id:"ret",type:"number",min:0,max:90},{id:"dist",type:"number",min:0,max:90},{id:"ss",type:"number",min:0,max:90},{id:"basis",type:"select"}],compute:function compute(v, h) {
     const cut = (p, m) => v.basis === 'markup' ? p / (1 + m / 100) : p * (1 - m / 100);
     const net = v.mrp / (1 + v.tax / 100), a = cut(net, v.ret), b = cut(a, v.dist), c = cut(b, v.ss), profit = c - v.cost;

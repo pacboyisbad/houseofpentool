@@ -7,6 +7,24 @@
   hint.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/client*' } }] }, eagerness: 'moderate' }] });
   document.head.appendChild(hint);
 })();
+/* Remembers, for this visit only, the page someone landed on and the last page they read, so a booking or a form can say which page brought it. */
+(function () {
+  try { var p = location.pathname.replace(/\.html$/, ''); if (/^\/(booking|contact|client)/.test(p)) return; if (!sessionStorage.getItem('hop-first')) sessionStorage.setItem('hop-first', p); sessionStorage.setItem('hop-last', p); } catch (e) {}
+})();
+/* Phones: a slim bar with one question and "Book a free call". Shows after the first screen; steps aside while someone types, while the menu is open,
+   and whenever a booking button or the footer is on screen. Calculators and games keep the bottom of the screen for themselves. */
+(function () {
+  var q = document.body.dataset.ask, top = document.querySelector('.topbar'), go = top && top.querySelector('.tb-go');
+  if (!q || !go || document.getElementById('mbar') || document.getElementById('game') || !window.IntersectionObserver) return;
+  var d = document.createElement('div'), t = document.createElement('b'), a = document.createElement('a'), near = new Set(), typing = false;
+  d.className = 'askbar'; t.textContent = q; a.href = go.href; a.textContent = 'Book a free call'; d.append(t, a); document.body.appendChild(d);
+  var set = function () { var on = scrollY > innerHeight * .8 && !near.size && !typing && !top.classList.contains('open'); d.classList.toggle('on', on); };
+  var io = new IntersectionObserver(function (l) { l.forEach(function (e) { e.isIntersecting ? near.add(e.target) : near.delete(e.target); }); set(); });
+  document.querySelectorAll('a[href*="booking#book"],.foot').forEach(function (e) { if (e !== a && !e.closest('.topbar,.foot .cols,.start')) io.observe(e); });
+  addEventListener('scroll', set, { passive: true });
+  document.addEventListener('focusin', function (e) { typing = !!e.target.closest('input,select,textarea'); set(); }); document.addEventListener('focusout', function () { typing = false; set(); });
+  new MutationObserver(set).observe(top, { attributes: true, attributeFilter: ['class'] });
+})();
 (function () {
   var bar = document.querySelector('.topbar'), btn = bar && bar.querySelector('.tb-menu');
   if (!bar) return;
@@ -38,4 +56,5 @@
   var timer, check = function () { a.classList.toggle('on', wide.matches && free()); };
   var move = function () { if (a.classList.contains('on') && !free()) a.classList.remove('on'); clearTimeout(timer); timer = setTimeout(check, 200); };
   addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); addEventListener('load', move);
+  if (window.ResizeObserver) new ResizeObserver(move).observe(document.body); /* pictures loading can push text under the button */
 })();
