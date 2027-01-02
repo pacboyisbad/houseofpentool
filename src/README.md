@@ -18,6 +18,9 @@ Games: set `game: ['kit', 'my-game']` and the page gets a slim title bar plus on
 `articles/<slug>.mjs` → `/articles/<slug>`: `{slug, type:'review'|'guide', title (≤62), short, card, desc (120-158), h1, deck, date, updated, color, brand, where (country), verdict, facts:[[k,v]], xray, body, faqs, sources, checked, tools, related, cta, disclosure}`.
 `xray` is old and no longer shown. Don't write new ones.
 Pictures: every review needs a real before and after. Put `<slug>-before.jpg` and `<slug>-after.jpg` in a folder OUTSIDE this public repo, run `python3 src/realpics.py <folder> <slug>`, then add the slug and a plain alt text to `REAL` in `src/pictures.mjs`, then `node src/share.mjs <slug>`. It saves pixels only, so no camera or app data is left. Pictures come from Udbhav or from a free licence. Never take a brand's or agency's photo off a website, never draw an illustration or use AI pictures instead. No picture yet means the article stays a draft and is not published.
+Drafts: `articles/_draft-<slug>.mjs` is skipped by the build. Rename it without `_draft-` once the real pictures are in.
+Side box link: if the article is about a label, pouch or box, add its slug to `PACK` in `article.mjs`, so it links to that service page.
+Daily changes are logged in `src/LOG.md`.
 No captions or credits under pictures. Free-licence credits live on `/picture-credits`.
 Article order: big picture, title, facts, verdict, then the body. In the body: what he noticed first, what changed, what was kept, what he would miss or change, one thing a small brand can copy, a question at the end.
 Voice: Udbhav's LinkedIn posts. Short lines, simple words, an honest first reaction. No em dashes, no hype, no press text. Every fact needs a source that was opened. Never write about ADNOC.

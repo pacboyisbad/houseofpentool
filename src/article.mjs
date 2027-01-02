@@ -66,13 +66,20 @@ export const artTag = a => a.type !== 'review' ? 'Guide' : isOurs(a) ? 'Our work
 export const artCard = (a, r = '{{root}}', extra = '') => { const v = cover(a.slug), c = `style="--c:${HUE[a.color] || '#fff'}"`; return `<a class="card art review" href="${r}articles/${a.slug}"${extra}><span class="ap-pic${v ? ' ph' : ''}" ${c}>${v ? `<img src="${r}${v.src}" alt="${esc(v.alt)}" width="1600" height="1000" loading="lazy" data-sizes="(min-width:1000px) 30vw, 92vw">` : ''}</span><span class="tag">${artTag(a)}</span><h3>${a.short || a.title}</h3><p>${a.card}</p></a>`; };
 /* The first thing on the page: one big real picture, then the headline. Real before and after photos come from src/realpics.py. */
 const SERVICE = a => a.type !== 'review' ? ['packaging-design-agency', 'See how we design packs'] : isOurs(a) || isIndia(a) || /UK|Gulf/.test(plain(a.where)) ? ['fmcg-branding-agency', 'How we do FMCG branding'] : ['cpg-branding-agency', 'How we do CPG branding'];
+// The link in the side box goes to the page for that kind of pack. Only list an article when it is clearly about a label, a pouch or a box. Cans and mixed stories stay on SERVICE.
+const PACK = {
+  'label-design': ['See our product label design', 'archie-rose-straight-rye-bottle biotiful-kefir-new-packaging every-man-jack-new-packaging fda-nutrition-label-indian-exporters fix-my-curls-rebrand hindi-on-packaging how-to-get-a-barcode how-to-launch-a-sauce-brand-in-india jif-new-logo-label-2026 mister-truk-ketchup-label-redesign red-hexagon-food-label-india tanica-bottle-redesign the-oat-project-packaging-redesign truff-hot-sauce-rebrand'],
+  'pouch-packaging-design': ['See our pouch packaging design', 'bhuja-rebrand-packaging bikaji-new-logo-packaging doosra-snack-packaging-redesign funtrip-mayo-packaging-redesign id-fresh-batter-new-packaging india-gate-basmati-new-packaging lays-new-packaging-india milk-packet-colours-india morningstar-farms-packaging-redesign mother-dairy-new-milk-packet-2026 namkeen-packaging-india pouch-vs-jar-vs-bottle tostitos-new-bag-design truly-indian-packaging-redesign'],
+  'product-box-design': ['See our product box design', 'betty-crocker-new-packaging honeysticks-crayons-packaging magic-spoon-new-packaging natures-path-new-packaging-2026 pg-tips-new-packaging-2026 queen-anne-new-packaging spot-uv-foil-matte-finish-cost tata-soulfull-nutri-drink-plus-packaging yorkshire-tea-new-packaging'],
+};
+const packLink = a => { const k = Object.keys(PACK).find(k => PACK[k][1].split(' ').includes(a.slug)); return k ? [k, PACK[k][0]] : SERVICE(a); };
 export function articlePage(a, c) {
   const v = cover(a.slug);
   const body = typeof a.body === 'function' ? a.body({ ...c, xray: () => '', slider }) : a.body;
   const mins = Math.max(2, Math.round(words(body) / 210));
   const rel = (a.related || []).map(s => c.articles.find(x => x.slug === s)).filter(Boolean);
   const auto = c.articles.filter(x => x.slug !== a.slug && x.type === a.type && !rel.includes(x)).slice(0, Math.max(0, 3 - rel.length));
-  const tools = (a.tools || []).map(s => c.tools.find(t => t.slug === s)).filter(Boolean), svc = SERVICE(a);
+  const tools = (a.tools || []).map(s => c.tools.find(t => t.slug === s)).filter(Boolean), svc = SERVICE(a), side = packLink(a);
   const html = `<article><header class="hero ${a.color || 'white'} ah"><div class="wrap">${v ? `<figure class="top"><img src="{{root}}${v.src}" alt="${esc(v.alt)}" width="1600" height="1000" fetchpriority="high" data-sizes="(min-width:1000px) 56vw, 100vw">${v.cap ? `<figcaption>${v.cap}</figcaption>` : ''}</figure>` : ''}
 <div class="tt"><p class="crumb"><a href="{{root}}articles">Articles</a> / ${KIND[a.type]}</p>
 <h1>${a.h1}</h1><p class="sub">${a.deck}</p>
@@ -83,7 +90,7 @@ ${a.verdict ? `<p class="vd"><b>${a.type === 'review' ? 'My verdict' : 'The shor
 ${body}
 ${a.disclosure ? `<p class="note">${a.disclosure}</p>` : ''}
 ${faqHtml(a.faqs)}${c.srcList(a.sources, a.checked)}${v?.credit ? '<p class="note"><a href="{{root}}picture-credits">Picture credits</a></p>' : ''}
-</div><aside class="as"><div class="card cta"><h2>${a.type === 'review' ? 'Is your pack due a redesign?' : 'Working on your own pack?'}</h2><p>I’m Udbhav. I design packs for food, drink and beauty brands. Send me a photo of yours and I’ll tell you what I’d keep and what I’d change, on a free call.</p><p class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></p><p><a href="{{root}}${svc[0]}">${svc[1]}</a></p></div></aside></div></div></article>
+</div><aside class="as"><div class="card cta"><h2>${a.type === 'review' ? 'Is your pack due a redesign?' : 'Working on your own pack?'}</h2><p>I’m Udbhav. I design packs for food, drink and beauty brands. Send me a photo of yours and I’ll tell you what I’d keep and what I’d change, on a free call.</p><p class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a></p><p><a href="{{root}}${side[0]}">${side[1]}</a></p></div></aside></div></div></article>
 ${tools.length ? `<section class="sec tint"><div class="wrap"><h2>Tools that help with this</h2><div class="cards">${tools.map(t => c.toolCard(t)).join('')}</div></div></section>` : ''}
 <section class="sec tint"><div class="wrap"><h2>Read next</h2><div class="cards">${(c.readNext?.[a.slug] || [...rel, ...auto]).map(x => artCard(x)).join('')}</div></div></section>
 <section class="sec lime"><div class="wrap"><h2>${a.cta?.[0] || 'Got a pack you’re not sure about?'}</h2><p class="lead">${a.cta?.[1] || 'Send me a photo. I’ll tell you what I’d keep and what I’d change, on a free call.'}</p><div class="btns"><a class="btn k" href="{{root}}booking#book">Book a free call</a><a class="btn w" href="{{root}}${svc[0]}">${svc[1]}</a></div></div></section>`;
