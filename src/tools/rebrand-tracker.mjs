@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { DAY, ex, LISTCSS, filterMount, filterUpdate } from './_kit-helpers.mjs';
+import { ex, LISTCSS, filterMount, filterUpdate } from './_kit-helpers.mjs';
 const R = JSON.parse(fs.readFileSync(new URL('./_kit-rebrands.json', import.meta.url), 'utf8')).sort((a, b) => b[0].localeCompare(a[0]));
 const C = { in: 'India', uk: 'United Kingdom', us: 'United States', eu: 'Europe', gulf: 'Gulf', au: 'Australia', ca: 'Canada', asia: 'South-East Asia', other: 'Brazil', any: 'Several countries' };
 const K = { food: 'Food', drink: 'Drink', beauty: 'Beauty' }, MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -37,7 +37,7 @@ export default {
 <h2>How we choose what goes in</h2>
 <p>We only add a brand after opening a news report, trade magazine or company release that describes the change. The date is the day it was reported, which can be weeks before you see the pack. Country is where the new pack was launched or sold. When the report didn’t say, we used the market it was written for. No pictures or logos here, because those belong to the brands.</p></div>`,
   faqs: [['What’s the difference between a rebrand and a pack refresh?', 'A rebrand changes how the company presents itself everywhere: name, logo, colours, tone. A refresh keeps the brand and tidies the pack. Most of this list is the second kind, even when the press release says “rebrand”.'], ['How often should a brand change its packaging?', 'There’s no fixed gap. In this list Waterloo waited nine years and Karbach fifteen. Good reasons are a crowded shelf, a growing range or new label rules. Being bored of it in the office isn’t one.'], ['Can I suggest a rebrand to add?', 'Yes. Email udbhav@mrpentool.com with a link to a published report. If it’s food, drink or beauty and we can confirm it, we’ll add it.'], ['Did you design any of these?', 'No. None of these is our work. Ours is on the <a href="{{root}}portfolio">portfolio page</a>.']],
-  sources: [], checked: DAY, disclaimer: 'Brand names belong to their owners. We have no link to any brand on this list.',
+  sources: [], checked: '2 January 2027', disclaimer: 'Brand names belong to their owners. We have no link to any brand on this list.',
   related: ['thumbnail-test', 'packaging-brief-template', 'pack-colour-contrast-checker'],
   cta: ['Is it time for yours?', 'Send us your current pack. We’ll tell you honestly whether it needs a new design or just a tidy-up.'],
 };
